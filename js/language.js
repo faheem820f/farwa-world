@@ -1,12 +1,15 @@
+"use strict";
+
 /* =========================================
-   FARWA WORLD - LANGUAGE MANAGER
-   Language Selection and Text Direction
+   FARWA WORLD
+   LANGUAGE MANAGER
+   Founder: Faheem Baloch
 ========================================= */
 
 (function () {
-    "use strict";
 
     const STORAGE_KEY = "farwa_world_language";
+    const EVENT_NAME = "farwa:language-changed";
 
     const DEFAULT_LANGUAGE =
         window.FARWA_CONFIG?.defaultLanguage || "en";
@@ -32,7 +35,7 @@
     }
 
     /* =====================================
-       GET LANGUAGE CODE
+       LANGUAGE CODE
     ===================================== */
 
     function getLanguageCode(item) {
@@ -54,7 +57,37 @@
     }
 
     /* =====================================
-       GET SUPPORTED LANGUAGES
+       GET LANGUAGES
+    ===================================== */
+
+    function getLanguages() {
+
+        const data = window.FARWA_DATA;
+
+        if (Array.isArray(data?.languages)) {
+            availableLanguages = data.languages;
+
+        } else if (
+            data &&
+            typeof data === "object" &&
+            Array.isArray(data.items)
+        ) {
+            availableLanguages = data.items;
+
+        } else if (
+            Array.isArray(
+                window.FARWA_CONFIG?.supportedLanguages
+            )
+        ) {
+            availableLanguages =
+                window.FARWA_CONFIG.supportedLanguages;
+        }
+
+        return availableLanguages;
+    }
+
+    /* =====================================
+       SUPPORTED LANGUAGES
     ===================================== */
 
     function getSupportedLanguages() {
@@ -69,9 +102,7 @@
                 .filter(Boolean);
         }
 
-        const data = getLanguages();
-
-        return data
+        return getLanguages()
             .map(getLanguageCode)
             .filter(Boolean);
     }
@@ -94,7 +125,6 @@
             console.warn(
                 "Language preference could not be saved."
             );
-
         }
     }
 
@@ -123,9 +153,12 @@
     function applyLanguage(language) {
 
         const code = String(language || "")
-            .toLowerCase();
+            .toLowerCase()
+            .trim();
 
-        if (!code) return false;
+        if (!code) {
+            return false;
+        }
 
         const supported = getSupportedLanguages();
 
@@ -152,33 +185,86 @@
         saveLanguage(code);
 
         window.dispatchEvent(
-            new CustomEvent(
-                "farwa:language-changed",
-                {
-                    detail: {
-                        language: code,
-                        direction: direction
-                    }
+            new CustomEvent(EVENT_NAME, {
+                detail: {
+                    language: code,
+                    direction: direction
                 }
-            )
+            })
         );
 
         return true;
     }
 
     /* =====================================
-       SET LANGUAGE
+       INITIALIZE
     ===================================== */
 
-    function setLanguage(language) {
-        return applyLanguage(language);
+    function initialize() {
+
+        const saved = getSavedLanguage();
+
+        const initialLanguage =
+            saved || DEFAULT_LANGUAGE;
+
+        if (!applyLanguage(initialLanguage)) {
+            applyLanguage(DEFAULT_LANGUAGE);
+        }
     }
 
     /* =====================================
-       GET AVAILABLE LANGUAGES
+       PUBLIC API
     ===================================== */
 
-    function getLanguages() {
+    const languageAPI = {
 
-        if (window.FARWA_DATA &&
-            typeof window
+        initialize: initialize,
+
+        init: initialize,
+
+        set: applyLanguage,
+
+        setLanguage: applyLanguage,
+
+        applyLanguage: applyLanguage,
+
+        get: function () {
+            return currentLanguage;
+        },
+
+        getLanguage: function () {
+            return currentLanguage;
+        },
+
+        getDirection: getDirection,
+
+        getLanguages: getLanguages,
+
+        getSupportedLanguages: getSupportedLanguages,
+
+        getSavedLanguage: getSavedLanguage
+    };
+
+    window.FARWA_LANGUAGE = languageAPI;
+
+    window.FarwaLanguageManager = languageAPI;
+
+    /* =====================================
+       AUTO INITIALIZE
+    ===================================== */
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialize
+        );
+
+    } else {
+
+        initialize();
+    }
+
+})();
+
+        
