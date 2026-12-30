@@ -1,0 +1,28 @@
+{
+  "id": "/farwa-world/",
+  "name": "Farwa World",
+  "short_name": "Farwa World",
+  "description": "Everything the World Needs, All in One Place.",
+  "lang": "en",
+  "start_url": "/farwa-world/",
+  "scope": "/farwa-world/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f8fc",
+  "theme_color": "#10243a",
+  "categories": [
+    "business",
+    "education",
+    "productivity",
+    "shopping",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
