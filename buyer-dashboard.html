@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buyer Dashboard | Farwa World</title><style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #202638;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 23px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    background: #2563eb;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.welcome, .section, .stat {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #0000000b;
+}
+
+.welcome h2, .section h2 {
+    color: #172554;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat h3 {
+    margin: 0 0 10px;
+    color: #64748b;
+    font-size: 15px;
+}
+
+.stat strong {
+    font-size: 25px;
+    color: #2563eb;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button, .action-link {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+button:hover, .action-link:hover {
+    background: #1d4ed8;
+}
+
+.empty {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    padding: 22px;
+    text-align: center;
+    border-radius: 10px;
+    color: #64748b;
+    line-height: 1.8;
+}
+
+.notice {
+    background: #fff7ed;
+    border-right: 4px solid #f97316;
+    padding: 14px;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media(max-width:600px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style></head><body><header>
+    <h1>🌍 Farwa World — Buyer Dashboard</h1>
+    <a href="marketplace.html">🛍️ مارکیٹ پلیس کھولیں</a>
+</header><main class="container"><div class="welcome">
+    <h2>خریدار ڈیش بورڈ میں خوش آمدید!</h2>
+    <p>یہاں آپ اپنی خریداری اور آرڈرز کی معلومات دیکھ سکیں گے۔</p>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <h3>🛒 کارٹ میں اشیاء</h3>
+        <strong id="cartCount">0</strong>
+    </div>
+
+    <div class="stat">
+        <h3>📦 کل آرڈرز</h3>
+        <strong id="orderCount">0</strong>
+    </div>
+
+    <div class="stat">
+        <h3>❤️ پسندیدہ اشیاء</h3>
+        <strong id="favoriteCount">0</strong>
+    </div>
+</div>
+
+<section class="section">
+    <h2>🛍️ خریداری</h2>
+    <p>Farwa World Marketplace میں دستیاب مصنوعات دیکھیں۔</p>
+    <div class="actions">
+        <a class="action-link" href="marketplace.html">
+            مصنوعات دیکھیں
+        </a>
+    </div>
+</section>
+
+<section class="section">
+    <h2>📦 میرے آرڈرز</h2>
+    <div class="empty">
+        ابھی کوئی آرڈر موجود نہیں ہے۔
+        <br>
+        آرڈر سسٹم منسلک ہونے کے بعد یہاں نظر آئیں گے۔
+    </div>
+</section>
+
+<section class="section">
+    <h2>❤️ میری پسندیدہ مصنوعات</h2>
+    <div class="empty">
+        پسندیدہ مصنوعات کا ریکارڈ ابھی منسلک نہیں ہے۔
+    </div>
+</section>
+
+<section class="section">
+    <h2>👤 خریدار کی معلومات</h2>
+    <p><strong>پلیٹ فارم:</strong> Farwa World</p>
+    <p><strong>اکاؤنٹ:</strong> ابھی لاگ اِن سسٹم منسلک نہیں ہے۔</p>
+
+    <div class="notice">
+        🔒 محفوظ خریدار اکاؤنٹس، حقیقی آرڈرز، ادائیگیوں اور فروخت کنندگان سے رابطے کے لیے محفوظ سرور اور ڈیٹابیس درکار ہوں گے۔
+    </div>
+</section>
+
+</main><footer>
+    © 2026 Farwa World — All Rights Reserved
+</footer><script>
+"use strict";
+
+document.getElementById("cartCount").textContent = "0";
+document.getElementById("orderCount").textContent = "0";
+document.getElementById("favoriteCount").textContent = "0";
+</script></body>
+</html>
