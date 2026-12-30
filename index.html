@@ -1,370 +1,294 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html><html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Farwa World — Everything the World Needs, All in One Place.">
-    <meta name="theme-color" content="#10243a">
+    <meta name="theme-color" content="#10243a"><title>Farwa World — One World, Every Need</title>
 
-    <title>Farwa World — One World, Every Need</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="manifest" href="manifest.json">
-</head>
-
-<body>
-
-<header class="main-header">
+</head><body><header class="main-header">
     <div class="brand">
         <a href="index.html">Farwa <span>World</span></a>
-    </div>
+    </div><nav class="main-nav" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="#business">Services</a>
+    <a href="#about">About</a>
+</nav>
 
-    <nav class="main-nav" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#explore">Explore</a>
-        <a href="#marketplace">Marketplace</a>
-        <a href="#business">Services</a>
-        <a href="#about">About</a>
-    </nav>
+<div class="header-actions">
+    <button id="languageButton" type="button">🌐 Language</button>
+    <button id="loginButton" type="button">Sign In</button>
+</div>
 
-    <div class="header-actions">
-        <button id="languageButton" type="button">🌐 Language</button>
-        <button id="loginButton" type="button">Sign In</button>
-    </div>
-</header>
-
-<main>
-
-<section class="hero" id="home">
+</header><main><section class="hero" id="home">
     <div class="hero-content">
-        <span class="hero-label">WELCOME TO FARWA WORLD</span>
+        <span class="hero-label">WELCOME TO FARWA WORLD</span>    <h1>
+        Everything the World Needs,
+        <span>All in One Place.</span>
+    </h1>
 
-        <h1>
-            Everything the World Needs,
-            <span>All in One Place.</span>
-        </h1>
+    <p>
+        Discover information, products, services, education,
+        business opportunities and digital solutions worldwide.
+    </p>
 
-        <p>
-            Discover information, products, services, education,
-            business opportunities and digital solutions worldwide.
-        </p>
+    <form id="searchForm" class="search-box">
+        <input
+            type="search"
+            id="globalSearch"
+            placeholder="What are you looking for?"
+            aria-label="Search Farwa World"
+        >
+        <button type="submit">Search</button>
+    </form>
 
-        <form id="searchForm" class="search-box">
-            <input
-                type="search"
-                id="globalSearch"
-                placeholder="What are you looking for?"
-                aria-label="Search Farwa World"
-            >
-            <button type="submit">Search</button>
-        </form>
+    <p class="hero-note">
+        One World. Every Need. One Platform.
+    </p>
+</div>
 
-        <p class="hero-note">
-            One World. Every Need. One Platform.
-        </p>
-    </div>
-</section>
+</section><section class="section" id="explore"><div class="section-heading">
+    <span>DISCOVER</span>
+    <h2>Explore Farwa World</h2>
+    <p>Explore different areas of the global platform.</p>
+</div>
 
-<section class="section" id="explore">
+<div class="category-grid">
 
-    <div class="section-heading">
-        <span>DISCOVER</span>
-        <h2>Explore Farwa World</h2>
-        <p>Explore different areas of the global platform.</p>
-    </div>
+    <a class="category-card" href="marketplace.html">
+        <span>🛍️</span>
+        <h3>Marketplace</h3>
+        <p>Products, shopping, buying and selling.</p>
+    </a>
 
-    <div class="category-grid">
+    <a class="category-card" href="#business">
+        <span>🏢</span>
+        <h3>Business</h3>
+        <p>Companies, shops and business services.</p>
+    </a>
 
-        <a class="category-card" href="#marketplace">
-            <span>🛍️</span>
-            <h3>Marketplace</h3>
-            <p>Products, shopping, buying and selling.</p>
-        </a>
+    <a class="category-card" href="#education">
+        <span>📚</span>
+        <h3>Education</h3>
+        <p>Learning, courses and educational resources.</p>
+    </a>
 
-        <a class="category-card" href="#business">
-            <span>🏢</span>
-            <h3>Business</h3>
-            <p>Companies, shops and business services.</p>
-        </a>
+    <a class="category-card" href="books.html">
+        <span>📖</span>
+        <h3>Books & Knowledge</h3>
+        <p>Books, research and knowledge resources.</p>
+    </a>
 
-        <a class="category-card" href="#education">
-            <span>📚</span>
-            <h3>Education</h3>
-            <p>Learning, courses and educational resources.</p>
-        </a>
+    <a class="category-card" href="#finance">
+        <span>💳</span>
+        <h3>Finance</h3>
+        <p>Financial information and banking education.</p>
+    </a>
 
-        <a class="category-card" href="books.html">
-            <span>📖</span>
-            <h3>Books & Knowledge</h3>
-            <p>Books, research and knowledge resources.</p>
-        </a>
+    <a class="category-card" href="#health">
+        <span>🏥</span>
+        <h3>Health</h3>
+        <p>Health information and healthcare resources.</p>
+    </a>
 
-        <a class="category-card" href="#finance">
-            <span>💳</span>
-            <h3>Finance</h3>
-            <p>Financial information and banking education.</p>
-        </a>
+    <a class="category-card" href="#jobs">
+        <span>💼</span>
+        <h3>Jobs & Careers</h3>
+        <p>Employment, skills and career opportunities.</p>
+    </a>
 
-        <a class="category-card" href="#health">
-            <span>🏥</span>
-            <h3>Health</h3>
-            <p>Health information and healthcare resources.</p>
-        </a>
+    <a class="category-card" href="#technology">
+        <span>💻</span>
+        <h3>Technology</h3>
+        <p>AI, software and technology solutions.</p>
+    </a>
 
-        <a class="category-card" href="#jobs">
-            <span>💼</span>
-            <h3>Jobs & Careers</h3>
-            <p>Employment, skills and career opportunities.</p>
-        </a>
+    <a class="category-card" href="#digital-tools">
+        <span>🛠️</span>
+        <h3>Digital Tools</h3>
+        <p>Useful online tools and digital utilities.</p>
+    </a>
 
-        <a class="category-card" href="#technology">
-            <span>💻</span>
-            <h3>Technology</h3>
-            <p>AI, software and technology solutions.</p>
-        </a>
+    <a class="category-card" href="#travel">
+        <span>✈️</span>
+        <h3>Travel</h3>
+        <p>Travel information and tourism services.</p>
+    </a>
 
-        <a class="category-card" href="#digital-tools">
-            <span>🛠️</span>
-            <h3>Digital Tools</h3>
-            <p>Useful online tools and digital utilities.</p>
-        </a>
+    <a class="category-card" href="#entertainment">
+        <span>🎬</span>
+        <h3>Entertainment</h3>
+        <p>Movies, music and entertainment.</p>
+    </a>
 
-        <a class="category-card" href="#travel">
-            <span>✈️</span>
-            <h3>Travel</h3>
-            <p>Travel information and tourism services.</p>
-        </a>
+    <a class="category-card" href="#sports">
+        <span>⚽</span>
+        <h3>Sports</h3>
+        <p>Sports news, information and activities.</p>
+    </a>
 
-        <a class="category-card" href="#entertainment">
-            <span>🎬</span>
-            <h3>Entertainment</h3>
-            <p>Movies, music and entertainment.</p>
-        </a>
+    <a class="category-card" href="#news">
+        <span>🌍</span>
+        <h3>News</h3>
+        <p>World news and current information.</p>
+    </a>
 
-        <a class="category-card" href="#sports">
-            <span>⚽</span>
-            <h3>Sports</h3>
-            <p>Sports news, information and activities.</p>
-        </a>
+    <a class="category-card" href="#home-services">
+        <span>🔧</span>
+        <h3>Home Services</h3>
+        <p>Repairs, maintenance and home assistance.</p>
+    </a>
 
-        <a class="category-card" href="#news">
-            <span>🌍</span>
-            <h3>News</h3>
-            <p>World news and current information.</p>
-        </a>
+    <a class="category-card" href="#agriculture">
+        <span>🌱</span>
+        <h3>Agriculture</h3>
+        <p>Farming, crops and agricultural resources.</p>
+    </a>
 
-        <a class="category-card" href="#home-services">
-            <span>🔧</span>
-            <h3>Home Services</h3>
-            <p>Repairs, maintenance and home assistance.</p>
-        </a>
+    <a class="category-card" href="#industry">
+        <span>🏭</span>
+        <h3>Industry</h3>
+        <p>Manufacturing and industrial information.</p>
+    </a>
 
-        <a class="category-card" href="#agriculture">
-            <span>🌱</span>
-            <h3>Agriculture</h3>
-            <p>Farming, crops and agricultural resources.</p>
-        </a>
+    <a class="category-card" href="#communication">
+        <span>📡</span>
+        <h3>Communication</h3>
+        <p>Communication and digital connectivity.</p>
+    </a>
 
-        <a class="category-card" href="#industry">
-            <span>🏭</span>
-            <h3>Industry</h3>
-            <p>Manufacturing and industrial information.</p>
-        </a>
+    <a class="category-card" href="#government">
+        <span>🏛️</span>
+        <h3>Government</h3>
+        <p>Public information and government resources.</p>
+    </a>
 
-        <a class="category-card" href="#communication">
-            <span>📡</span>
-            <h3>Communication</h3>
-            <p>Communication and digital connectivity.</p>
-        </a>
+    <a class="category-card" href="#food">
+        <span>🍽️</span>
+        <h3>Food & Restaurants</h3>
+        <p>Food information and restaurant services.</p>
+    </a>
 
-        <a class="category-card" href="#government">
-            <span>🏛️</span>
-            <h3>Government</h3>
-            <p>Public information and government resources.</p>
-        </a>
+    <a class="category-card" href="#automotive">
+        <span>🚗</span>
+        <h3>Automotive</h3>
+        <p>Vehicles, transport and automotive services.</p>
+    </a>
 
-        <a class="category-card" href="#food">
-            <span>🍽️</span>
-            <h3>Food & Restaurants</h3>
-            <p>Food information and restaurant services.</p>
-        </a>
+    <a class="category-card" href="#real-estate">
+        <span>🏠</span>
+        <h3>Real Estate</h3>
+        <p>Property and real estate information.</p>
+    </a>
 
-        <a class="category-card" href="#automotive">
-            <span>🚗</span>
-            <h3>Automotive</h3>
-            <p>Vehicles, transport and automotive services.</p>
-        </a>
+    <a class="category-card" href="#environment">
+        <span>🌳</span>
+        <h3>Environment</h3>
+        <p>Nature and environmental information.</p>
+    </a>
 
-        <a class="category-card" href="#real-estate">
-            <span>🏠</span>
-            <h3>Real Estate</h3>
-            <p>Property and real estate information.</p>
-        </a>
+    <a class="category-card" href="#personal-services">
+        <span>🤝</span>
+        <h3>Personal Services</h3>
+        <p>Professional and personal assistance.</p>
+    </a>
 
-        <a class="category-card" href="#environment">
-            <span>🌳</span>
-            <h3>Environment</h3>
-            <p>Nature and environmental information.</p>
-        </a>
+</div>
 
-        <a class="category-card" href="#personal-services">
-            <span>🤝</span>
-            <h3>Personal Services</h3>
-            <p>Professional and personal assistance.</p>
-        </a>
-
-    </div>
-</section>
-
-<section class="feature-section" id="marketplace">
+</section><section class="feature-section" id="marketplace">
     <h2>Global Marketplace</h2>
     <p>Discover products, shops, sellers and buying opportunities.</p>
-</section>
-
-<section class="feature-section" id="business">
+    <a class="category-card" href="marketplace.html">
+        🛍️ Open Farwa World Marketplace →
+    </a>
+</section><section class="feature-section" id="business">
     <h2>Business Directory</h2>
     <p>Connect with companies, shops and business services.</p>
-</section>
-
-<section class="feature-section" id="education">
+</section><section class="feature-section" id="education">
     <h2>Education & Learning</h2>
     <p>Explore courses, learning resources and educational opportunities.</p>
-</section>
-
-<section class="feature-section" id="books">
+</section><section class="feature-section" id="books">
     <h2>Books & Knowledge</h2>
     <p>Discover books, research and knowledge resources.</p>
-</section>
-
-<section class="feature-section" id="finance">
+</section><section class="feature-section" id="finance">
     <h2>Finance & Payments</h2>
     <p>Explore financial information, banking education and payment services.</p>
-</section>
-
-<section class="feature-section" id="health">
+</section><section class="feature-section" id="health">
     <h2>Health Information</h2>
     <p>Discover health education and healthcare information.</p>
-</section>
-
-<section class="feature-section" id="jobs">
+</section><section class="feature-section" id="jobs">
     <h2>Jobs & Careers</h2>
     <p>Explore employment, skills and career opportunities.</p>
-</section>
-
-<section class="feature-section" id="technology">
+</section><section class="feature-section" id="technology">
     <h2>AI & Technology</h2>
     <p>Discover software, artificial intelligence and technology solutions.</p>
-</section>
-
-<section class="feature-section" id="digital-tools">
+</section><section class="feature-section" id="digital-tools">
     <h2>Digital Tools</h2>
     <p>Explore useful online tools and digital utilities.</p>
-</section>
-
-<section class="feature-section" id="travel">
+</section><section class="feature-section" id="travel">
     <h2>Travel & Tourism</h2>
     <p>Explore destinations, tourism and travel information.</p>
-</section>
-
-<section class="feature-section" id="entertainment">
+</section><section class="feature-section" id="entertainment">
     <h2>Entertainment</h2>
     <p>Discover movies, music and entertainment resources.</p>
-</section>
-
-<section class="feature-section" id="sports">
+</section><section class="feature-section" id="sports">
     <h2>Sports</h2>
     <p>Explore sports information, events and activities.</p>
-</section>
-
-<section class="feature-section" id="news">
+</section><section class="feature-section" id="news">
     <h2>News & Information</h2>
     <p>Explore global news and current affairs.</p>
-</section>
-
-<section class="feature-section" id="home-services">
+</section><section class="feature-section" id="home-services">
     <h2>Home Services</h2>
     <p>Find home maintenance, repairs and everyday assistance.</p>
-</section>
-
-<section class="feature-section" id="agriculture">
+</section><section class="feature-section" id="agriculture">
     <h2>Agriculture</h2>
     <p>Explore farming, crops and agricultural information.</p>
-</section>
-
-<section class="feature-section" id="industry">
+</section><section class="feature-section" id="industry">
     <h2>Industry</h2>
     <p>Discover manufacturing and industrial resources.</p>
-</section>
-
-<section class="feature-section" id="communication">
+</section><section class="feature-section" id="communication">
     <h2>Communication</h2>
     <p>Explore communication and connectivity services.</p>
-</section>
-
-<section class="feature-section" id="government">
+</section><section class="feature-section" id="government">
     <h2>Government Information</h2>
     <p>Find public information and government resources.</p>
-</section>
-
-<section class="feature-section" id="food">
+</section><section class="feature-section" id="food">
     <h2>Food & Restaurants</h2>
     <p>Explore food information and restaurant services.</p>
-</section>
-
-<section class="feature-section" id="automotive">
+</section><section class="feature-section" id="automotive">
     <h2>Automotive</h2>
     <p>Discover vehicles and automotive information.</p>
-</section>
-
-<section class="feature-section" id="real-estate">
+</section><section class="feature-section" id="real-estate">
     <h2>Real Estate</h2>
     <p>Explore property and real estate information.</p>
-</section>
-
-<section class="feature-section" id="environment">
+</section><section class="feature-section" id="environment">
     <h2>Environment</h2>
     <p>Discover environmental information and resources.</p>
-</section>
-
-<section class="feature-section" id="personal-services">
+</section><section class="feature-section" id="personal-services">
     <h2>Personal Services</h2>
     <p>Find professional and personal services.</p>
-</section>
-
-<section class="about-section" id="about">
+</section><section class="about-section" id="about">
     <h2>About Farwa World</h2>
     <p>
         Farwa World is an ambitious global platform designed
         to bring information, services, commerce and digital
         opportunities together in one place.
     </p>
-</section>
-
-</main>
-
-<footer class="main-footer">
+</section></main><footer class="main-footer">
     <h2>Farwa World</h2>
-    <p>Everything the World Needs, All in One Place.</p>
+    <p>Everything the World Needs, All in One Place.</p><p>
+    <a href="about.html">About Us</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="terms.html">Terms of Service</a>
+</p>
 
-    <p>
-        <a href="about.html">About Us</a> |
-        <a href="contact.html">Contact</a> |
-        <a href="privacy.html">Privacy Policy</a> |
-        <a href="terms.html">Terms of Service</a>
-    </p>
+<p>© <span id="year">2026</span> Farwa World. All Rights Reserved.</p>
 
-    <p>© <span id="year">2026</span> Farwa World. All Rights Reserved.</p>
-</footer>
-
-<script src="js/config.js"></script>
-<script src="js/data-loader.js"></script>
-<script src="js/search.js"></script>
-<script src="js/language.js"></script>
-<script src="js/navigation.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/modules.js"></script>
-<script src="script.js"></script>
-
-</body>
+</footer><script src="js/config.js"></script><script src="js/data-loader.js"></script><script src="js/search.js"></script><script src="js/language.js"></script><script src="js/navigation.js"></script><script src="js/ui.js"></script><script src="js/modules.js"></script><script src="script.js"></script></body>
 </html>
