@@ -1,0 +1,459 @@
+{
+  "platform": "Farwa World",
+  "version": "1.0.0",
+  "description": "Everything the World Needs, All in One Place.",
+  "categories": [
+    {
+      "id": "marketplace",
+      "name": "Global Marketplace",
+      "icon": "🛍️",
+      "subcategories": [
+        "Electronics",
+        "Mobile Phones",
+        "Computers",
+        "Cars",
+        "Motorcycles",
+        "Real Estate",
+        "Houses",
+        "Land and Plots",
+        "Clothing",
+        "Shoes",
+        "Watches",
+        "Furniture",
+        "Home Appliances",
+        "Food and Groceries",
+        "Agricultural Products",
+        "Industrial Products",
+        "Wholesale",
+        "Retail",
+        "Import and Export",
+        "Digital Products",
+        "Second Hand Products"
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business World",
+      "icon": "🏢",
+      "subcategories": [
+        "Companies",
+        "Small Businesses",
+        "Online Stores",
+        "Local Shops",
+        "Manufacturing",
+        "Distributors",
+        "Suppliers",
+        "Wholesalers",
+        "Entrepreneurship",
+        "Business Consulting",
+        "Business Registration",
+        "Franchises",
+        "Business Partnerships",
+        "International Trade",
+        "Business Directory"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education and Knowledge",
+      "icon": "📚",
+      "subcategories": [
+        "Schools",
+        "Colleges",
+        "Universities",
+        "Online Courses",
+        "Teachers",
+        "Tutoring",
+        "Examinations",
+        "Study Materials",
+        "Science",
+        "Mathematics",
+        "Languages",
+        "Computer Science",
+        "Engineering",
+        "Research",
+        "Scholarships",
+        "Educational Institutions"
+      ]
+    },
+    {
+      "id": "books",
+      "name": "Books and Digital Library",
+      "icon": "📖",
+      "subcategories": [
+        "Free Books",
+        "Paid Books",
+        "Ebooks",
+        "Audiobooks",
+        "Textbooks",
+        "Research Papers",
+        "Novels",
+        "History Books",
+        "Science Books",
+        "Religious Books",
+        "Children Books",
+        "Book Publishing",
+        "Bookstore"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance and Banking",
+      "icon": "💳",
+      "subcategories": [
+        "Banking Information",
+        "Bank Directory",
+        "Currency Exchange Rates",
+        "International Transfers",
+        "Personal Finance Education",
+        "Business Finance",
+        "Insurance Information",
+        "Stock Market Information",
+        "Company Shares Information",
+        "Investment Education",
+        "Financial Calculators",
+        "Payment Services",
+        "Financial News"
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Health and Medical",
+      "icon": "🏥",
+      "subcategories": [
+        "Hospitals",
+        "Doctors",
+        "Clinics",
+        "Medical Laboratories",
+        "Pharmacies",
+        "Medical Education",
+        "Health Information",
+        "Dental Services",
+        "Eye Care",
+        "Emergency Services",
+        "Medical Appointments",
+        "Healthcare Providers",
+        "Medical Equipment"
+      ]
+    },
+    {
+      "id": "jobs",
+      "name": "Jobs and Careers",
+      "icon": "💼",
+      "subcategories": [
+        "Government Jobs",
+        "Private Jobs",
+        "International Jobs",
+        "Remote Jobs",
+        "Freelancing",
+        "Internships",
+        "Part Time Jobs",
+        "Full Time Jobs",
+        "Career Guidance",
+        "Professional Skills",
+        "Recruitment",
+        "Employer Directory",
+        "Job Applications"
+      ]
+    },
+    {
+      "id": "technology",
+      "name": "Technology and AI",
+      "icon": "💻",
+      "subcategories": [
+        "Artificial Intelligence",
+        "AI Chat",
+        "AI Search",
+        "Software",
+        "Mobile Applications",
+        "Web Development",
+        "Programming",
+        "Cybersecurity",
+        "Cloud Computing",
+        "Robotics",
+        "Data Science",
+        "Machine Learning",
+        "Technology News",
+        "Developer Resources"
+      ]
+    },
+    {
+      "id": "digital-tools",
+      "name": "Digital Tools",
+      "icon": "🛠️",
+      "subcategories": [
+        "PDF Tools",
+        "Image Tools",
+        "Video Tools",
+        "Audio Tools",
+        "Text Tools",
+        "Code Tools",
+        "File Conversion",
+        "Image Compression",
+        "Video Compression",
+        "QR Code Generator",
+        "Translation Tools",
+        "Text Summarizer",
+        "Document Tools",
+        "Website Tools",
+        "Design Tools",
+        "Productivity Tools"
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Travel and Transport",
+      "icon": "✈️",
+      "subcategories": [
+        "Flights",
+        "Hotels",
+        "Tourism",
+        "Travel Agencies",
+        "Car Rentals",
+        "Taxi Services",
+        "Bus Services",
+        "Train Services",
+        "Airports",
+        "Travel Guides",
+        "Tour Packages",
+        "Travel Information"
+      ]
+    },
+    {
+      "id": "entertainment",
+      "name": "Entertainment and Media",
+      "icon": "🎬",
+      "subcategories": [
+        "Movies",
+        "Drama",
+        "Documentaries",
+        "Music",
+        "Podcasts",
+        "Gaming",
+        "Online Games",
+        "Artists",
+        "Media Platforms",
+        "Entertainment News",
+        "Video Platforms",
+        "Digital Publications"
+      ]
+    },
+    {
+      "id": "sports",
+      "name": "Sports World",
+      "icon": "⚽",
+      "subcategories": [
+        "Football",
+        "Cricket",
+        "Basketball",
+        "Tennis",
+        "Volleyball",
+        "Hockey",
+        "Athletics",
+        "Sports News",
+        "Live Scores",
+        "Sports Schedules",
+        "Sports Teams",
+        "Sports Events",
+        "Sports Education"
+      ]
+    },
+    {
+      "id": "news",
+      "name": "World News and Information",
+      "icon": "🌍",
+      "subcategories": [
+        "World News",
+        "Business News",
+        "Technology News",
+        "Science News",
+        "Education News",
+        "Health News",
+        "Economic News",
+        "Weather",
+        "Environment",
+        "Space Exploration",
+        "History",
+        "Geography",
+        "Research and Reports"
+      ]
+    },
+    {
+      "id": "home-services",
+      "name": "Home and Daily Services",
+      "icon": "🏠",
+      "subcategories": [
+        "Electricians",
+        "Plumbers",
+        "Carpenters",
+        "House Cleaning",
+        "Construction",
+        "Painting",
+        "Air Conditioning Repair",
+        "Appliance Repair",
+        "Gardening",
+        "Pest Control",
+        "Moving Services",
+        "Home Maintenance"
+      ]
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture and Farming",
+      "icon": "🌱",
+      "subcategories": [
+        "Farming",
+        "Agricultural Land",
+        "Seeds",
+        "Fertilizers",
+        "Agricultural Machinery",
+        "Tractors",
+        "Livestock",
+        "Poultry",
+        "Dairy Farming",
+        "Crops",
+        "Vegetable Markets",
+        "Fruit Markets",
+        "Agricultural Technology",
+        "Farm Services"
+      ]
+    },
+    {
+      "id": "industry",
+      "name": "Industry and Manufacturing",
+      "icon": "🏭",
+      "subcategories": [
+        "Factories",
+        "Industrial Machinery",
+        "Raw Materials",
+        "Production",
+        "Packaging",
+        "Textile Industry",
+        "Food Industry",
+        "Construction Materials",
+        "Industrial Suppliers",
+        "Wholesale Distribution",
+        "Industrial Services"
+      ]
+    },
+    {
+      "id": "communication",
+      "name": "Communication and Community",
+      "icon": "💬",
+      "subcategories": [
+        "User Profiles",
+        "Business Profiles",
+        "Messaging",
+        "Community Groups",
+        "Discussion Forums",
+        "Reviews",
+        "Ratings",
+        "Questions and Answers",
+        "Professional Networking",
+        "Customer Support"
+      ]
+    },
+    {
+      "id": "government",
+      "name": "Government and Public Information",
+      "icon": "🏛️",
+      "subcategories": [
+        "Government Departments",
+        "Public Services",
+        "Official Websites",
+        "Public Information",
+        "Legal Education",
+        "Public Documents",
+        "Embassies",
+        "Consulates",
+        "Public Announcements",
+        "Civic Information"
+      ]
+    },
+    {
+      "id": "food",
+      "name": "Food and Restaurants",
+      "icon": "🍽️",
+      "subcategories": [
+        "Restaurants",
+        "Food Delivery",
+        "Cafes",
+        "Bakeries",
+        "Grocery Stores",
+        "Food Markets",
+        "Recipes",
+        "Catering",
+        "Food Suppliers",
+        "International Cuisine"
+      ]
+    },
+    {
+      "id": "automotive",
+      "name": "Automotive World",
+      "icon": "🚗",
+      "subcategories": [
+        "Cars",
+        "Motorcycles",
+        "Vehicle Prices",
+        "Vehicle Reviews",
+        "Vehicle Parts",
+        "Car Repair",
+        "Mechanics",
+        "Vehicle Insurance Information",
+        "Vehicle Dealers",
+        "Electric Vehicles",
+        "Vehicle Maintenance"
+      ]
+    },
+    {
+      "id": "real-estate",
+      "name": "Real Estate and Property",
+      "icon": "🏘️",
+      "subcategories": [
+        "Houses for Sale",
+        "Houses for Rent",
+        "Apartments",
+        "Commercial Properties",
+        "Agricultural Land",
+        "Residential Plots",
+        "Property Agents",
+        "Property Valuation",
+        "Property Management",
+        "Construction Companies"
+      ]
+    },
+    {
+      "id": "environment",
+      "name": "Environment and Nature",
+      "icon": "🌳",
+      "subcategories": [
+        "Climate",
+        "Renewable Energy",
+        "Solar Energy",
+        "Water Resources",
+        "Wildlife",
+        "Conservation",
+        "Recycling",
+        "Environmental Research",
+        "Sustainable Development"
+      ]
+    },
+    {
+      "id": "personal-services",
+      "name": "Professional and Personal Services",
+      "icon": "🤝",
+      "subcategories": [
+        "Legal Professionals",
+        "Accountants",
+        "Consultants",
+        "Designers",
+        "Photographers",
+        "Translators",
+        "Writers",
+        "Marketing Services",
+        "Event Planning",
+        "Professional Training"
+      ]
+    }
+  ]
+}
