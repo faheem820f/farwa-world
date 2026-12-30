@@ -1,0 +1,397 @@
+/* =========================================
+   FARWA WORLD
+   Main Website Stylesheet
+   Founder: Faheem Baloch
+========================================= */
+
+:root {
+    --primary: #10243a;
+    --secondary: #176b87;
+    --accent: #e5ad45;
+    --background: #f5f8fc;
+    --surface: #ffffff;
+    --text: #192b3a;
+    --muted: #68798a;
+    --border: #e4eaf0;
+    --radius: 16px;
+    --shadow: 0 8px 30px rgba(16, 36, 58, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* HEADER */
+
+.main-header {
+    width: 100%;
+    min-height: 76px;
+    padding: 14px 5%;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.brand a {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.brand span {
+    color: var(--secondary);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.main-nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: var(--secondary);
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.header-actions button {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 510px;
+    padding: 100px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(circle at top right, #287b9b, transparent 40%),
+        linear-gradient(135deg, #10243a, #174c68);
+    color: white;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 850px;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 62px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--accent);
+}
+
+.hero-content > p {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #e0eaf1;
+    font-size: 17px;
+}
+
+.search-box {
+    display: flex;
+    max-width: 650px;
+    margin: 30px auto 15px;
+    padding: 7px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: none;
+    outline: none;
+    color: var(--text);
+}
+
+.search-box button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #172536;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hero-content .hero-note {
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 75px 5%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading > span {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin: 8px 0;
+    font-size: clamp(28px, 4vw, 38px);
+    color: var(--primary);
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* CATEGORY CARDS */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.category-card {
+    display: block;
+    padding: 27px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--secondary);
+}
+
+.category-card > span {
+    display: inline-block;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.category-card h3 {
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* FEATURE SECTIONS */
+
+.feature-section {
+    margin: 25px 5%;
+    padding: 55px 30px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.feature-section h2 {
+    color: var(--primary);
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.feature-section p {
+    color: var(--muted);
+}
+
+/* ABOUT */
+
+.about-section {
+    padding: 75px 8%;
+    margin-top: 45px;
+    text-align: center;
+    background: #eaf2f8;
+}
+
+.about-section h2 {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: auto;
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+.main-footer {
+    padding: 45px 20px;
+    text-align: center;
+    background: var(--primary);
+    color: white;
+}
+
+.main-footer h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.main-footer p {
+    color: #d5e1eb;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+    .main-header {
+        flex-wrap: wrap;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .main-header {
+        padding: 12px 4%;
+    }
+
+    .brand a {
+        font-size: 21px;
+    }
+
+    .header-actions button {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .main-nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding: 5px 0;
+    }
+
+    .main-nav a {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 70px 18px;
+    }
+
+    .hero-content > p {
+        font-size: 15px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .feature-section {
+        padding: 38px 20px;
+    }
+}
