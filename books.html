@@ -1,353 +1,179 @@
-<!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<!DOCTYPE html><html lang="ur" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فاروا ورلڈ — اردو کتب خانہ</title>
+    <meta name="description" content="فاروا ورلڈ اردو کتب خانہ"><link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
 
-    <title>Farwa World Library | عالمی کتب خانہ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <meta name="description" content="Farwa World Library - Explore books, knowledge and learning in 15 languages.">
+<style>
+    .library-page {
+        max-width: 1200px;
+        margin: auto;
+        padding: 35px 20px 70px;
+    }
 
-    <link rel="icon" href="assets/favicon.svg">
-    <link rel="stylesheet" href="style.css">
+    .library-hero {
+        padding: 45px 20px;
+        text-align: center;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #101d38, #172d50);
+        color: white;
+        margin-bottom: 25px;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    .library-hero h1 {
+        font-size: clamp(26px, 5vw, 42px);
+        line-height: 2;
+    }
 
-    <style>
-        .library-page {
-            max-width: 1250px;
-            margin: auto;
-            padding: 35px 20px 70px;
-        }
+    .library-hero p {
+        line-height: 2.2;
+    }
 
-        .library-hero {
-            padding: 55px 25px;
-            text-align: center;
-            border-radius: 22px;
-            background: linear-gradient(135deg, #101d38, #172d50);
-            color: white;
-            margin-bottom: 30px;
-        }
+    .library-search {
+        width: 100%;
+        padding: 16px;
+        border: 1px solid #d5d9e2;
+        border-radius: 12px;
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
 
-        .library-hero h1 {
-            font-size: clamp(28px, 5vw, 45px);
-            margin-bottom: 12px;
-        }
+    .books-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
 
-        .library-hero p {
-            line-height: 2;
-            opacity: .9;
-        }
+    .book-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(0,0,0,.05);
+    }
 
-        .library-controls {
-            display: grid;
-            grid-template-columns: 1fr 220px;
-            gap: 14px;
-            margin: 25px 0;
-        }
+    .book-cover {
+        height: 175px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #172d50, #b18a45);
+        color: white;
+        font-size: 55px;
+    }
 
-        .library-controls input,
-        .library-controls select {
-            width: 100%;
-            padding: 15px;
-            border: 1px solid #d5d9e2;
-            border-radius: 12px;
-            background: white;
-            font-size: 15px;
-        }
+    .book-info {
+        padding: 18px;
+    }
 
-        .library-heading {
-            margin: 35px 0 20px;
-        }
+    .book-info h3 {
+        font-family: "Noto Nastaliq Urdu", serif;
+        font-size: 19px;
+        line-height: 2.2;
+    }
 
-        .library-heading h2 {
-            font-size: 25px;
-        }
+    .book-info p {
+        color: #667085;
+        line-height: 2;
+        font-size: 14px;
+    }
 
-        .books-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 22px;
-        }
+    .book-price {
+        color: #a77b32;
+        font-weight: bold;
+        margin: 12px 0;
+    }
 
-        .book-card {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 5px 18px rgba(0,0,0,.05);
-            transition: transform .2s ease;
-        }
+    .book-open {
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        padding: 12px;
+        background: #142644;
+        color: white;
+        border-radius: 9px;
+    }
 
-        .book-card:hover {
-            transform: translateY(-5px);
-        }
+    .empty-library {
+        text-align: center;
+        padding: 40px 20px;
+        background: white;
+        border: 1px dashed #cbd5e1;
+        border-radius: 15px;
+        line-height: 2.2;
+    }
 
-        .book-cover {
-            height: 190px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(145deg, #172d50, #b18a45);
-            color: white;
-            font-size: 48px;
-        }
+    .library-footer {
+        text-align: center;
+        padding: 25px;
+    }
+</style>
 
-        .book-info {
-            padding: 17px;
-        }
-
-        .book-info h3 {
-            font-family: "Noto Nastaliq Urdu", serif;
-            font-size: 19px;
-            line-height: 2;
-            margin: 0 0 8px;
-        }
-
-        .book-info p {
-            color: #667085;
-            line-height: 1.8;
-            font-size: 14px;
-        }
-
-        .book-price {
-            font-weight: 700;
-            margin: 12px 0;
-            color: #a77b32;
-        }
-
-        .book-open {
-            display: block;
-            text-align: center;
-            text-decoration: none;
-            padding: 11px;
-            background: #142644;
-            color: white;
-            border-radius: 9px;
-        }
-
-        .empty-library {
-            text-align: center;
-            padding: 45px 20px;
-            background: white;
-            border: 1px dashed #cbd5e1;
-            border-radius: 15px;
-            line-height: 2.2;
-        }
-
-        .empty-library .icon {
-            font-size: 48px;
-        }
-
-        .library-footer {
-            text-align: center;
-            padding: 25px;
-            color: #777;
-        }
-
-        @media(max-width: 650px) {
-            .library-controls {
-                grid-template-columns: 1fr;
-            }
-
-            .library-hero {
-                padding: 38px 18px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<header class="site-header">
+</head><body><header class="site-header">
     <div class="container">
         <a href="index.html" class="logo">Farwa World</a>
-
         <nav>
-            <a href="index.html">Home</a>
-            <a href="books.html">Library</a>
-            <a href="index.html#about">About</a>
+            <a href="index.html">ہوم</a>
+            <a href="books.html">کتب خانہ</a>
+            <a href="index.html#about">ہمارے بارے میں</a>
         </nav>
     </div>
-</header>
+</header><main class="library-page"><section class="library-hero">
+    <h1>فاروا ورلڈ عالمی کتب خانہ</h1>
+    <p>علم، تحقیق اور مطالعے کی دنیا — اردو زبان میں۔</p>
+</section>
 
-<main class="library-page">
+<input
+    type="search"
+    id="bookSearch"
+    class="library-search"
+    placeholder="کتاب، مصنف یا موضوع تلاش کریں..."
+    aria-label="کتاب تلاش کریں"
+>
 
-    <section class="library-hero">
-        <h1 id="libraryTitle">فاروا ورلڈ عالمی کتب خانہ</h1>
+<h2>تمام کتابیں</h2>
+<p id="bookCount">کتابیں لوڈ ہو رہی ہیں...</p>
 
-        <p id="libraryDescription">
-            دنیا بھر کی کتابیں، علم اور معلومات ایک ہی جگہ۔
-        </p>
-    </section>
+<section id="booksGrid" class="books-grid"></section>
 
-    <section class="library-controls">
+<section id="emptyLibrary" class="empty-library" hidden>
+    <div style="font-size:45px;">📚</div>
+    <h2>کتاب دستیاب نہیں</h2>
+    <p>اس وقت اس تلاش کے مطابق کوئی کتاب موجود نہیں۔</p>
+</section>
 
-        <input
-            type="search"
-            id="bookSearch"
-            placeholder="کتاب، مصنف یا موضوع تلاش کریں..."
-            aria-label="Search books"
-        >
-
-        <select id="bookLanguage" aria-label="Select language">
-            <option value="ur">اردو</option>
-            <option value="en">English</option>
-            <option value="ar">العربية</option>
-            <option value="fa">فارسی</option>
-            <option value="hi">हिन्दी</option>
-            <option value="es">Español</option>
-            <option value="fr">Français</option>
-            <option value="de">Deutsch</option>
-            <option value="zh">中文</option>
-            <option value="ja">日本語</option>
-            <option value="tr">Türkçe</option>
-            <option value="ru">Русский</option>
-            <option value="pt">Português</option>
-            <option value="bn">বাংলা</option>
-            <option value="id">Bahasa Indonesia</option>
-        </select>
-
-    </section>
-
-    <section class="library-heading">
-        <h2 id="booksHeading">تمام کتابیں</h2>
-        <p id="bookCount">0 کتابیں</p>
-    </section>
-
-    <section id="booksGrid" class="books-grid"></section>
-
-    <section id="emptyLibrary" class="empty-library">
-        <div class="icon">📚</div>
-        <h2>کتب خانہ تیار ہو رہا ہے</h2>
-        <p>
-            ہماری عالمی لائبریری میں کتابیں شامل کرنے کا کام جاری ہے۔
-            بہت جلد مختلف موضوعات اور زبانوں کی کتابیں یہاں دستیاب ہوں گی۔
-        </p>
-    </section>
-
-</main>
-
-<footer class="library-footer">
+</main><footer class="library-footer">
     <p>© 2026 Farwa World — Knowledge Without Borders</p>
-    <a href="index.html">Farwa World Home</a>
-</footer>
-
-<script src="js/config.js"></script>
-<script src="js/data-loader.js"></script>
-<script src="js/search.js"></script>
-
-<script>
+    <a href="index.html">فاروا ورلڈ ہوم</a>
+</footer><script src="js/config.js"></script><script src="js/data-loader.js"></script><script src="js/books.js"></script><script>
 (function () {
     "use strict";
 
     const searchInput = document.getElementById("bookSearch");
-    const languageSelect = document.getElementById("bookLanguage");
     const booksGrid = document.getElementById("booksGrid");
     const emptyLibrary = document.getElementById("emptyLibrary");
     const bookCount = document.getElementById("bookCount");
 
-    let currentLanguage = localStorage.getItem("farwa_world_language") || "ur";
-    const validLanguages = [
-        "en", "ur", "ar", "fa", "hi", "es", "fr", "de",
-        "zh", "ja", "tr", "ru", "pt", "bn", "id"
-    ];
-
-    if (!validLanguages.includes(currentLanguage)) {
-        currentLanguage = "ur";
-    }
-
-    languageSelect.value = currentLanguage;
-
-    const interfaceText = {
-        ur: {
-            title: "فاروا ورلڈ عالمی کتب خانہ",
-            description: "دنیا بھر کی کتابیں، علم اور معلومات ایک ہی جگہ۔",
-            heading: "تمام کتابیں",
-            search: "کتاب، مصنف یا موضوع تلاش کریں...",
-            emptyTitle: "کتب خانہ تیار ہو رہا ہے",
-            emptyDescription: "ہماری عالمی لائبریری میں کتابیں شامل کرنے کا کام جاری ہے۔",
-            count: "کتابیں",
-            free: "مفت",
-            open: "کتاب کھولیں"
-        },
-        en: {
-            title: "Farwa World Global Library",
-            description: "Books, knowledge and information from around the world.",
-            heading: "All Books",
-            search: "Search books, authors or subjects...",
-            emptyTitle: "Library is being prepared",
-            emptyDescription: "Books are being added to our global library.",
-            count: "Books",
-            free: "Free",
-            open: "Open Book"
-        }
-    };
-
-    function getText(value, language) {
-
-        if (value && typeof value === "object") {
-            return value[language] || value.ur || value.en || "";
-        }
-
-        return value || "";
-    }
-
     function renderBooks() {
-
-        const language = currentLanguage;
         const query = searchInput.value.trim();
 
-        const text = interfaceText[language] || interfaceText.en;
-
-        document.getElementById("libraryTitle").textContent = text.title;
-        document.getElementById("libraryDescription").textContent = text.description;
-        document.getElementById("booksHeading").textContent = text.heading;
-        searchInput.placeholder = text.search;
-
-        let books = [];
-
-        if (
-            window.FARWA_SEARCH &&
-            typeof window.FARWA_SEARCH.books === "function"
-        ) {
-            books = query
-                ? window.FARWA_SEARCH.books(query)
-                : window.FARWA_SEARCH.getBooks();
-        }
+        const books = query
+            ? window.FARWA_BOOKS.search(query)
+            : window.FARWA_BOOKS.getAll();
 
         booksGrid.innerHTML = "";
 
-        bookCount.textContent = books.length + " " + text.count;
+        bookCount.textContent = books.length + " کتابیں";
 
-        if (!books.length) {
-
-            emptyLibrary.hidden = false;
-
-            emptyLibrary.querySelector("h2").textContent = text.emptyTitle;
-            emptyLibrary.querySelector("p").textContent = text.emptyDescription;
-
-            return;
-        }
-
-        emptyLibrary.hidden = true;
+        emptyLibrary.hidden = books.length > 0;
 
         books.forEach(function (book) {
-
-            const title = getText(book.title || book.name, language);
-            const author = getText(book.author, language);
-            const description = getText(book.description, language);
-
-            const price = book.isFree === true
-                ? text.free
-                : (
-                    typeof book.price === "number"
-                        ? book.price + " " + (book.currency || "USD")
-                        : ""
-                );
-
             const card = document.createElement("article");
             card.className = "book-card";
 
@@ -358,7 +184,7 @@
             if (book.cover) {
                 const image = document.createElement("img");
                 image.src = book.cover;
-                image.alt = title;
+                image.alt = book.title || "کتاب";
                 image.style.width = "100%";
                 image.style.height = "100%";
                 image.style.objectFit = "cover";
@@ -369,65 +195,43 @@
             const info = document.createElement("div");
             info.className = "book-info";
 
-            const heading = document.createElement("h3");
-            heading.textContent = title || "Untitled Book";
+            const title = document.createElement("h3");
+            title.textContent = book.title || "بغیر عنوان کتاب";
 
-            const authorText = document.createElement("p");
-            authorText.textContent = author;
+            const author = document.createElement("p");
+            author.textContent = "مصنف: " + (book.author || "نامعلوم");
 
-            const descriptionText = document.createElement("p");
-            descriptionText.textContent = description;
+            const description = document.createElement("p");
+            description.textContent = book.description || "";
 
-            const priceText = document.createElement("div");
-            priceText.className = "book-price";
-            priceText.textContent = price;
+            const price = document.createElement("div");
+            price.className = "book-price";
+            price.textContent = book.isFree === true
+                ? "مفت"
+                : (book.price !== undefined
+                    ? book.price + " " + (book.currency || "USD")
+                    : "");
 
-            const openLink = document.createElement("a");
-            openLink.className = "book-open";
-            openLink.href = "book.html?id=" + encodeURIComponent(book.id || "");
-            openLink.textContent = text.open;
+            const open = document.createElement("a");
+            open.className = "book-open";
+            open.href = "book.html?id=" + encodeURIComponent(book.id);
+            open.textContent = "کتاب کھولیں";
 
-            info.append(
-                heading,
-                authorText,
-                descriptionText,
-                priceText,
-                openLink
-            );
-
+            info.append(title, author, description, price, open);
             card.append(cover, info);
             booksGrid.appendChild(card);
-
         });
-
     }
-
-    languageSelect.addEventListener("change", function () {
-
-        currentLanguage = languageSelect.value;
-
-        localStorage.setItem(
-            "farwa_world_language",
-            currentLanguage
-        );
-
-        document.documentElement.lang = currentLanguage;
-
-        document.documentElement.dir =
-            ["ur", "ar", "fa"].includes(currentLanguage)
-                ? "rtl"
-                : "ltr";
-
-        renderBooks();
-
-    });
 
     searchInput.addEventListener("input", renderBooks);
 
-    window.FARWA_DATA_READY.then(renderBooks);
+    window.FARWA_DATA_READY.then(function () {
+        renderBooks();
+    }).catch(function (error) {
+        console.error("Library loading error:", error);
+        bookCount.textContent = "کتابیں لوڈ نہیں ہو سکیں۔";
+    });
 
 })();
-</script>
-
-</body>
+</script></body>
 </html>
