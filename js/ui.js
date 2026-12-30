@@ -1,20 +1,27 @@
 /* =========================================
    FARWA WORLD - UI MANAGER
-   User interface and notifications
+   User Interface and Notifications
 ========================================= */
 
 (function () {
     "use strict";
 
-    let notificationTimer = null;
+    let initialized = false;
+
+    /* =====================================
+       NOTIFICATION SYSTEM
+    ===================================== */
 
     function showMessage(message, type) {
+
         let container = document.getElementById(
             "farwa-notifications"
         );
 
         if (!container) {
+
             container = document.createElement("div");
+
             container.id = "farwa-notifications";
 
             container.setAttribute("role", "status");
@@ -24,6 +31,7 @@
             container.style.top = "20px";
             container.style.right = "20px";
             container.style.zIndex = "99999";
+            container.style.maxWidth = "90%";
 
             document.body.appendChild(container);
         }
@@ -56,7 +64,12 @@
         }, 3500);
     }
 
+    /* =====================================
+       LOADING SYSTEM
+    ===================================== */
+
     function showLoading(element, message) {
+
         if (!element) return;
 
         element.dataset.previousContent =
@@ -69,9 +82,11 @@
     }
 
     function hideLoading(element) {
+
         if (!element) return;
 
         if (element.dataset.previousContent !== undefined) {
+
             element.innerHTML =
                 element.dataset.previousContent;
 
@@ -81,7 +96,12 @@
         element.removeAttribute("aria-busy");
     }
 
+    /* =====================================
+       TEXT MANAGEMENT
+    ===================================== */
+
     function setText(selector, value) {
+
         const element = document.querySelector(selector);
 
         if (element) {
@@ -89,7 +109,12 @@
         }
     }
 
+    /* =====================================
+       VISIBILITY MANAGEMENT
+    ===================================== */
+
     function setVisible(selector, visible) {
+
         const element = document.querySelector(selector);
 
         if (element) {
@@ -97,11 +122,25 @@
         }
     }
 
+    /* =====================================
+       UI EVENT INITIALIZATION
+    ===================================== */
+
     function initialize() {
+
+        if (initialized) return;
+
+        initialized = true;
+
         document.addEventListener(
             "click",
             function (event) {
-                const button = event.target.closest(
+
+                const target = event.target;
+
+                if (!(target instanceof Element)) return;
+
+                const button = target.closest(
                     "[data-farwa-message]"
                 );
 
@@ -111,32 +150,55 @@
                     button.dataset.farwaMessage,
                     button.dataset.messageType || "info"
                 );
+
             }
         );
     }
 
+    /* =====================================
+       PUBLIC UI API
+    ===================================== */
+
     window.FARWA_UI = {
+
         notify: showMessage,
+
         success: function (message) {
             showMessage(message, "success");
         },
+
         error: function (message) {
             showMessage(message, "error");
         },
+
         loading: showLoading,
+
         stopLoading: hideLoading,
+
         setText: setText,
+
         setVisible: setVisible,
+
         initialize: initialize
+
     };
 
+    /* =====================================
+       AUTOMATIC INITIALIZATION
+    ===================================== */
+
     if (document.readyState === "loading") {
+
         document.addEventListener(
             "DOMContentLoaded",
-            initialize
+            initialize,
+            { once: true }
         );
+
     } else {
+
         initialize();
+
     }
 
 })();
