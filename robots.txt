@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://faheem820f.github.io/farwa-world/sitemap.xml
