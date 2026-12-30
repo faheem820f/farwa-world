@@ -1,0 +1,51 @@
+{
+"version": "1.0.0",
+"platform": "Farwa World Library",
+"defaultLanguage": "ur",
+"books": [
+{
+"id": "urdu-knowledge-001",
+"title": "علم کی دنیا",
+"author": "فاروا ورلڈ",
+"description": "علم، تحقیق، تاریخ اور زندگی کے بنیادی موضوعات پر ایک تعلیمی کتاب۔",
+"language": "ur",
+"category": "general-knowledge",
+"isFree": true,
+"currency": "USD",
+"price": 0,
+"copyAllowed": true,
+"license": "original",
+"pages": [
+{
+"page": 1,
+"content": "علم کی دنیا\n\nعلم انسان کو سوچنے، سمجھنے اور بہتر فیصلے کرنے میں مدد دیتا ہے۔ مطالعہ انسان کے ذہن کو وسیع کرتا ہے اور نئی باتیں سیکھنے کا موقع دیتا ہے۔"
+},
+{
+"page": 2,
+"content": "مطالعے کی اہمیت\n\nکتابیں علم حاصل کرنے کا ایک اہم ذریعہ ہیں۔ روزانہ کچھ وقت مطالعے کے لیے مختص کرنے سے معلومات میں اضافہ ہوتا ہے اور زبان و بیان بہتر ہوتے ہیں۔"
+},
+{
+"page": 3,
+"content": "تاریخ سے سیکھنا\n\nتاریخ ہمیں مختلف تہذیبوں، معاشروں اور انسانی تجربات کے بارے میں بتاتی ہے۔ ماضی کا مطالعہ حال کو سمجھنے میں مدد دیتا ہے۔"
+},
+{
+"page": 4,
+"content": "سائنس اور تحقیق\n\nسائنس مشاہدے، سوالات اور تجربات کے ذریعے قدرتی دنیا کو سمجھنے کا طریقہ ہے۔ تحقیق سے نئی معلومات حاصل ہوتی ہیں۔"
+},
+{
+"page": 5,
+"content": "اختتام\n\nعلم کا سفر مسلسل جاری رہتا ہے۔ سوال پوچھیں، مطالعہ کریں اور نئی باتیں سیکھتے رہیں۔"
+}
+]
+}
+],
+"bookFeatures": {
+"search": true,
+"individualBookPages": true,
+"urduReading": true,
+"pageNavigation": true,
+"copyOriginalContent": true,
+"freeBooks": true,
+"paidBooks": true
+}
+}
