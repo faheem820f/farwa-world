@@ -1,240 +1,156 @@
-<!DOCTYPE html><html lang="ur" dir="rtl">
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>کتاب کا مطالعہ | Farwa World</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="style.css">
+    <title>کتاب پڑھیں | Farwa World</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-    .reader-container {
-        max-width: 950px;
-        margin: auto;
-        padding: 30px 18px 60px;
-    }
-
-    .reader-header {
-        text-align: center;
-        padding: 25px;
-        background: #142644;
-        color: white;
-        border-radius: 18px;
-        margin-bottom: 25px;
-    }
-
-    .reader-header h1 {
-        line-height: 2;
-        font-size: 28px;
-    }
-
-    .reader-header p {
-        line-height: 2;
-    }
-
-    .reader-page {
-        background: #fffdf6;
-        color: #252525;
-        min-height: 430px;
-        padding: 40px 35px;
-        border: 1px solid #e8dfc9;
-        border-radius: 12px;
-        box-shadow: 0 5px 20px rgba(0,0,0,.06);
-    }
-
-    .reader-page h2 {
-        text-align: center;
-        font-family: "Noto Nastaliq Urdu", serif;
-        line-height: 2.3;
-        margin-bottom: 25px;
-    }
-
-    .reader-content {
-        font-family: "Noto Nastaliq Urdu", serif;
-        font-size: 19px;
-        line-height: 3;
-        white-space: pre-wrap;
-        text-align: right;
-    }
-
-    .reader-page-number {
-        text-align: center;
-        margin-top: 30px;
-        color: #777;
-    }
-
-    .reader-controls {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        margin-top: 25px;
-    }
-
-    .reader-controls button,
-    .reader-controls a {
-        border: none;
-        border-radius: 9px;
-        padding: 12px 20px;
-        background: #142644;
-        color: white;
-        text-decoration: none;
-        font-size: 15px;
-        cursor: pointer;
-    }
-
-    .reader-controls button:disabled {
-        opacity: .4;
-        cursor: not-allowed;
-    }
-
-    .reader-message {
-        text-align: center;
-        padding: 50px 15px;
-        line-height: 2.5;
-    }
-
-    @media(max-width: 600px) {
-        .reader-page {
-            padding: 25px 18px;
+    <style>
+        * {
+            box-sizing: border-box;
         }
 
-        .reader-content {
-            font-size: 17px;
-        }
-    }
-</style>
-
-</head><body><header class="site-header">
-    <div class="container">
-        <a href="index.html" class="logo">Farwa World</a>
-        <nav>
-            <a href="index.html">ہوم</a>
-            <a href="books.html">کتب خانہ</a>
-        </nav>
-    </div>
-</header><main class="reader-container"><section class="reader-header">
-    <h1 id="bookTitle">کتاب لوڈ ہو رہی ہے</h1>
-    <p id="bookAuthor"></p>
-</section>
-
-<section class="reader-page" id="readerPage">
-    <h2 id="pageHeading"></h2>
-    <div class="reader-content" id="pageContent"></div>
-    <div class="reader-page-number" id="pageNumber"></div>
-</section>
-
-<section class="reader-message" id="readerMessage" hidden>
-    <h2>کتاب دستیاب نہیں</h2>
-    <p>براہ کرم کتب خانے میں واپس جائیں۔</p>
-    <a href="books.html">کتب خانے میں جائیں</a>
-</section>
-
-<section class="reader-controls">
-    <button id="previousPage" type="button">پچھلا صفحہ</button>
-    <button id="copyPage" type="button">صفحہ کاپی کریں</button>
-    <button id="nextPage" type="button">اگلا صفحہ</button>
-</section>
-
-</main><script src="js/config.js"></script><script src="js/data-loader.js"></script><script src="js/books.js"></script><script>
-(function () {
-    "use strict";
-
-    const params = new URLSearchParams(window.location.search);
-    const bookId = params.get("id");
-
-    const titleElement = document.getElementById("bookTitle");
-    const authorElement = document.getElementById("bookAuthor");
-    const headingElement = document.getElementById("pageHeading");
-    const contentElement = document.getElementById("pageContent");
-    const numberElement = document.getElementById("pageNumber");
-
-    const previousButton = document.getElementById("previousPage");
-    const nextButton = document.getElementById("nextPage");
-    const copyButton = document.getElementById("copyPage");
-
-    const readerPage = document.getElementById("readerPage");
-    const readerMessage = document.getElementById("readerMessage");
-
-    let currentBook = null;
-    let currentPageIndex = 0;
-
-    function showUnavailable() {
-        readerPage.hidden = true;
-        document.querySelector(".reader-controls").hidden = true;
-        readerMessage.hidden = false;
-    }
-
-    function renderPage() {
-        if (!currentBook || !currentBook.pages.length) {
-            showUnavailable();
-            return;
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #071426;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
         }
 
-        const page = currentBook.pages[currentPageIndex];
-
-        titleElement.textContent = currentBook.title || "بغیر عنوان کتاب";
-        authorElement.textContent = "مصنف: " + (currentBook.author || "نامعلوم");
-
-        headingElement.textContent = currentPageIndex === 0
-            ? currentBook.title
-            : "مطالعہ جاری رکھیں";
-
-        contentElement.textContent = page.content || page.text || "";
-
-        numberElement.textContent =
-            "صفحہ " + (currentPageIndex + 1) +
-            " از " + currentBook.pages.length;
-
-        previousButton.disabled = currentPageIndex === 0;
-
-        nextButton.disabled =
-            currentPageIndex === currentBook.pages.length - 1;
-
-        copyButton.disabled = !window.FARWA_BOOKS.canCopy(currentBook);
-    }
-
-    previousButton.addEventListener("click", function () {
-        if (currentPageIndex > 0) {
-            currentPageIndex--;
-            renderPage();
-        }
-    });
-
-    nextButton.addEventListener("click", function () {
-        if (currentPageIndex < currentBook.pages.length - 1) {
-            currentPageIndex++;
-            renderPage();
-        }
-    });
-
-    copyButton.addEventListener("click", async function () {
-        const success = await window.FARWA_BOOKS.copyPage(
-            currentBook,
-            currentPageIndex + 1
-        );
-
-        copyButton.textContent = success
-            ? "صفحہ کاپی ہو گیا"
-            : "کاپی نہیں ہو سکا";
-    });
-
-    window.FARWA_DATA_READY.then(function () {
-        currentBook = window.FARWA_BOOKS.getById(bookId);
-
-        if (!currentBook || !Array.isArray(currentBook.pages)) {
-            showUnavailable();
-            return;
+        .reader {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #10233d;
+            border: 1px solid #c9a44c;
+            border-radius: 15px;
         }
 
-        renderPage();
-    }).catch(function () {
-        showUnavailable();
-    });
+        h1 {
+            color: #e6c36a;
+            text-align: center;
+        }
 
-})();
-</script></body>
+        #bookAuthor {
+            text-align: center;
+            color: #c9c9c9;
+        }
+
+        #bookContent {
+            min-height: 300px;
+            margin-top: 30px;
+            padding: 25px;
+            background: #ffffff;
+            color: #222222;
+            border-radius: 10px;
+            font-size: 20px;
+            line-height: 2.2;
+            white-space: pre-wrap;
+            text-align: right;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #d5ad50;
+            color: #071426;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        #pageNumber {
+            text-align: center;
+            margin-top: 20px;
+            color: #e6c36a;
+        }
+
+        #readerMessage {
+            text-align: center;
+            color: #e6c36a;
+            margin-top: 15px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #e6c36a;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="reader">
+
+        <h1 id="bookTitle">کتاب لوڈ ہو رہی ہے...</h1>
+
+        <p id="bookAuthor"></p>
+
+        <div id="bookContent">
+            براہ کرم انتظار کریں...
+        </div>
+
+        <div id="pageNumber"></div>
+
+        <div class="controls">
+
+            <button id="prevPage" disabled>
+                پچھلا صفحہ
+            </button>
+
+            <button id="copyPage" disabled>
+                صفحہ کاپی کریں
+            </button>
+
+            <button id="nextPage" disabled>
+                اگلا صفحہ
+            </button>
+
+        </div>
+
+        <p id="readerMessage"></p>
+
+        <a class="back" href="books.html">
+            کتابوں کی فہرست پر واپس جائیں
+        </a>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/data-loader.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/book-reader.js"></script>
+
+    <script>
+        window.FARWA_DATA_READY
+            .then(function () {
+                window.FARWA_BOOK_READER.init();
+            })
+            .catch(function (error) {
+                console.error(error);
+
+                document.getElementById("readerMessage").textContent =
+                    "کتاب لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔";
+            });
+    </script>
+
+</body>
 </html>
