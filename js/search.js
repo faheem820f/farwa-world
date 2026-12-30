@@ -1,6 +1,7 @@
 /* =========================================
-   FARWA WORLD - SEARCH ENGINE
-   Global Website Search Foundation
+   FARWA WORLD - ADVANCED SEARCH ENGINE
+   Global Search + Books Search Foundation
+   15 Languages Ready
 ========================================= */
 
 (function () {
@@ -11,12 +12,11 @@
     ===================================== */
 
     function normalize(value) {
-
         return String(value ?? "")
             .normalize("NFKC")
             .toLowerCase()
-            .trim();
-
+            .trim()
+            .replace(/\s+/g, " ");
     }
 
     /* =====================================
@@ -37,34 +37,35 @@
             "name",
             "title",
             "label",
+            "author",
             "description",
             "category",
             "subcategory",
             "keywords",
             "tags",
-            "id"
+            "id",
+            "language",
+            "publisher",
+            "isbn",
+            "subject",
+            "translatedTitle"
         ];
 
-        const values = searchableFields.map(
-            function (field) {
+        const values = searchableFields.map(function (field) {
 
-                const value = item[field];
+            const value = item[field];
 
-                if (Array.isArray(value)) {
-                    return value.join(" ");
-                }
-
-                if (
-                    value !== null &&
-                    typeof value === "object"
-                ) {
-                    return Object.values(value).join(" ");
-                }
-
-                return value ?? "";
-
+            if (Array.isArray(value)) {
+                return value.join(" ");
             }
-        );
+
+            if (value !== null && typeof value === "object") {
+                return Object.values(value).join(" ");
+            }
+
+            return value ?? "";
+
+        });
 
         return normalize(values.join(" "));
     }
@@ -82,9 +83,7 @@
         }
 
         return items.filter(function (item) {
-
             return getSearchText(item).includes(term);
-
         });
 
     }
@@ -154,6 +153,161 @@
     }
 
     /* =====================================
+       GET BOOKS DATABASE
+    ===================================== */
+
+    function getBooks() {
+
+        if (
+            window.FARWA_BOOKS &&
+            typeof window.FARWA_BOOKS.getAll === "function"
+        ) {
+            const books = window.FARWA_BOOKS.getAll();
+
+            return Array.isArray(books) ? books : [];
+        }
+
+        return getData("getBooks");
+
+    }
+
+    /* =====================================
+       SEARCH BOOKS
+    ===================================== */
+
+    function searchBooks(query) {
+
+        return search(query, getBooks());
+
+    }
+
+    /* =====================================
+       GET BOOK BY ID
+    ===================================== */
+
+    function getBookById(id) {
+
+        const bookId = String(id ?? "").trim();
+
+        if (!bookId) {
+            return null;
+        }
+
+        return getBooks().find(function (book) {
+            return String(book.id) === bookId;
+        }) || null;
+
+    }
+
+    /* =====================================
+       BOOK PRICE
+    ===================================== */
+
+    function getBookPrice(book) {
+
+        if (!book || typeof book !== "object") {
+            return null;
+        }
+
+        if (book.isFree === true) {
+            return {
+                free: true,
+                price: 0,
+                label: "Free"
+            };
+        }
+
+        if (typeof book.price === "number") {
+            return {
+                free: false,
+                price: book.price,
+                currency: book.currency || "USD",
+                label: book.price + " " + (book.currency || "USD")
+            };
+        }
+
+        return {
+            free: false,
+            price: null,
+            label: "Price unavailable"
+        };
+
+    }
+
+    /* =====================================
+       CHECK COPY PERMISSION
+    ===================================== */
+
+    function canCopyBook(book) {
+
+        if (!book || typeof book !== "object") {
+            return false;
+        }
+
+        return (
+            book.copyAllowed === true ||
+            book.publicDomain === true ||
+            book.license === "open"
+        );
+
+    }
+
+    /* =====================================
+       COPY PERMITTED BOOK TEXT
+    ===================================== */
+
+    async function copyBook(book) {
+
+        if (!book || typeof book !== "object") {
+            return {
+                success: false,
+                message: "Book not found."
+            };
+        }
+
+        if (!canCopyBook(book)) {
+            return {
+                success: false,
+                message: "Copying is not permitted for this book."
+            };
+        }
+
+        const text = String(
+            book.copyText || book.content || ""
+        ).trim();
+
+        if (!text) {
+            return {
+                success: false,
+                message: "No copyable text is available."
+            };
+        }
+
+        try {
+
+            if (!navigator.clipboard) {
+                throw new Error("Clipboard unavailable");
+            }
+
+            await navigator.clipboard.writeText(text);
+
+            return {
+                success: true,
+                message: "Book text copied successfully."
+            };
+
+        } catch (error) {
+
+            return {
+                success: false,
+                message: "Unable to copy. Please try again."
+            };
+
+        }
+
+    }
+
+    /* =====================================
        SEARCH STATUS
     ===================================== */
 
@@ -181,10 +335,24 @@
 
         modules: searchModules,
 
+        books: searchBooks,
+
+        getBooks: getBooks,
+
+        getBookById: getBookById,
+
+        getBookPrice: getBookPrice,
+
+        canCopyBook: canCopyBook,
+
+        copyBook: copyBook,
+
         getSearchText: getSearchText,
 
         ready: isReady
 
     };
+
+    console.log("Farwa World Advanced Search Ready.");
 
 })();
