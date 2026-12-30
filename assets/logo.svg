@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     role="img"
+     aria-labelledby="title">
+
+  <title id="title">Farwa World Logo</title>
+
+  <defs>
+    <linearGradient id="background"
+                    x1="0" y1="0"
+                    x2="1" y2="1">
+      <stop offset="0%" stop-color="#123f38"/>
+      <stop offset="100%" stop-color="#071f2b"/>
+    </linearGradient>
+
+    <linearGradient id="globe"
+                    x1="0" y1="0"
+                    x2="1" y2="1">
+      <stop offset="0%" stop-color="#69e0bd"/>
+      <stop offset="100%" stop-color="#d5f7a5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512"
+        rx="110"
+        fill="url(#background)"/>
+
+  <circle cx="256" cy="225" r="145"
+          fill="none"
+          stroke="url(#globe)"
+          stroke-width="17"/>
+
+  <ellipse cx="256" cy="225"
+           rx="65" ry="145"
+           fill="none"
+           stroke="#69e0bd"
+           stroke-width="10"/>
+
+  <path d="M116 225 H396
+           M145 155 H367
+           M145 295 H367"
+        fill="none"
+        stroke="#69e0bd"
+        stroke-width="9"
+        stroke-linecap="round"/>
+
+  <text x="256" y="445"
+        font-family="Arial, sans-serif"
+        font-size="75"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="#ffffff">FW</text>
+
+</svg>
