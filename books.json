@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "platform": "Farwa World Library",
+  "supportedLanguages": [
+    "en",
+    "ur",
+    "ar",
+    "fa",
+    "hi",
+    "es",
+    "fr",
+    "de",
+    "zh",
+    "ja",
+    "tr",
+    "ru",
+    "pt",
+    "bn",
+    "id"
+  ],
+  "books": [],
+  "bookFeatures": {
+    "search": true,
+    "multipleLanguages": true,
+    "individualBookPages": true,
+    "reading": true,
+    "audio": true,
+    "copy": true,
+    "freeBooks": true,
+    "paidBooks": true,
+    "priceDisplay": true,
+    "authorInformation": true,
+    "publisherInformation": true
+  }
+}
