@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="ur" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>فاروا ورلڈ — اردو کتب خانہ</title>
-    <meta name="description" content="فاروا ورلڈ اردو کتب خانہ"><link rel="icon" href="assets/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>کتاب کا مطالعہ | Farwa World</title>
+
+<link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="style.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,107 +11,100 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-    .library-page {
-        max-width: 1200px;
+    .reader-container {
+        max-width: 950px;
         margin: auto;
-        padding: 35px 20px 70px;
+        padding: 30px 18px 60px;
     }
 
-    .library-hero {
-        padding: 45px 20px;
+    .reader-header {
         text-align: center;
-        border-radius: 20px;
-        background: linear-gradient(135deg, #101d38, #172d50);
+        padding: 25px;
+        background: #142644;
         color: white;
+        border-radius: 18px;
         margin-bottom: 25px;
     }
 
-    .library-hero h1 {
-        font-size: clamp(26px, 5vw, 42px);
+    .reader-header h1 {
+        line-height: 2;
+        font-size: 28px;
+    }
+
+    .reader-header p {
         line-height: 2;
     }
 
-    .library-hero p {
-        line-height: 2.2;
-    }
-
-    .library-search {
-        width: 100%;
-        padding: 16px;
-        border: 1px solid #d5d9e2;
+    .reader-page {
+        background: #fffdf6;
+        color: #252525;
+        min-height: 430px;
+        padding: 40px 35px;
+        border: 1px solid #e8dfc9;
         border-radius: 12px;
-        font-size: 16px;
-        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.06);
     }
 
-    .books-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 20px;
+    .reader-page h2 {
+        text-align: center;
+        font-family: "Noto Nastaliq Urdu", serif;
+        line-height: 2.3;
+        margin-bottom: 25px;
     }
 
-    .book-card {
-        background: white;
-        border: 1px solid #e5e7eb;
-        border-radius: 15px;
-        overflow: hidden;
-        box-shadow: 0 5px 18px rgba(0,0,0,.05);
-    }
-
-    .book-cover {
-        height: 175px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(145deg, #172d50, #b18a45);
-        color: white;
-        font-size: 55px;
-    }
-
-    .book-info {
-        padding: 18px;
-    }
-
-    .book-info h3 {
+    .reader-content {
         font-family: "Noto Nastaliq Urdu", serif;
         font-size: 19px;
-        line-height: 2.2;
+        line-height: 3;
+        white-space: pre-wrap;
+        text-align: right;
     }
 
-    .book-info p {
-        color: #667085;
-        line-height: 2;
-        font-size: 14px;
-    }
-
-    .book-price {
-        color: #a77b32;
-        font-weight: bold;
-        margin: 12px 0;
-    }
-
-    .book-open {
-        display: block;
+    .reader-page-number {
         text-align: center;
-        text-decoration: none;
-        padding: 12px;
+        margin-top: 30px;
+        color: #777;
+    }
+
+    .reader-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .reader-controls button,
+    .reader-controls a {
+        border: none;
+        border-radius: 9px;
+        padding: 12px 20px;
         background: #142644;
         color: white;
-        border-radius: 9px;
+        text-decoration: none;
+        font-size: 15px;
+        cursor: pointer;
     }
 
-    .empty-library {
-        text-align: center;
-        padding: 40px 20px;
-        background: white;
-        border: 1px dashed #cbd5e1;
-        border-radius: 15px;
-        line-height: 2.2;
+    .reader-controls button:disabled {
+        opacity: .4;
+        cursor: not-allowed;
     }
 
-    .library-footer {
+    .reader-message {
         text-align: center;
-        padding: 25px;
+        padding: 50px 15px;
+        line-height: 2.5;
+    }
+
+    @media(max-width: 600px) {
+        .reader-page {
+            padding: 25px 18px;
+        }
+
+        .reader-content {
+            font-size: 17px;
+        }
     }
 </style>
 
@@ -121,115 +114,125 @@
         <nav>
             <a href="index.html">ہوم</a>
             <a href="books.html">کتب خانہ</a>
-            <a href="index.html#about">ہمارے بارے میں</a>
         </nav>
     </div>
-</header><main class="library-page"><section class="library-hero">
-    <h1>فاروا ورلڈ عالمی کتب خانہ</h1>
-    <p>علم، تحقیق اور مطالعے کی دنیا — اردو زبان میں۔</p>
+</header><main class="reader-container"><section class="reader-header">
+    <h1 id="bookTitle">کتاب لوڈ ہو رہی ہے</h1>
+    <p id="bookAuthor"></p>
 </section>
 
-<input
-    type="search"
-    id="bookSearch"
-    class="library-search"
-    placeholder="کتاب، مصنف یا موضوع تلاش کریں..."
-    aria-label="کتاب تلاش کریں"
->
+<section class="reader-page" id="readerPage">
+    <h2 id="pageHeading"></h2>
+    <div class="reader-content" id="pageContent"></div>
+    <div class="reader-page-number" id="pageNumber"></div>
+</section>
 
-<h2>تمام کتابیں</h2>
-<p id="bookCount">کتابیں لوڈ ہو رہی ہیں...</p>
-
-<section id="booksGrid" class="books-grid"></section>
-
-<section id="emptyLibrary" class="empty-library" hidden>
-    <div style="font-size:45px;">📚</div>
+<section class="reader-message" id="readerMessage" hidden>
     <h2>کتاب دستیاب نہیں</h2>
-    <p>اس وقت اس تلاش کے مطابق کوئی کتاب موجود نہیں۔</p>
+    <p>براہ کرم کتب خانے میں واپس جائیں۔</p>
+    <a href="books.html">کتب خانے میں جائیں</a>
 </section>
 
-</main><footer class="library-footer">
-    <p>© 2026 Farwa World — Knowledge Without Borders</p>
-    <a href="index.html">فاروا ورلڈ ہوم</a>
-</footer><script src="js/config.js"></script><script src="js/data-loader.js"></script><script src="js/books.js"></script><script>
+<section class="reader-controls">
+    <button id="previousPage" type="button">پچھلا صفحہ</button>
+    <button id="copyPage" type="button">صفحہ کاپی کریں</button>
+    <button id="nextPage" type="button">اگلا صفحہ</button>
+</section>
+
+</main><script src="js/config.js"></script><script src="js/data-loader.js"></script><script src="js/books.js"></script><script>
 (function () {
     "use strict";
 
-    const searchInput = document.getElementById("bookSearch");
-    const booksGrid = document.getElementById("booksGrid");
-    const emptyLibrary = document.getElementById("emptyLibrary");
-    const bookCount = document.getElementById("bookCount");
+    const params = new URLSearchParams(window.location.search);
+    const bookId = params.get("id");
 
-    function renderBooks() {
-        const query = searchInput.value.trim();
+    const titleElement = document.getElementById("bookTitle");
+    const authorElement = document.getElementById("bookAuthor");
+    const headingElement = document.getElementById("pageHeading");
+    const contentElement = document.getElementById("pageContent");
+    const numberElement = document.getElementById("pageNumber");
 
-        const books = query
-            ? window.FARWA_BOOKS.search(query)
-            : window.FARWA_BOOKS.getAll();
+    const previousButton = document.getElementById("previousPage");
+    const nextButton = document.getElementById("nextPage");
+    const copyButton = document.getElementById("copyPage");
 
-        booksGrid.innerHTML = "";
+    const readerPage = document.getElementById("readerPage");
+    const readerMessage = document.getElementById("readerMessage");
 
-        bookCount.textContent = books.length + " کتابیں";
+    let currentBook = null;
+    let currentPageIndex = 0;
 
-        emptyLibrary.hidden = books.length > 0;
-
-        books.forEach(function (book) {
-            const card = document.createElement("article");
-            card.className = "book-card";
-
-            const cover = document.createElement("div");
-            cover.className = "book-cover";
-            cover.textContent = "📖";
-
-            if (book.cover) {
-                const image = document.createElement("img");
-                image.src = book.cover;
-                image.alt = book.title || "کتاب";
-                image.style.width = "100%";
-                image.style.height = "100%";
-                image.style.objectFit = "cover";
-                cover.textContent = "";
-                cover.appendChild(image);
-            }
-
-            const info = document.createElement("div");
-            info.className = "book-info";
-
-            const title = document.createElement("h3");
-            title.textContent = book.title || "بغیر عنوان کتاب";
-
-            const author = document.createElement("p");
-            author.textContent = "مصنف: " + (book.author || "نامعلوم");
-
-            const description = document.createElement("p");
-            description.textContent = book.description || "";
-
-            const price = document.createElement("div");
-            price.className = "book-price";
-            price.textContent = book.isFree === true
-                ? "مفت"
-                : (book.price !== undefined
-                    ? book.price + " " + (book.currency || "USD")
-                    : "");
-
-            const open = document.createElement("a");
-            open.className = "book-open";
-            open.href = "book.html?id=" + encodeURIComponent(book.id);
-            open.textContent = "کتاب کھولیں";
-
-            info.append(title, author, description, price, open);
-            card.append(cover, info);
-            booksGrid.appendChild(card);
-        });
+    function showUnavailable() {
+        readerPage.hidden = true;
+        document.querySelector(".reader-controls").hidden = true;
+        readerMessage.hidden = false;
     }
 
-    searchInput.addEventListener("input", renderBooks);
+    function renderPage() {
+        if (!currentBook || !currentBook.pages.length) {
+            showUnavailable();
+            return;
+        }
+
+        const page = currentBook.pages[currentPageIndex];
+
+        titleElement.textContent = currentBook.title || "بغیر عنوان کتاب";
+        authorElement.textContent = "مصنف: " + (currentBook.author || "نامعلوم");
+
+        headingElement.textContent = currentPageIndex === 0
+            ? currentBook.title
+            : "مطالعہ جاری رکھیں";
+
+        contentElement.textContent = page.content || page.text || "";
+
+        numberElement.textContent =
+            "صفحہ " + (currentPageIndex + 1) +
+            " از " + currentBook.pages.length;
+
+        previousButton.disabled = currentPageIndex === 0;
+
+        nextButton.disabled =
+            currentPageIndex === currentBook.pages.length - 1;
+
+        copyButton.disabled = !window.FARWA_BOOKS.canCopy(currentBook);
+    }
+
+    previousButton.addEventListener("click", function () {
+        if (currentPageIndex > 0) {
+            currentPageIndex--;
+            renderPage();
+        }
+    });
+
+    nextButton.addEventListener("click", function () {
+        if (currentPageIndex < currentBook.pages.length - 1) {
+            currentPageIndex++;
+            renderPage();
+        }
+    });
+
+    copyButton.addEventListener("click", async function () {
+        const success = await window.FARWA_BOOKS.copyPage(
+            currentBook,
+            currentPageIndex + 1
+        );
+
+        copyButton.textContent = success
+            ? "صفحہ کاپی ہو گیا"
+            : "کاپی نہیں ہو سکا";
+    });
 
     window.FARWA_DATA_READY.then(function () {
-        renderBooks();
-    }).catch(function (error) {
-        console.error("Library loading error:", error);
-        bookCount.textContent = "کتابیں لوڈ نہیں ہو سکیں۔";
+        currentBook = window.FARWA_BOOKS.getById(bookId);
+
+        if (!currentBook || !Array.isArray(currentBook.pages)) {
+            showUnavailable();
+            return;
+        }
+
+        renderPage();
+    }).catch(function () {
+        showUnavailable();
     });
 
 })();
