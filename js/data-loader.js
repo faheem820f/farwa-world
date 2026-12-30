@@ -1,29 +1,20 @@
 /* =========================================
-   FARWA WORLD - DATA LOADER
-   Loads and Manages Website JSON Data
+   FARWA WORLD - ADVANCED DATA LOADER
+   Categories + Languages + Books
 ========================================= */
 
 (function () {
     "use strict";
-
-    /* =====================================
-       CONFIGURATION
-    ===================================== */
 
     const config = window.FARWA_CONFIG;
 
     const dataStore = {
         categories: [],
         languages: [],
+        books: [],
         loaded: false,
         errors: []
     };
-
-    if (!config || !config.paths) {
-        console.error(
-            "Farwa World: Configuration or data paths not found."
-        );
-    }
 
     /* =====================================
        NORMALIZE JSON DATA
@@ -40,11 +31,9 @@
         }
 
         for (const key of possibleKeys) {
-
             if (Array.isArray(data[key])) {
                 return data[key];
             }
-
         }
 
         return [];
@@ -72,25 +61,19 @@
             });
 
             if (!response.ok) {
-
-                throw new Error(
-                    "HTTP error: " + response.status
-                );
-
+                throw new Error("HTTP error: " + response.status);
             }
-
-            const data = await response.json();
 
             return {
                 success: true,
-                data: data,
+                data: await response.json(),
                 error: null
             };
 
         } catch (error) {
 
             console.error(
-                "Farwa World data loading error:",
+                "Farwa World loading error:",
                 path,
                 error
             );
@@ -100,7 +83,6 @@
                 data: null,
                 error: error.message
             };
-
         }
     }
 
@@ -113,7 +95,6 @@
         if (!config || !config.paths) {
 
             dataStore.loaded = true;
-
             dataStore.errors = [
                 "Configuration or data paths are missing."
             ];
@@ -125,12 +106,17 @@
 
             loadJSON(config.paths.categories),
 
-            loadJSON(config.paths.languages)
+            loadJSON(config.paths.languages),
+
+            loadJSON(
+                config.paths.books || "data/books.json"
+            )
 
         ]);
 
         const categoriesResult = results[0];
         const languagesResult = results[1];
+        const booksResult = results[2];
 
         dataStore.categories = normalizeData(
             categoriesResult.data,
@@ -142,35 +128,51 @@
             ["languages", "items", "data"]
         );
 
+        dataStore.books = normalizeData(
+            booksResult.data,
+            ["books", "items", "data"]
+        );
+
         dataStore.errors = [];
 
         if (!categoriesResult.success) {
             dataStore.errors.push(
-                categoriesResult.error
+                "Categories: " + categoriesResult.error
             );
         }
 
         if (!languagesResult.success) {
             dataStore.errors.push(
-                languagesResult.error
+                "Languages: " + languagesResult.error
+            );
+        }
+
+        if (!booksResult.success) {
+            dataStore.errors.push(
+                "Books: " + booksResult.error
             );
         }
 
         dataStore.loaded = true;
 
-        /* Notify Website */
-
         window.dispatchEvent(
-            new CustomEvent(
-                "farwa:data-loaded",
-                {
-                    detail: {
-                        categories: dataStore.categories,
-                        languages: dataStore.languages,
-                        errors: dataStore.errors
-                    }
+            new CustomEvent("farwa:data-loaded", {
+                detail: {
+                    categories: dataStore.categories,
+                    languages: dataStore.languages,
+                    books: dataStore.books,
+                    errors: dataStore.errors
                 }
-            )
+            })
+        );
+
+        console.log(
+            "Farwa World Data Loaded:",
+            {
+                categories: dataStore.categories.length,
+                languages: dataStore.languages.length,
+                books: dataStore.books.length
+            }
         );
 
         return dataStore;
@@ -192,6 +194,18 @@
 
         getLanguages: function () {
             return dataStore.languages;
+        },
+
+        getBooks: function () {
+            return dataStore.books;
+        },
+
+        getBookById: function (id) {
+
+            return dataStore.books.find(function (book) {
+                return String(book.id) === String(id);
+            }) || null;
+
         },
 
         isLoaded: function () {
