@@ -1,0 +1,150 @@
+<!DOCTYPE html>  <html lang="ur" dir="rtl">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>کتاب پڑھیں | Farwa World</title>  
+
+<style>  
+    * {  
+        box-sizing: border-box;  
+    }  
+
+    body {  
+        margin: 0;  
+        padding: 20px;  
+        background: #071426;  
+        color: #ffffff;  
+        font-family: Arial, sans-serif;  
+    }  
+
+    .reader {  
+        max-width: 850px;  
+        margin: 30px auto;  
+        padding: 25px;  
+        background: #10233d;  
+        border: 1px solid #c9a44c;  
+        border-radius: 15px;  
+    }  
+
+    h1 {  
+        color: #e6c36a;  
+        text-align: center;  
+    }  
+
+    #bookAuthor {  
+        text-align: center;  
+        color: #c9c9c9;  
+    }  
+
+    #bookContent {  
+        min-height: 300px;  
+        margin-top: 30px;  
+        padding: 25px;  
+        background: #ffffff;  
+        color: #222222;  
+        border-radius: 10px;  
+        font-size: 20px;  
+        line-height: 2.2;  
+        white-space: pre-wrap;  
+        text-align: right;  
+    }  
+
+    .controls {  
+        display: flex;  
+        flex-wrap: wrap;  
+        justify-content: center;  
+        gap: 12px;  
+        margin-top: 25px;  
+    }  
+
+    button {  
+        padding: 12px 22px;  
+        border: none;  
+        border-radius: 8px;  
+        background: #d5ad50;  
+        color: #071426;  
+        font-size: 16px;  
+        cursor: pointer;  
+    }  
+
+    button:disabled {  
+        opacity: 0.4;  
+        cursor: not-allowed;  
+    }  
+
+    #pageNumber {  
+        text-align: center;  
+        margin-top: 20px;  
+        color: #e6c36a;  
+    }  
+
+    #readerMessage {  
+        text-align: center;  
+        color: #e6c36a;  
+        margin-top: 15px;  
+    }  
+
+    .back {  
+        display: block;  
+        text-align: center;  
+        margin-top: 25px;  
+        color: #e6c36a;  
+        text-decoration: none;  
+    }  
+</style>
+
+</head>  <body>  <main class="reader">  
+
+    <h1 id="bookTitle">کتاب لوڈ ہو رہی ہے...</h1>  
+
+    <p id="bookAuthor"></p>  
+
+    <div id="bookContent">  
+        براہ کرم انتظار کریں...  
+    </div>  
+
+    <div id="pageNumber"></div>  
+
+    <div class="controls">  
+
+        <button id="prevPage" disabled>  
+            پچھلا صفحہ  
+        </button>  
+
+        <button id="copyPage" disabled>  
+            صفحہ کاپی کریں  
+        </button>  
+
+        <button id="nextPage" disabled>  
+            اگلا صفحہ  
+        </button>  
+
+    </div>  
+
+    <p id="readerMessage"></p>  
+
+    <a class="back" href="books.html">  
+        کتابوں کی فہرست پر واپس جائیں  
+    </a>  
+
+</main>  
+
+<script src="js/config.js"></script>  
+<script src="js/data-loader.js"></script>  
+<script src="js/books.js"></script>  
+<script src="js/book-reader.js"></script>  
+
+<script>  
+    window.FARWA_DATA_READY  
+        .then(function () {  
+            window.FARWA_BOOK_READER.init();  
+        })  
+        .catch(function (error) {  
+            console.error(error);  
+
+            document.getElementById("readerMessage").textContent =  
+                "کتاب لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔";  
+        });  
+</script>
+
+</body>  
+</html>
