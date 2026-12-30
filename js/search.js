@@ -1,19 +1,30 @@
 /* =========================================
    FARWA WORLD - SEARCH ENGINE
-   Global website search foundation
+   Global Website Search Foundation
 ========================================= */
 
 (function () {
     "use strict";
 
+    /* =====================================
+       NORMALIZE SEARCH TEXT
+    ===================================== */
+
     function normalize(value) {
-        return String(value || "")
-            .toLowerCase()
+
+        return String(value ?? "")
             .normalize("NFKC")
+            .toLowerCase()
             .trim();
+
     }
 
+    /* =====================================
+       GET SEARCHABLE TEXT
+    ===================================== */
+
     function getSearchText(item) {
+
         if (typeof item === "string") {
             return normalize(item);
         }
@@ -30,24 +41,40 @@
             "category",
             "subcategory",
             "keywords",
-            "tags"
+            "tags",
+            "id"
         ];
 
-        return searchableFields
-            .map(function (field) {
+        const values = searchableFields.map(
+            function (field) {
+
                 const value = item[field];
 
                 if (Array.isArray(value)) {
                     return value.join(" ");
                 }
 
-                return value || "";
-            })
-            .join(" ")
-            .toLowerCase();
+                if (
+                    value !== null &&
+                    typeof value === "object"
+                ) {
+                    return Object.values(value).join(" ");
+                }
+
+                return value ?? "";
+
+            }
+        );
+
+        return normalize(values.join(" "));
     }
 
+    /* =====================================
+       SEARCH ITEMS
+    ===================================== */
+
     function search(query, items) {
+
         const term = normalize(query);
 
         if (!term || !Array.isArray(items)) {
@@ -55,43 +82,109 @@
         }
 
         return items.filter(function (item) {
+
             return getSearchText(item).includes(term);
+
         });
+
     }
+
+    /* =====================================
+       GET WEBSITE DATA
+    ===================================== */
+
+    function getData(method) {
+
+        if (
+            !window.FARWA_DATA ||
+            typeof window.FARWA_DATA[method] !== "function"
+        ) {
+            return [];
+        }
+
+        const result = window.FARWA_DATA[method]();
+
+        return Array.isArray(result) ? result : [];
+    }
+
+    /* =====================================
+       SEARCH CATEGORIES
+    ===================================== */
 
     function searchCategories(query) {
-        if (!window.FARWA_DATA) {
-            return [];
-        }
 
-        const categories =
-            window.FARWA_DATA.getCategories();
+        return search(
+            query,
+            getData("getCategories")
+        );
 
-        return search(query, categories);
     }
+
+    /* =====================================
+       SEARCH LANGUAGES
+    ===================================== */
 
     function searchLanguages(query) {
-        if (!window.FARWA_DATA) {
+
+        return search(
+            query,
+            getData("getLanguages")
+        );
+
+    }
+
+    /* =====================================
+       SEARCH MODULES
+    ===================================== */
+
+    function searchModules(query) {
+
+        if (
+            !window.FARWA_MODULES ||
+            typeof window.FARWA_MODULES.getAll !== "function"
+        ) {
             return [];
         }
 
-        const languages =
-            window.FARWA_DATA.getLanguages();
+        return search(
+            query,
+            window.FARWA_MODULES.getAll()
+        );
 
-        return search(query, languages);
     }
 
+    /* =====================================
+       SEARCH STATUS
+    ===================================== */
+
+    function isReady() {
+
+        return Boolean(
+            window.FARWA_DATA &&
+            typeof window.FARWA_DATA.isLoaded === "function" &&
+            window.FARWA_DATA.isLoaded()
+        );
+
+    }
+
+    /* =====================================
+       PUBLIC SEARCH API
+    ===================================== */
+
     window.FARWA_SEARCH = {
+
         search: search,
+
         categories: searchCategories,
+
         languages: searchLanguages,
 
-        ready: function () {
-            return Boolean(
-                window.FARWA_DATA &&
-                window.FARWA_DATA.isLoaded()
-            );
-        }
+        modules: searchModules,
+
+        getSearchText: getSearchText,
+
+        ready: isReady
+
     };
 
 })();
