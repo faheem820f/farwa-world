@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>اردو کتب خانہ | Farwa World</title>
+    <title>عالمی ڈیجیٹل کتب خانہ | Farwa World</title>
+
+    <meta name="description"
+        content="Farwa World عالمی ڈیجیٹل کتب خانہ۔ اردو اور دنیا بھر کی کتابیں تلاش کریں۔">
 
     <style>
         * {
@@ -13,20 +17,24 @@
 
         body {
             margin: 0;
-            padding: 20px;
+            padding: 15px;
             background: #071426;
-            color: #ffffff;
+            color: #fff;
             font-family: Arial, sans-serif;
         }
 
         .library {
-            max-width: 900px;
-            margin: 25px auto;
+            max-width: 1000px;
+            margin: 20px auto;
         }
 
         .header {
             text-align: center;
-            padding: 25px 10px;
+            padding: 30px 10px;
+        }
+
+        .logo {
+            font-size: 48px;
         }
 
         h1 {
@@ -35,42 +43,99 @@
         }
 
         .subtitle {
-            color: #d0d0d0;
-            line-height: 1.9;
+            color: #ddd;
+            line-height: 2;
+        }
+
+        .search-area {
+            background: #10233d;
+            padding: 20px;
+            border: 1px solid #c9a44c;
+            border-radius: 15px;
+            margin: 20px 0;
         }
 
         .search-box {
             width: 100%;
-            padding: 16px;
-            margin: 20px 0;
+            padding: 17px;
             border: 1px solid #c9a44c;
             border-radius: 10px;
             font-size: 17px;
             direction: rtl;
+            outline: none;
+        }
+
+        .search-info {
+            color: #e6c36a;
+            text-align: center;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        .section-title {
+            color: #e6c36a;
+            font-size: 23px;
+            margin-top: 35px;
+            border-bottom: 1px solid #c9a44c;
+            padding-bottom: 12px;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(230px, 1fr)
+            );
+            gap: 18px;
         }
 
         .book-card {
             background: #10233d;
             border: 1px solid #c9a44c;
-            border-radius: 15px;
-            padding: 25px;
-            margin: 20px 0;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
         }
 
-        .book-card h2 {
+        .book-cover {
+            height: 125px;
+            background: linear-gradient(
+                135deg,
+                #172e4b,
+                #263f5c
+            );
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .book-card h3 {
             color: #e6c36a;
-            font-size: 24px;
+            font-size: 20px;
+            line-height: 1.7;
         }
 
         .book-card p {
-            line-height: 2;
-            color: #e0e0e0;
+            color: #ddd;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .book-meta {
+            color: #e6c36a !important;
+            font-size: 13px !important;
         }
 
         .book-button {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 13px 25px;
+            display: block;
+            text-align: center;
+            margin-top: auto;
+            padding: 13px;
             background: #d5ad50;
             color: #071426;
             border-radius: 8px;
@@ -78,18 +143,50 @@
             font-weight: bold;
         }
 
+        .external-button {
+            background: #244a70;
+            color: white;
+            border: 1px solid #c9a44c;
+        }
+
         .empty {
             text-align: center;
-            padding: 30px;
+            padding: 25px;
             color: #e6c36a;
+            line-height: 2;
+        }
+
+        .status {
+            text-align: center;
+            color: #e6c36a;
+            padding: 15px;
+            line-height: 2;
         }
 
         .back {
             display: block;
             text-align: center;
             color: #e6c36a;
-            margin: 30px 0;
+            margin: 35px 0;
             text-decoration: none;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            padding: 25px 5px;
+            border-top: 1px solid #263f5c;
+            line-height: 2;
+        }
+
+        @media(max-width: 500px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
         }
     </style>
 </head>
@@ -99,100 +196,414 @@
 <main class="library">
 
     <header class="header">
-        <h1>فاروا ورلڈ اردو کتب خانہ</h1>
+
+        <div class="logo">📚</div>
+
+        <h1>فاروا ورلڈ عالمی کتب خانہ</h1>
 
         <p class="subtitle">
-            علم، تحقیق، تاریخ اور معلومات کی دنیا میں خوش آمدید۔
-            اپنی پسند کی کتاب تلاش کریں اور مطالعہ شروع کریں۔
+            علم، تحقیق، تاریخ، سائنس اور دنیا بھر کی کتابوں کی دنیا۔
+            اپنی پسند کا موضوع تلاش کریں اور مطالعہ شروع کریں۔
         </p>
+
     </header>
 
-    <input
-        type="search"
-        id="bookSearch"
-        class="search-box"
-        placeholder="کتاب کا نام یا مصنف تلاش کریں..."
-        aria-label="کتاب تلاش کریں"
-    >
+    <section class="search-area">
 
-    <section id="booksList">
-        <p class="empty">کتابیں لوڈ ہو رہی ہیں...</p>
+        <input
+            type="search"
+            id="bookSearch"
+            class="search-box"
+            placeholder="کتاب، مصنف یا موضوع تلاش کریں..."
+            aria-label="کتاب تلاش کریں"
+        >
+
+        <p class="search-info">
+            اپنی ویب سائٹ کی کتابیں اور آن لائن کتابی کیٹلاگ تلاش کریں۔
+        </p>
+
     </section>
 
+    <h2 class="section-title">
+        📖 ہماری اپنی کتابیں
+    </h2>
+
+    <section id="localBooks" class="book-grid">
+
+        <p class="empty">
+            کتابیں لوڈ ہو رہی ہیں...
+        </p>
+
+    </section>
+
+    <h2 class="section-title">
+        🌍 دنیا بھر کی آن لائن کتابیں
+    </h2>
+
+    <p id="onlineStatus" class="status">
+        کتاب تلاش کرنے کے لیے اوپر سرچ باکس استعمال کریں۔
+    </p>
+
+    <section id="onlineBooks" class="book-grid"></section>
+
+    <div style="text-align:center;margin:25px 0;">
+
+        <button
+            id="loadMore"
+            class="book-button"
+            style="display:none;border:none;width:100%;cursor:pointer;"
+        >
+            مزید کتابیں دیکھیں
+        </button>
+
+    </div>
+
     <a href="index.html" class="back">
-        مرکزی صفحے پر واپس جائیں
+        ← مرکزی صفحے پر واپس جائیں
     </a>
+
+    <footer class="footer">
+        Farwa World © 2026
+        <br>
+        Everything the World Needs, All in One Place.
+    </footer>
 
 </main>
 
 <script src="js/config.js"></script>
 <script src="js/data-loader.js"></script>
 <script src="js/books.js"></script>
+<script src="js/search.js"></script>
 
 <script>
+
 (function () {
 
-    const list = document.getElementById("booksList");
-    const search = document.getElementById("bookSearch");
+    "use strict";
 
-    function renderBooks(query) {
+    const searchInput =
+        document.getElementById("bookSearch");
 
-        const books = window.FARWA_BOOKS.search(query || "");
+    const localContainer =
+        document.getElementById("localBooks");
 
-        list.innerHTML = "";
+    const onlineContainer =
+        document.getElementById("onlineBooks");
+
+    const onlineStatus =
+        document.getElementById("onlineStatus");
+
+    const loadMoreButton =
+        document.getElementById("loadMore");
+
+    let currentPage = 1;
+    let currentQuery = "";
+    let searchTimer = null;
+    let searchRequest = 0;
+
+    /* =====================================
+       CREATE BOOK CARD
+    ===================================== */
+
+    function createBookCard(book, external) {
+
+        const card = document.createElement("article");
+        card.className = "book-card";
+
+        const cover = document.createElement("div");
+        cover.className = "book-cover";
+
+        if (external && book.cover) {
+
+            const image = document.createElement("img");
+
+            image.src = book.cover;
+            image.alt = book.title || "Book cover";
+            image.loading = "lazy";
+
+            image.style.width = "100%";
+            image.style.height = "100%";
+            image.style.objectFit = "contain";
+
+            image.onerror = function () {
+                cover.textContent = "📚";
+            };
+
+            cover.appendChild(image);
+
+        } else {
+
+            cover.textContent = "📚";
+
+        }
+
+        const title = document.createElement("h3");
+        title.textContent = book.title || "بغیر عنوان";
+
+        const author = document.createElement("p");
+        author.textContent =
+            "مصنف: " + (book.author || "نامعلوم");
+
+        const description = document.createElement("p");
+
+        if (external) {
+
+            description.textContent =
+                "اشاعت: " +
+                (book.firstPublishYear || "نامعلوم");
+
+        } else {
+
+            description.textContent =
+                book.description || "تفصیلات دستیاب نہیں۔";
+
+        }
+
+        const meta = document.createElement("p");
+        meta.className = "book-meta";
+
+        if (external) {
+
+            meta.textContent =
+                "ایڈیشنز: " +
+                (book.editionCount || "نامعلوم") +
+                " | " +
+                (
+                    book.ebookAvailable
+                        ? "آن لائن رسائی ممکن"
+                        : "مطالعے کی دستیابی مختلف ہو سکتی ہے"
+                );
+
+        } else {
+
+            const pageCount = Array.isArray(book.pages)
+                ? book.pages.length
+                : 0;
+
+            meta.textContent =
+                "کل صفحات: " + pageCount;
+
+        }
+
+        const button = document.createElement("a");
+
+        button.className = "book-button";
+
+        if (external) {
+
+            button.classList.add("external-button");
+
+            button.textContent = "کتاب کی معلومات دیکھیں";
+
+            button.href =
+                book.openLibraryUrl || "https://openlibrary.org";
+
+            button.target = "_blank";
+            button.rel = "noopener noreferrer";
+
+        } else {
+
+            button.textContent = "کتاب پڑھیں";
+
+            button.href =
+                "book.html?id=" +
+                encodeURIComponent(book.id);
+
+        }
+
+        card.appendChild(cover);
+        card.appendChild(title);
+        card.appendChild(author);
+        card.appendChild(description);
+        card.appendChild(meta);
+        card.appendChild(button);
+
+        return card;
+    }
+
+    /* =====================================
+       RENDER LOCAL BOOKS
+    ===================================== */
+
+    function renderLocalBooks(query) {
+
+        const books = window.FARWA_SEARCH
+            ? window.FARWA_SEARCH.books(query || "")
+            : [];
+
+        localContainer.innerHTML = "";
 
         if (!books.length) {
-            list.innerHTML =
-                '<p class="empty">کوئی کتاب دستیاب نہیں ہے۔</p>';
+
+            const empty = document.createElement("p");
+
+            empty.className = "empty";
+            empty.textContent =
+                "ہماری اپنی لائبریری میں ابھی یہ کتاب موجود نہیں۔";
+
+            localContainer.appendChild(empty);
+
             return;
         }
 
         books.forEach(function (book) {
 
-            const card = document.createElement("article");
-            card.className = "book-card";
-
-            const title = document.createElement("h2");
-            title.textContent = book.title || "بغیر عنوان";
-
-            const author = document.createElement("p");
-            author.textContent = "مصنف: " + (book.author || "نامعلوم");
-
-            const description = document.createElement("p");
-            description.textContent = book.description || "";
-
-            const button = document.createElement("a");
-            button.className = "book-button";
-            button.textContent = "کتاب پڑھیں";
-            button.href =
-                "book.html?id=" + encodeURIComponent(book.id);
-
-            card.appendChild(title);
-            card.appendChild(author);
-            card.appendChild(description);
-            card.appendChild(button);
-
-            list.appendChild(card);
+            localContainer.appendChild(
+                createBookCard(book, false)
+            );
 
         });
+
     }
 
-    search.addEventListener("input", function () {
-        renderBooks(search.value);
-    });
+    /* =====================================
+       SEARCH ONLINE BOOKS
+    ===================================== */
 
-    window.FARWA_DATA_READY
-        .then(function () {
-            renderBooks("");
-        })
-        .catch(function (error) {
+    async function searchOnline(query, page) {
+
+        if (!query || query.trim().length < 2) {
+
+            onlineContainer.innerHTML = "";
+
+            onlineStatus.textContent =
+                "آن لائن کتابیں تلاش کرنے کے لیے کم از کم دو حروف لکھیں۔";
+
+            loadMoreButton.style.display = "none";
+
+            return;
+        }
+
+        const requestId = ++searchRequest;
+
+        onlineStatus.textContent =
+            "آن لائن کتابیں تلاش کی جا رہی ہیں...";
+
+        if (page === 1) {
+            onlineContainer.innerHTML = "";
+        }
+
+        try {
+
+            const result =
+                await window.FARWA_SEARCH.onlineBooks(
+                    query,
+                    page
+                );
+
+            if (requestId !== searchRequest) return;
+
+            if (!result.success) {
+
+                onlineStatus.textContent =
+                    result.message ||
+                    "آن لائن سرچ عارضی طور پر دستیاب نہیں۔";
+
+                loadMoreButton.style.display = "none";
+
+                return;
+            }
+
+            if (result.results.length === 0 && page === 1) {
+
+                onlineStatus.textContent =
+                    "کوئی آن لائن کتاب نہیں ملی۔";
+
+                loadMoreButton.style.display = "none";
+
+                return;
+            }
+
+            result.results.forEach(function (book) {
+
+                onlineContainer.appendChild(
+                    createBookCard(book, true)
+                );
+
+            });
+
+            onlineStatus.textContent =
+                "آن لائن کیٹلاگ میں تقریباً " +
+                result.total +
+                " نتائج موجود ہیں۔ موجودہ صفحہ: " +
+                result.page;
+
+            loadMoreButton.style.display =
+                result.page < result.totalPages
+                    ? "block"
+                    : "none";
+
+        } catch (error) {
+
             console.error(error);
 
-            list.innerHTML =
-                '<p class="empty">کتابیں لوڈ نہیں ہو سکیں۔</p>';
+            onlineStatus.textContent =
+                "سرچ میں مسئلہ پیش آیا۔ دوبارہ کوشش کریں۔";
+
+        }
+    }
+
+    /* =====================================
+       SEARCH INPUT
+    ===================================== */
+
+    searchInput.addEventListener("input", function () {
+
+        const query = searchInput.value.trim();
+
+        currentQuery = query;
+        currentPage = 1;
+
+        clearTimeout(searchTimer);
+
+        renderLocalBooks(query);
+
+        searchTimer = setTimeout(function () {
+
+            searchOnline(query, 1);
+
+        }, 600);
+
+    });
+
+    /* =====================================
+       LOAD MORE
+    ===================================== */
+
+    loadMoreButton.addEventListener("click", function () {
+
+        currentPage++;
+
+        searchOnline(currentQuery, currentPage);
+
+    });
+
+    /* =====================================
+       INITIAL LOAD
+    ===================================== */
+
+    window.FARWA_DATA_READY
+
+        .then(function () {
+
+            renderLocalBooks("");
+
+            onlineStatus.textContent =
+                "اپنی پسند کی کتاب تلاش کرنے کے لیے سرچ کریں۔";
+
+        })
+
+        .catch(function (error) {
+
+            console.error(error);
+
+            localContainer.textContent =
+                "کتابیں لوڈ نہیں ہو سکیں۔";
+
         });
 
 })();
+
 </script>
 
 </body>
