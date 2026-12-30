@@ -15,7 +15,7 @@
         { id: "health", name: "Health Information" },
         { id: "jobs", name: "Jobs & Careers" },
         { id: "technology", name: "AI & Technology" },
-        { id: "tools", name: "Digital Tools" },
+        { id: "digital-tools", name: "Digital Tools" },
         { id: "travel", name: "Travel & Tourism" },
         { id: "entertainment", name: "Entertainment" },
         { id: "sports", name: "Sports" },
@@ -29,7 +29,7 @@
         { id: "automotive", name: "Automotive" },
         { id: "real-estate", name: "Real Estate" },
         { id: "environment", name: "Environment" },
-        { id: "professional-services", name: "Professional Services" }
+        { id: "personal-services", name: "Personal Services" }
     ];
 
     function getAll() {
@@ -39,8 +39,10 @@
     }
 
     function getById(id) {
+        const moduleId = String(id || "").trim().toLowerCase();
+
         return modules.find(function (module) {
-            return module.id === id;
+            return module.id === moduleId;
         }) || null;
     }
 
@@ -59,7 +61,13 @@
         });
     }
 
+    let initialized = false;
+
     function initialize() {
+        if (initialized) return;
+
+        initialized = true;
+
         window.dispatchEvent(
             new CustomEvent("farwa:modules-ready", {
                 detail: {
@@ -78,10 +86,7 @@
     };
 
     if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            initialize
-        );
+        document.addEventListener("DOMContentLoaded", initialize);
     } else {
         initialize();
     }
