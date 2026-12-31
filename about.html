@@ -1,74 +1,380 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="ur" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Learn about Farwa World — One World, Every Need.">
+<title>About Us — Farwa World</title><style>
+:root{
+ --navy:#10243a;
+ --teal:#176b87;
+ --gold:#e5ad45;
+ --bg:#f3f6f8;
+ --white:#fff;
+ --text:#26384a;
+ --muted:#718096;
+ --border:#e5eaf0;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Tahoma,sans-serif;
+ line-height:1.8;
+}
+a{text-decoration:none}
+.header{
+ background:var(--navy);
+ color:white;
+ padding:14px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+.logo{
+ font-size:23px;
+ font-weight:bold;
+ color:white;
+}
+.logo span{color:var(--gold)}
+.nav{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ flex-wrap:wrap;
+}
+.nav a{
+ color:white;
+ padding:9px 12px;
+ border-radius:8px;
+ font-size:14px;
+}
+.nav a:hover{background:#ffffff18}
+.nav .gold{
+ background:var(--gold);
+ color:var(--navy);
+ font-weight:bold;
+}
+.hero{
+ background:linear-gradient(125deg,#10243a,#176b87,#387d79);
+ color:white;
+ text-align:center;
+ padding:75px 5%;
+}
+.hero .badge{
+ display:inline-block;
+ background:#ffffff20;
+ border:1px solid #ffffff40;
+ padding:7px 16px;
+ border-radius:30px;
+ font-size:13px;
+ margin-bottom:15px;
+}
+.hero h1{
+ font-size:clamp(32px,6vw,52px);
+ line-height:1.3;
+ margin:0 0 15px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+ max-width:760px;
+ margin:auto;
+ color:#e6eff5;
+ font-size:16px;
+}
+.container{
+ max-width:1150px;
+ margin:auto;
+ padding:35px 5%;
+}
+.section-title{
+ text-align:center;
+ margin-bottom:25px;
+}
+.section-title h2{
+ color:var(--navy);
+ font-size:29px;
+ margin:0 0 8px;
+}
+.section-title p{
+ color:var(--muted);
+ margin:0;
+}
+.intro-grid{
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ gap:20px;
+ align-items:stretch;
+}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:25px;
+ box-shadow:0 5px 20px #10243a08;
+}
+.card h2,.card h3{color:var(--navy)}
+.card p{color:var(--muted)}
+.highlight{
+ background:linear-gradient(145deg,#10243a,#176b87);
+ color:white;
+ border-radius:17px;
+ padding:28px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+.highlight h2{color:white;font-size:25px}
+.highlight p{color:#e5edf3}
+.highlight .symbol{
+ font-size:55px;
+ margin-bottom:10px;
+}
+.values{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+.value{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:22px;
+}
+.value .icon{font-size:32px}
+.value h3{color:var(--navy);margin:10px 0 5px}
+.value p{color:var(--muted);font-size:14px;margin:0}
+.category-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;
+}
+.category{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:17px 12px;
+ text-align:center;
+ color:var(--navy);
+ font-weight:bold;
+ transition:.2s;
+}
+.category:hover{
+ transform:translateY(-3px);
+ border-color:var(--teal);
+ box-shadow:0 7px 18px #10243a12;
+}
+.category span{
+ display:block;
+ font-size:29px;
+ margin-bottom:6px;
+}
+.steps{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:15px;
+}
+.step{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:20px;
+}
+.step-number{
+ width:38px;
+ height:38px;
+ display:grid;
+ place-items:center;
+ background:var(--navy);
+ color:white;
+ border-radius:50%;
+ font-weight:bold;
+}
+.step h3{color:var(--navy)}
+.step p{color:var(--muted);font-size:14px}
+.cta{
+ background:linear-gradient(120deg,#10243a,#176b87);
+ color:white;
+ text-align:center;
+ border-radius:18px;
+ padding:38px 20px;
+}
+.cta h2{font-size:28px;margin:0 0 10px}
+.cta p{color:#e5edf3}
+.cta-buttons{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:20px;
+}
+.btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ padding:12px 20px;
+ border-radius:9px;
+ font-weight:bold;
+}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-light{background:white;color:var(--navy)}
+.footer{
+ background:var(--navy);
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ margin-top:35px;
+ line-height:2;
+}
+.footer a{color:#f4d28c;margin:0 8px}
+.footer small{color:#c5d0da}
+@media(max-width:700px){
+ .header{padding:13px 4%}
+ .nav{width:100%}
+ .nav a{padding:8px}
+ .hero{padding:55px 5%}
+ .container{padding:27px 4%}
+ .intro-grid{grid-template-columns:1fr}
+ .card{padding:20px}
+}
+</style></head><body><header class="header">
+ <a class="logo" href="index.html">🌍 Farwa <span>World</span></a> <nav class="nav" aria-label="Main navigation">
+  <a href="index.html">ہوم</a>
+  <a href="marketplace.html">مارکیٹ پلیس</a>
+  <a href="books.html">کتابیں</a>
+  <a href="support.html">مدد</a>
+  <a href="contact.html">رابطہ</a>
+  <a class="gold" href="buyer-dashboard.html">میرا اکاؤنٹ</a>
+ </nav>
+</header><section class="hero">
+ <div class="badge">🌍 WELCOME TO FARWA WORLD</div>
+ <h1>ایک دنیا، <span>ہر ضرورت</span></h1>
+ <p>
+  Farwa World ایک ایسا ڈیجیٹل پلیٹ فارم ہے جہاں خریداری،
+  کاروبار، تعلیم، کتابیں اور روزمرہ کی مختلف ضروریات
+  کو ایک ہی جگہ پر لانے کا ہمارا مقصد ہے۔
+ </p>
+</section><main><section class="container">
+ <div class="intro-grid">  <div class="card">
+   <h2>🌟 Farwa World کیا ہے؟</h2>
+   <p>
+    Farwa World ایک جدید آن لائن پلیٹ فارم ہے جس کا مقصد
+    لوگوں کو مختلف ڈیجیٹل سہولیات ایک آسان اور منظم جگہ پر
+    فراہم کرنا ہے۔
+   </p>
+   <p>
+    ہم چاہتے ہیں کہ صارفین مصنوعات تلاش کر سکیں،
+    کاروباری مواقع دیکھ سکیں، کتابوں تک رسائی حاصل کریں
+    اور مختلف خدمات کو آسانی سے دریافت کر سکیں۔
+   </p>
+   <p>
+    ہمارا فوکس آسان استعمال، بہتر تجربے، واضح معلومات
+    اور صارفین کے اعتماد پر ہے۔
+   </p>
+  </div>  <div class="highlight">
+   <div class="symbol">🌍</div>
+   <h2>One World • Every Need</h2>
+   <p>
+    دنیا بھر کے لوگوں کے لیے ایک جدید، آسان اور مربوط
+    ڈیجیٹل تجربہ بنانے کا ہمارا وژن ہے۔
+   </p>
+  </div> </div>
+</section><section class="container">
+ <div class="section-title">
+  <h2>🎯 ہمارا مقصد</h2>
+  <p>ایک بہتر اور آسان ڈیجیٹل دنیا کی طرف قدم۔</p>
+ </div> <div class="values">  <div class="value">
+   <div class="icon">🌐</div>
+   <h3>عالمی رسائی</h3>
+   <p>مختلف ممالک کے صارفین کے لیے ایک مشترکہ پلیٹ فارم کا وژن۔</p>
+  </div>  <div class="value">
+   <div class="icon">🛍️</div>
+   <h3>آسان خریداری</h3>
+   <p>مصنوعات تلاش کرنے اور خریداری کے تجربے کو آسان بنانا۔</p>
+  </div>  <div class="value">
+   <div class="icon">📚</div>
+   <h3>تعلیم اور کتابیں</h3>
+   <p>علم، مطالعے اور تعلیمی مواد تک رسائی کو بہتر بنانا۔</p>
+  </div>  <div class="value">
+   <div class="icon">🔒</div>
+   <h3>اعتماد اور تحفظ</h3>
+   <p>صارفین کی معلومات اور محفوظ استعمال کو ترجیح دینا۔</p>
+  </div>  <div class="value">
+   <div class="icon">💡</div>
+   <h3>جدید ٹیکنالوجی</h3>
+   <p>نئے ڈیجیٹل فیچرز کے ذریعے صارفین کا تجربہ بہتر بنانا۔</p>
+  </div>  <div class="value">
+   <div class="icon">🤝</div>
+   <h3>کاروباری مواقع</h3>
+   <p>خریداروں اور فروخت کنندگان کے لیے بہتر رابطے کا ماحول بنانا۔</p>
+  </div> </div>
+</section><section class="container">
+ <div class="section-title">
+  <h2>🚀 ہمارے پلیٹ فارم کی دنیا</h2>
+  <p>مختلف ضروریات کے لیے مختلف شعبے۔</p>
+ </div> <div class="category-grid">  <a class="category" href="marketplace.html">
+   <span>🛍️</span>مارکیٹ پلیس
+  </a>  <a class="category" href="books.html">
+   <span>📚</span>کتابیں
+  </a>  <a class="category" href="support.html">
+   <span>🛠️</span>کسٹمر سپورٹ
+  </a>  <a class="category" href="buyer-dashboard.html">
+   <span>👤</span>یوزر اکاؤنٹ
+  </a>  <a class="category" href="seller-dashboard.html">
+   <span>🏪</span>سیلر ڈیش بورڈ
+  </a>  <a class="category" href="orders.html">
+   <span>📦</span>آرڈرز
+  </a>  <a class="category" href="notifications.html">
+   <span>🔔</span>نوٹیفکیشن
+  </a>  <a class="category" href="contact.html">
+   <span>✉️</span>رابطہ
+  </a> </div>
+</section><section class="container">
+ <div class="section-title">
+  <h2>✨ Farwa World کیسے استعمال کریں؟</h2>
+  <p>آسان مراحل میں پلیٹ فارم دریافت کریں۔</p>
+ </div> <div class="steps">  <div class="step">
+   <div class="step-number">1</div>
+   <h3>پلیٹ فارم کھولیں</h3>
+   <p>ہوم پیج پر موجود مختلف شعبوں کو دریافت کریں۔</p>
+  </div>  <div class="step">
+   <div class="step-number">2</div>
+   <h3>اپنی ضرورت تلاش کریں</h3>
+   <p>سرچ اور کیٹیگریز کے ذریعے متعلقہ مواد تلاش کریں۔</p>
+  </div>  <div class="step">
+   <div class="step-number">3</div>
+   <h3>تفصیلات دیکھیں</h3>
+   <p>مصنوعات یا دستیاب خدمات کی معلومات پڑھیں۔</p>
+  </div>  <div class="step">
+   <div class="step-number">4</div>
+   <h3>مدد حاصل کریں</h3>
+   <p>کسی سوال یا مسئلے کی صورت میں سپورٹ سینٹر سے رابطہ کریں۔</p>
+  </div> </div>
+</section><section class="container">
+ <div class="cta">
+  <h2>🌍 Farwa World دریافت کریں</h2>
+  <p>ایک جگہ، مختلف امکانات اور ایک نیا ڈیجیٹل تجربہ۔</p>  <div class="cta-buttons">
+   <a class="btn btn-gold" href="marketplace.html">مارکیٹ پلیس دیکھیں</a>
+   <a class="btn btn-light" href="contact.html">ہم سے رابطہ کریں</a>
+  </div>
+ </div>
+</section></main><footer class="footer">
+ <strong>🌍 Farwa World</strong><br>
+ Everything the World Needs, All in One Place.<br><a href="index.html">ہوم</a>
+<a href="about.html">ہمارے بارے میں</a>
+<a href="contact.html">رابطہ</a>
+<a href="privacy.html">پرائیویسی</a>
+<a href="terms.html">شرائط</a>
+<a href="support.html">مدد</a>
 
-    <title>About Us | Farwa World</title>
-
-    <meta name="description"
-          content="Discover Farwa World, a global platform bringing services, knowledge and opportunities together.">
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="manifest" href="manifest.json">
-</head>
-
-<body>
-
-<header>
-    <h1>Farwa World</h1>
-    <p>Everything the World Needs, All in One Place.</p>
-</header>
-
-<main>
-    <section>
-        <h2>About Farwa World</h2>
-
-        <p>
-            Farwa World is a global digital platform
-            designed to bring useful services,
-            information, knowledge and opportunities
-            together in one place.
-        </p>
-
-        <p>
-            Our vision is to make the digital world
-            easier to explore and more accessible
-            to people everywhere.
-        </p>
-    </section>
-
-    <section>
-        <h2>Our Mission</h2>
-
-        <p>
-            Our mission is to connect people with
-            useful tools, learning resources,
-            businesses and digital services.
-        </p>
-    </section>
-
-    <section>
-        <h2>Our Vision</h2>
-
-        <p>
-            We aim to build a platform that grows
-            with the needs of people around the world.
-        </p>
-    </section>
-
-    <a href="index.html">Back to Home</a>
-</main>
-
-<footer>
-    <p>&copy; <span id="year"></span> Farwa World. All rights reserved.</p>
-</footer>
-
-<script>
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-</script>
-
-</body>
+ <br>
+ <small>© <span id="year"></span> Farwa World. All rights reserved.</small>
+</footer><script>
+"use strict";
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+</script></body>
 </html>
