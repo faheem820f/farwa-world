@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>My Orders — Farwa World</title>
+<style>
+:root{
+ --navy:#10243a;--teal:#176b87;--gold:#e5ad45;
+ --bg:#f3f6f8;--white:#fff;--text:#26384a;
+ --muted:#718096;--border:#e5eaf0;
+ --green:#16865b;--red:#d94848;--orange:#bd791b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none}
+.header{
+ background:var(--navy);color:white;padding:15px 5%;
+ display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+}
+.logo{font-size:22px;font-weight:bold;color:white}
+.logo span{color:var(--gold)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:bold}
+.primary{background:var(--teal);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.light{background:white;color:var(--navy)}
+.soft{background:#eaf2f5;color:var(--teal)}
+.danger{background:#fff0f0;color:var(--red)}
+.container{max-width:1150px;margin:auto;padding:25px 5%}
+.hero{
+ background:linear-gradient(120deg,var(--navy),var(--teal));
+ color:white;padding:30px 5%;text-align:center
+}
+.hero h1{margin:0 0 10px;font-size:30px}
+.hero p{margin:0;color:#e4edf3;line-height:1.8}
+.stats{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;margin-top:20px
+}
+.stat{
+ background:white;border:1px solid var(--border);
+ border-radius:12px;padding:17px;text-align:center
+}
+.stat span{font-size:25px}
+.stat strong{display:block;font-size:23px;color:var(--teal);margin:7px}
+.stat small{color:var(--muted)}
+.panel{
+ background:white;border:1px solid var(--border);
+ border-radius:13px;padding:18px;margin-top:20px
+}
+.panel-title{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap;margin-bottom:14px
+}
+.panel-title h2{margin:0;color:var(--navy);font-size:20px}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filters input,.filters select{
+ padding:11px;border:1px solid var(--border);border-radius:9px;
+ background:white;min-width:145px
+}
+.filters input{flex:1}
+.order-list{display:grid;gap:13px}
+.order-card{
+ border:1px solid var(--border);border-radius:12px;
+ padding:16px;background:white
+}
+.order-head{
+ display:flex;justify-content:space-between;gap:12px;
+ align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border);
+ padding-bottom:12px
+}
+.order-number{font-weight:bold;color:var(--navy)}
+.order-date{font-size:12px;color:var(--muted);margin-top:5px}
+.status{
+ display:inline-block;border-radius:30px;padding:6px 11px;
+ font-size:12px;font-weight:bold;background:#eaf2f5;color:var(--teal)
+}
+.status.pending{background:#fff5dc;color:#946200}
+.status.processing{background:#eaf2ff;color:#2860a3}
+.status.shipped{background:#e9e5ff;color:#6550a8}
+.status.delivered{background:#e5f7ed;color:var(--green)}
+.status.cancelled{background:#fff0f0;color:var(--red)}
+.order-body{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;padding:13px 0
+}
+.items-preview{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item-chip{
+ background:#f3f6f8;border-radius:8px;padding:8px 10px;font-size:13px
+}
+.order-total{font-size:18px;font-weight:bold;color:var(--teal)}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap}
+.empty{
+ text-align:center;padding:30px;color:var(--muted);
+ border:1px dashed #cbd5e1;border-radius:12px;line-height:2
+}
+.notice{
+ background:#fff8e5;color:#755817;padding:13px;
+ border-radius:9px;font-size:13px;line-height:1.8;margin-top:14px
+}
+.modal{
+ position:fixed;inset:0;background:#0009;z-index:100;
+ display:none;align-items:center;justify-content:center;padding:14px
+}
+.modal.show{display:flex}
+.modal-box{
+ background:white;width:100%;max-width:600px;max-height:90vh;
+ overflow:auto;border-radius:15px;padding:20px
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:#eee;border-radius:8px;padding:8px 12px}
+.detail-row{
+ display:flex;justify-content:space-between;gap:12px;
+ padding:12px 0;border-bottom:1px solid var(--border)
+}
+.detail-row strong{color:var(--navy)}
+.timeline{margin:18px 0}
+.step{
+ display:flex;gap:12px;align-items:flex-start;
+ padding:10px 0;border-right:2px solid var(--border);margin-right:10px
+}
+.step-icon{
+ width:24px;height:24px;flex-shrink:0;border-radius:50%;
+ background:#eaf2f5;color:var(--teal);display:grid;place-items:center;
+ margin-right:-13px
+}
+.step.done .step-icon{background:#e5f7ed;color:var(--green)}
+.step-content{padding-right:8px}
+.step-content strong{display:block;font-size:14px}
+.step-content small{color:var(--muted)}
+.footer{
+ background:var(--navy);color:white;text-align:center;
+ padding:25px 15px;margin-top:35px;line-height:2
+}
+.footer a{color:#f4d28c;margin:0 7px}
+.toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:var(--navy);color:white;padding:13px 20px;
+ border-radius:10px;z-index:200;display:none;max-width:90%;text-align:center
+}
+.toast.show{display:block}
+@media(max-width:600px){
+ .header{padding:13px 4%}
+ .container{padding:18px 4%}
+ .hero{padding:25px 4%}
+ .hero h1{font-size:25px}
+ .order-body{align-items:flex-start}
+ .order-total{width:100%}
+ .filters input,.filters select{width:100%}
+ .filters>*{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+ <a class="logo" href="index.html">🌍 Farwa <span>World</span></a>
+ <div class="actions">
+  <a class="btn light" href="marketplace.html">🛍️ مارکیٹ پلیس</a>
+  <a class="btn light" href="cart.html">🛒 ٹوکری</a>
+  <a class="btn gold" href="buyer-dashboard.html">میرا اکاؤنٹ</a>
+ </div>
+</header>
+
+<section class="hero">
+ <h1>📦 میرے آرڈرز</h1>
+ <p>اپنے آرڈرز، خریداری کی تفصیل اور ڈیمو ٹریکنگ ایک جگہ دیکھیں۔</p>
+</section>
+
+<main class="container">
+
+ <section class="stats">
+  <div class="stat"><span>📦</span><strong id="totalOrders">0</strong><small>کل آرڈرز</small></div>
+  <div class="stat"><span>⏳</span><strong id="pendingOrders">0</strong><small>زیرِ انتظار</small></div>
+  <div class="stat"><span>🚚</span><strong id="shippedOrders">0</strong><small>بھیجے گئے</small></div>
+  <div class="stat"><span>✅</span><strong id="deliveredOrders">0</strong><small>مکمل آرڈرز</small></div>
+  <div class="stat"><span>💰</span><strong id="totalSpent">Rs. 0</strong><small>ڈیمو آرڈر مجموعہ</small></div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-title">
+   <h2>🔎 آرڈر تلاش کریں</h2>
+   <button class="btn soft" id="refreshButton">↻ تازہ کریں</button>
+  </div>
+  <div class="filters">
+   <input id="searchInput" type="search" placeholder="آرڈر نمبر یا پروڈکٹ تلاش کریں">
+   <select id="statusFilter">
+    <option value="all">تمام اسٹیٹس</option>
+    <option value="pending">زیرِ انتظار</option>
+    <option value="processing">تیاری میں</option>
+    <option value="shipped">بھیج دیا گیا</option>
+    <option value="delivered">مکمل</option>
+    <option value="cancelled">منسوخ</option>
+   </select>
+   <select id="sortFilter">
+    <option value="new">نئے آرڈرز پہلے</option>
+    <option value="old">پرانے آرڈرز پہلے</option>
+    <option value="high">زیادہ رقم پہلے</option>
+    <option value="low">کم رقم پہلے</option>
+   </select>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-title">
+   <h2>📋 آرڈر ہسٹری</h2>
+   <span id="resultCount" class="muted">0 آرڈرز</span>
+  </div>
+  <div class="order-list" id="orderList"></div>
+ </section>
+
+ <section class="panel">
+  <h2>🌟 Farwa World آرڈر سہولیات</h2>
+  <div class="notice">
+   اس صفحے پر موجود آرڈرز اسی براؤزر میں محفوظ ڈیمو ریکارڈ ہیں۔
+   حقیقی آرڈر ٹریکنگ، کوریئر، ادائیگی اور خریدار کی شناخت کے لیے سرور اور متعلقہ سروسز درکار ہوں گی۔
+  </div>
+ </section>
+
+</main>
+
+<footer class="footer">
+ <strong>🌍 Farwa World</strong><br>
+ One World • Every Need<br>
+ <a href="index.html">ہوم</a>
+ <a href="marketplace.html">مارکیٹ پلیس</a>
+ <a href="buyer-dashboard.html">میرا اکاؤنٹ</a>
+ <a href="contact.html">رابطہ</a>
+ <br>© <span id="year"></span> Farwa World
+</footer>
+
+<div class="modal" id="detailModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>📦 آرڈر کی تفصیل</h2>
+   <button class="close" id="closeModal">✕</button>
+  </div>
+  <div id="detailContent"></div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+const ORDER_KEY="farwa_market_orders";
+const CART_KEY="farwa_market_cart";
+
+let orders=readOrders();
+
+function readOrders(){
+ try{
+  const data=JSON.parse(localStorage.getItem(ORDER_KEY)||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return []}
+}
+
+function saveOrders(){
+ try{
+  localStorage.setItem(ORDER_KEY,JSON.stringify(orders));
+  return true;
+ }catch(e){
+  notify("آرڈرز محفوظ نہیں ہو سکے۔");
+  return false;
+ }
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[ch]);
+}
+
+function money(value){
+ return "Rs. "+Number(value||0).toLocaleString("en-PK");
+}
+
+function notify(message){
+ const box=document.getElementById("toast");
+ box.textContent=message;
+ box.classList.add("show");
+ clearTimeout(notify.timer);
+ notify.timer=setTimeout(()=>box.classList.remove("show"),2500);
+}
+
+function statusOf(order){
+ const status=String(order.status||order.orderStatus||"pending").toLowerCase();
+ const allowed=["pending","processing","shipped","delivered","cancelled"];
+ return allowed.includes(status)?status:"pending";
+}
+
+const statusLabels={
+ pending:"زیرِ انتظار",
+ processing:"تیاری میں",
+ shipped:"بھیج دیا گیا",
+ delivered:"مکمل",
+ cancelled:"منسوخ"
+};
+
+function orderId(order,index){
+ return String(order.orderId||order.id||("FW-"+(index+1)));
+}
+
+function orderItems(order){
+ return Array.isArray(order.items)?order.items:[];
+}
+
+function itemQuantity(item){
+ return Math.max(1,Number(item.quantity)||1);
+}
+
+function itemName(item){
+ return String(item.name||item.productName||"مصنوعات");
+}
+
+function itemPrice(item){
+ return Number(item.price||0);
+}
+
+function itemCount(order){
+ return orderItems(order).reduce((sum,item)=>sum+itemQuantity(item),0);
+}
+
+function orderTotal(order){
+ const value=Number(order.total??order.grandTotal??order.subtotal??0);
+ return Number.isFinite(value)?value:0;
+}
+
+function formatDate(value){
+ if(!value)return "تاریخ دستیاب نہیں";
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "تاریخ دستیاب نہیں";
+ return date.toLocaleString("ur-PK");
+}
+
+function renderStats(){
+ const total=orders.length;
+ const pending=orders.filter(o=>["pending","processing"].includes(statusOf(o))).length;
+ const shipped=orders.filter(o=>statusOf(o)==="shipped").length;
+ const delivered=orders.filter(o=>statusOf(o)==="delivered").length;
+ const spent=orders.filter(o=>statusOf(o)!=="cancelled").reduce((sum,o)=>sum+orderTotal(o),0);
+
+ document.getElementById("totalOrders").textContent=total;
+ document.getElementById("pendingOrders").textContent=pending;
+ document.getElementById("shippedOrders").textContent=shipped;
+ document.getElementById("deliveredOrders").textContent=delivered;
+ document.getElementById("totalSpent").textContent=money(spent);
+}
+
+function renderOrders(){
+ const query=document.getElementById("searchInput").value.trim().toLowerCase();
+ const status=document.getElementById("statusFilter").value;
+ const sort=document.getElementById("sortFilter").value;
+
+ let list=orders.map((order,index)=>({...order,_index:index}));
+
+ list=list.filter(order=>{
+  if(status!=="all"&&statusOf(order)!==status)return false;
+  const text=[
+   orderId(order,order._index),
+   ...orderItems(order).map(itemName)
+  ].join(" ").toLowerCase();
+  return !query||text.includes(query);
+ });
+
+ if(sort==="old")list.reverse();
+ if(sort==="high")list.sort((a,b)=>orderTotal(b)-orderTotal(a));
+ if(sort==="low")list.sort((a,b)=>orderTotal(a)-orderTotal(b));
+
+ document.getElementById("resultCount").textContent=list.length+" آرڈرز";
+
+ const box=document.getElementById("orderList");
+ if(!list.length){
+  box.innerHTML='<div class="empty">📦<br>ابھی کوئی آرڈر موجود نہیں۔<br><a href="marketplace.html" style="color:#176b87;font-weight:bold">مارکیٹ پلیس دیکھیں</a></div>';
+  return;
+ }
+
+ box.innerHTML=list.map(order=>{
+  const statusValue=statusOf(order);
+  const items=orderItems(order);
+  const id=escapeHTML(orderId(order,order._index));
+  const preview=items.slice(0,3).map(item=>
+   `<span class="item-chip">${escapeHTML(itemName(item))} × ${itemQuantity(item)}</span>`
+  ).join("");
+
+  return `
+   <article class="order-card">
+    <div class="order-head">
+     <div>
+      <div class="order-number">آرڈر #${id}</div>
+      <div class="order-date">📅 ${escapeHTML(formatDate(order.createdAt||order.date))}</div>
+     </div>
+     <span class="status ${statusValue}">${statusLabels[statusValue]}</span>
+    </div>
+    <div class="order-body">
+     <div>
+      <div class="muted">مصنوعات: ${itemCount(order)}</div>
+      <div class="items-preview">${preview||"کوئی آئٹم نہیں"}</div>
+     </div>
+     <div class="order-total">${money(orderTotal(order))}</div>
+    </div>
+    <div class="order-actions">
+     <button class="btn primary" data-action="details" data-index="${order._index}">تفصیل دیکھیں</button>
+     ${["pending","processing"].includes(statusValue)?
+      `<button class="btn danger" data-action="cancel" data-index="${order._index}">ڈیمو منسوخی</button>`:""}
+    </div>
+   </article>
+  `;
+ }).join("");
+}
+
+function timelineHTML(status){
+ const steps=[
+  ["pending","آرڈر موصول ہوا","آرڈر کا ڈیمو ریکارڈ بنایا گیا۔"],
+  ["processing","تیاری میں","آرڈر کی تیاری کا مرحلہ۔"],
+  ["shipped","بھیج دیا گیا","کوریئر کی طرف روانگی۔"],
+  ["delivered","مکمل","آرڈر مکمل ہونے کا مرحلہ۔"]
+ ];
+
+ if(status==="cancelled"){
+  return `<div class="notice">❌ یہ ڈیمو آرڈر منسوخ ہے۔</div>`;
+ }
+
+ const current=steps.findIndex(s=>s[0]===status);
+ return `<div class="timeline">${steps.map((step,index)=>`
+  <div class="step ${index<=current?"done":""}">
+   <div class="step-icon">${index<=current?"✓":index+1}</div>
+   <div class="step-content">
+    <strong>${step[1]}</strong>
+    <small>${step[2]}</small>
+   </div>
+  </div>
+ `).join("")}</div>`;
+}
+
+function showDetails(index){
+ const order=orders[index];
+ if(!order)return;
+
+ const status=statusOf(order);
+ const items=orderItems(order);
+ const content=document.getElementById("detailContent");
+
+ content.innerHTML=`
+  <div class="detail-row"><span>آرڈر نمبر</span><strong>${escapeHTML(orderId(order,index))}</strong></div>
+  <div class="detail-row"><span>تاریخ</span><strong>${escapeHTML(formatDate(order.createdAt||order.date))}</strong></div>
+  <div class="detail-row"><span>اسٹیٹس</span><strong>${statusLabels[status]}</strong></div>
+  <div class="detail-row"><span>کل مقدار</span><strong>${itemCount(order)}</strong></div>
+  <h3>🛍️ آرڈر کی مصنوعات</h3>
+  ${items.length?items.map(item=>`
+   <div class="detail-row">
+    <span>${escapeHTML(itemName(item))} × ${itemQuantity(item)}</span>
+    <strong>${money(itemPrice(item)*itemQuantity(item))}</strong>
+   </div>
+  `).join(""):'<p class="muted">کوئی آئٹم موجود نہیں۔</p>'}
+  <div class="detail-row"><span>ڈسکاؤنٹ</span><strong>${money(order.discount||0)}</strong></div>
+  <div class="detail-row"><span>کل رقم</span><strong style="color:#176b87">${money(orderTotal(order))}</strong></div>
+  <h3>🚚 آرڈر ٹریکنگ</h3>
+  ${timelineHTML(status)}
+  <div class="notice">یہ صرف مقامی ڈیمو آرڈر ہے۔ حقیقی کوریئر ٹریکنگ یا ڈیلیوری کی تصدیق نہیں ہو رہی۔</div>
+ `;
+
+ document.getElementById("detailModal").classList.add("show");
+}
+
+function cancelOrder(index){
+ const order=orders[index];
+ if(!order)return;
+
+ if(!["pending","processing"].includes(statusOf(order))){
+  notify("یہ آرڈر اس مرحلے پر منسوخ نہیں ہو سکتا۔");
+  return;
+ }
+
+ if(!confirm("کیا آپ اس ڈیمو آرڈر کو منسوخ کرنا چاہتے ہیں؟"))return;
+
+ const oldStatus=order.status;
+ order.status="cancelled";
+ order.cancelledAt=new Date().toISOString();
+ order.cancellationNote="Demo cancellation";
+
+ if(!saveOrders()){
+  order.status=oldStatus||"pending";
+  return;
+ }
+
+ renderAll();
+ notify("آرڈر کا ڈیمو اسٹیٹس منسوخ کر دیا گیا۔");
+}
+
+function renderAll(){
+ renderStats();
+ renderOrders();
+}
+
+document.getElementById("searchInput").addEventListener("input",renderOrders);
+document.getElementById("statusFilter").addEventListener("change",renderOrders);
+document.getElementById("sortFilter").addEventListener("change",renderOrders);
+
+document.getElementById("refreshButton").addEventListener("click",()=>{
+ orders=readOrders();
+ renderAll();
+ notify("آرڈر لسٹ تازہ ہو گئی۔");
+});
+
+document.getElementById("orderList").addEventListener("click",event=>{
+ const button=event.target.closest("[data-action]");
+ if(!button)return;
+ const index=Number(button.dataset.index);
+ if(!Number.isInteger(index))return;
+
+ if(button.dataset.action==="details")showDetails(index);
+ if(button.dataset.action==="cancel")cancelOrder(index);
+});
+
+document.getElementById("closeModal").addEventListener("click",()=>{
+ document.getElementById("detailModal").classList.remove("show");
+});
+
+document.getElementById("detailModal").addEventListener("click",event=>{
+ if(event.target.id==="detailModal"){
+  event.currentTarget.classList.remove("show");
+ }
+});
+
+window.addEventListener("storage",event=>{
+ if(event.key===ORDER_KEY){
+  orders=readOrders();
+  renderAll();
+ }
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+renderAll();
+</script>
+</body>
+</html>
