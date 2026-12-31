@@ -1,115 +1,102 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="ur" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
-    <title>Page Not Found | Farwa World</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 25px;
-            font-family: Arial, sans-serif;
-            background: #f3f7fb;
-            color: #10243a;
-            text-align: center;
-        }
-
-        .error-box {
-            max-width: 550px;
-            width: 100%;
-            padding: 45px 25px;
-            background: white;
-            border-radius: 18px;
-            box-shadow: 0 10px 35px rgba(16, 36, 58, 0.09);
-        }
-
-        .brand {
-            font-size: 25px;
-            font-weight: bold;
-            margin-bottom: 35px;
-        }
-
-        .brand span {
-            color: #176b87;
-        }
-
-        .error-code {
-            font-size: 85px;
-            font-weight: 800;
-            color: #176b87;
-            line-height: 1.2;
-        }
-
-        h1 {
-            font-size: 27px;
-            margin: 15px 0;
-        }
-
-        p {
-            color: #68798a;
-            line-height: 1.7;
-            margin-bottom: 25px;
-        }
-
-        .home-button {
-            display: inline-block;
-            padding: 13px 25px;
-            background: #176b87;
-            color: white;
-            text-decoration: none;
-            border-radius: 9px;
-            font-weight: bold;
-        }
-
-        .home-button:hover {
-            background: #10243a;
-        }
-
-        .footer {
-            margin-top: 35px;
-            font-size: 12px;
-            color: #8995a1;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>Page Not Found — Farwa World</title>
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      font-family:Arial,"Noto Sans Arabic",sans-serif;
+      color:#263548;
+      background:linear-gradient(145deg,#edf3f7,#f8fafc);
+      text-align:center;
+    }
+    .box{
+      width:100%;
+      max-width:560px;
+      background:white;
+      padding:42px 25px;
+      border-radius:22px;
+      border:1px solid #e2eaf0;
+      box-shadow:0 15px 45px #10243a12;
+    }
+    .logo{
+      font-size:25px;
+      font-weight:800;
+      color:#10243a;
+      text-decoration:none;
+    }
+    .logo span{color:#e5ad45}
+    .number{
+      font-size:100px;
+      line-height:1.2;
+      font-weight:900;
+      color:#176b87;
+      margin:25px 0 5px;
+    }
+    h1{color:#10243a;margin:5px 0 10px;font-size:27px}
+    p{color:#6b7b8c;line-height:1.9}
+    .actions{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:25px;
+    }
+    .btn{
+      display:inline-block;
+      padding:12px 23px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      background:#10243a;
+      color:white;
+    }
+    .btn.secondary{
+      background:white;
+      color:#176b87;
+      border:1px solid #176b87;
+    }
+    .footer{
+      margin-top:30px;
+      font-size:13px;
+      color:#8794a2;
+    }
+    @media(max-width:450px){
+      .number{font-size:76px}
+      h1{font-size:23px}
+      .box{padding:32px 18px}
+    }
+  </style>
 </head>
-
 <body>
+  <main class="box">
+    <a class="logo" href="index.html">Farwa <span>World</span></a><div class="number">404</div>
 
-    <main class="error-box">
+<h1>یہ صفحہ نہیں ملا</h1>
+<p>
+  معذرت! آپ جس صفحے کو تلاش کر رہے ہیں وہ موجود نہیں،
+  منتقل ہو چکا ہے یا اس کا لنک تبدیل ہو گیا ہے۔
+</p>
 
-        <div class="brand">
-            Farwa <span>World</span>
-        </div>
+<div class="actions">
+  <a class="btn" href="index.html">ہوم پیج پر جائیں</a>
+  <a class="btn secondary" href="marketplace.html">مارکیٹ پلیس دیکھیں</a>
+</div>
 
-        <div class="error-code">404</div>
+<div class="footer">
+  © <span id="year"></span> Farwa World. All rights reserved.
+</div>
 
-        <h1>Page Not Found</h1>
-
-        <p>
-            Sorry, the page you are looking for does not exist
-            or may have been moved.
-        </p>
-
-        <a class="home-button" href="./">
-            Return to Farwa World
-        </a>
-
-        <div class="footer">
-            © 2026 Farwa World. All Rights Reserved.
-        </div>
-
-    </main>
-
-</body>
+  </main>  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script></body>
 </html>
