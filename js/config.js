@@ -1,6 +1,6 @@
 /* =====================================
    FARWA WORLD - MAIN CONFIGURATION
-   ADVANCED GLOBAL PLATFORM
+   SUPABASE CONNECTION
 ===================================== */
 
 "use strict";
@@ -20,6 +20,12 @@ window.FARWA_CONFIG = {
         "es", "fr", "de", "zh", "ja",
         "tr", "ru", "pt", "bn", "id"
     ],
+
+    supabase: {
+        url: "https://efcysgltixefinfkhnfm.supabase.co",
+
+        publishableKey: "sb_publishable_FgqnIjt1H2sCp9ETNlwHgw_VeSYvcn2"
+    },
 
     paths: {
         categories: "data/categories.json",
@@ -54,4 +60,4 @@ window.FARWA_CONFIG = {
         comingSoon: "This feature is coming soon."
     }
 
-};
+};    
