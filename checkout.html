@@ -1,0 +1,582 @@
+<!DOCTYPE html><html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Secure Checkout — Farwa World</title><style>
+:root{
+--navy:#10243a;
+--teal:#176b87;
+--gold:#e5ad45;
+--bg:#f3f6fa;
+--white:#fff;
+--text:#243447;
+--muted:#7b8998;
+--border:#e5ebf0;
+--green:#159b69;
+--red:#df5555;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.header{
+background:var(--navy);
+color:white;
+padding:15px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+.header-actions{display:flex;gap:10px}
+.header-btn{
+background:#ffffff12;
+border:1px solid #ffffff30;
+color:white;padding:9px 14px;
+border-radius:9px;
+}
+
+.container{max-width:1150px;margin:auto;padding:25px 15px}
+
+.hero{
+background:linear-gradient(120deg,#10243a,#176b87);
+color:white;border-radius:18px;
+padding:25px;margin-bottom:22px;
+}
+.hero h1{font-size:27px}
+.hero p{font-size:13px;color:#d8e7ed;margin-top:5px}
+
+.steps{
+display:flex;justify-content:center;
+gap:25px;flex-wrap:wrap;
+background:white;padding:16px;
+border-radius:13px;margin-bottom:20px;
+}
+.step{font-size:13px;color:var(--muted)}
+.step.active{color:var(--teal);font-weight:bold}
+
+.checkout-layout{
+display:grid;
+grid-template-columns:1.5fr 1fr;
+gap:20px;
+align-items:start;
+}
+.panel{
+background:white;padding:22px;
+border-radius:16px;
+box-shadow:0 3px 16px #10243a08;
+margin-bottom:18px;
+}
+.panel h2{
+font-size:19px;color:var(--navy);
+margin-bottom:17px;
+}
+.section-description{
+color:var(--muted);
+font-size:12px;
+margin-top:-12px;
+margin-bottom:15px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:bold}
+.field input,.field select,.field textarea{
+width:100%;padding:12px;
+border:1px solid var(--border);
+border-radius:9px;
+outline:none;background:white;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+border-color:var(--teal);
+box-shadow:0 0 0 3px #176b8712;
+}
+.field textarea{resize:vertical;min-height:85px}
+
+.option{
+border:1px solid var(--border);
+padding:14px;border-radius:11px;
+display:flex;align-items:center;
+gap:12px;margin:10px 0;
+cursor:pointer;
+transition:.2s;
+}
+.option:has(input:checked){
+border-color:var(--teal);
+background:#f0f8fb;
+}
+.option input{accent-color:var(--teal)}
+.option-content{flex:1}
+.option-content strong{display:block;color:var(--navy);font-size:14px}
+.option-content small{color:var(--muted);font-size:12px}
+.option-price{font-weight:bold;color:var(--teal)}
+
+.payment-notice{
+background:#fff8e9;
+padding:12px;border-radius:9px;
+font-size:12px;color:#856323;margin-top:12px;
+}
+
+.coupon{
+display:flex;gap:8px;
+margin-top:12px;
+}
+.coupon input{
+flex:1;min-width:0;
+padding:11px;border:1px solid var(--border);
+border-radius:9px;outline:none;
+}
+.coupon button{
+background:var(--navy);color:white;
+border:0;padding:10px 16px;border-radius:9px;
+}
+.coupon-message{font-size:12px;margin-top:8px}
+
+.summary{position:sticky;top:15px}
+.cart-product{
+display:flex;gap:12px;
+padding:12px 0;border-bottom:1px solid var(--border);
+}
+.cart-product img{
+width:65px;height:65px;
+object-fit:contain;background:#f3f6f8;
+border-radius:9px;
+}
+.product-info{flex:1}
+.product-info strong{font-size:13px;display:block}
+.product-info small{font-size:11px;color:var(--muted)}
+.product-price{font-weight:bold;font-size:13px}
+.summary-line{
+display:flex;justify-content:space-between;
+gap:10px;margin:12px 0;font-size:13px;
+}
+.total{
+border-top:1px solid var(--border);
+padding-top:15px;margin-top:15px;
+font-weight:900;font-size:19px;color:var(--navy);
+}
+.confirm-btn{
+width:100%;border:0;
+background:var(--gold);color:var(--navy);
+padding:15px;border-radius:11px;
+font-size:15px;font-weight:900;
+margin-top:17px;
+}
+.confirm-btn:disabled{opacity:.5;cursor:not-allowed}
+.secure{
+text-align:center;color:var(--green);
+font-size:12px;margin-top:12px;
+}
+.note{font-size:11px;color:var(--muted);margin-top:12px}
+
+.success{
+display:none;background:white;
+padding:45px 20px;border-radius:18px;
+text-align:center;
+}
+.success.show{display:block}
+.success-icon{font-size:65px}
+.success h2{color:var(--green);margin:12px}
+.order-id{
+background:#f1f7f9;padding:12px;
+border-radius:9px;margin:17px auto;
+max-width:330px;font-weight:bold;
+}
+.success button{
+border:0;background:var(--navy);
+color:white;padding:12px 20px;
+border-radius:9px;margin:7px;
+}
+.footer{
+background:var(--navy);color:white;
+text-align:center;padding:25px;margin-top:30px;
+}
+
+.toast{
+position:fixed;bottom:20px;left:50%;
+transform:translate(-50%,100px);
+background:var(--navy);color:white;
+padding:12px 20px;border-radius:10px;
+transition:.3s;z-index:99;
+}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:800px){
+.checkout-layout{grid-template-columns:1fr}
+.summary{position:static}
+}
+@media(max-width:480px){
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.panel{padding:16px}
+.hero h1{font-size:23px}
+.steps{gap:12px}
+}
+</style></head><body><header class="header">
+<a href="index.html" class="logo">🌍 Farwa World</a>
+<div class="header-actions">
+<a href="marketplace.html" class="header-btn">🛍️ Shopping</a>
+<a href="cart.html" class="header-btn">🛒 Cart</a>
+</div>
+</header><main class="container"><section class="hero">
+<h1>🔒 Secure Checkout</h1>
+<p>Complete your order with confidence. Your shopping journey matters to us.</p>
+</section><div class="steps">
+<div class="step">✓ 01 Shopping</div>
+<div class="step">● 02 Checkout</div>
+<div class="step">03 Confirmation</div>
+</div><section id="checkoutArea"><div class="checkout-layout"><div><section class="panel">
+<h2>📍 Delivery Information</h2>
+<p class="section-description">Please provide your correct delivery details.</p><form id="checkoutForm">
+<div class="form-grid"><div class="field">
+<label for="firstName">First Name *</label>
+<input id="firstName" name="firstName" required maxlength="50" autocomplete="given-name">
+</div><div class="field">
+<label for="lastName">Last Name *</label>
+<input id="lastName" name="lastName" required maxlength="50" autocomplete="family-name">
+</div><div class="field">
+<label for="email">Email Address *</label>
+<input id="email" name="email" type="email" required autocomplete="email">
+</div><div class="field">
+<label for="phone">Phone Number *</label>
+<input id="phone" name="phone" type="tel" required maxlength="20" autocomplete="tel">
+</div><div class="field">
+<label for="country">Country *</label>
+<select id="country" name="country" required>
+<option value="">Select Country</option>
+<option>Pakistan</option>
+<option>Iraq</option>
+<option>United Arab Emirates</option>
+<option>Saudi Arabia</option>
+<option>Qatar</option>
+<option>Kuwait</option>
+<option>Oman</option>
+<option>India</option>
+<option>Turkey</option>
+<option>United Kingdom</option>
+<option>United States</option>
+<option>Other</option>
+</select>
+</div><div class="field">
+<label for="city">City *</label>
+<input id="city" name="city" required maxlength="70" autocomplete="address-level2">
+</div><div class="field full">
+<label for="address">Complete Street Address *</label>
+<textarea id="address" name="address" required maxlength="300" autocomplete="street-address" placeholder="House number, street, area..."></textarea>
+</div><div class="field">
+<label for="postal">Postal / ZIP Code</label>
+<input id="postal" name="postal" maxlength="20" autocomplete="postal-code">
+</div><div class="field">
+<label for="addressType">Address Type</label>
+<select id="addressType" name="addressType">
+<option>Home</option>
+<option>Office</option>
+<option>Other</option>
+</select>
+</div><div class="field full">
+<label for="instructions">Delivery Instructions (Optional)</label>
+<textarea id="instructions" name="instructions" maxlength="300" placeholder="Any special delivery instructions..."></textarea>
+</div></div>
+</section><section class="panel">
+<h2>🚚 Choose Delivery Method</h2><label class="option">
+<input type="radio" name="delivery" value="standard" data-price="0" checked>
+<div class="option-content">
+<strong>Standard Delivery</strong>
+<small>Estimated delivery: 5–7 business days</small>
+</div>
+<span class="option-price">Free*</span>
+</label><label class="option">
+<input type="radio" name="delivery" value="express" data-price="8">
+<div class="option-content">
+<strong>Express Delivery</strong>
+<small>Estimated delivery: 2–3 business days</small>
+</div>
+<span class="option-price">$8.00</span>
+</label><label class="option">
+<input type="radio" name="delivery" value="priority" data-price="15">
+<div class="option-content">
+<strong>Priority Delivery</strong>
+<small>Estimated delivery: Subject to seller availability</small>
+</div>
+<span class="option-price">$15.00</span>
+</label><p class="note">*Free delivery is a demonstration setting. Actual delivery prices and timelines must be confirmed by the seller.</p>
+</section><section class="panel">
+<h2>💳 Payment Method</h2><label class="option">
+<input type="radio" name="payment" value="cod" checked>
+<div class="option-content">
+<strong>💵 Cash on Delivery</strong>
+<small>Pay when your order arrives, where available.</small>
+</div>
+</label><label class="option">
+<input type="radio" name="payment" value="card">
+<div class="option-content">
+<strong>💳 Credit / Debit Card</strong>
+<small>Secure card payment through a payment provider.</small>
+</div>
+</label><label class="option">
+<input type="radio" name="payment" value="wallet">
+<div class="option-content">
+<strong>📱 Digital Wallet</strong>
+<small>Wallet payment, when supported in your country.</small>
+</div>
+</label><div class="payment-notice">
+🔒 Payment security: Card and wallet payments are not processed by this demo page. A verified payment gateway must be connected before accepting real payments.
+</div>
+</section><section class="panel">
+<h2>🎟️ Discount Coupon</h2>
+<div class="coupon">
+<input type="text" id="couponCode" placeholder="Enter coupon code" maxlength="30">
+<button type="button" onclick="applyCoupon()">Apply</button>
+</div>
+<p class="coupon-message" id="couponMessage"></p>
+<p class="note">Demo coupon: FARWA10 (10% discount on eligible demo orders).</p>
+</section><section class="panel">
+<h2>📋 Order Agreement</h2><label style="font-size:13px;display:flex;gap:9px;align-items:flex-start">
+<input type="checkbox" id="terms" required style="margin-top:5px">
+<span>I confirm that my delivery details are correct and I agree to the order terms and seller policies.</span>
+</label><p class="note">
+Please check product availability, delivery charges and return policy before placing an order.
+</p><button class="confirm-btn" type="submit" id="confirmBtn">
+✓ Confirm My Order
+</button><div class="secure">🔒 Secure Checkout Interface</div>
+</form>
+</section></div><aside class="panel summary">
+<h2>🧾 Order Summary</h2><div id="cartItems"></div><div class="summary-line">
+<span>Subtotal</span>
+<strong id="subtotal">$0.00</strong>
+</div><div class="summary-line">
+<span>Delivery</span>
+<strong id="shipping">$0.00</strong>
+</div><div class="summary-line">
+<span>Discount</span>
+<strong id="discount">$0.00</strong>
+</div><div class="summary-line total">
+<span>Total</span>
+<strong id="grandTotal">$0.00</strong>
+</div><p class="note">
+Your final order amount is calculated from the products, selected delivery and applicable coupon.
+</p>
+</aside></div>
+</section><section class="success" id="success">
+<div class="success-icon">✅</div>
+<h2>Order Request Created!</h2>
+<p>Your order details have been saved in this browser.</p>
+<div class="order-id" id="orderId"></div>
+<p id="successDetails" style="font-size:13px;color:#788696"></p>
+<button onclick="window.location.href='marketplace.html'">Continue Shopping</button>
+<button onclick="window.location.href='index.html'">Go Home</button>
+</section></main><footer class="footer">
+<h2>🌍 Farwa World</h2>
+<p>Everything the World Needs, All in One Place.</p>
+<p>© 2027 Farwa World. All Rights Reserved.</p>
+</footer><div class="toast" id="toast"></div><script>
+const CART_KEY="farwa_world_cart";
+const ORDERS_KEY="farwa_world_orders";
+
+let discountRate=0;
+
+function read(key,fallback=[]){
+try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}
+catch{return fallback}
+}
+
+function write(key,value){
+localStorage.setItem(key,JSON.stringify(value));
+}
+
+function money(value){
+return "$"+Number(value||0).toFixed(2);
+}
+
+function toast(message){
+const el=document.getElementById("toast");
+el.textContent=message;
+el.classList.add("show");
+setTimeout(()=>el.classList.remove("show"),2500);
+}
+
+function getCart(){
+return read(CART_KEY);
+}
+
+function getSubtotal(){
+return getCart().reduce((sum,item)=>{
+return sum+Number(item.price||0)*Number(item.quantity||1);
+},0);
+}
+
+function getShipping(){
+const selected=document.querySelector('input[name="delivery"]:checked');
+return Number(selected?.dataset.price||0);
+}
+
+function getDiscount(){
+return getSubtotal()*discountRate;
+}
+
+function getTotal(){
+return Math.max(0,getSubtotal()+getShipping()-getDiscount());
+}
+
+function renderCart(){
+const cart=getCart();
+const area=document.getElementById("cartItems");
+
+if(!cart.length){
+area.innerHTML=`
+<div style="text-align:center;padding:20px 5px">
+<div style="font-size:40px">🛒</div>
+<strong>Your cart is empty</strong>
+<p class="note">Add products before checkout.</p>
+<a href="marketplace.html" style="color:#176b87;font-weight:bold">Explore Marketplace</a>
+</div>`;
+document.getElementById("confirmBtn").disabled=true;
+}else{
+area.innerHTML=cart.map(item=>`
+<div class="cart-product">
+<img src="${escapeHTML(item.image||"")}" alt="${escapeHTML(item.name||"Product")}">
+<div class="product-info">
+<strong>${escapeHTML(item.name||"Product")}</strong>
+<small>Quantity: ${Number(item.quantity)||1}</small>
+<small>${escapeHTML(item.color||"")}</small>
+</div>
+<div class="product-price">
+${money(Number(item.price||0)*Number(item.quantity||1))}
+</div>
+</div>
+`).join("");
+document.getElementById("confirmBtn").disabled=false;
+}
+updateTotals();
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[char]);
+}
+
+function updateTotals(){
+const subtotal=getSubtotal();
+const shipping=getShipping();
+const discount=getDiscount();
+document.getElementById("subtotal").textContent=money(subtotal);
+document.getElementById("shipping").textContent=money(shipping);
+document.getElementById("discount").textContent="-"+money(discount);
+document.getElementById("grandTotal").textContent=money(getTotal());
+}
+
+function applyCoupon(){
+const code=document.getElementById("couponCode").value.trim().toUpperCase();
+const message=document.getElementById("couponMessage");
+
+if(code==="FARWA10"){
+discountRate=.10;
+message.style.color="#159b69";
+message.textContent="✓ Demo coupon applied: 10% discount";
+}else{
+discountRate=0;
+message.style.color="#df5555";
+message.textContent="Invalid coupon code or coupon not available.";
+}
+updateTotals();
+}
+
+document.querySelectorAll('input[name="delivery"]').forEach(input=>{
+input.addEventListener("change",updateTotals);
+});
+
+document.getElementById("checkoutForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const cart=getCart();
+
+if(!cart.length){
+toast("Your cart is empty");
+return;
+}
+
+if(!this.reportValidity())return;
+
+if(!document.getElementById("terms").checked){
+toast("Please accept the order agreement");
+return;
+}
+
+const payment=document.querySelector('input[name="payment"]:checked').value;
+
+if(payment!=="cod"){
+toast("Online payment is not connected yet. Please select Cash on Delivery for this demo.");
+return;
+}
+
+const form=new FormData(this);
+const orderId="FW-"+Date.now().toString(36).toUpperCase();
+
+const order={
+id:orderId,
+date:new Date().toISOString(),
+customer:{
+firstName:form.get("firstName"),
+lastName:form.get("lastName"),
+email:form.get("email"),
+phone:form.get("phone"),
+country:form.get("country"),
+city:form.get("city"),
+address:form.get("address"),
+postal:form.get("postal"),
+addressType:form.get("addressType"),
+instructions:form.get("instructions")
+},
+items:cart,
+delivery:form.get("delivery"),
+payment:payment,
+subtotal:getSubtotal(),
+shipping:getShipping(),
+discount:getDiscount(),
+total:getTotal(),
+status:"Pending — Demo"
+};
+
+const orders=read(ORDERS_KEY);
+orders.push(order);
+
+try{
+write(ORDERS_KEY,orders);
+}catch(error){
+toast("Unable to save order in this browser");
+return;
+}
+
+document.getElementById("checkoutArea").style.display="none";
+document.querySelector(".steps").style.display="none";
+
+const success=document.getElementById("success");
+success.classList.add("show");
+
+document.getElementById("orderId").textContent="Order ID: "+orderId;
+document.getElementById("successDetails").textContent=
+"Total: "+money(order.total)+" | Payment: Cash on Delivery";
+
+write(CART_KEY,[]);
+window.scrollTo({top:0,behavior:"smooth"});
+});
+
+renderCart();
+</script></body>
+</html>
