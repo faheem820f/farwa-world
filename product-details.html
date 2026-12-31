@@ -1,496 +1,653 @@
-<!DOCTYPE html><html lang="ur" dir="rtl">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10243a">
-<title>Product Details — Farwa World</title><style>
+<title>Product Details | Farwa World</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<style>
 :root{
---navy:#10243a;
---teal:#176b87;
---gold:#e5ad45;
---bg:#f4f7fa;
---white:#fff;
---text:#243447;
---muted:#788696;
---border:#e7edf2;
---green:#159b69;
---red:#e65353;
+ --navy:#10243a;--teal:#176b87;--gold:#e5ad45;
+ --bg:#f4f7fa;--white:#fff;--text:#263748;
+ --muted:#788697;--line:#e7edf2;--green:#16865b;
+ --red:#d94d58;--shadow:0 8px 28px #10243a0c;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;
-background:var(--bg);
-color:var(--text);
-line-height:1.6;
-}
-button,input{font:inherit}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-
 .header{
-background:var(--navy);
-color:white;
-padding:15px 5%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
-flex-wrap:wrap;
+ background:var(--navy);color:white;padding:15px 4%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;flex-wrap:wrap;
 }
-.logo{font-size:25px;font-weight:900;color:var(--gold)}
-.header-actions{display:flex;gap:10px;align-items:center}
+.logo{font-size:24px;font-weight:900}
+.logo span{color:var(--gold)}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .header-btn{
-border:1px solid #ffffff35;
-background:#ffffff12;
-color:white;
-padding:9px 15px;
-border-radius:10px;
+ border:1px solid #ffffff35;background:#ffffff12;color:white;
+ border-radius:9px;padding:10px 14px;
 }
-.cart-count{
-background:var(--gold);
-color:var(--navy);
-border-radius:50%;
-padding:2px 7px;
-font-weight:bold;
-}
-.container{max-width:1200px;margin:auto;padding:22px 15px}
-.breadcrumb{color:var(--muted);font-size:13px;margin-bottom:20px}
+.container{max-width:1380px;margin:auto;padding:22px 4%}
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:18px}
 .breadcrumb a{color:var(--teal)}
-
-.product-layout{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:25px;
-background:white;
-padding:22px;
-border-radius:20px;
-box-shadow:0 5px 25px #10243a0b;
+.layout{
+ display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+ gap:20px;align-items:start;
 }
-
-.gallery{min-width:0}
-.main-image{
-height:390px;
-background:#f2f5f7;
-border-radius:16px;
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:hidden;
-position:relative;
+.box{
+ background:white;border:1px solid var(--line);
+ border-radius:16px;padding:20px;box-shadow:var(--shadow);
 }
-.main-image img{
-width:100%;
-height:100%;
-object-fit:contain;
-transition:.3s;
-cursor:zoom-in;
+.gallery-main{
+ height:440px;background:#f1f4f6;border-radius:13px;
+ display:grid;place-items:center;position:relative;overflow:hidden;
 }
-.main-image img:hover{transform:scale(1.12)}
-.image-badge{
-position:absolute;
-top:15px;
-right:15px;
-background:var(--red);
-color:white;
-padding:6px 12px;
-border-radius:8px;
-font-size:12px;
-}
-.thumbnails{
-display:flex;
-gap:10px;
-margin-top:13px;
-overflow-x:auto;
-}
+.gallery-main img{width:100%;height:100%;object-fit:contain}
+.image-placeholder{font-size:100px}
+.thumbnails{display:flex;gap:10px;overflow-x:auto;margin-top:12px}
 .thumb{
-width:75px;
-height:70px;
-flex-shrink:0;
-border:2px solid var(--border);
-border-radius:10px;
-overflow:hidden;
-background:#f4f6f8;
-cursor:pointer;
+ flex:0 0 78px;height:75px;border:2px solid var(--line);
+ border-radius:9px;background:#f4f6f8;overflow:hidden;padding:0;
 }
 .thumb.active{border-color:var(--teal)}
 .thumb img{width:100%;height:100%;object-fit:cover}
-
-.product-info{padding:5px}
-.category{color:var(--teal);font-size:13px;font-weight:bold}
-.product-title{font-size:27px;margin:8px 0;color:var(--navy)}
-.rating{color:#e8a529;font-size:14px}
-.rating span{color:var(--muted);margin-right:7px}
-.price-row{display:flex;align-items:center;gap:12px;margin:20px 0}
-.price{font-size:30px;font-weight:900;color:var(--navy)}
-.old-price{text-decoration:line-through;color:#9aa4ad}
-.discount{background:#fff0e9;color:var(--red);padding:5px 10px;border-radius:7px;font-size:12px}
-.description{color:#687888;margin:15px 0;font-size:14px}
-.stock{color:var(--green);font-weight:bold;font-size:14px}
-.divider{border:0;border-top:1px solid var(--border);margin:18px 0}
-
-.option-title{font-weight:bold;margin-bottom:10px}
-.colors,.sizes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.color-option{
-width:31px;height:31px;border-radius:50%;
-border:3px solid white;outline:1px solid #ddd;
-cursor:pointer;
-}
-.color-option.active{outline:2px solid var(--teal)}
-.size-option{
-padding:8px 15px;border:1px solid var(--border);
-border-radius:8px;background:white;
-}
-.size-option.active{background:var(--navy);color:white}
-
-.quantity{
-display:flex;align-items:center;gap:15px;
-margin:18px 0;
-}
+.category-label{font-size:12px;color:var(--teal);font-weight:bold}
+.title{font-size:27px;line-height:1.4;color:var(--navy);margin:8px 0}
+.meta{font-size:12px;color:var(--muted);margin:8px 0}
+.price-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:17px 0}
+.price{font-size:30px;font-weight:900;color:var(--teal)}
+.currency{font-size:13px;color:var(--muted)}
+.stock{font-size:13px;color:var(--green);font-weight:bold}
+.description{font-size:14px;line-height:1.9;color:#637286;white-space:pre-line}
+.divider{border:0;border-top:1px solid var(--line);margin:18px 0}
+.label{font-size:13px;font-weight:bold;margin-bottom:9px}
+.quantity{display:flex;align-items:center;gap:10px;margin:18px 0}
 .quantity button{
-width:36px;height:36px;border:1px solid var(--border);
-border-radius:8px;background:#f5f7f9;
+ width:36px;height:36px;border:1px solid var(--line);
+ border-radius:8px;background:#f6f8fa;
 }
 .quantity input{
-width:50px;text-align:center;
-border:1px solid var(--border);
-border-radius:8px;padding:7px;
+ width:65px;text-align:center;padding:8px;
+ border:1px solid var(--line);border-radius:8px;
 }
-.action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.action{
-padding:13px 8px;border:0;border-radius:11px;
-font-weight:bold;font-size:14px;
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{
+ border:0;border-radius:9px;padding:13px 10px;
+ font-weight:bold;font-size:13px;
 }
-.add-cart{background:var(--navy);color:white}
-.buy-now{background:var(--gold);color:var(--navy)}
-.wishlist{
-width:100%;margin-top:10px;
-background:#fff0f0;color:var(--red);
-padding:12px;border:0;border-radius:10px;
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.soft{background:#edf5f7;color:var(--teal)}
+.outline{background:white;border:1px solid var(--line);color:var(--text)}
+.full{width:100%;margin-top:9px}
+.supplier{
+ background:#f4f8fa;border:1px solid var(--line);
+ border-radius:12px;padding:15px;margin-top:18px;
 }
-.delivery-box{
-background:#f4f8fa;padding:14px;
-border-radius:12px;margin-top:18px;font-size:13px;
+.supplier h3{margin:0 0 10px;font-size:15px}
+.supplier p{font-size:12px;color:var(--muted);line-height:1.7;margin:5px 0}
+.trust-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;margin:18px 0;
 }
-.delivery-box div{margin:6px 0}
-
-.features{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:12px;margin:25px 0;
+.trust{
+ background:white;border:1px solid var(--line);
+ border-radius:12px;padding:15px;text-align:center;
+ font-size:12px;
 }
-.feature{
-background:white;padding:18px 10px;
-border-radius:13px;text-align:center;
-font-size:13px;
-}
-.feature strong{display:block;color:var(--navy);margin-top:5px}
-
+.trust span{font-size:24px;display:block;margin-bottom:7px}
 .section{
-background:white;border-radius:18px;
-padding:22px;margin-top:22px;
+ background:white;border:1px solid var(--line);
+ border-radius:15px;padding:20px;margin-top:18px;
 }
-.section h2{font-size:21px;color:var(--navy);margin-bottom:15px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.section h2{font-size:19px;color:var(--navy);margin:0 0 15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
 .tab{
-padding:9px 15px;border:1px solid var(--border);
-background:white;border-radius:9px;
+ border:1px solid var(--line);background:white;
+ padding:9px 13px;border-radius:8px;font-size:12px;
 }
 .tab.active{background:var(--navy);color:white}
-.tab-content{font-size:14px;color:#647386}
+.tab-content{font-size:13px;line-height:1.9;color:#637286;white-space:pre-line}
+.spec-table{width:100%;border-collapse:collapse;font-size:13px}
+.spec-table td{padding:11px;border-bottom:1px solid var(--line)}
+.spec-table td:first-child{color:var(--muted);width:35%}
 .related-grid{
-display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
 }
-.related-card{
-border:1px solid var(--border);
-border-radius:12px;overflow:hidden;
-background:white;text-align:center;padding-bottom:12px;
+.related{
+ border:1px solid var(--line);border-radius:11px;
+ overflow:hidden;background:white;cursor:pointer;
 }
-.related-card img{
-width:100%;height:150px;object-fit:contain;
-background:#f5f7f9;
+.related-image{
+ height:140px;background:#f1f4f6;
+ display:grid;place-items:center;overflow:hidden;font-size:45px;
 }
-.related-card h3{font-size:14px;margin:10px 5px}
-.related-card strong{color:var(--teal)}
-
+.related-image img{width:100%;height:100%;object-fit:cover}
+.related-info{padding:10px}
+.related-info strong{font-size:12px;display:block;line-height:1.5}
+.related-info span{display:block;color:var(--teal);font-weight:bold;margin-top:6px;font-size:13px}
+.quote-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{font-size:12px;display:block;margin-bottom:6px;font-weight:bold}
+.field input,.field textarea{
+ width:100%;padding:11px;border:1px solid var(--line);
+ border-radius:8px;background:white;
+}
+.field textarea{min-height:90px;resize:vertical}
+.field.full{grid-column:1/-1}
+.empty{
+ text-align:center;padding:35px 15px;color:var(--muted);
+ background:white;border:1px dashed #cbd5e1;border-radius:12px;
+ line-height:1.8;
+}
+.loading{text-align:center;padding:50px;color:var(--muted)}
 .footer{
-margin-top:35px;background:var(--navy);
-color:white;text-align:center;padding:25px 15px;
+ background:var(--navy);color:white;text-align:center;
+ padding:28px 15px;margin-top:35px;line-height:2;font-size:13px;
 }
+.footer a{color:#f4d28c;margin:0 8px}
 .toast{
-position:fixed;bottom:20px;left:50%;
-transform:translate(-50%,100px);
-background:var(--navy);color:white;
-padding:13px 22px;border-radius:12px;
-z-index:99;transition:.3s;
-box-shadow:0 5px 20px #0002;
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:var(--navy);color:white;padding:13px 20px;
+ border-radius:10px;display:none;z-index:100;
+ max-width:90%;text-align:center;
 }
-.toast.show{transform:translate(-50%,0)}
-
-@media(max-width:800px){
-.product-layout{grid-template-columns:1fr;padding:15px}
-.main-image{height:310px}
-.product-title{font-size:23px}
-.features{grid-template-columns:repeat(2,1fr)}
-.related-grid{grid-template-columns:repeat(2,1fr)}
+.toast.show{display:block}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .gallery-main{height:350px}
+ .trust-grid{grid-template-columns:repeat(2,1fr)}
+ .related-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:420px){
-.header{padding:12px}
-.logo{font-size:21px}
-.header-btn{padding:8px}
-.main-image{height:260px}
-.action-buttons{grid-template-columns:1fr}
+@media(max-width:520px){
+ .header{padding:12px 4%}
+ .logo{font-size:20px}
+ .header-btn{padding:8px;font-size:11px}
+ .container{padding:16px 3%}
+ .box{padding:13px}
+ .gallery-main{height:270px}
+ .title{font-size:22px}
+ .price{font-size:25px}
+ .actions{grid-template-columns:1fr}
+ .quote-form{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
 }
-</style></head><body><header class="header">
-<a href="index.html" class="logo">🌍 Farwa World</a>
-<div class="header-actions">
-<a href="marketplace.html" class="header-btn">🛍️ Shop</a>
-<button class="header-btn" onclick="goCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
-</div>
-</header><main class="container"><div class="breadcrumb">
-<a href="index.html">Home</a> /
-<a href="marketplace.html">Marketplace</a> /
-Product Details
-</div><section class="product-layout"><div class="gallery">
-<div class="main-image">
-<span class="image-badge">SPECIAL OFFER</span>
-<img id="mainImage"
-src="https://images.unsplash.com/photo-1505740420928-5e560c06d30a?w=900"
-alt="Product Image">
-</div>
-<div class="thumbnails" id="thumbnails"></div>
-</div><div class="product-info"><div class="category">ELECTRONICS / HEADPHONES</div><h1 class="product-title" id="productName">Premium Wireless Headphones</h1><div class="rating">★★★★★ <span>4.8 / 5 · Customer Reviews</span></div><div class="price-row">
-<div class="price" id="price">$89.99</div>
-<div class="old-price">$129.99</div>
-<div class="discount">30% OFF</div>
-</div><p class="stock">● In Stock — Ready to Order</p><p class="description">
-Experience premium sound quality with modern wireless technology,
-comfortable design, long battery life and crystal-clear audio.
-A perfect choice for everyday entertainment and work.
-</p><hr class="divider"><div class="option-title">Choose Color</div>
-<div class="colors">
-<button class="color-option active" style="background:#171717" data-color="Black" aria-label="Black"></button>
-<button class="color-option" style="background:#d9d9d9" data-color="Silver" aria-label="Silver"></button>
-<button class="color-option" style="background:#b88c65" data-color="Gold" aria-label="Gold"></button>
-</div><div class="option-title">Choose Size</div>
-<div class="sizes">
-<button class="size-option active" data-size="Standard">Standard</button>
-<button class="size-option" data-size="Large">Large</button>
-</div><div class="quantity">
-<strong>Quantity:</strong>
-<button onclick="changeQty(-1)">−</button>
-<input type="number" id="quantity" value="1" min="1" max="10">
-<button onclick="changeQty(1)">+</button>
-</div><div class="action-buttons">
-<button class="action add-cart" onclick="addToCart()">🛒 Add to Cart</button>
-<button class="action buy-now" onclick="buyNow()">⚡ Buy Now</button>
-</div><button class="wishlist" id="wishlistBtn" onclick="toggleWishlist()">♡ Add to Wishlist</button>
+</style>
+</head>
 
-<div class="delivery-box">
-<div>🚚 <strong>Delivery:</strong> Estimated 3–7 business days</div>
-<div>🔒 <strong>Secure Shopping:</strong> Protected checkout</div>
-<div>↩️ <strong>Returns:</strong> Subject to seller policy</div>
-<div>📦 <strong>Availability:</strong> Check before ordering</div>
-</div></div>
-</section><section class="features">
-<div class="feature">🚚<strong>Fast Delivery</strong>Delivery information</div>
-<div class="feature">🔒<strong>Secure Shopping</strong>Protected checkout</div>
-<div class="feature">↩️<strong>Easy Returns</strong>Seller return policy</div>
-<div class="feature">💬<strong>Customer Support</strong>Help when needed</div>
-</section><section class="section">
-<h2>Product Information</h2>
-<div class="tabs">
-<button class="tab active" data-tab="description">Description</button>
-<button class="tab" data-tab="specifications">Specifications</button>
-<button class="tab" data-tab="shipping">Shipping</button>
-<button class="tab" data-tab="reviews">Reviews</button>
-</div>
-<div class="tab-content" id="tabContent">
-Premium wireless headphones with comfortable ear cushions,
-quality sound and a modern design.
-</div>
-</section><section class="section">
-<h2>⭐ Customer Reviews</h2>
-<p>★★★★★ <strong>4.8 out of 5</strong></p>
-<p class="description">Customer ratings will appear here when verified reviews are connected.</p>
-</section><section class="section">
-<h2>🛍️ You May Also Like</h2>
-<div class="related-grid">
-<div class="related-card">
-<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30a?w=400" alt="Headphones">
-<h3>Wireless Headphones</h3>
-<strong>$89.99</strong>
-</div>
-<div class="related-card">
-<img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=400" alt="Chair">
-<h3>Modern Chair</h3>
-<strong>$120.00</strong>
-</div>
-<div class="related-card">
-<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Watch">
-<h3>Smart Watch</h3>
-<strong>$65.00</strong>
-</div>
-<div class="related-card">
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Shoes">
-<h3>Sports Shoes</h3>
-<strong>$55.00</strong>
-</div>
-</div>
-</section></main><footer class="footer">
-<h2>🌍 Farwa World</h2>
-<p>Everything the World Needs, All in One Place.</p>
-<p>© 2027 Farwa World. All Rights Reserved.</p>
-</footer><div class="toast" id="toast"></div><script>
-const product={
-id:"FW-PRODUCT-001",
-name:"Premium Wireless Headphones",
-price:89.99,
-image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30a?w=900"
-};
+<body>
 
-let selectedColor="Black";
-let selectedSize="Standard";
+<header class="header">
+ <a href="index.html" class="logo">🌍 Farwa <span>World</span></a>
+ <div class="header-actions">
+  <a href="marketplace.html" class="header-btn">🛍️ Marketplace</a>
+  <a href="wishlist.html" class="header-btn">❤️ Wishlist</a>
+  <a href="cart.html" class="header-btn">🛒 Cart <span id="cartCount">0</span></a>
+ </div>
+</header>
 
-const galleryImages=[
-product.image,
-"https://images.unsplash.com/photo-1484704849700-f032a568e944?w=900",
-"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=900"
-];
+<main class="container">
+ <div class="breadcrumb">
+  <a href="index.html">Home</a> ›
+  <a href="marketplace.html">Marketplace</a> ›
+  Product Details
+ </div>
 
-function showToast(message){
-const toast=document.getElementById("toast");
-toast.textContent=message;
-toast.classList.add("show");
-setTimeout(()=>toast.classList.remove("show"),2500);
+ <div id="loading" class="loading">Loading product information...</div>
+
+ <div id="notFound" class="empty" hidden>
+  <div style="font-size:42px">📦</div>
+  <strong>Product not found</strong><br>
+  This product may no longer be available.
+  <br><br>
+  <a href="marketplace.html" class="btn primary">Back to Marketplace</a>
+ </div>
+
+ <div id="productPage" hidden>
+
+  <section class="layout">
+
+   <div class="box">
+    <div class="gallery-main" id="mainImageBox">
+     <span class="image-placeholder">📦</span>
+    </div>
+    <div class="thumbnails" id="thumbnails"></div>
+   </div>
+
+   <div class="box">
+    <div class="category-label" id="category"></div>
+    <h1 class="title" id="productName"></h1>
+    <div class="meta" id="productMeta"></div>
+
+    <div class="price-row">
+     <div class="price" id="price"></div>
+     <span class="currency" id="currency"></span>
+    </div>
+
+    <div class="stock" id="stock"></div>
+
+    <hr class="divider">
+
+    <h3 style="font-size:14px;margin-bottom:8px">Product Description</h3>
+    <p class="description" id="description"></p>
+
+    <hr class="divider">
+
+    <div class="label">Quantity</div>
+    <div class="quantity">
+     <button id="minus">−</button>
+     <input id="quantity" type="number" value="1" min="1" max="9999">
+     <button id="plus">+</button>
+    </div>
+
+    <div class="actions" id="purchaseActions">
+     <button class="btn primary" id="addCart">🛒 Add to Cart</button>
+     <button class="btn gold" id="buyNow">⚡ Buy Now</button>
+    </div>
+
+    <button class="btn soft full" id="wishlistBtn">♡ Add to Wishlist</button>
+
+    <div class="supplier">
+     <h3>🏪 Seller Information</h3>
+     <p id="sellerInfo">Seller information is not available.</p>
+     <p>Product ID: <strong id="sellerProductId"></strong></p>
+     <p>Availability: Depends on the seller's current stock.</p>
+    </div>
+   </div>
+
+  </section>
+
+  <section class="trust-grid">
+   <div class="trust"><span>🌍</span><strong>Global Marketplace</strong><br>Worldwide discovery</div>
+   <div class="trust"><span>📦</span><strong>Product Information</strong><br>Listing details</div>
+   <div class="trust"><span>🔒</span><strong>Checkout</strong><br>Order confirmation</div>
+   <div class="trust"><span>💬</span><strong>Seller Contact</strong><br>Supplier enquiries</div>
+  </section>
+
+  <section class="section">
+   <h2>📋 Product Information</h2>
+   <div class="tabs">
+    <button class="tab active" data-tab="description">Description</button>
+    <button class="tab" data-tab="specifications">Specifications</button>
+    <button class="tab" data-tab="shipping">Shipping</button>
+    <button class="tab" data-tab="seller">Seller</button>
+   </div>
+   <div id="tabContent" class="tab-content"></div>
+  </section>
+
+  <section class="section" id="quoteSection" hidden>
+   <h2>🏭 Request a Quote</h2>
+   <p class="description">
+    For bulk orders and industrial products, prepare a quotation request.
+    This form prepares your enquiry; it does not send it until a secure
+    supplier messaging system is connected.
+   </p>
+
+   <form id="quoteForm" class="quote-form">
+    <div class="field">
+     <label>Your Name</label>
+     <input name="name" required maxlength="100">
+    </div>
+    <div class="field">
+     <label>Business Email</label>
+     <input name="email" type="email" required maxlength="150">
+    </div>
+    <div class="field">
+     <label>Required Quantity</label>
+     <input name="quantity" type="number" min="1" value="1" required>
+    </div>
+    <div class="field">
+     <label>Destination Country</label>
+     <input name="country" maxlength="80" placeholder="Your country">
+    </div>
+    <div class="field full">
+     <label>Message to Supplier</label>
+     <textarea name="message" maxlength="1000"
+      placeholder="Tell the supplier what you need..."></textarea>
+    </div>
+    <div class="field full">
+     <button class="btn primary" type="submit">Prepare Quote Request</button>
+    </div>
+   </form>
+  </section>
+
+  <section class="section">
+   <h2>🛍️ Related Products</h2>
+   <div class="related-grid" id="relatedProducts">
+    <div class="loading">Loading related products...</div>
+   </div>
+  </section>
+
+ </div>
+</main>
+
+<footer class="footer">
+ <strong>🌍 Farwa World</strong><br>
+ Everything the World Needs, All in One Place.<br>
+ <a href="index.html">Home</a>
+ <a href="marketplace.html">Marketplace</a>
+ <a href="contact.html">Contact</a>
+ <a href="privacy.html">Privacy</a>
+ <a href="terms.html">Terms</a>
+ <br>© <span id="year"></span> Farwa World. All Rights Reserved.
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+const CART_KEY = "farwa_world_cart";
+const WISH_KEY = "farwa_world_wishlist";
+
+const $ = id => document.getElementById(id);
+
+let db = null;
+let currentProduct = null;
+let currentImages = [];
+let activeImage = 0;
+
+const params = new URLSearchParams(location.search);
+const productId = params.get("id");
+
+function safeText(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-function changeQty(value){
-const input=document.getElementById("quantity");
-let number=parseInt(input.value)||1;
-input.value=Math.max(1,Math.min(10,number+value));
+function notify(message){
+ $("toast").textContent = message;
+ $("toast").classList.add("show");
+ clearTimeout(notify.timer);
+ notify.timer = setTimeout(()=>$("toast").classList.remove("show"),2800);
 }
 
-function renderGallery(){
-const box=document.getElementById("thumbnails");
-box.innerHTML="";
-galleryImages.forEach((src,index)=>{
-const button=document.createElement("button");
-button.className="thumb "+(index===0?"active":"");
-button.innerHTML=`<img src="${src}" alt="Product image ${index+1}">`;
-button.onclick=()=>{
-document.getElementById("mainImage").src=src;
-document.querySelectorAll(".thumb").forEach(el=>el.classList.remove("active"));
-button.classList.add("active");
-};
-box.appendChild(button);
-});
+function readStorage(key){
+ try{
+  const value = JSON.parse(localStorage.getItem(key)||"[]");
+  return Array.isArray(value)?value:[];
+ }catch{return []}
 }
 
-document.querySelectorAll(".color-option").forEach(button=>{
-button.onclick=()=>{
-document.querySelectorAll(".color-option").forEach(el=>el.classList.remove("active"));
-button.classList.add("active");
-selectedColor=button.dataset.color;
-};
-});
-
-document.querySelectorAll(".size-option").forEach(button=>{
-button.onclick=()=>{
-document.querySelectorAll(".size-option").forEach(el=>el.classList.remove("active"));
-button.classList.add("active");
-selectedSize=button.dataset.size;
-};
-});
-
-function getCart(){
-try{return JSON.parse(localStorage.getItem("farwa_world_cart")||"[]")}
-catch{return []}
+function saveStorage(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
 }
 
-function saveCart(cart){
-localStorage.setItem("farwa_world_cart",JSON.stringify(cart));
-updateCartCount();
+function getName(p){
+ return p.title || p.name || p.product_name || "Untitled Product";
+}
+
+function getCategory(p){
+ return p.category || p.category_name || "General";
+}
+
+function getPrice(p){
+ return Number(p.price ?? p.sale_price ?? 0);
+}
+
+function getCurrency(p){
+ return p.currency || "USD";
+}
+
+function getStock(p){
+ return Number(p.stock ?? p.quantity ?? p.available_stock ?? 0);
+}
+
+function getImages(p){
+ let value = p.images || p.image_urls || p.image_url || p.image || [];
+ if(typeof value==="string"){
+  try{
+   const parsed=JSON.parse(value);
+   value=Array.isArray(parsed)?parsed:[value];
+  }catch{
+   value=value ? [value] : [];
+  }
+ }
+ if(!Array.isArray(value)) value=[];
+ return value.map(item=>{
+  if(typeof item==="string")return item;
+  if(item && typeof item==="object")return item.url || item.path || "";
+  return "";
+ }).filter(Boolean);
+}
+
+function formatPrice(price,currency){
+ try{
+  return new Intl.NumberFormat(undefined,{
+   style:"currency",currency:currency||"USD",
+   maximumFractionDigits:2
+  }).format(price);
+ }catch{
+  return `${currency||"USD"} ${price}`;
+ }
 }
 
 function updateCartCount(){
-const total=getCart().reduce((sum,item)=>sum+Number(item.quantity||0),0);
-document.getElementById("cartCount").textContent=total;
+ const cart=readStorage(CART_KEY);
+ $("cartCount").textContent=cart.reduce(
+  (sum,item)=>sum+Number(item.quantity||1),0
+ );
+}
+
+function renderGallery(){
+ const main=$("mainImageBox");
+ const thumbs=$("thumbnails");
+
+ if(!currentImages.length){
+  main.innerHTML='<span class="image-placeholder">📦</span>';
+  thumbs.innerHTML="";
+  return;
+ }
+
+ function showImage(index){
+  activeImage=index;
+  const src=currentImages[index];
+  main.innerHTML=`<img src="${safeText(src)}" alt="${safeText(getName(currentProduct))}"
+   onerror="this.style.display='none'">`;
+
+  thumbs.querySelectorAll(".thumb").forEach((el,i)=>{
+   el.classList.toggle("active",i===index);
+  });
+ }
+
+ thumbs.innerHTML=currentImages.map((src,index)=>`
+  <button class="thumb ${index===0?"active":""}" data-image="${index}">
+   <img src="${safeText(src)}" alt="Product image ${index+1}" loading="lazy">
+  </button>
+ `).join("");
+
+ thumbs.querySelectorAll("[data-image]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   showImage(Number(button.dataset.image));
+  });
+ });
+
+ showImage(0);
+}
+
+function renderProduct(){
+ const p=currentProduct;
+ const name=getName(p);
+ const category=getCategory(p);
+ const price=getPrice(p);
+ const currency=getCurrency(p);
+ const stock=getStock(p);
+ const description=p.description || p.details || "No description has been provided by the seller.";
+
+ $("category").textContent=category;
+ $("productName").textContent=name;
+ $("productMeta").textContent=
+  `Product ID: ${p.id} · ${p.brand||"Farwa World Marketplace"}`;
+ $("price").textContent=formatPrice(price,currency);
+ $("currency").textContent=currency;
+ $("description").textContent=description;
+ $("sellerProductId").textContent=p.id;
+
+ $("stock").textContent=stock>0
+  ? `● In Stock — ${stock} available`
+  : "Availability not confirmed — contact seller before ordering";
+
+ const seller=p.seller_name || p.business_name || "";
+ $("sellerInfo").textContent=seller
+  ? `Seller: ${seller}`
+  : "Seller profile details are not available in this listing.";
+
+ $("quantity").max=stock>0?stock:9999;
+
+ const categoryText=category.toLowerCase();
+ const isBulk=/industrial|machinery|machine|construction|agriculture|equipment|wholesale|factory|textile|packaging/.test(categoryText);
+
+ if(isBulk){
+  $("quoteSection").hidden=false;
+  $("purchaseActions").innerHTML=`
+   <button class="btn primary" id="addCart">🛒 Add to Cart</button>
+   <button class="btn gold" onclick="document.getElementById('quoteSection').scrollIntoView({behavior:'smooth'})">Request a Quote</button>
+  `;
+  $("addCart").addEventListener("click",addToCart);
+ }else{
+  $("quoteSection").hidden=true;
+  $("addCart").addEventListener("click",addToCart);
+ }
+
+ const specs=p.specifications || p.attributes || p.details_json || null;
+ let specRows=[];
+
+ if(specs && typeof specs==="object" && !Array.isArray(specs)){
+  specRows=Object.entries(specs);
+ }
+
+ $("tabContent").textContent=description;
+
+ document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+   tab.classList.add("active");
+
+   const type=tab.dataset.tab;
+   const content=$("tabContent");
+
+   if(type==="description"){
+    content.textContent=description;
+   }else if(type==="specifications"){
+    if(specRows.length){
+     content.innerHTML=`<table class="spec-table">${
+      specRows.map(([key,value])=>`
+       <tr><td>${safeText(key)}</td><td>${safeText(
+        typeof value==="object"?JSON.stringify(value):value
+       )}</td></tr>
+      `).join("")
+     }</table>`;
+    }else{
+     content.textContent="Technical specifications have not been added by the seller.";
+    }
+   }else if(type==="shipping"){
+    content.textContent=
+     "Shipping methods, delivery time, charges and customs requirements depend on the seller and destination. Confirm these details before ordering.";
+   }else if(type==="seller"){
+    content.textContent=$("sellerInfo").textContent;
+   }
+  });
+ });
+
+ updateWishlistButton();
 }
 
 function addToCart(){
-const quantity=Math.max(1,Math.min(10,parseInt(document.getElementById("quantity").value)||1));
-const cart=getCart();
-const existing=cart.find(item=>item.id===product.id&&item.color===selectedColor&&item.size===selectedSize);
+ const p=currentProduct;
+ if(!p)return;
 
-if(existing){
-existing.quantity+=quantity;
-}else{
-cart.push({
-id:product.id,
-name:product.name,
-price:product.price,
-image:product.image,
-color:selectedColor,
-size:selectedSize,
-quantity
-});
+ const quantity=Math.max(1,Number($("quantity").value)||1);
+ const stock=getStock(p);
+
+ if(stock>0 && quantity>stock){
+  notify("Requested quantity exceeds listed stock.");
+  return;
+ }
+
+ const cart=readStorage(CART_KEY);
+ const id=String(p.id);
+ const existing=cart.find(item=>String(item.id)===id);
+
+ if(existing){
+  existing.quantity=Number(existing.quantity||1)+quantity;
+ }else{
+  const image=currentImages[0]||"";
+  cart.push({
+   id,
+   title:getName(p),
+   name:getName(p),
+   price:getPrice(p),
+   currency:getCurrency(p),
+   image,
+   quantity
+  });
+ }
+
+ saveStorage(CART_KEY,cart);
+ updateCartCount();
+ notify("Product added to cart.");
 }
 
-saveCart(cart);
-showToast("✓ Product added to your shopping cart!");
-}
-
-function goCart(){
-window.location.href="cart.html";
-}
-
-function buyNow(){
-addToCart();
-setTimeout(()=>window.location.href="cart.html",500);
+function updateWishlistButton(){
+ const list=readStorage(WISH_KEY);
+ const exists=list.some(item=>String(item.id)===String(currentProduct?.id));
+ $("wishlistBtn").textContent=exists?"♥ Added to Wishlist":"♡ Add to Wishlist";
 }
 
 function toggleWishlist(){
-let wishlist=[];
-try{wishlist=JSON.parse(localStorage.getItem("farwa_world_wishlist")||"[]")}
-catch{}
-const index=wishlist.findIndex(item=>item.id===product.id);
-if(index>=0){
-wishlist.splice(index,1);
-document.getElementById("wishlistBtn").textContent="♡ Add to Wishlist";
-showToast("Removed from Wishlist");
-}else{
-wishlist.push({id:product.id,name:product.name,price:product.price,image:product.image});
-document.getElementById("wishlistBtn").textContent="♥ Added to Wishlist";
-showToast("♥ Added to Wishlist!");
-}
-localStorage.setItem("farwa_world_wishlist",JSON.stringify(wishlist));
-}
+ if(!currentProduct)return;
 
-const tabData={
-description:"Premium wireless headphones with comfortable ear cushions, quality sound and a modern design.",
-specifications:"Product: Wireless Headphones | Connectivity: Bluetooth | Design: Over-ear | Usage: Everyday entertainment.",
-shipping:"Delivery time and shipping charges depend on the seller and your delivery location. Confirm these details before checkout.",
-reviews:"Customer reviews will appear here after verified review integration is enabled."
-};
+ let list=readStorage(WISH_KEY);
+ const id=String(currentProduct.id);
+ const exists=list.some(item=>String(item.id)===id);
 
-document.querySelectorAll(".tab").forEach(button=>{
-button.onclick=()=>{
-document.querySelectorAll(".tab").forEach(el=>el.classList.remove("active"));
-button.classList.add("active");
-document.getElementById("tabContent").textContent=tabData[button.dataset.tab];
-};
-});
+ if(exists){
+  list=list.filter(item=>String(item.id)!==id);
+  notify("Removed from Wishlist.");
+ }else{
+  list.push({
+   id,
+   title:getName(currentProduct),
+   name:getName(currentProduct),
+   price:getPrice(currentProduct),
+   currency:getCurrency(currentProduct),
+   image:currentImages[0]||""
+  });
+  notify("Added to Wishlist.");
+ }
 
-function loadWishlistState(){
-try{
-const wishlist=JSON.parse(localStorage.getItem("farwa_world_wishlist")||"[]");
-if(wishlist.some(item=>item.id===product.id)){
-document.getElementById("wishlistBtn").textContent="♥ Added to Wishlist";
-}
-}catch{}
+ saveStorage(WISH_KEY,list);
+ updateWishlistButton();
 }
 
-renderGallery();
-updateCartCount();
-loadWishlistState();
-</script></body>
-</html>
+async function loadRelated(){
+ const box=$("relatedProducts");
+ const category=getCategory(currentProduct);
+
+ try{
+  let query=db.from("fw_marketplace_products")
+   .select("*")
+   .limit(8);
+
+  if(category) query=query.eq("category",category);
+
+  const {data,error}=await query;
+  if(error)throw error;
+
+  const items=(data||[]).filter(p=>
+   String(p.id)!==String(currentProduct.id) &&
+   ["active","published","approved"].includes(
+    String(p.status||"active").toLowerCase()
+   )
+  ).slice(0,4);
+
+  if(!items.length){
+   box.innerHTML='<div class="empty" style="grid-column:1/-1">No related products are available yet.</div>';
+ 
