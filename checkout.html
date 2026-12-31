@@ -1,339 +1,857 @@
-<!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<!DOCTYPE html><html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243a">
-<meta name="description" content="Secure checkout at Farwa World.">
-<title>Secure Checkout — Farwa World</title>
-<style>
+<meta name="description" content="Secure checkout at Farwa World">
+<title>Checkout — Farwa World</title><style>
 :root{
---navy:#10243a;--teal:#176b87;--gold:#e5ad45;
---bg:#f3f6fa;--white:#fff;--text:#243447;
---muted:#7b8998;--border:#e5ebf0;
---green:#159b69;--red:#df5555;
+ --navy:#10243a;
+ --teal:#176b87;
+ --gold:#e5ad45;
+ --bg:#f3f6fa;
+ --white:#fff;
+ --text:#263548;
+ --muted:#718096;
+ --border:#e5eaf0;
+ --green:#16865c;
+ --red:#d94b4b;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Tahoma,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer}
+button,a{cursor:pointer}
 a{text-decoration:none;color:inherit}
-.header{background:var(--navy);color:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:24px;font-weight:900;color:var(--gold)}
-.header-actions{display:flex;gap:9px}
-.header-btn{background:#ffffff12;border:1px solid #ffffff30;color:white;padding:9px 14px;border-radius:9px}
-.container{max-width:1180px;margin:auto;padding:25px 15px}
-.hero{background:linear-gradient(120deg,#10243a,#176b87);color:white;border-radius:18px;padding:27px;margin-bottom:20px}
-.hero h1{font-size:28px}
-.hero p{font-size:13px;color:#d8e7ed;margin-top:5px}
-.steps{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;background:white;padding:15px;border-radius:13px;margin-bottom:20px}
-.step{font-size:13px;color:var(--muted)}
-.step.active{color:var(--teal);font-weight:bold}
-.checkout-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
-.panel{background:white;padding:22px;border-radius:16px;box-shadow:0 3px 16px #10243a08;margin-bottom:18px}
-.panel h2{font-size:19px;color:var(--navy);margin-bottom:15px}
-.section-description{color:var(--muted);font-size:12px;margin-top:-10px;margin-bottom:15px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-.field label{font-size:13px;font-weight:bold}
-.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;outline:none;background:white}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #176b8712}
-.field textarea{resize:vertical;min-height:85px}
-.option{border:1px solid var(--border);padding:14px;border-radius:11px;display:flex;align-items:center;gap:12px;margin:10px 0;cursor:pointer;transition:.2s}
-.option:has(input:checked){border-color:var(--teal);background:#f0f8fb}
-.option input{accent-color:var(--teal)}
-.option-content{flex:1}
-.option-content strong{display:block;color:var(--navy);font-size:14px}
-.option-content small{color:var(--muted);font-size:12px}
-.option-price{font-weight:bold;color:var(--teal)}
-.payment-notice{background:#fff8e9;padding:12px;border-radius:9px;font-size:12px;color:#856323;margin-top:12px}
-.coupon{display:flex;gap:8px;margin-top:12px}
-.coupon input{flex:1;min-width:0;padding:11px;border:1px solid var(--border);border-radius:9px;outline:none}
-.coupon button{background:var(--navy);color:white;border:0;padding:10px 16px;border-radius:9px}
-.coupon-message{font-size:12px;margin-top:8px}
-.summary{position:sticky;top:15px}
-.cart-product{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
-.cart-product img{width:65px;height:65px;object-fit:contain;background:#f3f6f8;border-radius:9px}
+.header{
+ background:var(--navy);
+ color:white;
+ padding:15px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+.logo{
+ color:white;
+ font-size:24px;
+ font-weight:bold;
+}
+.logo span{color:var(--gold)}
+.header-actions{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+}
+.header-actions a{
+ color:white;
+ border:1px solid #ffffff40;
+ padding:9px 12px;
+ border-radius:9px;
+ font-size:13px;
+}
+.container{
+ max-width:1150px;
+ margin:auto;
+ padding:25px 4%;
+}
+.breadcrumb{
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:20px;
+}
+.breadcrumb a{color:var(--teal)}
+.heading{
+ margin-bottom:22px;
+}
+.heading h1{
+ margin:0 0 8px;
+ color:var(--navy);
+ font-size:28px;
+}
+.heading p{
+ margin:0;
+ color:var(--muted);
+ line-height:1.8;
+ font-size:14px;
+}
+.steps{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:22px;
+}
+.step{
+ background:white;
+ border:1px solid var(--border);
+ padding:10px 15px;
+ border-radius:10px;
+ color:var(--muted);
+ font-size:13px;
+}
+.step.active{
+ background:var(--navy);
+ color:white;
+ border-color:var(--navy);
+}
+.layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 350px;
+ gap:20px;
+ align-items:start;
+}
+.panel{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:21px;
+ margin-bottom:18px;
+ box-shadow:0 5px 20px #10243a08;
+}
+.panel h2{
+ margin:0 0 18px;
+ color:var(--navy);
+ font-size:19px;
+}
+.form-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+.field label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:7px;
+ color:var(--text);
+}
+.field input,.field select,.field textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #dce3eb;
+ border-radius:9px;
+ outline:none;
+ background:white;
+ color:var(--text);
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:var(--teal);
+ box-shadow:0 0 0 3px #176b8715;
+}
+.field textarea{
+ min-height:90px;
+ resize:vertical;
+}
+.full{grid-column:1/-1}
+.required{color:var(--red)}
+.radio-list{
+ display:grid;
+ gap:10px;
+}
+.radio-option{
+ display:flex;
+ align-items:flex-start;
+ gap:11px;
+ padding:14px;
+ border:1px solid var(--border);
+ border-radius:11px;
+ cursor:pointer;
+}
+.radio-option:has(input:checked){
+ border-color:var(--teal);
+ background:#f0f8fb;
+}
+.radio-option input{
+ margin-top:4px;
+ accent-color:var(--teal);
+}
+.radio-option strong{
+ display:block;
+ color:var(--navy);
+ font-size:14px;
+ margin-bottom:5px;
+}
+.radio-option small{
+ display:block;
+ color:var(--muted);
+ line-height:1.7;
+}
+.summary{
+ position:sticky;
+ top:15px;
+}
+.summary h2{margin-bottom:16px}
+.product-line{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:12px 0;
+ border-bottom:1px solid var(--border);
+}
+.product-image{
+ width:58px;
+ height:58px;
+ object-fit:cover;
+ border-radius:9px;
+ background:#f0f3f6;
+}
+.product-placeholder{
+ width:58px;
+ height:58px;
+ display:grid;
+ place-items:center;
+ border-radius:9px;
+ background:#f0f3f6;
+ font-size:25px;
+}
 .product-info{flex:1;min-width:0}
-.product-info strong{font-size:13px;display:block;overflow-wrap:anywhere}
-.product-info small{font-size:11px;color:var(--muted);display:block}
-.product-price{font-weight:bold;font-size:13px;white-space:nowrap}
-.summary-line{display:flex;justify-content:space-between;gap:10px;margin:12px 0;font-size:13px}
-.total{border-top:1px solid var(--border);padding-top:15px;margin-top:15px;font-weight:900;font-size:19px;color:var(--navy)}
-.confirm-btn{width:100%;border:0;background:var(--gold);color:var(--navy);padding:15px;border-radius:11px;font-size:15px;font-weight:900;margin-top:17px}
-.confirm-btn:disabled{opacity:.5;cursor:not-allowed}
-.secure{text-align:center;color:var(--green);font-size:12px;margin-top:12px}
-.note{font-size:11px;color:var(--muted);margin-top:12px}
-.success{display:none;background:white;padding:45px 20px;border-radius:18px;text-align:center}
-.success.show{display:block}
-.success-icon{font-size:65px}
-.success h2{color:var(--green);margin:12px}
-.order-id{background:#f1f7f9;padding:12px;border-radius:9px;margin:17px auto;max-width:330px;font-weight:bold;overflow-wrap:anywhere}
-.success button{border:0;background:var(--navy);color:white;padding:12px 20px;border-radius:9px;margin:7px}
-.footer{background:var(--navy);color:white;text-align:center;padding:25px;margin-top:30px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,100px);background:var(--navy);color:white;padding:12px 20px;border-radius:10px;transition:.3s;z-index:99;max-width:90%;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-@media(max-width:800px){.checkout-layout{grid-template-columns:1fr}.summary{position:static}}
-@media(max-width:480px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:16px}.hero h1{font-size:23px}.steps{gap:12px}}
-</style>
-</head>
-<body>
-<header class="header">
-<a href="index.html" class="logo">🌍 Farwa World</a>
-<div class="header-actions">
-<a href="marketplace.html" class="header-btn">🛍️ Shopping</a>
-<a href="cart.html" class="header-btn">🛒 Cart</a>
+.product-info strong{
+ display:block;
+ color:var(--navy);
+ font-size:13px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.product-info small{
+ color:var(--muted);
+ font-size:12px;
+}
+.product-price{
+ color:var(--teal);
+ font-size:13px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+.summary-row{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin:14px 0;
+ font-size:13px;
+ color:var(--muted);
+}
+.summary-row strong{color:var(--text)}
+.currency-total{
+ border-top:1px solid var(--border);
+ padding-top:12px;
+ margin-top:12px;
+}
+.currency-total strong{color:var(--teal)}
+.grand-total{
+ font-size:17px;
+ color:var(--navy);
+ font-weight:bold;
+}
+.grand-total strong{color:var(--teal)}
+.submit-btn{
+ width:100%;
+ border:0;
+ background:var(--gold);
+ color:var(--navy);
+ padding:15px;
+ border-radius:10px;
+ font-weight:bold;
+ font-size:15px;
+ margin-top:15px;
+}
+.submit-btn:disabled{
+ opacity:.55;
+ cursor:not-allowed;
+}
+.back-btn{
+ display:block;
+ text-align:center;
+ background:#edf3f6;
+ color:var(--navy);
+ padding:12px;
+ border-radius:9px;
+ margin-top:10px;
+ font-size:13px;
+ font-weight:bold;
+}
+.notice{
+ background:#fff8e8;
+ border:1px solid #f0d99f;
+ color:#765817;
+ border-radius:10px;
+ padding:13px;
+ font-size:12px;
+ line-height:1.8;
+ margin-bottom:18px;
+}
+.secure{
+ background:#eff8f3;
+ color:#246c4d;
+ padding:12px;
+ border-radius:10px;
+ font-size:12px;
+ line-height:1.8;
+ margin-top:15px;
+}
+.message{
+ display:none;
+ padding:12px;
+ border-radius:9px;
+ line-height:1.8;
+ font-size:13px;
+ margin-bottom:15px;
+}
+.message.error{
+ display:block;
+ background:#fff0f0;
+ color:#a52d2d;
+}
+.message.success{
+ display:block;
+ background:#eaf8f0;
+ color:#176b4b;
+}
+.confirmation{
+ display:none;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:35px 20px;
+ text-align:center;
+ box-shadow:0 5px 20px #10243a08;
+}
+.confirmation-icon{font-size:55px}
+.confirmation h2{
+ color:var(--green);
+ margin:15px 0 8px;
+}
+.confirmation p{
+ color:var(--muted);
+ line-height:1.9;
+}
+.order-number{
+ display:inline-block;
+ background:#edf6f8;
+ color:var(--navy);
+ padding:12px 20px;
+ border-radius:9px;
+ font-weight:bold;
+ margin:12px 0;
+ direction:ltr;
+}
+.confirmation-actions{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:18px;
+}
+.confirmation-actions a{
+ padding:12px 18px;
+ border-radius:9px;
+ background:var(--teal);
+ color:white;
+ font-weight:bold;
+ font-size:13px;
+}
+.footer{
+ background:var(--navy);
+ color:#dce7ef;
+ text-align:center;
+ padding:25px 15px;
+ line-height:1.9;
+ font-size:13px;
+}
+.footer strong{color:var(--gold)}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .summary{position:static}
+}
+@media(max-width:560px){
+ .container{padding:18px 3%}
+ .panel{padding:15px}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .heading h1{font-size:23px}
+ .header-actions a{font-size:11px;padding:8px}
+}
+</style></head><body><header class="header">
+ <a class="logo" href="index.html">Farwa <span>World</span> 🌍</a>
+ <nav class="header-actions">
+  <a href="marketplace.html">🛍️ مارکیٹ پلیس</a>
+  <a href="cart.html">🛒 ٹوکری</a>
+  <a href="index.html">🏠 ہوم</a>
+ </nav>
+</header><main class="container"> <div class="breadcrumb">
+  <a href="index.html">ہوم</a> /
+  <a href="cart.html">ٹوکری</a> /
+  چیک آؤٹ
+ </div> <div class="heading">
+  <h1>🧾 محفوظ چیک آؤٹ</h1>
+  <p>اپنی معلومات درج کریں اور آرڈر کی تفصیلات کی تصدیق کریں۔</p>
+ </div> <div class="steps">
+  <div class="step">✓ ٹوکری</div>
+  <div class="step active">2 — چیک آؤٹ</div>
+  <div class="step">3 — آرڈر کی تصدیق</div>
+ </div> <div id="mainContent">  <div class="notice">
+   🔒 اپنی درست رابطہ اور ڈیلیوری معلومات درج کریں۔ آرڈر جمع کرنے سے پہلے تمام تفصیلات ضرور چیک کریں۔
+  </div>  <div id="message" class="message" role="alert"></div>  <form id="checkoutForm">   <div class="layout"><div>
+
+ <section class="panel">
+  <h2>👤 کسٹمر کی معلومات</h2>
+
+  <div class="form-grid">
+
+   <div class="field">
+    <label for="firstName">پہلا نام <span class="required">*</span></label>
+    <input id="firstName" name="firstName" required maxlength="60" autocomplete="given-name">
+   </div>
+
+   <div class="field">
+    <label for="lastName">آخری نام</label>
+    <input id="lastName" name="lastName" maxlength="60" autocomplete="family-name">
+   </div>
+
+   <div class="field">
+    <label for="email">ای میل <span class="required">*</span></label>
+    <input id="email" name="email" type="email" required maxlength="150" autocomplete="email">
+   </div>
+
+   <div class="field">
+    <label for="phone">فون نمبر <span class="required">*</span></label>
+    <input id="phone" name="phone" type="tel" required maxlength="25" autocomplete="tel" placeholder="+92 300 1234567">
+   </div>
+
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>📍 ڈیلیوری کا پتہ</h2>
+
+  <div class="form-grid">
+
+   <div class="field">
+    <label for="country">ملک <span class="required">*</span></label>
+    <input id="country" name="country" required maxlength="80" autocomplete="country-name" placeholder="مثلاً Pakistan">
+   </div>
+
+   <div class="field">
+    <label for="city">شہر <span class="required">*</span></label>
+    <input id="city" name="city" required maxlength="80" autocomplete="address-level2">
+   </div>
+
+   <div class="field full">
+    <label for="address">مکمل پتہ <span class="required">*</span></label>
+    <textarea id="address" name="address" required maxlength="500" autocomplete="street-address" placeholder="گھر نمبر، گلی، محلہ اور مکمل پتہ"></textarea>
+   </div>
+
+   <div class="field">
+    <label for="postal">پوسٹل کوڈ</label>
+    <input id="postal" name="postal" maxlength="20" autocomplete="postal-code">
+   </div>
+
+   <div class="field">
+    <label for="addressType">پتے کی قسم</label>
+    <select id="addressType" name="addressType">
+     <option value="home">گھر</option>
+     <option value="office">دفتر</option>
+     <option value="other">دیگر</option>
+    </select>
+   </div>
+
+   <div class="field full">
+    <label for="instructions">ڈیلیوری کی اضافی ہدایات</label>
+    <textarea id="instructions" name="instructions" maxlength="500" placeholder="اختیاری ہدایات"></textarea>
+   </div>
+
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>🚚 ڈیلیوری کا طریقہ</h2>
+
+  <div class="radio-list">
+
+   <label class="radio-option">
+    <input type="radio" name="delivery" value="standard" checked>
+    <span>
+     <strong>معیاری ڈیلیوری</strong>
+     <small>فروخت کنندہ آرڈر کی تصدیق کے بعد دستیابی، قیمت اور متوقع وقت بتائے گا۔</small>
+    </span>
+   </label>
+
+   <label class="radio-option">
+    <input type="radio" name="delivery" value="seller_contact">
+    <span>
+     <strong>فروخت کنندہ سے رابطہ</strong>
+     <small>ڈیلیوری کے طریقے اور اخراجات کی تصدیق فروخت کنندہ سے کی جائے گی۔</small>
+    </span>
+   </label>
+
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>💳 ادائیگی کا طریقہ</h2>
+
+  <div class="radio-list">
+
+   <label class="radio-option">
+    <input type="radio" name="payment" value="cod" checked>
+    <span>
+     <strong>Cash on Delivery (COD)</strong>
+     <small>اگر فروخت کنندہ اور آپ کے علاقے میں دستیاب ہو تو ڈیلیوری پر ادائیگی کی جا سکتی ہے۔</small>
+    </span>
+   </label>
+
+   <label class="radio-option" style="opacity:.65;cursor:not-allowed">
+    <input type="radio" name="payment" value="online" disabled>
+    <span>
+     <strong>آن لائن ادائیگی — ابھی دستیاب نہیں</strong>
+     <small>کارڈ، بینک اور ڈیجیٹل والیٹ کی سہولت ادائیگی فراہم کنندہ کی محفوظ کنفیگریشن کے بعد فعال ہوگی۔</small>
+    </span>
+   </label>
+
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>📋 شرائط کی تصدیق</h2>
+
+  <label style="display:flex;align-items:flex-start;gap:10px;line-height:1.8;font-size:13px">
+   <input type="checkbox" id="terms" required style="margin-top:5px;accent-color:#176b87">
+   <span>
+    میں نے اپنے آرڈر، رابطہ اور ڈیلیوری کی معلومات چیک کر لی ہیں اور
+    <a href="terms.html" style="color:#176b87">شرائط و ضوابط</a>
+    سے اتفاق کرتا ہوں۔
+   </span>
+  </label>
+
+ </section>
+
 </div>
-</header>
 
-<main class="container">
-<section class="hero">
-<h1>🔒 Secure Checkout</h1>
-<p>Complete your order with confidence. Your shopping journey matters to us.</p>
-</section>
+<aside>
 
-<div class="steps">
-<div class="step">✓ 01 Shopping</div>
-<div class="step active">● 02 Checkout</div>
-<div class="step">03 Confirmation</div>
-</div>
+ <section class="panel summary">
+  <h2>🛍️ آرڈر کا خلاصہ</h2>
 
-<section id="checkoutArea">
-<div class="checkout-layout">
-<div>
-<form id="checkoutForm">
-<section class="panel">
-<h2>📍 Delivery Information</h2>
-<p class="section-description">Please provide your correct delivery details.</p>
-<div class="form-grid">
-<div class="field"><label for="firstName">First Name *</label><input id="firstName" name="firstName" required maxlength="50" autocomplete="given-name"></div>
-<div class="field"><label for="lastName">Last Name *</label><input id="lastName" name="lastName" required maxlength="50" autocomplete="family-name"></div>
-<div class="field"><label for="email">Email Address *</label><input id="email" name="email" type="email" required maxlength="150" autocomplete="email"></div>
-<div class="field"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" required maxlength="25" autocomplete="tel"></div>
-<div class="field"><label for="country">Country *</label>
-<select id="country" name="country" required>
-<option value="">Select Country</option>
-<option>Pakistan</option><option>Iraq</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Kuwait</option><option>Oman</option><option>India</option><option>Turkey</option><option>United Kingdom</option><option>United States</option><option>Other</option>
-</select></div>
-<div class="field"><label for="city">City *</label><input id="city" name="city" required maxlength="70" autocomplete="address-level2"></div>
-<div class="field full"><label for="address">Complete Street Address *</label><textarea id="address" name="address" required maxlength="300" autocomplete="street-address" placeholder="House number, street, area..."></textarea></div>
-<div class="field"><label for="postal">Postal / ZIP Code</label><input id="postal" name="postal" maxlength="20" autocomplete="postal-code"></div>
-<div class="field"><label for="addressType">Address Type</label><select id="addressType" name="addressType"><option>Home</option><option>Office</option><option>Other</option></select></div>
-<div class="field full"><label for="instructions">Delivery Instructions (Optional)</label><textarea id="instructions" name="instructions" maxlength="300"></textarea></div>
-</div>
-</section>
+  <div id="orderItems"></div>
 
-<section class="panel">
-<h2>🚚 Choose Delivery Method</h2>
-<label class="option"><input type="radio" name="delivery" value="standard" data-price="0" checked><div class="option-content"><strong>Standard Delivery</strong><small>Delivery time confirmed by seller.</small></div><span class="option-price">Confirm later</span></label>
-<label class="option"><input type="radio" name="delivery" value="express" data-price="8"><div class="option-content"><strong>Express Delivery</strong><small>Subject to seller and carrier availability.</small></div><span class="option-price">$8.00*</span></label>
-<label class="option"><input type="radio" name="delivery" value="priority" data-price="15"><div class="option-content"><strong>Priority Delivery</strong><small>Subject to seller availability.</small></div><span class="option-price">$15.00*</span></label>
-<p class="note">*Delivery prices are provisional. Final shipping charges must be confirmed before dispatch.</p>
-</section>
+  <div class="summary-row">
+   <span>کل مصنوعات</span>
+   <strong id="itemCount">0</strong>
+  </div>
 
-<section class="panel">
-<h2>💳 Payment Method</h2>
-<label class="option"><input type="radio" name="payment" value="cod" checked><div class="option-content"><strong>💵 Cash on Delivery</strong><small>Where available and confirmed by seller.</small></div></label>
-<label class="option"><input type="radio" name="payment" value="card"><div class="option-content"><strong>💳 Credit / Debit Card</strong><small>Online card gateway integration required.</small></div></label>
-<label class="option"><input type="radio" name="payment" value="wallet"><div class="option-content"><strong>📱 Digital Wallet</strong><small>Available after supported provider integration.</small></div></label>
-<div class="payment-notice">🔒 Never enter card numbers or passwords here. Online payment is not activated until a verified payment provider is connected.</div>
-</section>
+  <div class="summary-row">
+   <span>ڈیلیوری</span>
+   <strong>تصدیق طلب</strong>
+  </div>
 
-<section class="panel">
-<h2>🎟️ Discount Coupon</h2>
-<div class="coupon"><input type="text" id="couponCode" placeholder="Enter coupon code" maxlength="30"><button type="button" id="applyCoupon">Apply</button></div>
-<p class="coupon-message" id="couponMessage"></p>
-<p class="note">Coupons are currently unavailable until a valid promotion is configured.</p>
-</section>
+  <div id="currencyTotals"></div>
 
-<section class="panel">
-<h2>📋 Order Agreement</h2>
-<label style="font-size:13px;display:flex;gap:9px;align-items:flex-start">
-<input type="checkbox" id="terms" required style="margin-top:5px">
-<span>I confirm that my delivery details are correct and I agree to the order terms and seller policies.</span>
-</label>
-<p class="note">Please check product availability, delivery charges and return policy before placing an order.</p>
-<button class="confirm-btn" type="submit" id="confirmBtn">✓ Submit Order Request</button>
-<div class="secure">🔒 Protected checkout form</div>
-</section>
-</form>
-</div>
+  <div class="secure">
+   🔐 آپ کی آرڈر درخواست اس براؤزر میں محفوظ ہوگی۔ حقیقی آن لائن آرڈر، دوسرے صارفین کے ساتھ ڈیٹا شیئرنگ اور ادائیگی کے لیے سرور، ڈیٹابیس اور محفوظ بیک اینڈ درکار ہے۔
+  </div>
 
-<aside class="panel summary">
-<h2>🧾 Order Summary</h2>
-<div id="cartItems"></div>
-<div class="summary-line"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
-<div class="summary-line"><span>Delivery estimate</span><strong id="shipping">To be confirmed</strong></div>
-<div class="summary-line"><span>Discount</span><strong id="discount">$0.00</strong></div>
-<div class="summary-line total"><span>Product Total</span><strong id="grandTotal">$0.00</strong></div>
-<p class="note">Shipping, taxes and final payable amount are confirmed by the seller before payment.</p>
+  <button type="submit" class="submit-btn" id="submitButton">
+   آرڈر کی درخواست جمع کریں →
+  </button>
+
+  <a href="cart.html" class="back-btn">← ٹوکری میں واپس جائیں</a>
+
+ </section>
+
 </aside>
-</div>
-</section>
 
-<section class="success" id="success">
-<div class="success-icon">✅</div>
-<h2>Order Request Saved</h2>
-<p>Your order request has been saved in this browser only.</p>
-<div class="order-id" id="orderId"></div>
-<p id="successDetails" style="font-size:13px;color:#788696"></p>
-<p class="note">This page does not send orders to a seller or database. Do not treat this confirmation as a completed purchase.</p>
-<button onclick="window.location.href='marketplace.html'">Continue Shopping</button>
-<button onclick="window.location.href='index.html'">Go Home</button>
-</section>
-</main>
-
-<footer class="footer">
-<h2>🌍 Farwa World</h2>
-<p>Everything the World Needs, All in One Place.</p>
-<p>© 2027 Farwa World. All Rights Reserved.</p>
-</footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
+   </div>  </form> </div> <section class="confirmation" id="confirmation">
+  <div class="confirmation-icon">✅</div>
+  <h2>آرڈر کی درخواست محفوظ ہو گئی!</h2>
+  <p>آپ کی آرڈر درخواست اس براؤزر میں محفوظ کر دی گئی ہے۔ یہ ابھی فروخت کنندہ کو بھیجی یا آن لائن ادائیگی کے ذریعے مکمل نہیں ہوئی۔</p>
+  <div class="order-number" id="orderNumber"></div>
+  <p id="confirmationDetails"></p>  <div class="confirmation-actions">
+   <a href="orders.html">📦 میرے آرڈرز</a>
+   <a href="marketplace.html">🛍️ مزید خریداری</a>
+   <a href="index.html">🏠 ہوم</a>
+  </div>
+ </section></main><footer class="footer">
+ <strong>Farwa World</strong><br>
+ Everything the World Needs, All in One Place.<br>
+ © <span id="year"></span> Farwa World. All rights reserved.
+</footer><script>
 "use strict";
 
-const CART_KEY="farwa_world_cart";
-const ORDERS_KEY="farwa_world_orders";
-let discountRate=0;
+/* =================================
+   FARWA WORLD CHECKOUT
+================================= */
 
-function read(key,fallback=[]){
-try{
-const value=JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));
-return Array.isArray(fallback)&&!Array.isArray(value)?fallback:value;
-}catch{return fallback;}
-}
-function write(key,value){
-try{localStorage.setItem(key,JSON.stringify(value));return true;}
-catch{return false;}
-}
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[char]);
-}
-function money(value,currency="USD"){
-const amount=Number(value||0);
-try{return new Intl.NumberFormat(undefined,{style:"currency",currency}).format(amount);}
-catch{return currency+" "+amount.toFixed(2);}
-}
-function toast(message){
-const el=document.getElementById("toast");
-el.textContent=message;
-el.classList.add("show");
-setTimeout(()=>el.classList.remove("show"),2800);
-}
-function getCart(){return read(CART_KEY,[]).filter(item=>item&&typeof item==="object");}
-function getSubtotal(){
-return getCart().reduce((sum,item)=>sum+Math.max(0,Number(item.price)||0)*Math.max(1,Number(item.quantity)||1),0);
-}
-function getCurrency(){
-const currencies=[...new Set(getCart().map(item=>String(item.currency||"USD").toUpperCase()))];
-return currencies.length===1?currencies[0]:"USD";
-}
-function getShipping(){
-const selected=document.querySelector('input[name="delivery"]:checked');
-return Number(selected?.dataset.price||0);
-}
-function getDiscount(){return getSubtotal()*discountRate;}
-function getTotal(){return Math.max(0,getSubtotal()+getShipping()-getDiscount());}
+const CART_KEY = "farwa_world_cart";
+const ORDERS_KEY = "farwa_world_orders";
 
-function renderCart(){
-const cart=getCart();
-const area=document.getElementById("cartItems");
-if(!cart.length){
-area.innerHTML='<div style="text-align:center;padding:20px 5px"><div style="font-size:40px">🛒</div><strong>Your cart is empty</strong><p class="note">Add products before checkout.</p><a href="marketplace.html" style="color:#176b87;font-weight:bold">Explore Marketplace</a></div>';
-document.getElementById("confirmBtn").disabled=true;
-}else{
-area.innerHTML=cart.map(item=>{
-const title=item.title||item.name||"Product";
-const qty=Math.max(1,Number(item.quantity)||1);
-const currency=String(item.currency||"USD").toUpperCase();
-return `<div class="cart-product">
-<img src="${escapeHTML(item.image||"")}" alt="${escapeHTML(title)}" onerror="this.style.visibility='hidden'">
-<div class="product-info"><strong>${escapeHTML(title)}</strong><small>Quantity: ${qty}</small></div>
-<div class="product-price">${money((Number(item.price)||0)*qty,currency)}</div>
-</div>`;
-}).join("");
-document.getElementById("confirmBtn").disabled=false;
-}
-updateTotals();
+const $ = id => document.getElementById(id);
+
+let cart = [];
+let submitting = false;
+
+function readArray(key){
+ try{
+  const value = JSON.parse(localStorage.getItem(key));
+  return Array.isArray(value) ? value : [];
+ }catch(error){
+  return [];
+ }
 }
 
-function updateTotals(){
-const currencies=[...new Set(getCart().map(item=>String(item.currency||"USD").toUpperCase()))];
-const currency=currencies.length===1?currencies[0]:"USD";
-document.getElementById("subtotal").textContent=money(getSubtotal(),currency);
-document.getElementById("shipping").textContent=currencies.length>1?"Seller confirmation required":money(getShipping(),currency);
-document.getElementById("discount").textContent="-"+money(getDiscount(),currency);
-document.getElementById("grandTotal").textContent=currencies.length>1?"Multiple currencies":money(getTotal(),currency);
+function saveArray(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+  return true;
+ }catch(error){
+  return false;
+ }
 }
 
-document.querySelectorAll('input[name="delivery"]').forEach(input=>input.addEventListener("change",updateTotals));
+function productId(item){
+ return String(item.id ?? item.productId ?? item.product_id ?? "");
+}
 
-document.getElementById("applyCoupon").addEventListener("click",()=>{
-discountRate=0;
-document.getElementById("couponMessage").style.color="#df5555";
-document.getElementById("couponMessage").textContent="No active coupon is configured.";
-updateTotals();
-});
+function productName(item){
+ return String(item.title || item.name || item.product_name || "Product");
+}
 
-document.getElementById("checkoutForm").addEventListener("submit",function(event){
-event.preventDefault();
-const cart=getCart();
-if(!cart.length){toast("Your cart is empty.");return;}
-if(!this.reportValidity())return;
-if(!document.getElementById("terms").checked){toast("Please accept the order agreement.");return;}
+function productPrice(item){
+ return Math.max(0,Number(item.price ?? item.sale_price ?? 0)||0);
+}
 
-const currencies=[...new Set(cart.map(item=>String(item.currency||"USD").toUpperCase()))];
-if(currencies.length>1){toast("Your cart contains different currencies. Please order separately.");return;}
+function productCurrency(item){
+ return String(item.currency || "PKR").toUpperCase();
+}
 
-const payment=document.querySelector('input[name="payment"]:checked')?.value;
-if(payment!=="cod"){toast("Online payment is not activated yet. Please choose Cash on Delivery.");return;}
+function productImage(item){
+ return item.image ||
+  item.image_url ||
+  item.imageUrl ||
+  (Array.isArray(item.images)?item.images[0]:"") ||
+  "";
+}
 
-const form=new FormData(this);
-const orderId="FW-"+Date.now().toString(36).toUpperCase();
-const order={
-id:orderId,
-date:new Date().toISOString(),
-customer:{
-firstName:String(form.get("firstName")||"").trim(),
-lastName:String(form.get("lastName")||"").trim(),
-email:String(form.get("email")||"").trim(),
-phone:String(form.get("phone")||"").trim(),
-country:String(form.get("country")||""),
-city:String(form.get("city")||"").trim(),
-address:String(form.get("address")||"").trim(),
-postal:String(form.get("postal")||"").trim(),
-addressType:String(form.get("addressType")||"Home"),
-instructions:String(form.get("instructions")||"").trim()
-},
-items:cart,
-delivery:String(form.get("delivery")||"standard"),
-payment:"cod",
-currency:currencies[0],
-subtotal:getSubtotal(),
-shipping:getShipping(),
-discount:getDiscount(),
-total:getTotal(),
-status:"Local request — not submitted to seller"
-};
+function quantity(item){
+ return Math.max(1,Math.floor(Number(item.quantity ?? item.qty ?? 1)||1));
+}
 
-const orders=read(ORDERS_KEY,[]);
-orders.push(order);
-if(!write(ORDERS_KEY,orders)){toast("Unable to save this request in your browser.");return;}
+function money(amount,currency){
+ try{
+  return new Intl.NumberFormat("en-US",{
+   style:"currency",
+   currency:currency,
+   maximumFractionDigits:2
+  }).format(amount);
+ }catch(error){
+  return currency+" "+Number(amount).toLocaleString("en-US");
+ }
+}
 
-document.getElementById("checkoutArea").style.display="none";
-document.querySelector(".steps").style.display="none";
-document.getElementById("success").classList.add("show");
-document.getElementById("orderId").textContent="Request ID: "+orderId;
-document.getElementById("successDetails").textContent="Product total: "+money(order.total,order.currency)+" | Payment: Cash on Delivery";
-write(CART_KEY,[]);
-window.scrollTo({top:0,behavior:"smooth"});
-});
+function showMessage(text,type){
+ const box=$("message");
+ box.textContent=text;
+ box.className="message "+type;
+ box.style.display="block";
+ box.scrollIntoView({behavior:"smooth",block:"center"});
+}
 
-renderCart();
-</script>
-</body>
-</html>
+function loadCart(){
+ cart=readArray(CART_KEY).filter(item=>
+  item && typeof item==="object" && productId(item)
+ );
+
+ if(!cart.length){
+  $("mainContent").innerHTML=`
+   <section class="panel" style="text-align:center;padding:45px 20px">
+    <div style="font-size:55px">🛒</div>
+    <h2 style="color:#10243a">آپ کی ٹوکری خالی ہے</h2>
+    <p style="color:#718096;line-height:1.9">چیک آؤٹ کے لیے پہلے ٹوکری میں مصنوعات شامل کریں۔</p>
+    <a href="marketplace.html" style="display:inline-block;background:#176b87;color:white;padding:12px 22px;border-radius:9px">مارکیٹ پلیس کھولیں</a>
+   </section>
+  `;
+  return false;
+ }
+
+ return true;
+}
+
+/* =================================
+   ORDER SUMMARY
+================================= */
+
+function renderSummary(){
+ const container=$("orderItems");
+ container.replaceChildren();
+
+ const totals={};
+ let count=0;
+
+ cart.forEach(item=>{
+  const qty=quantity(item);
+  const price=productPrice(item);
+  const currency=productCurrency(item);
+
+  count+=qty;
+  totals[currency]=(totals[currency]||0)+(price*qty);
+
+  const line=document.createElement("div");
+  line.className="product-line";
+
+  const image=productImage(item);
+
+  if(image){
+   const img=document.createElement("img");
+   img.className="product-image";
+   img.src=image;
+   img.alt=productName(item);
+   img.onerror=()=>{
+    const fallback=document.createElement("div");
+    fallback.className="product-placeholder";
+    fallback.textContent=item.emoji||"📦";
+    img.replaceWith(fallback);
+   };
+   line.appendChild(img);
+  }else{
+   const fallback=document.createElement("div");
+   fallback.className="product-placeholder";
+   fallback.textContent=item.emoji||"📦";
+   line.appendChild(fallback);
+  }
+
+  const info=document.createElement("div");
+  info.className="product-info";
+
+  const title=document.createElement("strong");
+  title.textContent=productName(item);
+
+  const detail=document.createElement("small");
+  detail.textContent="مقدار: "+qty;
+
+  info.append(title,detail);
+
+  const amount=document.createElement("div");
+  amount.className="product-price";
+  amount.textContent=money(price*qty,currency);
+
+  line.append(info,amount);
+  container.appendChild(line);
+ });
+
+ $("itemCount").textContent=count+" مصنوعات";
+
+ const totalsBox=$("currencyTotals");
+ totalsBox.replaceChildren();
+
+ Object.entries(totals).forEach(([currency,amount])=>{
+  const row=document.createElement("div");
+  row.className="summary-row currency-total";
+
+  const label=document.createElement("span");
+  label.textContent="کل رقم ("+currency+")";
+
+  const value=document.createElement("strong");
+  value.textContent=money(amount,currency);
+
+  row.append(label,value);
+  totalsBox.appendChild(row);
+ });
+}
+
+/* =================================
+   FORM DATA
+================================= */
+
+function getFormData(){
+ const form=$("checkoutForm");
+ const data=new FormData(form);
+
+ return {
+  firstName:String(data.get("firstName")||"").trim(),
+  lastName:String(data.get("lastName")||"").trim(),
+  email:String(data.get("email")||"").trim(),
+  phone:String(data.get("phone")||"").trim(),
+  country:String(data.get("country")||"").trim(),
+  city:String(data.get("city")||"").trim(),
+  address:String(data.get("address")||"").trim(),
+  postal:String(data.get("postal")||"").trim(),
+  addressType:String(data.get("addressType")||"home"),
+  instructions:String(data.get("instructions")||"").trim(),
+  delivery:String(data.get("delivery")||"standard"),
+  payment:String(data.get("payment")||"cod")
+ };
+}
+
+function validateForm(data){
+ if(!data.firstName || !data.email || !data.phone ||
+    !data.country || !data.city || !data.address){
+  showMessage("براہ کرم تمام ضروری معلومات درج کریں۔","error");
+  return false;
+ }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
+  showMessage("درست ای میل ایڈریس درج کریں۔","error");
+  return false;
+ }
+
+ if(data.phone.replace(/\D/g,"").length<7){
+  showMessage("درست فون نمبر درج کریں۔","error");
+  return false;
+ }
+
+ if(data.payment!=="cod"){
+  showMessage("فی الحال صرف دستیاب COD درخواست منتخب کی جا سکتی ہے۔","error");
+  return false;
+ }
+
+ if(!$("terms").checked){
+  showMessage("آگے بڑھنے کے لیے شرائط کی تصدیق کریں۔","error");
+  return false;
+ }
+
+ return true;
+}
+
+/* =================================
+   CREATE LOCAL ORDER REQUEST
+================================= */
+
+function createOrder(data){
+ const orders=readArray(ORDERS_KEY);
+
+ const orderId="FW-"+Date.now().toString(36).toUpperCase();
+
+ const items=cart.map(item=>({
+  id:productId(item),
+  productId:productId(item),
+  title:productName(item),
+  name:productName(item),
+  price:productPrice(item),
+  currency:productCurrency(item),
+  image:productImage(item),
+  quantity:quantity(item),
+  sellerId:item.seller_id||item.sellerId||null
+ }));
+
+ const totals={};
+
+ items.forEach(item=>{
+  totals[item.currency]=(totals[item.currency]||0)+
+   item.price*item.quantity;
+ });
+
+ const order={
+  id:orderId,
+  orderId:orderId,
+  date:new Date().toISOString(),
+  createdAt:new Date().toISOString(),
+
+  customer:{
+   firstName:data.firstName,
+   lastName:data.lastName,
+   name:(data.firstName+" "+data.lastName).trim(),
+   email:data.emai
