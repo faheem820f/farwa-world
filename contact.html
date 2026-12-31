@@ -1,113 +1,326 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="ur" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Contact Farwa World support team.">
+<title>Contact Us — Farwa World</title><style>
+:root{
+ --navy:#10243a;--teal:#176b87;--gold:#e5ad45;
+ --bg:#f3f6f8;--white:#fff;--text:#26384a;
+ --muted:#718096;--border:#e5eaf0;
+ --green:#16865b;--red:#d94848;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Tahoma,sans-serif;line-height:1.8;
+}
+a{text-decoration:none}
+button,input,textarea,select{font:inherit}
+.header{
+ background:var(--navy);color:white;padding:14px 5%;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap
+}
+.logo{font-size:23px;font-weight:bold;color:white}
+.logo span{color:var(--gold)}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav a{color:white;padding:8px 11px;border-radius:8px;font-size:14px}
+.nav a:hover{background:#ffffff18}
+.nav .gold{background:var(--gold);color:var(--navy);font-weight:bold}
+.hero{
+ background:linear-gradient(120deg,#10243a,#176b87,#387d79);
+ color:white;text-align:center;padding:55px 5%
+}
+.hero h1{font-size:clamp(30px,5vw,43px);margin:0 0 10px}
+.hero p{color:#e5edf3;max-width:700px;margin:auto}
+.container{max-width:1100px;margin:auto;padding:30px 5%}
+.grid{
+ display:grid;grid-template-columns:1fr 1.2fr;
+ gap:20px;align-items:start
+}
+.panel{
+ background:white;border:1px solid var(--border);
+ border-radius:16px;padding:24px;
+ box-shadow:0 5px 20px #10243a08
+}
+.panel h2{color:var(--navy);margin:0 0 12px}
+.panel p{color:var(--muted)}
+.info-card{
+ display:flex;gap:13px;align-items:flex-start;
+ padding:14px 0;border-bottom:1px solid var(--border)
+}
+.info-card:last-child{border-bottom:0}
+.info-icon{
+ width:43px;height:43px;min-width:43px;
+ display:grid;place-items:center;
+ background:#eaf2f5;border-radius:12px;font-size:21px
+}
+.info-card strong{display:block;color:var(--navy)}
+.info-card small{color:var(--muted)}
+.form-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px
+}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:bold;color:var(--navy)}
+input,select,textarea{
+ width:100%;padding:12px;
+ border:1px solid var(--border);border-radius:9px;
+ background:white;color:var(--text);outline:none
+}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--teal);
+ box-shadow:0 0 0 3px #176b8718
+}
+textarea{min-height:140px;resize:vertical}
+.submit{
+ border:0;border-radius:10px;padding:13px 20px;
+ background:var(--teal);color:white;font-weight:bold;
+ width:100%;cursor:pointer
+}
+.submit:disabled{opacity:.6;cursor:not-allowed}
+.notice{
+ background:#fff8e5;color:#775916;
+ border-radius:10px;padding:12px;
+ font-size:13px;line-height:1.8;margin:15px 0
+}
+.status{
+ display:none;padding:12px;border-radius:9px;
+ margin-top:13px;font-size:14px
+}
+.status.success{display:block;background:#e8f7ef;color:#176b43}
+.status.error{display:block;background:#fff0f0;color:#b42323}
+.faq{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:13px;margin-top:20px
+}
+.faq article{
+ background:white;border:1px solid var(--border);
+ border-radius:13px;padding:18px
+}
+.faq h3{color:var(--navy);font-size:16px;margin:0 0 7px}
+.faq p{color:var(--muted);font-size:14px;margin:0}
+.footer{
+ background:var(--navy);color:white;text-align:center;
+ padding:27px 15px;margin-top:35px;line-height:2
+}
+.footer a{color:#f4d28c;margin:0 7px}
+@media(max-width:750px){
+ .header{padding:13px 4%}
+ .nav{width:100%}
+ .hero{padding:40px 4%}
+ .container{padding:22px 4%}
+ .grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .panel{padding:17px}
+}
+</style></head><body><header class="header">
+ <a class="logo" href="index.html">🌍 Farwa <span>World</span></a>
+ <nav class="nav">
+  <a href="index.html">ہوم</a>
+  <a href="marketplace.html">مارکیٹ پلیس</a>
+  <a href="about.html">ہمارے بارے میں</a>
+  <a href="support.html">مدد</a>
+  <a class="gold" href="buyer-dashboard.html">میرا اکاؤنٹ</a>
+ </nav>
+</header><section class="hero">
+ <h1>✉️ ہم سے رابطہ کریں</h1>
+ <p>
+  آپ کا سوال، مشورہ یا مسئلہ ہمارے لیے اہم ہے۔
+  Farwa World سے متعلق رابطے کے لیے نیچے فارم استعمال کریں۔
+ </p>
+</section><main class="container"><div class="grid"> <section class="panel">
+  <h2>📞 رابطے کی معلومات</h2>
+  <p>
+   ہمیں اپنے سوال یا مسئلے کی تفصیل بھیجیں۔
+   ہماری سپورٹ ٹیم کے لیے آپ کی درخواست کو سمجھنا آسان ہوگا۔
+  </p>  <div class="info-card">
+   <div class="info-icon">🌍</div>
+   <div>
+    <strong>Farwa World</strong>
+    <small>One World • Every Need</small>
+   </div>
+  </div>  <div class="info-card">
+   <div class="info-icon">🛠️</div>
+   <div>
+    <strong>کسٹمر سپورٹ</strong>
+    <small>سوالات، رہنمائی اور تکنیکی مدد</small>
+   </div>
+  </div>  <div class="info-card">
+   <div class="info-icon">🔒</div>
+   <div>
+    <strong>محفوظ رابطہ</strong>
+    <small>فارم میں غیر ضروری حساس معلومات نہ لکھیں۔</small>
+   </div>
+  </div>  <div class="info-card">
+   <div class="info-icon">📋</div>
+   <div>
+    <strong>درخواست کی تفصیل</strong>
+    <small>اپنے مسئلے کی مکمل مگر مختصر وضاحت کریں۔</small>
+   </div>
+  </div>  <div class="notice">
+   ⚠️ فی الحال یہ رابطہ فارم آپ کے براؤزر میں درخواست محفوظ کرتا ہے۔
+   یہ خود بخود ای میل یا سرور پر نہیں بھیجتا۔
+   حقیقی سپورٹ ٹکٹ کے لیے بیک اینڈ کنکشن درکار ہوگا۔
+  </div>
+ </section> <section class="panel">
+  <h2>📝 رابطہ فارم</h2>
+  <p>تمام ضروری خانے پُر کریں۔</p>  <form id="contactForm">
+   <div class="form-grid"><div class="field">
+ <label for="name">پورا نام *</label>
+ <input id="name" name="name" type="text"
+  maxlength="80" autocomplete="name" required
+  placeholder="اپنا نام لکھیں">
+</div>
 
-    <title>Contact Us | Farwa World</title>
+<div class="field">
+ <label for="email">ای میل *</label>
+ <input id="email" name="email" type="email"
+  maxlength="120" autocomplete="email" required
+  placeholder="name@example.com">
+</div>
 
-    <meta name="description"
-          content="Contact the Farwa World team for questions, feedback and support.">
+<div class="field">
+ <label for="subject">موضوع *</label>
+ <select id="subject" name="subject" required>
+  <option value="">موضوع منتخب کریں</option>
+  <option value="general">عام سوال</option>
+  <option value="order">آرڈر سے متعلق</option>
+  <option value="product">مصنوعات سے متعلق</option>
+  <option value="seller">سیلر اکاؤنٹ</option>
+  <option value="technical">تکنیکی مسئلہ</option>
+  <option value="feedback">مشورہ یا رائے</option>
+  <option value="other">دیگر</option>
+ </select>
+</div>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="manifest" href="manifest.json">
-</head>
+<div class="field">
+ <label for="reference">آرڈر نمبر (اختیاری)</label>
+ <input id="reference" name="reference" type="text"
+  maxlength="60" placeholder="اگر متعلقہ ہو">
+</div>
 
-<body>
+<div class="field full">
+ <label for="message">آپ کا پیغام *</label>
+ <textarea id="message" name="message"
+  maxlength="3000" minlength="10" required
+  placeholder="اپنا سوال یا مسئلہ تفصیل سے لکھیں..."></textarea>
+</div>
 
-<header>
-    <h1>Farwa World</h1>
-    <p>Everything the World Needs, All in One Place.</p>
-</header>
+<div class="field full">
+ <button class="submit" id="submitButton" type="submit">
+  📩 درخواست محفوظ کریں
+ </button>
+</div>
 
-<main>
-    <section>
-        <h2>Contact Us</h2>
+   </div>
+  </form>  <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+ </section></div><section class="container" style="padding-left:0;padding-right:0">
+ <div style="text-align:center;margin-bottom:18px">
+  <h2 style="color:#10243a">❓ عام سوالات</h2>
+  <p style="color:#718096">رابطہ کرنے سے پہلے یہ معلومات دیکھیں۔</p>
+ </div> <div class="faq">
+  <article>
+   <h3>📦 اپنے آرڈر کی معلومات کہاں دیکھیں؟</h3>
+   <p>آرڈرز کے صفحے پر دستیاب آرڈر ریکارڈ دیکھ سکتے ہیں۔</p>
+  </article>  <article>
+   <h3>🛍️ مصنوعات کیسے تلاش کریں؟</h3>
+   <p>مارکیٹ پلیس میں سرچ اور کیٹیگریز استعمال کریں۔</p>
+  </article>  <article>
+   <h3>👤 سیلر کیسے بنیں؟</h3>
+   <p>سیلر ڈیش بورڈ میں دستیاب اختیارات دیکھیں۔</p>
+  </article>  <article>
+   <h3>🔐 میری معلومات محفوظ ہیں؟</h3>
+   <p>اپنی معلومات شیئر کرنے سے پہلے پرائیویسی پالیسی ضرور پڑھیں۔</p>
+  </article>
+ </div>
+</section></main><footer class="footer">
+ <strong>🌍 Farwa World</strong><br>
+ Everything the World Needs, All in One Place.<br>
+ <a href="index.html">ہوم</a>
+ <a href="about.html">ہمارے بارے میں</a>
+ <a href="privacy.html">پرائیویسی</a>
+ <a href="terms.html">شرائط</a>
+ <a href="support.html">مدد</a>
+ <br>© <span id="year"></span> Farwa World
+</footer><script>
+"use strict";
 
-        <p>
-            We welcome your questions, suggestions
-            and feedback.
-        </p>
-    </section>
+const STORAGE_KEY = "farwa_world_contact_requests";
 
-    <section>
-        <h2>How Can We Help?</h2>
+function readRequests(){
+ try{
+  const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  return Array.isArray(value) ? value : [];
+ }catch(error){
+  return [];
+ }
+}
 
-        <p>
-            For general questions, technical support
-            or business inquiries, please contact
-            our team through our official support
-            channels when available.
-        </p>
+function showStatus(message,type){
+ const box = document.getElementById("formStatus");
+ box.textContent = message;
+ box.className = "status " + type;
+}
 
-        <p>
-            Our online contact system is currently
-            being developed.
-        </p>
-    </section>
+document.getElementById("year").textContent =
+ new Date().getFullYear();
 
-    <section>
-        <h2>Send Us Your Feedback</h2>
+document.getElementById("contactForm").addEventListener("submit",function(event){
+ event.preventDefault();
 
-        <form id="contact-form">
+ const form = event.currentTarget;
+ if(!form.reportValidity()) return;
 
-            <label for="name">Your Name</label>
-            <input
-                type="text"
-                id="name"
-                name="name"
-                required
-            >
+ const button = document.getElementById("submitButton");
+ button.disabled = true;
 
-            <label for="email">Your Email</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                required
-            >
+ const request = {
+  id:"FW-CONTACT-" + Date.now(),
+  name:document.getElementById("name").value.trim(),
+  email:document.getElementById("email").value.trim(),
+  subject:document.getElementById("subject").value,
+  reference:document.getElementById("reference").value.trim(),
+  message:document.getElementById("message").value.trim(),
+  createdAt:new Date().toISOString(),
+  status:"saved_locally"
+ };
 
-            <label for="message">Your Message</label>
-            <textarea
-                id="message"
-                name="message"
-                rows="5"
-                required
-            ></textarea>
+ if(request.name.length < 2 || request.message.length < 10){
+  showStatus("براہ کرم درست نام اور مکمل پیغام درج کریں۔","error");
+  button.disabled = false;
+  return;
+ }
 
-            <button type="submit">
-                Submit
-            </button>
+ try{
+  const requests = readRequests();
+  requests.unshift(request);
 
-        </form>
+  if(requests.length > 100){
+   requests.length = 100;
+  }
 
-        <p id="form-status" role="status"></p>
-    </section>
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(requests));
 
-    <a href="index.html">Back to Home</a>
-</main>
+  form.reset();
 
-<footer>
-    <p>
-        &copy; <span id="year"></span>
-        Farwa World. All rights reserved.
-    </p>
-</footer>
+  showStatus(
+   "آپ کی درخواست اس ڈیوائس میں محفوظ ہوگئی ہے۔ یہ ابھی سپورٹ ٹیم کو نہیں بھیجی گئی۔ درخواست نمبر: " + request.id,
+   "success"
+  );
+ }catch(error){
+  showStatus(
+   "درخواست محفوظ نہیں ہوسکی۔ براہ کرم براؤزر کی اسٹوریج چیک کریں۔",
+   "error"
+  );
+ }
 
-<script>
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-
-    document.getElementById("contact-form")
-        .addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            document.getElementById("form-status")
-                .textContent =
-                "Thank you! The contact service is not connected yet.";
-        });
-</script>
-
-</body>
+ button.disabled = false;
+});
+</script></body>
 </html>
