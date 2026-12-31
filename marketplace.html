@@ -1,494 +1,314 @@
-<!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<!DOCTYPE html><html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10243a">
-<title>Marketplace — Farwa World</title>
+<title>Marketplace | Farwa World</title>
 <style>
 :root{
  --navy:#10243a;--teal:#176b87;--gold:#e5ad45;
- --bg:#f3f6f8;--white:#fff;--text:#243447;
- --muted:#718096;--border:#e5eaf0;
- --green:#16865b;--red:#d94848;--soft:#eaf2f5;
+ --bg:#f5f7fa;--white:#fff;--text:#203044;
+ --muted:#748296;--line:#e8edf2;--green:#16865b;
+ --red:#dc4b55;--shadow:0 8px 28px #10243a0d;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none}
-.header{
- background:var(--navy);color:white;padding:14px 5%;
- display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
-}
-.logo{font-size:23px;font-weight:bold;color:white}
+a{text-decoration:none;color:inherit}
+.topbar{background:#0b1b2c;color:#dce6ef;padding:9px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
+.header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;white-space:nowrap}
 .logo span{color:var(--gold)}
-.header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{
- border:0;border-radius:9px;padding:10px 14px;font-weight:bold;
- display:inline-flex;align-items:center;justify-content:center;gap:6px
-}
-.btn-primary{background:var(--teal);color:white}
-.btn-gold{background:var(--gold);color:var(--navy)}
-.btn-light{background:white;color:var(--navy)}
-.btn-soft{background:#eaf2f5;color:var(--teal)}
-.btn-danger{background:#fff0f0;color:var(--red)}
-.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:var(--teal);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.white{background:white;color:var(--navy)}
+.soft{background:#e9f2f5;color:var(--teal)}
+.outline{border:1px solid var(--line);background:white;color:var(--text)}
+.danger{background:#fff0f0;color:var(--red)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.hero{
- text-align:center;padding:45px 5%;color:white;
- background:linear-gradient(125deg,#10243a,#176b87,#267d76)
-}
-.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}
-.hero p{line-height:1.9;max-width:750px;margin:0 auto 20px;color:#e5edf4}
-.search-box{
- max-width:780px;margin:auto;background:white;padding:6px;
- border-radius:13px;display:flex;gap:7px
-}
-.search-box input{flex:1;min-width:0;border:0;outline:0;padding:13px;border-radius:8px}
-.quick-search{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}
-.quick-search button{
- background:#ffffff20;color:white;border:1px solid #ffffff55;
- padding:6px 11px;border-radius:30px;font-size:12px
-}
-.container{max-width:1300px;margin:auto;padding:24px 5%}
-.section-title{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;flex-wrap:wrap;margin:24px 0 15px
-}
-.section-title h2{font-size:21px;margin:0;color:var(--navy)}
-.muted{color:var(--muted);font-size:13px;line-height:1.8}
-.categories{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px
-}
-.category{
- border:1px solid var(--border);background:white;border-radius:12px;
- padding:12px 7px;text-align:center;font-weight:bold;color:var(--text);min-height:90px
-}
-.category span{display:block;font-size:27px;margin-bottom:7px}
-.category.active{border:2px solid var(--teal);background:#e7f2f5;color:var(--teal)}
-.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.toolbar input,.toolbar select{
- border:1px solid var(--border);background:white;border-radius:8px;padding:10px
-}
-.filter-panel{
- background:white;border:1px solid var(--border);border-radius:13px;
- padding:13px;margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap
-}
-.filter-panel label{font-size:12px;color:var(--muted)}
-.filter-panel input,.filter-panel select{
- display:block;width:125px;max-width:100%;padding:9px;
- border:1px solid var(--border);border-radius:8px;margin-top:5px
-}
-.products{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:15px
-}
-.products.list-view{grid-template-columns:1fr}
-.product{
- background:white;border:1px solid var(--border);border-radius:14px;
- overflow:hidden;transition:.2s;min-width:0;position:relative
-}
-.product:hover{transform:translateY(-3px);box-shadow:0 8px 22px #10243a12}
-.product-image{
- height:175px;background:#eaf2f5;display:grid;place-items:center;
- position:relative;overflow:hidden
-}
+.country-select{padding:10px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff12;color:white;max-width:145px}
+.country-select option{color:#10243a}
+.hero{padding:48px 5% 42px;background:linear-gradient(115deg,#10243a,#176b87 60%,#278b80);color:white}
+.hero-inner{max-width:1250px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:25px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.12;margin:0 0 15px}
+.hero p{color:#e1edf4;line-height:1.8;max-width:650px}
+.hero-tag{display:inline-block;background:#ffffff1c;border:1px solid #ffffff40;padding:8px 13px;border-radius:30px;font-size:12px;margin-bottom:14px}
+.hero-art{min-height:210px;border-radius:25px;background:linear-gradient(135deg,#ffffff22,#ffffff08);border:1px solid #ffffff35;display:grid;place-items:center;font-size:105px}
+.search{display:flex;background:white;border-radius:13px;padding:6px;max-width:720px;margin-top:23px;gap:6px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;color:var(--text)}
+.search button{white-space:nowrap}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.quick button{border:1px solid #ffffff55;background:#ffffff17;color:white;border-radius:30px;padding:7px 12px;font-size:12px}
+.container{max-width:1380px;margin:auto;padding:25px 5%}
+.trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-4px}
+.trust{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow)}
+.trust span{font-size:25px}.trust strong{display:block;font-size:13px}.trust small{color:var(--muted);font-size:11px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 15px}
+.section-head h2{margin:0;font-size:21px;color:var(--navy)}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.categories{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+.category{border:1px solid var(--line);border-radius:13px;background:white;padding:15px 5px;text-align:center;transition:.2s}
+.category:hover,.category.active{border-color:var(--teal);background:#edf6f8;transform:translateY(-2px)}
+.category span{display:block;font-size:27px;margin-bottom:8px}
+.category strong{font-size:12px}
+.promo{background:linear-gradient(105deg,#173b50,#176b87);color:white;padding:23px;border-radius:17px;margin-top:25px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.promo h2{margin:0 0 7px}.promo p{margin:0;color:#d9eaf0;font-size:13px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar select,.toolbar input{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;max-width:100%}
+.filter-panel{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:14px 0}
+.filter-panel label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.filter-panel input,.filter-panel select{padding:9px;border:1px solid var(--line);border-radius:8px;width:140px;max-width:100%}
+.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.product{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;position:relative;transition:.2s}
+.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.product-image{height:175px;background:#edf2f5;position:relative;display:grid;place-items:center;overflow:hidden;cursor:pointer}
 .product-image img{width:100%;height:100%;object-fit:cover}
-.product-emoji{font-size:65px}
-.badge{
- position:absolute;top:9px;right:9px;background:var(--gold);
- color:var(--navy);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold
-}
-.badge-left{right:auto;left:9px;background:#e7f7ee;color:var(--green)}
-.product-info{padding:13px}
-.product-info h3{font-size:16px;margin:0 0 7px}
-.product-info p{font-size:13px;color:var(--muted);line-height:1.6;min-height:38px;margin:7px 0}
-.category-label{font-size:12px;color:var(--muted)}
-.price{font-size:19px;font-weight:bold;color:var(--teal);margin:9px 0}
-.stock{font-size:12px;color:var(--green);margin:7px 0}
+.fallback{font-size:65px}
+.badge{position:absolute;top:9px;left:9px;background:var(--gold);color:#263445;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:bold}
+.heart{position:absolute;top:8px;right:8px;border:0;border-radius:50%;width:34px;height:34px;background:#fff;color:#596578;font-size:17px}
+.heart.active{color:#e34c61}
+.product-info{padding:12px}
+.product-info h3{font-size:14px;margin:0 0 7px;line-height:1.4;min-height:38px}
+.product-info .category-name{font-size:11px;color:var(--muted)}
+.rating{font-size:11px;color:#a87513;margin:7px 0}
+.price{font-size:18px;color:var(--teal);font-weight:900;margin:7px 0}
+.old-price{font-size:11px;color:#9ba5b1;text-decoration:line-through;margin-left:5px}
+.stock{font-size:11px;color:var(--green);margin:7px 0}
 .stock.out{color:var(--red)}
-.rating{font-size:12px;color:#a16d0a;margin:7px 0}
-.product-buttons{display:flex;gap:6px;flex-wrap:wrap}
-.product-buttons button{flex:1;padding:9px 5px;font-size:12px}
-.card-tools{display:flex;justify-content:space-between;gap:6px;margin-bottom:8px}
-.icon-btn{
- width:34px;height:34px;border:1px solid var(--border);border-radius:50%;
- background:white;color:var(--text)
-}
-.icon-btn.active{color:var(--red);background:#fff0f0}
-.panel{
- background:white;border:1px solid var(--border);
- border-radius:14px;padding:18px;margin-top:22px
-}
-.empty{
- background:white;border:1px dashed #cbd5e1;border-radius:12px;
- padding:25px;text-align:center;color:var(--muted);line-height:1.9;grid-column:1/-1
-}
-.notice{
- background:#fff8e5;color:#725313;padding:13px;
- border-radius:9px;line-height:1.8;font-size:13px;margin:14px 0
-}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
-.field label{display:block;font-weight:bold;margin-bottom:7px;font-size:14px}
-.field input,.field select,.field textarea{
- width:100%;padding:11px;border:1px solid var(--border);
- border-radius:9px;background:white
-}
-.field textarea{min-height:85px}
+.card-buttons{display:flex;gap:6px}
+.card-buttons button{flex:1;padding:9px 4px;font-size:11px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-top:25px}
+.empty{grid-column:1/-1;text-align:center;padding:30px;border:1px dashed #cbd5e1;border-radius:12px;background:white;color:var(--muted);line-height:1.8}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feature{padding:16px;border:1px solid var(--line);border-radius:12px;background:#f9fbfc}
+.feature span{font-size:26px;display:block;margin-bottom:8px}
+.feature strong{font-size:13px}.feature p{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:0}
+.sell-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white}
+.field textarea{min-height:90px}
 .full{grid-column:1/-1}
-.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.feature{
- background:#f7fafc;border:1px solid var(--border);border-radius:12px;
- padding:15px;line-height:1.8
-}
-.feature span{font-size:26px;display:block;margin-bottom:5px}
-.feature strong{color:var(--navy)}
-.modal{
- position:fixed;inset:0;background:#0009;z-index:100;
- display:none;align-items:center;justify-content:center;padding:14px
-}
+.notice{background:#fff8e8;color:#775b20;border-radius:10px;padding:12px;font-size:12px;line-height:1.7;margin:12px 0}
+.footer{background:var(--navy);color:white;text-align:center;padding:30px 15px;margin-top:35px;line-height:2}
+.footer a{color:#f4d28c;margin:0 8px;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:100;padding:15px;align-items:center;justify-content:center}
 .modal.show{display:flex}
-.modal-box{
- background:white;width:100%;max-width:570px;max-height:92vh;
- overflow:auto;border-radius:15px;padding:20px
-}
-.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.close{border:0;background:#eee;border-radius:8px;padding:8px 12px}
-.detail-image{
- height:240px;background:#eaf2f5;border-radius:12px;
- display:grid;place-items:center;overflow:hidden
-}
-.detail-image img{width:100%;height:100%;object-fit:contain}
-.detail-image span{font-size:85px}
-.detail-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.detail-options label{font-size:13px;font-weight:bold}
-.detail-options select,.detail-options input{
- width:100%;padding:10px;border:1px solid var(--border);
- border-radius:8px;margin-top:6px
-}
-.toast{
- position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
- background:var(--navy);color:white;padding:13px 20px;
- border-radius:10px;z-index:200;display:none;max-width:90%;text-align:center
-}
+.modal-box{width:100%;max-width:650px;max-height:92vh;overflow:auto;background:white;border-radius:17px;padding:20px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.close{border:0;background:#edf1f4;border-radius:8px;padding:8px 12px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.detail-photo{min-height:240px;background:#edf2f5;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.detail-photo img{width:100%;height:100%;object-fit:contain}
+.detail-photo span{font-size:90px}
+.detail-content h2{margin-top:0}
+.detail-content p{font-size:13px;line-height:1.7;color:var(--muted)}
+.detail-content input{width:75px;padding:9px;border:1px solid var(--line);border-radius:8px}
+.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;background:var(--navy);color:white;border-radius:10px;padding:13px 20px;max-width:90%;text-align:center}
 .toast.show{display:block}
-.footer{
- background:var(--navy);color:white;text-align:center;
- padding:28px 15px;margin-top:35px;line-height:2
-}
-.footer a{color:#f4d28c;margin:0 7px}
-.compare-bar{
- position:fixed;bottom:0;right:0;left:0;background:white;
- border-top:1px solid var(--border);padding:12px 5%;
- display:none;justify-content:space-between;align-items:center;gap:10px;
- z-index:50;box-shadow:0 -5px 20px #10243a12
-}
-.compare-bar.show{display:flex}
-#compareResults{display:none}
-@media(max-width:600px){
- .header{padding:13px 4%;align-items:flex-start}
- .logo{font-size:20px}
- .hero{padding:34px 4%}
- .container{padding:18px 4%}
- .search-box{flex-wrap:wrap}
- .search-box input{flex-basis:100%;width:100%}
+.bottom-nav{display:none}
+@media(max-width:1000px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}.categories{grid-template-columns:repeat(6,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .topbar{justify-content:center;text-align:center}
+ .header{padding:13px 4%}.logo{font-size:21px}
+ .header-actions{gap:6px}.header-actions .btn{padding:9px;font-size:11px}
+ .hero{padding:34px 4%}.hero-inner{grid-template-columns:1fr}.hero-art{display:none}
+ .container{padding:19px 4%}
+ .trust-row{grid-template-columns:repeat(2,1fr)}
+ .trust{padding:10px}.trust span{font-size:20px}
+ .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .category{padding:12px 4px}.category span{font-size:24px}
  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .product-image{height:130px}
- .product-info{padding:9px}
- .product-info h3{font-size:14px}
- .product-buttons button{font-size:10px;padding:8px 3px}
- .detail-options{grid-template-columns:1fr}
+ .product-image{height:135px}.product-info{padding:9px}
+ .product-info h3{font-size:12px;min-height:34px}
+ .price{font-size:16px}.card-buttons button{font-size:10px}
+ .section-head h2{font-size:18px}
+ .filter-panel>div{flex:1;min-width:42%}
  .filter-panel input,.filter-panel select{width:100%}
+ .detail-layout{grid-template-columns:1fr}
+ .detail-photo{min-height:190px;max-height:240px}
+ .sell-grid{grid-template-columns:1fr}
+ .feature-grid{grid-template-columns:repeat(2,1fr)}
+ .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3%;box-shadow:0 -5px 20px #10243a0d}
+ .bottom-nav a{font-size:10px;text-align:center;color:var(--navy)}
+ .bottom-nav span{display:block;font-size:19px}
+ body{padding-bottom:58px}
 }
 </style>
 </head>
-<body>
-
-<header class="header">
+<body><div class="topbar">
+ <span>🌍 Global Shopping • One World, Every Need</span>
+ <span id="locationLabel">Your shopping destination</span>
+</div><header class="header">
  <a class="logo" href="index.html">🌍 Farwa <span>World</span></a>
  <div class="header-actions">
-  <a class="btn btn-light" href="cart.html">🛒 ٹوکری (<span id="cartCount">0</span>)</a>
-  <a class="btn btn-light" href="buyer-dashboard.html">👤 میرا اکاؤنٹ</a>
-  <a class="btn btn-light" href="seller-dashboard.html">🏪 سیلر ڈیش بورڈ</a>
-  <button class="btn btn-gold" id="sellJump">+ فروخت کریں</button>
+  <select class="country-select" id="countrySelect" aria-label="Country">
+   <option value="IQ">🇮🇶 Iraq</option>
+   <option value="PK">🇵🇰 Pakistan</option>
+   <option value="US">🇺🇸 United States</option>
+   <option value="GB">🇬🇧 United Kingdom</option>
+   <option value="AE">🇦🇪 UAE</option>
+   <option value="SA">🇸🇦 Saudi Arabia</option>
+   <option value="IN">🇮🇳 India</option>
+   <option value="TR">🇹🇷 Türkiye</option>
+   <option value="DE">🇩🇪 Germany</option>
+   <option value="FR">🇫🇷 France</option>
+   <option value="CA">🇨🇦 Canada</option>
+   <option value="AU">🇦🇺 Australia</option>
+  </select>
+  <a class="btn white" href="cart.html">🛒 Cart <span id="cartCount">0</span></a>
+  <a class="btn white" href="buyer-dashboard.html">👤 Account</a>
+  <a class="btn gold" href="#sellSection">Sell</a>
  </div>
-</header>
-
-<section class="hero">
- <h1>🌍 Farwa World Marketplace</h1>
- <p>دنیا بھر کی مصنوعات دریافت کریں، قیمتوں کا موازنہ کریں، پسندیدہ چیزیں محفوظ کریں اور اپنی خریداری کا آغاز کریں۔</p>
- <div class="search-box">
-  <input id="searchInput" type="search" placeholder="کپڑے، موبائل، جوتے یا کوئی بھی چیز تلاش کریں...">
-  <button class="btn btn-primary" id="searchButton">🔎 تلاش کریں</button>
+</header><section class="hero">
+ <div class="hero-inner">
+  <div>
+   <span class="hero-tag">✨ DISCOVER • SHOP • ENJOY</span>
+   <h1>Everything You Love,<br>All in One World.</h1>
+   <p>Discover exciting products, explore global collections and find something special every day at Farwa World.</p>
+   <div class="search">
+    <input id="searchInput" type="search" placeholder="Search products, brands and categories...">
+    <button class="btn primary" id="searchButton">🔎 Search</button>
+   </div>
+   <div class="quick">
+    <button data-search="phone">Phones</button>
+    <button data-search="fashion">Fashion</button>
+    <button data-search="shoes">Shoes</button>
+    <button data-search="laptop">Laptops</button>
+    <button data-search="home">Home</button>
+   </div>
+  </div>
+  <div class="hero-art">🛍️📦🎁</div>
  </div>
- <div class="quick-search">
-  <button data-search="کپڑے">کپڑے</button>
-  <button data-search="موبائل">موبائل</button>
-  <button data-search="جوتے">جوتے</button>
-  <button data-search="کتاب">کتابیں</button>
-  <button data-search="لیپ ٹاپ">لیپ ٹاپ</button>
- </div>
-</section>
-
-<main class="container">
-
- <div class="section-title"><h2>🌍 تمام کیٹیگریز</h2></div>
- <div class="categories" id="categories"></div>
-
- <div class="section-title">
-  <h2>✨ تمام مصنوعات</h2>
+</section><main class="container"> <div class="trust-row">
+  <div class="trust"><span>🌍</span><div><strong>Global Selection</strong><small>Explore products worldwide</small></div></div>
+  <div class="trust"><span>🔎</span><div><strong>Easy Discovery</strong><small>Find what you need quickly</small></div></div>
+  <div class="trust"><span>❤️</span><div><strong>Your Wishlist</strong><small>Save your favourites</small></div></div>
+  <div class="trust"><span>📱</span><div><strong>Mobile Friendly</strong><small>Shop on any device</small></div></div>
+ </div> <div class="section-head"><h2>Explore Categories</h2><span class="muted">Find your next favourite</span></div>
+ <div class="categories" id="categories"></div> <div class="promo">
+  <div><h2>✨ Discover Something New</h2><p>Fresh finds, exciting collections and special offers.</p></div>
+  <button class="btn gold" id="seeOffers">Explore Offers →</button>
+ </div> <div class="section-head">
+  <h2>🛍️ Discover Products</h2>
   <div class="toolbar">
-   <span id="productCount">0 مصنوعات</span>
+   <span class="muted" id="productCount">0 products</span>
    <select id="sortSelect">
-    <option value="default">ترتیب منتخب کریں</option>
-    <option value="low">کم قیمت پہلے</option>
-    <option value="high">زیادہ قیمت پہلے</option>
-    <option value="new">نئی مصنوعات پہلے</option>
-    <option value="popular">مقبول پہلے</option>
-    <option value="rating">بہترین ریٹنگ پہلے</option>
-   </select>
-   <button class="btn btn-soft" id="viewToggle">☷ فہرست</button>
-  </div>
- </div>
-
- <div class="filter-panel">
-  <div>
-   <label for="minPrice">کم سے کم قیمت</label>
-   <input id="minPrice" type="number" min="0" placeholder="Rs 0">
-  </div>
-  <div>
-   <label for="maxPrice">زیادہ سے زیادہ قیمت</label>
-   <input id="maxPrice" type="number" min="0" placeholder="کوئی حد نہیں">
-  </div>
-  <div>
-   <label for="stockFilter">دستیابی</label>
-   <select id="stockFilter">
-    <option value="all">تمام</option>
-    <option value="available">اسٹاک میں</option>
-    <option value="low">کم اسٹاک</option>
+    <option value="default">Recommended</option>
+    <option value="low">Price: Low to High</option>
+    <option value="high">Price: High to Low</option>
+    <option value="new">Newest First</option>
+    <option value="popular">Most Popular</option>
+    <option value="rating">Top Rated</option>
    </select>
   </div>
-  <div>
-   <label for="offerFilter">آفر</label>
-   <select id="offerFilter">
-    <option value="all">تمام مصنوعات</option>
-    <option value="offers">صرف آفرز</option>
-   </select>
-  </div>
-  <button class="btn btn-soft" id="resetFilters">فلٹر صاف کریں</button>
- </div>
-
- <div class="products" id="products"></div>
-
- <section class="panel">
-  <div class="section-title"><h2>🔥 خصوصی آفرز</h2><span class="muted">ڈیمو آفر لسٹنگ</span></div>
+ </div> <div class="filter-panel">
+  <div><label for="minPrice">Minimum Price</label><input id="minPrice" type="number" min="0" placeholder="Min"></div>
+  <div><label for="maxPrice">Maximum Price</label><input id="maxPrice" type="number" min="0" placeholder="Max"></div>
+  <div><label for="stockFilter">Availability</label><select id="stockFilter"><option value="all">All Products</option><option value="available">In Stock</option><option value="low">Low Stock</option></select></div>
+  <div><label for="offerFilter">Special Offers</label><select id="offerFilter"><option value="all">All</option><option value="offers">On Sale</option></select></div>
+  <button class="btn soft" id="resetFilters">Reset Filters</button>
+ </div> <div class="products" id="products"></div> <section class="panel" id="offersSection">
+  <div class="section-head"><h2>🔥 Special Offers</h2><span class="muted">Limited-time demo offers</span></div>
   <div class="products" id="offerProducts"></div>
- </section>
-
- <section class="panel">
-  <div class="section-title"><h2>🆕 نئی مصنوعات</h2></div>
+ </section> <section class="panel">
+  <div class="section-head"><h2>🆕 New Arrivals</h2></div>
   <div class="products" id="newProducts"></div>
- </section>
-
- <section class="panel">
-  <div class="section-title"><h2>⭐ مقبول مصنوعات</h2></div>
+ </section> <section class="panel">
+  <div class="section-head"><h2>⭐ Trending Products</h2></div>
   <div class="products" id="popularProducts"></div>
- </section>
-
- <section class="panel" id="favoritesSection">
-  <div class="section-title"><h2>❤️ میری پسندیدہ مصنوعات</h2></div>
+ </section> <section class="panel">
+  <div class="section-head"><h2>❤️ My Wishlist</h2></div>
   <div class="products" id="favoriteProducts"></div>
- </section>
-
- <section class="panel">
-  <div class="section-title"><h2>🕘 حال ہی میں دیکھی گئی مصنوعات</h2></div>
+ </section> <section class="panel">
+  <div class="section-head"><h2>🕘 Recently Viewed</h2></div>
   <div class="products" id="recentProducts"></div>
- </section>
-
- <section class="panel">
-  <div class="section-title"><h2>⚖️ مصنوعات کا موازنہ</h2></div>
-  <p class="muted">دو یا تین مصنوعات منتخب کرکے ان کی قیمت، اسٹاک اور تفصیل کا موازنہ کریں۔</p>
-  <div id="compareResults" class="muted"></div>
- </section>
-
- <section class="panel" id="sellSection">
-  <div class="section-title"><h2>🏪 اپنی مصنوعات شامل کریں</h2></div>
-  <p class="muted">اپنی مصنوعات کی معلومات درج کرکے مقامی ڈیمو لسٹنگ بنائیں۔</p>
-  <div class="notice">
-   یہ مقامی ڈیمو لسٹنگ ہے اور اسی براؤزر میں محفوظ ہوگی۔
-   حقیقی عالمی فروخت کے لیے محفوظ سرور، ڈیٹابیس اور تصدیق شدہ فروخت کنندہ اکاؤنٹ ضروری ہیں۔
-  </div>
-  <form id="sellForm" class="form-grid">
-   <div class="field">
-    <label>مصنوعات کا نام</label>
-    <input name="name" required maxlength="80" placeholder="مصنوعات کا نام">
-   </div>
-   <div class="field">
-    <label>قیمت (PKR)</label>
-    <input name="price" type="number" min="1" max="100000000" required>
-   </div>
-   <div class="field">
-    <label>کیٹیگری</label>
-    <select name="category" id="sellCategory" required></select>
-   </div>
-   <div class="field">
-    <label>اسٹاک کی تعداد</label>
-    <input name="stock" type="number" min="0" max="100000" value="1" required>
-   </div>
-   <div class="field">
-    <label>ایموجی</label>
-    <input name="emoji" maxlength="8" placeholder="📦">
-   </div>
-   <div class="field">
-    <label>تصویر کا لنک (اختیاری)</label>
-    <input name="image" type="url" placeholder="https://example.com/image.jpg">
-   </div>
-   <div class="field">
-    <label>یا تصویر اپ لوڈ کریں</label>
-    <input name="imageFile" type="file" accept="image/png,image/jpeg,image/webp">
-   </div>
-   <div class="field full">
-    <label>مصنوعات کی تفصیل</label>
-    <textarea name="description" maxlength="500" placeholder="مصنوعات کے بارے میں لکھیں"></textarea>
-   </div>
-   <div class="field full">
-    <button class="btn btn-primary" type="submit">➕ مصنوعات شامل کریں</button>
-   </div>
+ </section> <section class="panel" id="sellSection">
+  <div class="section-head"><h2>🏪 Start Selling on Farwa World</h2></div>
+  <p class="muted">Create a local demo product listing. Real seller accounts and publishing require secure backend approval.</p>
+  <div class="notice">Demo mode: products added here are saved in this browser only. This form does not publish products to a global marketplace.</div>
+  <form id="sellForm" class="sell-grid">
+   <div class="field"><label>Product Name</label><input name="name" required maxlength="80" placeholder="Enter product name"></div>
+   <div class="field"><label>Price (USD)</label><input name="price" type="number" min="0.01" step="0.01" required></div>
+   <div class="field"><label>Category</label><select name="category" id="sellCategory" required></select></div>
+   <div class="field"><label>Available Stock</label><input name="stock" type="number" min="0" max="100000" value="1" required></div>
+   <div class="field"><label>Product Image</label><input name="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+   <div class="field"><label>Image URL (optional)</label><input name="image" type="url" placeholder="https://example.com/image.jpg"></div>
+   <div class="field full"><label>Product Description</label><textarea name="description" maxlength="500" placeholder="Describe your product..."></textarea></div>
+   <div class="field full"><button class="btn primary" type="submit">＋ Add Demo Product</button></div>
   </form>
- </section>
-
- <section class="panel">
-  <div class="section-title"><h2>🌟 Marketplace کی نئی سہولیات</h2></div>
+ </section> <section class="panel">
+  <div class="section-head"><h2>✨ A Smarter Shopping Experience</h2></div>
   <div class="feature-grid">
-   <div class="feature"><span>🔎</span><strong>اسمارٹ سرچ</strong><br><small>نام، تفصیل اور کیٹیگری کے ذریعے تلاش۔</small></div>
-   <div class="feature"><span>❤️</span><strong>پسندیدہ فہرست</strong><br><small>پسند کی مصنوعات محفوظ رکھیں۔</small></div>
-   <div class="feature"><span>⚖️</span><strong>موازنہ</strong><br><small>مصنوعات کی قیمت اور معلومات دیکھیں۔</small></div>
-   <div class="feature"><span>🔔</span><strong>اسٹاک الرٹ</strong><br><small>فی الحال صرف مقامی ڈیمو اطلاع۔</small></div>
-   <div class="feature"><span>⭐</span><strong>ریٹنگ اور ریویو</strong><br><small>ڈیمو ریٹنگ، حقیقی خریدار کی تصدیق نہیں۔</small></div>
-   <div class="feature"><span>📦</span><strong>اسٹاک مینجمنٹ</strong><br><small>دستیاب مقدار کے مطابق ٹوکری کنٹرول۔</small></div>
-   <div class="feature"><span>📱</span><strong>موبائل فرینڈلی</strong><br><small>موبائل اور کمپیوٹر کے لیے موزوں ڈیزائن۔</small></div>
-   <div class="feature"><span>🎁</span><strong>Farwa Rewards</strong><br><small>مستقبل کے انعامی نظام کی تیاری۔</small></div>
+   <div class="feature"><span>🌎</span><strong>Global Shopping</strong><p>Explore products from different categories and markets.</p></div>
+   <div class="feature"><span>💱</span><strong>Local Currency</strong><p>Choose your country and view converted price estimates.</p></div>
+   <div class="feature"><span>❤️</span><strong>Smart Wishlist</strong><p>Keep your favourite products in one place.</p></div>
+   <div class="feature"><span>🔍</span><strong>Smart Search</strong><p>Find products using names and categories.</p></div>
+   <div class="feature"><span>⚖️</span><strong>Product Compare</strong><p>Compare product prices and details.</p></div>
+   <div class="feature"><span>🎁</span><strong>Special Deals</strong><p>Discover featured and promotional products.</p></div>
+   <div class="feature"><span>📦</span><strong>Stock Information</strong><p>See demo stock availability before adding to cart.</p></div>
+   <div class="feature"><span>🔐</span><strong>Safer Shopping</strong><p>Secure checkout integration will be added later.</p></div>
   </div>
+ </section> <section class="panel">
+  <h2>🌍 One World, Every Need</h2>
+  <p class="muted">Farwa World brings discovery, shopping and selling together in one modern destination.</p>
  </section>
-
- <section class="panel">
-  <h2>🎁 Farwa World Rewards</h2>
-  <p class="muted">مستقبل میں کامیاب اور تصدیق شدہ خریداریوں پر خصوصی انعامات اور تحائف کا نظام متعارف ہوگا۔</p>
- </section>
-
- <section class="panel">
-  <h2>🌐 ایک دنیا، ہر ضرورت</h2>
-  <p class="muted">Farwa World کا مقصد ایک ایسا عالمی پلیٹ فارم بنانا ہے جہاں لوگ مختلف مصنوعات دریافت کریں، اپنی پسندیدہ چیزیں محفوظ کریں اور آسانی سے خریداری کر سکیں۔</p>
- </section>
-
-</main>
-
-<footer class="footer">
+</main><footer class="footer">
  <strong>🌍 Farwa World</strong><br>
  One World • Every Need<br>
- Products • Shopping • Buying • Selling<br>
- <a href="index.html">ہوم</a>
- <a href="about.html">ہمارے بارے میں</a>
- <a href="contact.html">رابطہ</a>
- <a href="privacy.html">پرائیویسی</a>
+ <a href="index.html">Home</a>
+ <a href="about.html">About</a>
+ <a href="contact.html">Contact</a>
+ <a href="privacy.html">Privacy</a>
+ <a href="terms.html">Terms</a>
  <br>© <span id="year"></span> Farwa World. All Rights Reserved.
-</footer>
-
-<div class="modal" id="detailsModal">
+</footer><nav class="bottom-nav">
+ <a href="index.html"><span>🏠</span>Home</a>
+ <a href="#categories"><span>▦</span>Categories</a>
+ <a href="#products"><span>🔎</span>Explore</a>
+ <a href="cart.html"><span>🛒</span>Cart</a>
+ <a href="buyer-dashboard.html"><span>👤</span>Account</a>
+</nav><div class="modal" id="detailsModal">
  <div class="modal-box">
-  <div class="modal-top">
-   <strong>مصنوعات کی تفصیل</strong>
-   <button class="close" id="closeDetails">✕</button>
-  </div>
+  <div class="modal-head"><strong>Product Details</strong><button class="close" id="closeDetails">✕</button></div>
   <div id="productDetails"></div>
  </div>
 </div>
-
-<div class="modal" id="reviewModal">
- <div class="modal-box">
-  <div class="modal-top">
-   <strong>⭐ ڈیمو ریٹنگ</strong>
-   <button class="close" id="closeReview">✕</button>
-  </div>
-  <form id="reviewForm">
-   <input type="hidden" id="reviewProductId">
-   <div class="field">
-    <label>آپ کی ریٹنگ</label>
-    <select id="reviewRating">
-     <option value="5">5 — بہترین</option>
-     <option value="4">4 — بہت اچھا</option>
-     <option value="3">3 — اچھا</option>
-     <option value="2">2 — مناسب</option>
-     <option value="1">1 — کم</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>تبصرہ (اختیاری)</label>
-    <textarea id="reviewText" maxlength="300"></textarea>
-   </div>
-   <button class="btn btn-primary" type="submit">ریٹنگ محفوظ کریں</button>
-   <p class="muted">یہ صرف اسی براؤزر میں محفوظ ہونے والی ڈیمو ریٹنگ ہے۔</p>
-  </form>
- </div>
-</div>
-
-<div class="compare-bar" id="compareBar">
- <strong id="compareCount">0 مصنوعات منتخب</strong>
- <div>
-  <button class="btn btn-primary" id="showCompare">موازنہ کریں</button>
-  <button class="btn btn-light" id="clearCompare">صاف کریں</button>
- </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script>
 "use strict";
 
-const STORAGE={
+const KEYS={
  products:"farwa_market_products",
  favorites:"farwa_market_favorites",
  cart:"farwa_market_cart",
  recent:"farwa_market_recent",
- reviews:"farwa_market_reviews",
- compare:"farwa_market_compare",
- alerts:"farwa_market_alerts"
+ reviews:"farwa_market_reviews"
 };
-
 const SELLER_ID="local_demo_seller";
-
+const countries={
+ IQ:{name:"Iraq",currency:"IQD",flag:"🇮🇶"},
+ PK:{name:"Pakistan",currency:"PKR",flag:"🇵🇰"},
+ US:{name:"United States",currency:"USD",flag:"🇺🇸"},
+ GB:{name:"United Kingdom",currency:"GBP",flag:"🇬🇧"},
+ AE:{name:"UAE",currency:"AED",flag:"🇦🇪"},
+ SA:{name:"Saudi Arabia",currency:"SAR",flag:"🇸🇦"},
+ IN:{name:"India",currency:"INR",flag:"🇮🇳"},
+ TR:{name:"Türkiye",currency:"TRY",flag:"🇹🇷"},
+ DE:{name:"Germany",currency:"EUR",flag:"🇩🇪"},
+ FR:{name:"France",currency:"EUR",flag:"🇫🇷"},
+ CA:{name:"Canada",currency:"CAD",flag:"🇨🇦"},
+ AU:{name:"Australia",currency:"AUD",flag:"🇦🇺"}
+};
 const categories=[
- ["all","تمام مصنوعات","🛍️"],
- ["clothing","کپڑے اور فیشن","👕"],
- ["shoes","جوتے","👟"],
- ["bags","بیگز اور گھڑیاں","👜"],
- ["electronics","موبائل اور ٹیکنالوجی","📱"],
- ["computers","کمپیوٹر","💻"],
- ["home","گھر اور فرنیچر","🏠"],
- ["kitchen","کچن","🍳"],
- ["beauty","بیوٹی اور کیئر","✨"],
- ["books","کتابیں","📚"],
- ["toys","کھلونے","🧸"],
- ["sports","کھیل اور فٹنس","⚽"],
- ["vehicles","گاڑیاں","🚗"],
- ["property","جائیداد","🏡"],
- ["agriculture","زراعت","🌱"],
- ["office","آفس کا سامان","🖥️"],
- ["pets","پالتو جانوروں کا سامان","🐾"],
- ["other","دیگر مصنوعات","📦"]
-];
-
-const initialProducts=[
- {id:101,name:"مردانہ کیژول شرٹ",category:"clothing",price:1800,stock:20,emoji:"👕",description:"روزمرہ استعمال کے لیے خوبصورت شرٹ۔",offer:true,status:"active",rating:4.5,sold:12},
- {id:102,name:"خواتین کا خوبصورت سوٹ",category:"clothing",price:3200,stock:12,emoji:"👗",description:"خوبصورت ڈیزائن کا خواتین کا سوٹ۔",status:"active",rating:4.7,sold:20},
- {id:103,name:"بچوں کے کپڑے",category:"clothing",price:1500,stock:15,emoji:"🧒",description:"بچوں کے لیے آرام دہ لباس۔",offer:true,status:"active",rating:4.2,sold:9},
- {id:104,name:"اسپورٹس شوز",category:"shoes",price:4200,stock:10,emoji:"👟",description:"روزمرہ اور کھیلوں کے لیے جوتے۔",status:"active",rating:4.6,sold:17},
- {id:105,name:"خواتین کے سینڈل",category:"shoes",price:2300,stock:9,emoji:"👡",description:"خوبصورت اور آرام دہ سینڈل۔",status:"active",rating:4.1,sold:5},
- {id:106,name:"اسمارٹ واچ",category:"bags",price:5500,stock:8,emoji:"⌚",description:"روزمرہ استعمال کی اسمارٹ واچ۔",offer:true,status:"active",rating:4.8,sold:32},
- {id:107,name:"اسکول بیگ",category:"bags",price:1900,stock:15,emoji:"🎒",description:"کتابوں اور سامان کے لیے بیگ۔",status:"active",rating:4.3,sold:11},
- {id:108,name:"اسمارٹ فون",category:"electronics",price:35000,stock:5,emoji:"📱",description:"اسمارٹ فون کی ڈیمو لسٹنگ۔",status:"active",rating:4.7,sold:40},
- {id:109,name:"وائرلیس ہیڈفون",category:"electronics",price:4500,stock:14,emoji:"🎧",description:"وائرلیس ہیڈفون۔",offer:true,status:"active",rating:4.4,sold:23},
- {id:110,name:"ڈیجیٹل کیمرا",category:"electronics",price:28000,stock:4,emoji:"📷",description:"فوٹوگرافی کے لیے کیمرا۔",status:"active",rating:4.5,sold:8},
- {id:111,name:"لیپ ٹاپ",category:"computers",price:95000,stock:3,emoji:"💻",description:"کام اور تعلیم کے لیے لیپ ٹاپ۔",status:"active",rating:4.8,sold:18},
- {id:112,name:"کمپیوٹر کی بورڈ",category:"computers",price:2500,stock:20,emoji:"⌨️",description:"کمپیوٹر کے لیے کی بورڈ۔",status:"active",rating:4.2,sold:14},
- {id:113,name:"جدید صوفہ",cat
+ ["all","All Categories","🛍️"],
+ ["fashion","Fashion","👕"],
+ ["shoes","Shoes","👟"],
+ ["bags","Bags & Watches","👜"],
+ ["electronics","Electronics","📱"],
+ ["computers","Computers","💻"],
+ ["home","Home & Living","🏠"],
+ ["kitchen","Kitchen","🍳"],
+ ["beauty","Beauty","✨"],
+ ["books","Books","📚"]
