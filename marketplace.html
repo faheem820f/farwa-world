@@ -1,314 +1,614 @@
-<!DOCTYPE html><html lang="en" dir="ltr">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243a">
-<title>Marketplace | Farwa World</title>
+<title>Global Marketplace | Farwa World</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
 <style>
 :root{
- --navy:#10243a;--teal:#176b87;--gold:#e5ad45;
- --bg:#f5f7fa;--white:#fff;--text:#203044;
- --muted:#748296;--line:#e8edf2;--green:#16865b;
- --red:#dc4b55;--shadow:0 8px 28px #10243a0d;
+  --navy:#10243a;
+  --navy2:#183b55;
+  --teal:#176b87;
+  --gold:#e5ad45;
+  --bg:#f4f6f8;
+  --white:#fff;
+  --text:#263748;
+  --muted:#788697;
+  --line:#e8edf1;
+  --green:#16865b;
+  --shadow:0 5px 22px rgba(16,36,58,.07);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
 a{text-decoration:none;color:inherit}
-.topbar{background:#0b1b2c;color:#dce6ef;padding:9px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
-.header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+  background:#091827;color:#dce5ed;padding:9px 4%;
+  display:flex;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;font-size:12px;
+}
+.header{
+  background:var(--navy);color:white;padding:15px 4%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;flex-wrap:wrap;
+}
 .logo{font-size:25px;font-weight:900;white-space:nowrap}
 .logo span{color:var(--gold)}
 .header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.primary{background:var(--teal);color:white}
+.btn{
+  border:0;border-radius:9px;padding:11px 15px;
+  font-weight:700;display:inline-flex;align-items:center;
+  justify-content:center;gap:7px;
+}
 .gold{background:var(--gold);color:var(--navy)}
 .white{background:white;color:var(--navy)}
-.soft{background:#e9f2f5;color:var(--teal)}
-.outline{border:1px solid var(--line);background:white;color:var(--text)}
-.danger{background:#fff0f0;color:var(--red)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.country-select{padding:10px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff12;color:white;max-width:145px}
-.country-select option{color:#10243a}
-.hero{padding:48px 5% 42px;background:linear-gradient(115deg,#10243a,#176b87 60%,#278b80);color:white}
-.hero-inner{max-width:1250px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:25px}
-.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.12;margin:0 0 15px}
-.hero p{color:#e1edf4;line-height:1.8;max-width:650px}
-.hero-tag{display:inline-block;background:#ffffff1c;border:1px solid #ffffff40;padding:8px 13px;border-radius:30px;font-size:12px;margin-bottom:14px}
-.hero-art{min-height:210px;border-radius:25px;background:linear-gradient(135deg,#ffffff22,#ffffff08);border:1px solid #ffffff35;display:grid;place-items:center;font-size:105px}
-.search{display:flex;background:white;border-radius:13px;padding:6px;max-width:720px;margin-top:23px;gap:6px}
-.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;color:var(--text)}
-.search button{white-space:nowrap}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.quick button{border:1px solid #ffffff55;background:#ffffff17;color:white;border-radius:30px;padding:7px 12px;font-size:12px}
-.container{max-width:1380px;margin:auto;padding:25px 5%}
-.trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-4px}
-.trust{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow)}
-.trust span{font-size:25px}.trust strong{display:block;font-size:13px}.trust small{color:var(--muted);font-size:11px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 15px}
-.section-head h2{margin:0;font-size:21px;color:var(--navy)}
-.muted{color:var(--muted);font-size:12px;line-height:1.7}
-.categories{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
-.category{border:1px solid var(--line);border-radius:13px;background:white;padding:15px 5px;text-align:center;transition:.2s}
-.category:hover,.category.active{border-color:var(--teal);background:#edf6f8;transform:translateY(-2px)}
-.category span{display:block;font-size:27px;margin-bottom:8px}
-.category strong{font-size:12px}
-.promo{background:linear-gradient(105deg,#173b50,#176b87);color:white;padding:23px;border-radius:17px;margin-top:25px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.promo h2{margin:0 0 7px}.promo p{margin:0;color:#d9eaf0;font-size:13px}
-.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.toolbar select,.toolbar input{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;max-width:100%}
-.filter-panel{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:14px 0}
-.filter-panel label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
-.filter-panel input,.filter-panel select{padding:9px;border:1px solid var(--line);border-radius:8px;width:140px;max-width:100%}
-.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.product{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;position:relative;transition:.2s}
-.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.product-image{height:175px;background:#edf2f5;position:relative;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.teal{background:var(--teal);color:white}
+.soft{background:#eaf3f6;color:var(--teal)}
+.country{
+  background:#ffffff12;color:white;border:1px solid #ffffff44;
+  padding:10px;border-radius:8px;
+}
+.country option{color:#10243a}
+.searchbar{
+  background:white;padding:5px;border-radius:10px;
+  display:flex;gap:5px;flex:1;max-width:650px;
+}
+.searchbar input{
+  flex:1;min-width:0;border:0;outline:0;padding:12px;
+}
+.searchbar select{
+  border:0;border-left:1px solid var(--line);
+  padding:8px;color:var(--text);max-width:150px;
+}
+.mainnav{
+  background:white;border-bottom:1px solid var(--line);
+  padding:12px 4%;display:flex;gap:25px;overflow-x:auto;
+  white-space:nowrap;font-size:13px;font-weight:700;
+}
+.mainnav a:hover{color:var(--teal)}
+.hero{
+  margin:18px auto 0;width:92%;max-width:1500px;
+  border-radius:18px;padding:35px;
+  color:white;background:
+  radial-gradient(circle at 85% 20%,#ffffff24,transparent 30%),
+  linear-gradient(110deg,#10243a,#176b87 65%,#258b80);
+  display:grid;grid-template-columns:1.5fr .5fr;gap:20px;
+  align-items:center;
+}
+.hero-tag{
+  display:inline-block;background:#ffffff20;
+  padding:8px 12px;border-radius:30px;font-size:11px;
+  letter-spacing:1px;
+}
+.hero h1{font-size:clamp(29px,4vw,48px);margin:15px 0 10px}
+.hero p{color:#e1edf3;line-height:1.8;max-width:650px}
+.hero-art{
+  min-height:180px;border:1px solid #ffffff40;
+  background:#ffffff15;border-radius:18px;
+  display:grid;place-items:center;font-size:75px;
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.container{width:92%;max-width:1500px;margin:auto}
+.breadcrumb{font-size:12px;color:var(--muted);padding:17px 0}
+.layout{
+  display:grid;grid-template-columns:245px minmax(0,1fr);
+  gap:18px;align-items:start;
+}
+.sidebar,.content-box{
+  background:white;border:1px solid var(--line);
+  border-radius:13px;box-shadow:var(--shadow);
+}
+.sidebar{padding:16px;position:sticky;top:12px}
+.sidebar h3{font-size:15px;margin:0 0 13px}
+.side-link{
+  width:100%;border:0;background:white;text-align:left;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 8px;border-radius:8px;font-size:12px;
+  color:var(--text);
+}
+.side-link:hover,.side-link.active{
+  background:#edf5f7;color:var(--teal);font-weight:bold;
+}
+.side-link span{font-size:17px;width:23px}
+.sidebar-note{
+  background:#f5f8fa;padding:12px;border-radius:9px;
+  margin-top:16px;font-size:11px;line-height:1.7;color:var(--muted);
+}
+.content-box{padding:18px;margin-bottom:17px}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px;
+}
+.section-head h2{font-size:19px;color:var(--navy);margin:0}
+.muted{font-size:12px;color:var(--muted);line-height:1.7}
+.categories{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:10px;
+}
+.category{
+  border:1px solid var(--line);background:white;
+  border-radius:11px;padding:15px 7px;text-align:center;
+  transition:.2s;min-width:0;
+}
+.category:hover,.category.active{
+  border-color:var(--teal);background:#eff7f8;
+  transform:translateY(-2px);
+}
+.category .icon{font-size:27px;display:block;margin-bottom:8px}
+.category strong{font-size:11px;line-height:1.4;display:block}
+.category small{font-size:10px;color:var(--muted)}
+.promo{
+  padding:22px;border-radius:13px;color:white;
+  background:linear-gradient(105deg,#173b50,#176b87);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;margin-bottom:17px;
+}
+.promo h2{margin:0 0 6px;font-size:19px}
+.promo p{margin:0;color:#dcebf1;font-size:12px}
+.toolbar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.toolbar select,.toolbar input{
+  border:1px solid var(--line);border-radius:8px;
+  background:white;padding:10px;max-width:100%;
+}
+.filter-row{
+  display:flex;gap:9px;align-items:center;
+  flex-wrap:wrap;margin:12px 0 17px;
+}
+.filter-row input,.filter-row select{
+  border:1px solid var(--line);border-radius:8px;
+  background:white;padding:10px;min-width:120px;
+}
+.products{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+.product{
+  border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;background:white;min-width:0;
+  transition:.2s;position:relative;
+}
+.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.product-image{
+  height:175px;background:#f0f3f5;
+  display:grid;place-items:center;overflow:hidden;
+  position:relative;cursor:pointer;
+}
 .product-image img{width:100%;height:100%;object-fit:cover}
-.fallback{font-size:65px}
-.badge{position:absolute;top:9px;left:9px;background:var(--gold);color:#263445;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:bold}
-.heart{position:absolute;top:8px;right:8px;border:0;border-radius:50%;width:34px;height:34px;background:#fff;color:#596578;font-size:17px}
-.heart.active{color:#e34c61}
-.product-info{padding:12px}
-.product-info h3{font-size:14px;margin:0 0 7px;line-height:1.4;min-height:38px}
-.product-info .category-name{font-size:11px;color:var(--muted)}
-.rating{font-size:11px;color:#a87513;margin:7px 0}
-.price{font-size:18px;color:var(--teal);font-weight:900;margin:7px 0}
-.old-price{font-size:11px;color:#9ba5b1;text-decoration:line-through;margin-left:5px}
-.stock{font-size:11px;color:var(--green);margin:7px 0}
-.stock.out{color:var(--red)}
-.card-buttons{display:flex;gap:6px}
-.card-buttons button{flex:1;padding:9px 4px;font-size:11px}
-.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-top:25px}
-.empty{grid-column:1/-1;text-align:center;padding:30px;border:1px dashed #cbd5e1;border-radius:12px;background:white;color:var(--muted);line-height:1.8}
-.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.feature{padding:16px;border:1px solid var(--line);border-radius:12px;background:#f9fbfc}
-.feature span{font-size:26px;display:block;margin-bottom:8px}
-.feature strong{font-size:13px}.feature p{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:0}
-.sell-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white}
-.field textarea{min-height:90px}
-.full{grid-column:1/-1}
-.notice{background:#fff8e8;color:#775b20;border-radius:10px;padding:12px;font-size:12px;line-height:1.7;margin:12px 0}
-.footer{background:var(--navy);color:white;text-align:center;padding:30px 15px;margin-top:35px;line-height:2}
-.footer a{color:#f4d28c;margin:0 8px;font-size:12px}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:100;padding:15px;align-items:center;justify-content:center}
-.modal.show{display:flex}
-.modal-box{width:100%;max-width:650px;max-height:92vh;overflow:auto;background:white;border-radius:17px;padding:20px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.close{border:0;background:#edf1f4;border-radius:8px;padding:8px 12px}
-.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.detail-photo{min-height:240px;background:#edf2f5;border-radius:12px;display:grid;place-items:center;overflow:hidden}
-.detail-photo img{width:100%;height:100%;object-fit:contain}
-.detail-photo span{font-size:90px}
-.detail-content h2{margin-top:0}
-.detail-content p{font-size:13px;line-height:1.7;color:var(--muted)}
-.detail-content input{width:75px;padding:9px;border:1px solid var(--line);border-radius:8px}
-.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;background:var(--navy);color:white;border-radius:10px;padding:13px 20px;max-width:90%;text-align:center}
+.product-placeholder{font-size:55px}
+.product-badge{
+  position:absolute;left:8px;top:8px;
+  background:var(--gold);color:#253446;
+  border-radius:20px;padding:5px 8px;font-size:10px;
+  font-weight:bold;
+}
+.heart{
+  position:absolute;right:8px;top:8px;
+  border:0;background:white;border-radius:50%;
+  width:32px;height:32px;font-size:17px;
+}
+.heart.active{color:#e34d62}
+.product-info{padding:11px}
+.product-info h3{
+  font-size:13px;line-height:1.5;margin:0 0 7px;
+  min-height:39px;
+}
+.product-category{font-size:10px;color:var(--muted)}
+.price{font-size:18px;font-weight:900;color:var(--teal);margin:8px 0}
+.product-meta{font-size:10px;color:var(--muted);margin:6px 0}
+.card-actions{display:flex;gap:6px;margin-top:10px}
+.card-actions button{
+  flex:1;border:0;border-radius:7px;
+  padding:9px 3px;font-size:10px;font-weight:bold;
+}
+.add-cart{background:#eaf3f6;color:var(--teal)}
+.details{background:var(--navy);color:white}
+.empty{
+  grid-column:1/-1;padding:35px 15px;text-align:center;
+  background:#fafcfd;border:1px dashed #ccd6df;
+  border-radius:11px;color:var(--muted);line-height:1.8;
+}
+.loading{text-align:center;padding:35px;color:var(--muted)}
+.feature-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:11px;
+}
+.feature{
+  border:1px solid var(--line);border-radius:10px;
+  padding:15px;background:#fafcfd;
+}
+.feature span{font-size:25px;display:block;margin-bottom:8px}
+.feature strong{font-size:12px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.6}
+.footer{
+  margin-top:35px;background:var(--navy);
+  color:white;text-align:center;padding:30px 15px;
+  line-height:2;font-size:13px;
+}
+.footer a{color:#f4d28c;margin:0 9px;font-size:12px}
+.toast{
+  position:fixed;bottom:20px;left:50%;
+  transform:translateX(-50%);z-index:100;
+  background:var(--navy);color:white;padding:13px 20px;
+  border-radius:9px;display:none;max-width:90%;
+}
 .toast.show{display:block}
-.bottom-nav{display:none}
-@media(max-width:1000px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}.categories{grid-template-columns:repeat(6,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){
- .topbar{justify-content:center;text-align:center}
- .header{padding:13px 4%}.logo{font-size:21px}
- .header-actions{gap:6px}.header-actions .btn{padding:9px;font-size:11px}
- .hero{padding:34px 4%}.hero-inner{grid-template-columns:1fr}.hero-art{display:none}
- .container{padding:19px 4%}
- .trust-row{grid-template-columns:repeat(2,1fr)}
- .trust{padding:10px}.trust span{font-size:20px}
- .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .category{padding:12px 4px}.category span{font-size:24px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .product-image{height:135px}.product-info{padding:9px}
- .product-info h3{font-size:12px;min-height:34px}
- .price{font-size:16px}.card-buttons button{font-size:10px}
- .section-head h2{font-size:18px}
- .filter-panel>div{flex:1;min-width:42%}
- .filter-panel input,.filter-panel select{width:100%}
- .detail-layout{grid-template-columns:1fr}
- .detail-photo{min-height:190px;max-height:240px}
- .sell-grid{grid-template-columns:1fr}
- .feature-grid{grid-template-columns:repeat(2,1fr)}
- .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3%;box-shadow:0 -5px 20px #10243a0d}
- .bottom-nav a{font-size:10px;text-align:center;color:var(--navy)}
- .bottom-nav span{display:block;font-size:19px}
- body{padding-bottom:58px}
+@media(max-width:1050px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .categories{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .header{padding:12px 4%}
+  .header .searchbar{order:3;max-width:none;flex-basis:100%}
+  .header-actions .btn{padding:9px;font-size:11px}
+  .logo{font-size:21px}
+  .mainnav{gap:17px}
+  .hero{grid-template-columns:1fr;padding:25px}
+  .hero-art{display:none}
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .sidebar-list{
+    display:flex;overflow-x:auto;gap:5px;
+  }
+  .side-link{white-space:nowrap;width:auto}
+  .categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .product-image{height:135px}
+  .product-info{padding:9px}
+  .product-info h3{font-size:12px}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:390px){
+  .categories{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .searchbar select{max-width:90px;font-size:11px}
 }
 </style>
 </head>
-<body><div class="topbar">
- <span>🌍 Global Shopping • One World, Every Need</span>
- <span id="locationLabel">Your shopping destination</span>
-</div><header class="header">
- <a class="logo" href="index.html">🌍 Farwa <span>World</span></a>
- <div class="header-actions">
-  <select class="country-select" id="countrySelect" aria-label="Country">
-   <option value="IQ">🇮🇶 Iraq</option>
-   <option value="PK">🇵🇰 Pakistan</option>
-   <option value="US">🇺🇸 United States</option>
-   <option value="GB">🇬🇧 United Kingdom</option>
-   <option value="AE">🇦🇪 UAE</option>
-   <option value="SA">🇸🇦 Saudi Arabia</option>
-   <option value="IN">🇮🇳 India</option>
-   <option value="TR">🇹🇷 Türkiye</option>
-   <option value="DE">🇩🇪 Germany</option>
-   <option value="FR">🇫🇷 France</option>
-   <option value="CA">🇨🇦 Canada</option>
-   <option value="AU">🇦🇺 Australia</option>
-  </select>
-  <a class="btn white" href="cart.html">🛒 Cart <span id="cartCount">0</span></a>
-  <a class="btn white" href="buyer-dashboard.html">👤 Account</a>
-  <a class="btn gold" href="#sellSection">Sell</a>
- </div>
-</header><section class="hero">
- <div class="hero-inner">
-  <div>
-   <span class="hero-tag">✨ DISCOVER • SHOP • ENJOY</span>
-   <h1>Everything You Love,<br>All in One World.</h1>
-   <p>Discover exciting products, explore global collections and find something special every day at Farwa World.</p>
-   <div class="search">
-    <input id="searchInput" type="search" placeholder="Search products, brands and categories...">
-    <button class="btn primary" id="searchButton">🔎 Search</button>
-   </div>
-   <div class="quick">
-    <button data-search="phone">Phones</button>
-    <button data-search="fashion">Fashion</button>
-    <button data-search="shoes">Shoes</button>
-    <button data-search="laptop">Laptops</button>
-    <button data-search="home">Home</button>
-   </div>
-  </div>
-  <div class="hero-art">🛍️📦🎁</div>
- </div>
-</section><main class="container"> <div class="trust-row">
-  <div class="trust"><span>🌍</span><div><strong>Global Selection</strong><small>Explore products worldwide</small></div></div>
-  <div class="trust"><span>🔎</span><div><strong>Easy Discovery</strong><small>Find what you need quickly</small></div></div>
-  <div class="trust"><span>❤️</span><div><strong>Your Wishlist</strong><small>Save your favourites</small></div></div>
-  <div class="trust"><span>📱</span><div><strong>Mobile Friendly</strong><small>Shop on any device</small></div></div>
- </div> <div class="section-head"><h2>Explore Categories</h2><span class="muted">Find your next favourite</span></div>
- <div class="categories" id="categories"></div> <div class="promo">
-  <div><h2>✨ Discover Something New</h2><p>Fresh finds, exciting collections and special offers.</p></div>
-  <button class="btn gold" id="seeOffers">Explore Offers →</button>
- </div> <div class="section-head">
-  <h2>🛍️ Discover Products</h2>
-  <div class="toolbar">
-   <span class="muted" id="productCount">0 products</span>
-   <select id="sortSelect">
-    <option value="default">Recommended</option>
-    <option value="low">Price: Low to High</option>
-    <option value="high">Price: High to Low</option>
-    <option value="new">Newest First</option>
-    <option value="popular">Most Popular</option>
-    <option value="rating">Top Rated</option>
-   </select>
-  </div>
- </div> <div class="filter-panel">
-  <div><label for="minPrice">Minimum Price</label><input id="minPrice" type="number" min="0" placeholder="Min"></div>
-  <div><label for="maxPrice">Maximum Price</label><input id="maxPrice" type="number" min="0" placeholder="Max"></div>
-  <div><label for="stockFilter">Availability</label><select id="stockFilter"><option value="all">All Products</option><option value="available">In Stock</option><option value="low">Low Stock</option></select></div>
-  <div><label for="offerFilter">Special Offers</label><select id="offerFilter"><option value="all">All</option><option value="offers">On Sale</option></select></div>
-  <button class="btn soft" id="resetFilters">Reset Filters</button>
- </div> <div class="products" id="products"></div> <section class="panel" id="offersSection">
-  <div class="section-head"><h2>🔥 Special Offers</h2><span class="muted">Limited-time demo offers</span></div>
-  <div class="products" id="offerProducts"></div>
- </section> <section class="panel">
-  <div class="section-head"><h2>🆕 New Arrivals</h2></div>
-  <div class="products" id="newProducts"></div>
- </section> <section class="panel">
-  <div class="section-head"><h2>⭐ Trending Products</h2></div>
-  <div class="products" id="popularProducts"></div>
- </section> <section class="panel">
-  <div class="section-head"><h2>❤️ My Wishlist</h2></div>
-  <div class="products" id="favoriteProducts"></div>
- </section> <section class="panel">
-  <div class="section-head"><h2>🕘 Recently Viewed</h2></div>
-  <div class="products" id="recentProducts"></div>
- </section> <section class="panel" id="sellSection">
-  <div class="section-head"><h2>🏪 Start Selling on Farwa World</h2></div>
-  <p class="muted">Create a local demo product listing. Real seller accounts and publishing require secure backend approval.</p>
-  <div class="notice">Demo mode: products added here are saved in this browser only. This form does not publish products to a global marketplace.</div>
-  <form id="sellForm" class="sell-grid">
-   <div class="field"><label>Product Name</label><input name="name" required maxlength="80" placeholder="Enter product name"></div>
-   <div class="field"><label>Price (USD)</label><input name="price" type="number" min="0.01" step="0.01" required></div>
-   <div class="field"><label>Category</label><select name="category" id="sellCategory" required></select></div>
-   <div class="field"><label>Available Stock</label><input name="stock" type="number" min="0" max="100000" value="1" required></div>
-   <div class="field"><label>Product Image</label><input name="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
-   <div class="field"><label>Image URL (optional)</label><input name="image" type="url" placeholder="https://example.com/image.jpg"></div>
-   <div class="field full"><label>Product Description</label><textarea name="description" maxlength="500" placeholder="Describe your product..."></textarea></div>
-   <div class="field full"><button class="btn primary" type="submit">＋ Add Demo Product</button></div>
-  </form>
- </section> <section class="panel">
-  <div class="section-head"><h2>✨ A Smarter Shopping Experience</h2></div>
-  <div class="feature-grid">
-   <div class="feature"><span>🌎</span><strong>Global Shopping</strong><p>Explore products from different categories and markets.</p></div>
-   <div class="feature"><span>💱</span><strong>Local Currency</strong><p>Choose your country and view converted price estimates.</p></div>
-   <div class="feature"><span>❤️</span><strong>Smart Wishlist</strong><p>Keep your favourite products in one place.</p></div>
-   <div class="feature"><span>🔍</span><strong>Smart Search</strong><p>Find products using names and categories.</p></div>
-   <div class="feature"><span>⚖️</span><strong>Product Compare</strong><p>Compare product prices and details.</p></div>
-   <div class="feature"><span>🎁</span><strong>Special Deals</strong><p>Discover featured and promotional products.</p></div>
-   <div class="feature"><span>📦</span><strong>Stock Information</strong><p>See demo stock availability before adding to cart.</p></div>
-   <div class="feature"><span>🔐</span><strong>Safer Shopping</strong><p>Secure checkout integration will be added later.</p></div>
-  </div>
- </section> <section class="panel">
-  <h2>🌍 One World, Every Need</h2>
-  <p class="muted">Farwa World brings discovery, shopping and selling together in one modern destination.</p>
- </section>
-</main><footer class="footer">
- <strong>🌍 Farwa World</strong><br>
- One World • Every Need<br>
- <a href="index.html">Home</a>
- <a href="about.html">About</a>
- <a href="contact.html">Contact</a>
- <a href="privacy.html">Privacy</a>
- <a href="terms.html">Terms</a>
- <br>© <span id="year"></span> Farwa World. All Rights Reserved.
-</footer><nav class="bottom-nav">
- <a href="index.html"><span>🏠</span>Home</a>
- <a href="#categories"><span>▦</span>Categories</a>
- <a href="#products"><span>🔎</span>Explore</a>
- <a href="cart.html"><span>🛒</span>Cart</a>
- <a href="buyer-dashboard.html"><span>👤</span>Account</a>
-</nav><div class="modal" id="detailsModal">
- <div class="modal-box">
-  <div class="modal-head"><strong>Product Details</strong><button class="close" id="closeDetails">✕</button></div>
-  <div id="productDetails"></div>
- </div>
+
+<body>
+
+<div class="topbar">
+  <span>🌍 Farwa World — Global Shopping & Trade</span>
+  <span>One World • Every Need</span>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script>
+
+<header class="header">
+  <a href="index.html" class="logo">🌍 Farwa <span>World</span></a>
+
+  <div class="searchbar">
+    <select id="searchScope" aria-label="Search category">
+      <option value="all">All Categories</option>
+      <option value="industrial">Industrial</option>
+      <option value="vehicles">Vehicles</option>
+      <option value="electronics">Electronics</option>
+      <option value="fashion">Fashion</option>
+    </select>
+    <input id="searchInput" type="search"
+      placeholder="Search products, machinery, suppliers...">
+    <button class="btn gold" id="searchBtn">🔎 Search</button>
+  </div>
+
+  <div class="header-actions">
+    <select class="country" id="countrySelect" aria-label="Country">
+      <option value="IQ">🇮🇶 Iraq</option>
+      <option value="PK">🇵🇰 Pakistan</option>
+      <option value="US">🇺🇸 USA</option>
+      <option value="GB">🇬🇧 UK</option>
+      <option value="AE">🇦🇪 UAE</option>
+      <option value="SA">🇸🇦 Saudi Arabia</option>
+      <option value="IN">🇮🇳 India</option>
+      <option value="TR">🇹🇷 Türkiye</option>
+      <option value="DE">🇩🇪 Germany</option>
+      <option value="CA">🇨🇦 Canada</option>
+      <option value="AU">🇦🇺 Australia</option>
+    </select>
+    <a class="btn white" href="wishlist.html">❤️</a>
+    <a class="btn white" href="cart.html">🛒 <span id="cartCount">0</span></a>
+    <a class="btn gold" href="seller-dashboard.html">Sell</a>
+  </div>
+</header>
+
+<nav class="mainnav">
+  <a href="index.html">Home</a>
+  <a href="#categories">All Categories</a>
+  <a href="#productsSection">Products</a>
+  <a href="#industrialSection">Industrial & Machinery</a>
+  <a href="#wholesaleSection">Wholesale & B2B</a>
+  <a href="seller-dashboard.html">Become a Seller</a>
+  <a href="buyer-dashboard.html">My Account</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <span class="hero-tag">GLOBAL MARKETPLACE • B2B • B2C</span>
+    <h1>Discover the World.<br>Shop Without Limits.</h1>
+    <p>
+      Explore products, industrial machinery, vehicles, technology,
+      equipment and global supplier collections — all in one place.
+    </p>
+    <div class="hero-actions">
+      <a href="#productsSection" class="btn gold">Explore Products →</a>
+      <a href="seller-dashboard.html" class="btn white">Start Selling</a>
+    </div>
+  </div>
+  <div class="hero-art">🌍 🏭 🚜 📦</div>
+</section>
+
+<main class="container">
+
+  <div class="breadcrumb">Home › Marketplace › Global Products</div>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <h3>☰ Shop By Category</h3>
+      <div class="sidebar-list" id="sidebarCategories"></div>
+
+      <div class="sidebar-note">
+        🌍 Explore local and international product listings.
+        Availability depends on registered sellers and suppliers.
+      </div>
+    </aside>
+
+    <div>
+
+      <section class="content-box" id="categories">
+        <div class="section-head">
+          <h2>Explore All Categories</h2>
+          <span class="muted">A world of products in one place</span>
+        </div>
+        <div class="categories" id="categoryGrid"></div>
+      </section>
+
+      <section class="promo" id="wholesaleSection">
+        <div>
+          <h2>🏭 Global Wholesale & Industrial Trade</h2>
+          <p>Explore bulk products, machinery and supplier listings.</p>
+        </div>
+        <a href="#industrialSection" class="btn gold">Explore Industrial →</a>
+      </section>
+
+      <section class="content-box" id="productsSection">
+        <div class="section-head">
+          <div>
+            <h2>🛍️ Global Products</h2>
+            <div class="muted" id="productCount">Loading products...</div>
+          </div>
+          <div class="toolbar">
+            <select id="sortSelect">
+              <option value="newest">Newest First</option>
+              <option value="price_low">Price: Low to High</option>
+              <option value="price_high">Price: High to Low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <input id="minPrice" type="number" min="0" placeholder="Min price">
+          <input id="maxPrice" type="number" min="0" placeholder="Max price">
+          <select id="availability">
+            <option value="all">All availability</option>
+            <option value="stock">In stock</option>
+          </select>
+          <button class="btn soft" id="resetFilters">Reset</button>
+        </div>
+
+        <div class="products" id="products">
+          <div class="loading">Loading global marketplace...</div>
+        </div>
+
+        <div style="text-align:center;margin-top:18px">
+          <button class="btn soft" id="loadMore" hidden>Load More Products</button>
+        </div>
+      </section>
+
+      <section class="content-box" id="industrialSection">
+        <div class="section-head">
+          <h2>🏭 Industrial & Heavy Equipment</h2>
+          <span class="muted">For businesses and industry</span>
+        </div>
+        <div class="categories" id="industrialCategories"></div>
+      </section>
+
+      <section class="content-box">
+        <div class="section-head">
+          <h2>✨ Marketplace Features</h2>
+        </div>
+        <div class="feature-grid">
+          <div class="feature">
+            <span>🌍</span><strong>Global Discovery</strong>
+            <p>Browse product listings across many categories.</p>
+          </div>
+          <div class="feature">
+            <span>🏭</span><strong>Industrial Trade</strong>
+            <p>Machinery, equipment and business products.</p>
+          </div>
+          <div class="feature">
+            <span>📦</span><strong>Wholesale Buying</strong>
+            <p>Find bulk and business supplier listings.</p>
+          </div>
+          <div class="feature">
+            <span>❤️</span><strong>Wishlist</strong>
+            <p>Save products to review them later.</p>
+          </div>
+          <div class="feature">
+            <span>🛒</span><strong>Shopping Cart</strong>
+            <p>Keep selected products together.</p>
+          </div>
+          <div class="feature">
+            <span>🔎</span><strong>Smart Search</strong>
+            <p>Search products by name and category.</p>
+          </div>
+          <div class="feature">
+            <span>🏪</span><strong>Seller Marketplace</strong>
+            <p>Seller listings are managed through the platform.</p>
+          </div>
+          <div class="feature">
+            <span>📱</span><strong>Mobile Experience</strong>
+            <p>Responsive design for phones and computers.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <strong>🌍 Farwa World</strong><br>
+  Everything the World Needs, All in One Place.<br>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <br>© <span id="year"></span> Farwa World. All Rights Reserved.
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
 "use strict";
 
-const KEYS={
- products:"farwa_market_products",
- favorites:"farwa_market_favorites",
- cart:"farwa_market_cart",
- recent:"farwa_market_recent",
- reviews:"farwa_market_reviews"
-};
-const SELLER_ID="local_demo_seller";
-const countries={
- IQ:{name:"Iraq",currency:"IQD",flag:"🇮🇶"},
- PK:{name:"Pakistan",currency:"PKR",flag:"🇵🇰"},
- US:{name:"United States",currency:"USD",flag:"🇺🇸"},
- GB:{name:"United Kingdom",currency:"GBP",flag:"🇬🇧"},
- AE:{name:"UAE",currency:"AED",flag:"🇦🇪"},
- SA:{name:"Saudi Arabia",currency:"SAR",flag:"🇸🇦"},
- IN:{name:"India",currency:"INR",flag:"🇮🇳"},
- TR:{name:"Türkiye",currency:"TRY",flag:"🇹🇷"},
- DE:{name:"Germany",currency:"EUR",flag:"🇩🇪"},
- FR:{name:"France",currency:"EUR",flag:"🇫🇷"},
- CA:{name:"Canada",currency:"CAD",flag:"🇨🇦"},
- AU:{name:"Australia",currency:"AUD",flag:"🇦🇺"}
-};
-const categories=[
- ["all","All Categories","🛍️"],
- ["fashion","Fashion","👕"],
- ["shoes","Shoes","👟"],
- ["bags","Bags & Watches","👜"],
- ["electronics","Electronics","📱"],
- ["computers","Computers","💻"],
- ["home","Home & Living","🏠"],
- ["kitchen","Kitchen","🍳"],
- ["beauty","Beauty","✨"],
- ["books","Books","📚"]
+const CATEGORY_DATA = [
+  ["all","All Products","🛍️"],
+  ["industrial","Industrial Machinery","🏭"],
+  ["construction","Construction Equipment","🏗️"],
+  ["agriculture","Agricultural Machinery","🚜"],
+  ["vehicles","Cars & Motorcycles","🚗"],
+  ["auto_parts","Auto Parts","⚙️"],
+  ["electronics","Electronics","📱"],
+  ["computers","Computers & Networking","💻"],
+  ["phones","Phones & Accessories","📲"],
+  ["home","Home & Furniture","🛋️"],
+  ["fashion","Fashion & Clothing","👕"],
+  ["beauty","Beauty & Personal Care","✨"],
+  ["tools","Tools & Hardware","🛠️"],
+  ["solar","Solar & Electrical","🔋"],
+  ["packaging","Packaging Machinery","📦"],
+  ["textile","Textile Machinery","🧵"],
+  ["food","Food & Grocery","🥫"],
+  ["toys","Toys & Baby Products","🧸"],
+  ["sports","Sports & Outdoors","⚽"],
+  ["books","Books & Education","📚"],
+  ["business","Business & Wholesale","🏢"],
+  ["medical","Medical Equipment","🩺"],
+  ["marine","Marine & Boats","🚤"],
+  ["office","Office Supplies","🖨️"]
+];
+
+const INDUSTRIAL = [
+  ["industrial","Factory Machinery","🏭"],
+  ["construction","Construction Machines","🏗️"],
+  ["agriculture","Agricultural Machines","🚜"],
+  ["packaging","Packaging Machines","📦"],
+  ["textile","Textile Machines","🧵"],
+  ["solar","Solar Equipment","☀️"],
+  ["tools","Industrial Tools","🛠️"],
+  ["auto_parts","Spare Parts","⚙️"],
+  ["marine","Marine Equipment","🚢"],
+  ["business","Wholesale Supplies","🏢"]
+];
+
+const CART_KEY = "farwa_world_cart";
+const WISH_KEY = "farwa_world_wishlist";
+
+let allProducts = [];
+let visibleProducts = [];
+let activeCategory = "all";
+let searchTerm = "";
+let page = 1;
+const PAGE_SIZE = 24;
+
+const $ = id => document.getElementById(id);
+
+function showToast(message){
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+function readStorage(key){
+  try{
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  }catch{
+    return [];
+  }
+}
+
+function writeStorage(key,value){
+  localStorage.setItem(key,JSON.stringify(value));
+}
+
+function productId(p){
+  return String(p.id ?? p.product_id ?? "");
+}
+
+function productName(p){
+  return p.title || p.name || p.product_name || "Untitled Product";
+}
+
+function productCategory(p){
+  return String(p.category || p.category_name || "Other");
+}
+
+function productPrice(p){
+  const value = Number(p.price ?? p.sale_price ?? 0);
+  return Number.isFinite(value) ? value : 0;
+}
+
+function productCurrency(p){
+  return p.currency || "USD";
+}
+
+function productImage(p){
+  let value = p.images || p.image_urls || p.image_url || p.image || "";
+  if(Array.isArray(value)) value = value[0] || "";
+  if(typeof value === "object" && value !== null){
+    value = value.url || value.path || "";
+  }
+  return typeof value === "string" ? value : "";
+}
+
+function productStock(p){
+  return Number(p.stock ?? p.quantity ?? p.available_stock ?? 0);
+}
+
+function categoryIcon(category){
+  const text = String(category).toLowerCase();
+  const found = CATEGORY_DATA.find(c =>
+    text.includes(c[0]) || c[1].toLowerCase().includes(text)
+  );
+  return found ? found[2] : "📦";
+}
+
+function renderCategoryGrids(){
+  $("categoryGrid").innerHTML = CATEGORY_DATA.map(c=>`
+    <button class="category ${activeCategory===c[0]?"active":""}"
+      data-category="${c[0]}">
+      <span class="icon">${c[2]}</span>
+      <strong>${c[1]}</strong>
+    </button>
+  `).join("");
+
+  $("sidebarCategories").innerHTML = CATEGORY_DATA.map(c=>`
+    <button class="side-link ${activeCategory===c[0]?"active":""}"
+      data-category="${c[0]}">
+      <span>${c[2]}</span>${c[1]}
+    </button>
+  `).join("");
+
+  $("industrialCategories").innerHTML = INDUSTRIAL
