@@ -1,614 +1,312 @@
 <!DOCTYPE html><html lang="ur" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>علم کی دنیا — Farwa World</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>Book Details — Farwa World</title>
 <style>
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        padding: 15px;
-        background: #071426;
-        color: white;
-        font-family: Arial, sans-serif;
-    }
-
-    .topbar {
-        max-width: 950px;
-        margin: 10px auto 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .brand {
-        color: #e6c36a;
-        font-size: 21px;
-        font-weight: bold;
-    }
-
-    .library-link {
-        color: #e6c36a;
-        text-decoration: none;
-    }
-
-    .main-container {
-        max-width: 950px;
-        margin: auto;
-    }
-
-    .intro {
-        padding: 25px;
-        background: linear-gradient(145deg, #17365b, #071426);
-        border: 1px solid #c9a44c;
-        border-radius: 18px;
-        box-shadow: 0 10px 35px rgba(0,0,0,.3);
-    }
-
-    .cover-icon {
-        text-align: center;
-        font-size: 65px;
-        margin: 5px 0 15px;
-    }
-
-    h1 {
-        text-align: center;
-        color: #e6c36a;
-        font-size: 32px;
-        line-height: 1.7;
-        margin: 5px 0;
-    }
-
-    .author {
-        text-align: center;
-        color: #fff;
-        font-size: 17px;
-        line-height: 2;
-    }
-
-    .publisher {
-        text-align: center;
-        color: #e6c36a;
-        margin-top: 5px;
-    }
-
-    .book-description {
-        background: rgba(255,255,255,.06);
-        border: 1px solid rgba(230,195,106,.3);
-        border-radius: 12px;
-        padding: 20px;
-        margin-top: 25px;
-        line-height: 2.2;
-        font-size: 16px;
-        text-align: justify;
-    }
-
-    .section-title {
-        color: #e6c36a;
-        text-align: center;
-        font-size: 23px;
-        margin: 30px 0 18px;
-    }
-
-    .stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin-top: 22px;
-    }
-
-    .stat-card {
-        background: #102b49;
-        border: 1px solid #c9a44c;
-        border-radius: 12px;
-        padding: 17px 8px;
-        text-align: center;
-    }
-
-    .stat-card strong {
-        display: block;
-        color: #e6c36a;
-        font-size: 23px;
-        margin-bottom: 8px;
-    }
-
-    .stat-card span {
-        color: #ddd;
-        font-size: 13px;
-    }
-
-    .topics {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .topic {
-        background: #102b49;
-        padding: 13px;
-        border-radius: 9px;
-        border-right: 3px solid #e6c36a;
-        line-height: 1.8;
-    }
-
-    .reasons {
-        line-height: 2.3;
-        padding: 18px 25px;
-        background: #102b49;
-        border-radius: 12px;
-    }
-
-    .price-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 13px;
-    }
-
-    .price-card {
-        background: #102b49;
-        border: 1px solid #c9a44c;
-        border-radius: 13px;
-        padding: 18px;
-        text-align: center;
-    }
-
-    .price-card h3 {
-        color: #e6c36a;
-        margin: 5px 0 12px;
-    }
-
-    .price {
-        font-size: 25px;
-        font-weight: bold;
-        color: white;
-        margin: 10px 0;
-    }
-
-    .price-card p {
-        color: #ddd;
-        line-height: 1.8;
-        font-size: 14px;
-    }
-
-    .price-note {
-        text-align: center;
-        color: #d6c9a5;
-        line-height: 2;
-        margin-top: 18px;
-        font-size: 13px;
-    }
-
-    button {
-        padding: 13px 23px;
-        border: none;
-        border-radius: 9px;
-        background: #d5ad50;
-        color: #071426;
-        font-size: 16px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    button:disabled {
-        opacity: .4;
-        cursor: not-allowed;
-    }
-
-    .start-area {
-        text-align: center;
-        margin: 30px 0 10px;
-    }
-
-    .start-button {
-        padding: 16px 35px;
-        font-size: 18px;
-        background: linear-gradient(135deg, #f0d17c, #c69a38);
-    }
-
-    .reader {
-        display: none;
-        margin-top: 25px;
-        padding: 25px;
-        background: #10233d;
-        border: 1px solid #c9a44c;
-        border-radius: 18px;
-        box-shadow: 0 10px 35px rgba(0,0,0,.3);
-    }
-
-    .reader-cover {
-        text-align: center;
-        padding: 20px 10px;
-        margin-bottom: 20px;
-        background: linear-gradient(145deg, #17365b, #071426);
-        border: 1px solid #c9a44c;
-        border-radius: 14px;
-    }
-
-    #bookTitle {
-        color: #e6c36a;
-        text-align: center;
-        line-height: 1.7;
-        font-size: 27px;
-    }
-
-    #bookAuthor {
-        text-align: center;
-        color: #d2d2d2;
-    }
-
-    .reading-label {
-        text-align: center;
-        color: #e6c36a;
-        margin: 20px 0;
-    }
-
-    #bookContent {
-        min-height: 350px;
-        padding: 28px 22px;
-        background: #fffdf7;
-        color: #252525;
-        border-radius: 12px;
-        font-size: 20px;
-        line-height: 2.3;
-        white-space: pre-wrap;
-        text-align: right;
-        overflow-wrap: anywhere;
-    }
-
-    .controls {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        margin-top: 25px;
-    }
-
-    #pageNumber {
-        text-align: center;
-        margin-top: 22px;
-        color: #e6c36a;
-        font-size: 17px;
-    }
-
-    #readerMessage {
-        text-align: center;
-        color: #e6c36a;
-        line-height: 1.9;
-        margin-top: 18px;
-    }
-
-    .reader-footer {
-        text-align: center;
-        color: #aaa;
-        font-size: 13px;
-        margin-top: 30px;
-        line-height: 2;
-    }
-
-    @media (max-width: 600px) {
-        body {
-            padding: 10px;
-        }
-
-        .intro, .reader {
-            padding: 15px;
-        }
-
-        h1 {
-            font-size: 25px;
-        }
-
-        .stats {
-            grid-template-columns: 1fr;
-        }
-
-        .topics, .price-grid {
-            grid-template-columns: 1fr;
-        }
-
-        #bookContent {
-            min-height: 300px;
-            padding: 20px 15px;
-            font-size: 18px;
-        }
-
-        button {
-            flex: 1;
-            min-width: 110px;
-        }
-    }
+:root{
+  --navy:#10243a;
+  --teal:#176b87;
+  --gold:#e5ad45;
+  --bg:#f3f6fa;
+  --text:#263548;
+  --muted:#718096;
+  --border:#e3eaf0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,"Noto Sans Arabic",sans-serif;
+  line-height:1.8;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:3px solid var(--gold);
+  gap:12px;
+}
+.brand{
+  color:white;
+  text-decoration:none;
+  font-size:23px;
+  font-weight:800;
+}
+.brand span{color:var(--gold)}
+.back{
+  color:white;
+  text-decoration:none;
+  border:1px solid #ffffff55;
+  padding:7px 14px;
+  border-radius:9px;
+}
+main{
+  max-width:1050px;
+  margin:30px auto;
+  padding:0 16px;
+}
+.book-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+  display:grid;
+  grid-template-columns:300px 1fr;
+  gap:30px;
+  box-shadow:0 8px 30px #10243a0a;
+}
+.cover{
+  min-height:390px;
+  border-radius:13px;
+  background:linear-gradient(145deg,#10243a,#176b87);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.cover img{
+  width:100%;
+  height:390px;
+  object-fit:contain;
+}
+.cover-placeholder{
+  color:white;
+  text-align:center;
+  padding:25px;
+}
+.cover-placeholder span{font-size:75px}
+.cover-placeholder h2{color:white}
+.details h1{
+  color:var(--navy);
+  margin:0 0 8px;
+  font-size:30px;
+}
+.author{color:var(--muted)}
+.badge{
+  display:inline-block;
+  padding:4px 12px;
+  background:#eaf5f8;
+  color:var(--teal);
+  border-radius:20px;
+  font-size:13px;
+}
+.description{margin-top:20px}
+.meta{
+  background:#f7f9fb;
+  border-radius:12px;
+  padding:14px;
+  margin:18px 0;
+}
+.meta p{margin:4px 0}
+.price{
+  font-size:23px;
+  font-weight:800;
+  color:var(--teal);
+}
+button{
+  border:0;
+  border-radius:10px;
+  padding:12px 20px;
+  background:var(--navy);
+  color:white;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+button:hover{background:var(--teal)}
+.secondary{
+  background:white;
+  border:1px solid var(--teal);
+  color:var(--teal);
+}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.message{
+  display:none;
+  padding:12px;
+  background:#eaf7ef;
+  color:#176638;
+  border-radius:9px;
+  margin-top:15px;
+}
+.loading,.error{
+  background:white;
+  border-radius:15px;
+  padding:35px;
+  text-align:center;
+}
+.error h2{color:var(--navy)}
+footer{text-align:center;color:var(--muted);padding:25px}
+footer a{color:var(--teal);text-decoration:none;margin:0 8px}
+@media(max-width:700px){
+  .book-card{grid-template-columns:1fr;padding:17px}
+  .cover{min-height:300px}
+  .cover img{height:300px}
+  .details h1{font-size:25px}
+}
 </style>
+</head>
+<body><header>
+  <a class="brand" href="index.html">Farwa <span>World</span></a>
+  <a class="back" href="books.html">کتابوں کی لائبریری</a>
+</header><main>
+  <div id="content" class="loading">کتاب کی معلومات لوڈ ہو رہی ہیں...</div>
+</main><footer>
+  © <span id="year"></span> Farwa World.
+  <br>
+  <a href="index.html">ہوم</a>
+  <a href="books.html">کتابیں</a>
+  <a href="contact.html">رابطہ</a>
+</footer><script>
+"use strict";
 
-</head><body><header class="topbar">
-    <div class="brand">FARWA WORLD</div><a class="library-link" href="books.html">
-    ← کتب خانہ
-</a>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
-</header><main class="main-container"><!-- BOOK INTRODUCTION -->
+const params = new URLSearchParams(location.search);
+const bookId = params.get("id");
 
-<section class="intro" id="bookIntroduction">
+const content = document.getElementById("content");
 
-    <div class="cover-icon">📚</div>
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
 
-    <h1>علم کی دنیا</h1>
+function showError(message){
+  content.className = "error";
+  content.innerHTML =
+    "<h2>کتاب دستیاب نہیں</h2><p>" +
+    safe(message) +
+    '</p><a href="books.html">واپس کتابوں کی لائبریری</a>';
+}
 
-    <p class="author">
-        مصنف: <strong>فہیم بلوچ</strong>
-    </p>
+function getBookId(book){
+  return String(book.id ?? book.book_id ?? "");
+}
 
-    <p class="publisher">
-        پیشکش: Farwa World Library
-    </p>
+function getCover(book){
+  return book.cover_url ||
+         book.cover ||
+         book.image_url ||
+         book.image ||
+         "";
+}
 
-    <div class="book-description">
+function renderBook(book){
+  const title = book.title || book.name || "بغیر عنوان کتاب";
+  const author = book.author || book.writer || "نامعلوم مصنف";
+  const category = book.category || "عمومی";
+  const language = book.language || "معلوم نہیں";
+  const description = book.description || book.summary ||
+    "اس کتاب کی تفصیل ابھی دستیاب نہیں۔";
+  const cover = getCover(book);
+  const price = Number(book.price || 0);
+  const currency = book.currency || "USD";
 
-        <h2 class="section-title">کتاب کا تعارف</h2>
+  const coverHTML = cover
+    ? '<img src="' + safe(cover) + '" alt="' +
+      safe(title) + '" onerror="this.parentElement.innerHTML=\'<div class=&quot;cover-placeholder&quot;><span>📚</span><h2>Farwa World Books</h2></div>\'">'
+    : '<div class="cover-placeholder"><span>📚</span><h2>' +
+      safe(title) + '</h2></div>';
 
-        <p>
-            علم کی دنیا ایک معلوماتی اور تعلیمی کتاب ہے جسے
-            قارئین کو مختلف موضوعات کی بنیادی سمجھ فراہم کرنے
-            کے مقصد سے ترتیب دیا گیا ہے۔
-        </p>
+  content.className = "book-card";
+  content.innerHTML = `
+    <div class="cover">${coverHTML}</div>
+    <div class="details">
+      <span class="badge">Farwa World Library</span>
+      <h1>${safe(title)}</h1>
+      <div class="author">مصنف: ${safe(author)}</div>
 
-        <p>
-            اس کتاب میں علم، تحقیق، تاریخ، سائنس، زبان،
-            معاشرت، ماحول اور جدید ٹیکنالوجی جیسے اہم موضوعات
-            شامل ہیں۔ ہر صفحے پر ایک الگ موضوع کو آسان اور
-            قابلِ فہم انداز میں پیش کرنے کی کوشش کی گئی ہے۔
-        </p>
+      <div class="meta">
+        <p><strong>کیٹیگری:</strong> ${safe(category)}</p>
+        <p><strong>زبان:</strong> ${safe(language)}</p>
+        <p><strong>کتاب نمبر:</strong> ${safe(getBookId(book))}</p>
+      </div>
 
-        <p>
-            یہ کتاب ان قارئین کے لیے ہے جو نئی معلومات حاصل
-            کرنا، اپنی عمومی سمجھ بہتر بنانا اور دنیا کے
-            مختلف شعبوں کے بارے میں پڑھنا چاہتے ہیں۔
-        </p>
+      <h3>کتاب کا تعارف</h3>
+      <p class="description">${safe(description)}</p>
 
-        <p>
-            کتاب کا مقصد مطالعے کی عادت کو فروغ دینا،
-            سوال کرنے کی صلاحیت بڑھانا اور علم کی اہمیت
-            کو عام کرنا ہے۔
-        </p>
+      <div class="price">
+        ${price > 0 ? safe(currency) + " " + safe(price.toFixed(2)) : "مفت / قیمت درج نہیں"}
+      </div>
 
+      <div class="actions">
+        ${book.file_url || book.pdf_url || book.download_url
+          ? `<a href="${safe(book.file_url || book.pdf_url || book.download_url)}"
+               target="_blank" rel="noopener noreferrer">
+               <button type="button">کتاب پڑھیں / کھولیں</button>
+             </a>`
+          : ""}
+        <button class="secondary" id="shareBook" type="button">شیئر کریں</button>
+      </div>
+      <div class="message" id="message"></div>
     </div>
-
-    <h2 class="section-title">کتاب کی معلومات</h2>
-
-    <div class="stats">
-
-        <div class="stat-card">
-            <strong>200</strong>
-            <span>مکمل صفحات</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>اردو</strong>
-            <span>کتاب کی زبان</span>
-        </div>
-
-        <div class="stat-card">
-            <strong>10+</strong>
-            <span>علمی شعبے اور موضوعات</span>
-        </div>
-
-    </div>
-
-    <h2 class="section-title">کتاب میں شامل موضوعات</h2>
-
-    <div class="topics">
-
-        <div class="topic">📖 علم اور تعلیم</div>
-        <div class="topic">🔬 سائنس اور تحقیق</div>
-        <div class="topic">🌍 دنیا اور جغرافیہ</div>
-        <div class="topic">🏛️ تاریخ اور تہذیب</div>
-        <div class="topic">💻 جدید ٹیکنالوجی</div>
-        <div class="topic">🗣️ زبان اور ادب</div>
-        <div class="topic">🌱 ماحول اور قدرت</div>
-        <div class="topic">👥 معاشرت اور زندگی</div>
-
-    </div>
-
-    <h2 class="section-title">یہ کتاب کیوں پڑھیں؟</h2>
-
-    <div class="reasons">
-
-        <p>✓ مختلف موضوعات کی بنیادی معلومات حاصل کریں۔</p>
-
-        <p>✓ اردو زبان میں آسان مطالعہ کریں۔</p>
-
-        <p>✓ نئی چیزیں سیکھنے اور سمجھنے کا موقع پائیں۔</p>
-
-        <p>✓ اپنی عمومی معلومات میں اضافہ کریں۔</p>
-
-        <p>✓ 200 صفحات پر مشتمل تعلیمی مواد سے فائدہ اٹھائیں۔</p>
-
-    </div>
-
-    <h2 class="section-title">کتاب کے مطالعے کے اختیارات</h2>
-
-    <div class="price-grid">
-
-        <div class="price-card">
-            <h3>پہلے 50 صفحات</h3>
-            <div class="price">مفت</div>
-            <p>صفحات 1 سے 50</p>
-        </div>
-
-        <div class="price-card">
-            <h3>اگلے 50 صفحات</h3>
-            <div class="price">10 روپے</div>
-            <p>صفحات 51 سے 100</p>
-        </div>
-
-        <div class="price-card">
-            <h3>اگلے 50 صفحات</h3>
-            <div class="price">20 روپے</div>
-            <p>صفحات 101 سے 150</p>
-        </div>
-
-        <div class="price-card">
-            <h3>آخری 50 صفحات</h3>
-            <div class="price">30 روپے</div>
-            <p>صفحات 151 سے 200</p>
-        </div>
-
-        <div class="price-card" style="grid-column: 1 / -1;">
-            <h3>مکمل کتاب</h3>
-            <div class="price">50 روپے</div>
-            <p>تمام 200 صفحات کے لیے مکمل کتاب کا اختیار</p>
-        </div>
-
-    </div>
-
-    <p class="price-note">
-        نوٹ: یہ قیمتیں مجوزہ خریداری کے اختیارات ہیں۔
-        آن لائن ادائیگی اور صفحات تک محدود رسائی کا نظام
-        ابھی فعال نہیں ہے۔
-    </p>
-
-    <div class="start-area">
-        <button class="start-button" id="startReading">
-            📖 کتاب پڑھنا شروع کریں
-        </button>
-    </div>
-
-</section>
-
-
-<!-- BOOK READER -->
-
-<section class="reader" id="readerSection">
-
-    <div class="reader-cover">
-
-        <div class="cover-icon">📚</div>
-
-        <h2 id="bookTitle">
-            کتاب لوڈ ہو رہی ہے...
-        </h2>
-
-        <p id="bookAuthor"></p>
-
-    </div>
-
-    <div class="reading-label">
-        ✦ مطالعہ جاری رکھیں ✦
-    </div>
-
-    <article id="bookContent">
-        براہ کرم انتظار کریں...
-    </article>
-
-    <div id="pageNumber"></div>
-
-    <div class="controls">
-
-        <button id="prevPage" disabled>
-            پچھلا صفحہ
-        </button>
-
-        <button id="copyPage" disabled>
-            صفحہ کاپی کریں
-        </button>
-
-        <button id="nextPage" disabled>
-            اگلا صفحہ
-        </button>
-
-    </div>
-
-    <p id="readerMessage"></p>
-
-    <div class="start-area">
-        <button id="backToIntro">
-            کتاب کے تعارف پر واپس جائیں
-        </button>
-    </div>
-
-    <footer class="reader-footer">
-        Farwa World Library<br>
-        علم حاصل کریں، نئی دنیا دریافت کریں۔
-    </footer>
-
-</section>
-
-</main><script src="js/config.js"></script><script src="js/data-loader.js"></script><script src="js/books.js"></script><script src="js/book-reader.js"></script><script>
-
-(function () {
-
-    "use strict";
-
-    const startButton = document.getElementById("startReading");
-    const backButton = document.getElementById("backToIntro");
-
-    const introduction = document.getElementById("bookIntroduction");
-    const reader = document.getElementById("readerSection");
-
-    startButton.addEventListener("click", function () {
-
-        introduction.style.display = "none";
-        reader.style.display = "block";
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    });
-
-    backButton.addEventListener("click", function () {
-
-        reader.style.display = "none";
-        introduction.style.display = "block";
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    });
-
-    if (!window.FARWA_DATA_READY) {
-
-        document.getElementById("readerMessage").textContent =
-            "ڈیٹا لوڈ کرنے کا نظام دستیاب نہیں۔";
-
-        return;
-
+  `;
+
+  document.getElementById("shareBook").addEventListener("click", async () => {
+    const data = {
+      title: title,
+      text: "Farwa World پر یہ کتاب دیکھیں",
+      url: location.href
+    };
+
+    try{
+      if(navigator.share){
+        await navigator.share(data);
+      }else if(navigator.clipboard){
+        await navigator.clipboard.writeText(location.href);
+        const msg = document.getElementById("message");
+        msg.textContent = "کتاب کا لنک کاپی ہو گیا۔";
+        msg.style.display = "block";
+      }else{
+        prompt("کتاب کا لنک کاپی کریں:", location.href);
+      }
+    }catch(error){
+      if(error.name !== "AbortError"){
+        alert("شیئر کرنے میں مسئلہ پیش آیا۔");
+      }
+    }
+  });
+}
+
+async function loadBook(){
+  if(!bookId){
+    showError("کتاب کا ID لنک میں موجود نہیں۔");
+    return;
+  }
+
+  try{
+    const response = await fetch("books.json", {cache:"no-store"});
+    if(!response.ok) throw new Error("کتابوں کی فہرست لوڈ نہیں ہو سکی۔");
+
+    const data = await response.json();
+    const books = Array.isArray(data) ? data :
+      (Array.isArray(data.books) ? data.books : []);
+
+    const book = books.find(item => getBookId(item) === bookId);
+
+    if(!book){
+      showError("اس ID کے ساتھ کوئی کتاب نہیں ملی۔");
+      return;
     }
 
-    window.FARWA_DATA_READY
+    renderBook(book);
+  }catch(error){
+    showError(error.message || "کتاب لوڈ کرتے وقت مسئلہ پیش آیا۔");
+  }
+}
 
-        .then(function () {
-
-            if (
-                !window.FARWA_BOOK_READER ||
-                typeof window.FARWA_BOOK_READER.init !== "function"
-            ) {
-                throw new Error("Book reader initialization unavailable");
-            }
-
-            window.FARWA_BOOK_READER.init();
-
-            // Display the requested author name.
-            document.getElementById("bookAuthor").textContent =
-                "مصنف: فہیم بلوچ";
-
-        })
-
-        .catch(function (error) {
-
-            console.error(error);
-
-            document.getElementById("readerMessage").textContent =
-                "کتاب لوڈ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔";
-
-        });
-
-})();
-
+loadBook();
 </script></body>
 </html>
