@@ -2,65 +2,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#10243a">
 <title>Marketplace | Farwa World</title><style>
 :root {
-    --bg:#f4f6fb;
+    --bg:#f4f7fa;
     --card:#ffffff;
-    --dark:#101827;
-    --primary:#6654e8;
-    --secondary:#16a085;
-    --text:#20283a;
-    --muted:#758096;
-    --border:#e8eaf1;
+    --dark:#10243a;
+    --primary:#176b87;
+    --gold:#e5ad45;
+    --text:#202b3c;
+    --muted:#788596;
+    --border:#e5eaf0;
+    --danger:#d94b67;
+    --success:#16845b;
 }
+
 *{box-sizing:border-box}
+
 body{
     margin:0;
     font-family:Arial,Tahoma,sans-serif;
     background:var(--bg);
     color:var(--text);
 }
+
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+
 .header{
     background:var(--dark);
     color:white;
-    padding:17px 5%;
+    padding:16px 5%;
     display:flex;
     justify-content:space-between;
     align-items:center;
     gap:12px;
     flex-wrap:wrap;
 }
+
 .logo{font-size:23px;font-weight:bold}
-.logo span{color:#a99cff}
-.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+.logo span{color:var(--gold)}
+
+.header-actions{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
 .btn{
     border:0;
     border-radius:10px;
     padding:11px 16px;
     font-weight:bold;
 }
+
 .btn-light{background:white;color:var(--dark)}
 .btn-primary{background:var(--primary);color:white}
-.btn-green{background:var(--secondary);color:white}
+.btn-gold{background:var(--gold);color:#17283a}
+
 .hero{
     padding:55px 6%;
-    background:linear-gradient(125deg,#211b56,#6654e8,#16a085);
+    background:linear-gradient(125deg,#10243a,#176b87,#267d76);
     color:white;
     text-align:center;
 }
-.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 13px}
-.hero p{font-size:17px;line-height:1.8;max-width:650px;margin:0 auto 22px}
+
+.hero h1{
+    font-size:clamp(30px,6vw,48px);
+    margin:0 0 13px;
+}
+
+.hero p{
+    font-size:16px;
+    line-height:1.8;
+    max-width:650px;
+    margin:0 auto 22px;
+}
+
 .search-box{
     display:flex;
-    max-width:600px;
+    max-width:650px;
     margin:auto;
     background:white;
     border-radius:13px;
     padding:6px;
+    gap:5px;
 }
+
 .search-box input{
     flex:1;
     min-width:0;
@@ -68,38 +96,72 @@ button{cursor:pointer}
     outline:0;
     padding:12px;
 }
-.container{max-width:1200px;margin:auto;padding:25px 5%}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:25px 5%;
+}
+
 .section-title{
     display:flex;
     justify-content:space-between;
     align-items:center;
     gap:10px;
     flex-wrap:wrap;
-    margin-bottom:17px;
+    margin:25px 0 17px;
 }
-.section-title h2{margin:0;font-size:23px}
+
+.section-title h2{margin:0;font-size:22px}
+
 .categories{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
     gap:12px;
-    margin-bottom:30px;
 }
+
 .category{
     border:1px solid var(--border);
     background:white;
-    padding:18px 10px;
-    border-radius:14px;
+    padding:17px 10px;
+    border-radius:13px;
     text-align:center;
     font-weight:bold;
     color:var(--text);
 }
-.category span{display:block;font-size:28px;margin-bottom:8px}
-.category.active{background:#eeeaff;border:2px solid var(--primary);color:var(--primary)}
+
+.category span{
+    display:block;
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+.category.active{
+    background:#e7f2f5;
+    border:2px solid var(--primary);
+    color:var(--primary);
+}
+
+.toolbar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.toolbar select{
+    padding:10px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:white;
+}
+
 .products{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
     gap:17px;
 }
+
 .product{
     background:white;
     border:1px solid var(--border);
@@ -107,23 +169,57 @@ button{cursor:pointer}
     overflow:hidden;
     transition:.2s;
 }
-.product:hover{transform:translateY(-3px);box-shadow:0 8px 25px #17204412}
+
+.product:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 25px #17204412;
+}
+
 .product-image{
     width:100%;
     height:170px;
     display:grid;
     place-items:center;
-    background:#f0efff;
+    background:#eaf2f5;
     font-size:65px;
 }
+
 .product-info{padding:15px}
-.product-info h3{margin:0 0 8px;font-size:17px}
-.product-info p{color:var(--muted);font-size:13px;line-height:1.6}
-.price{color:var(--primary);font-size:19px;font-weight:bold;margin:12px 0}
-.product-buttons{display:flex;gap:8px}
-.product-buttons button{flex:1;padding:10px 5px;font-size:13px}
-.heart{background:#fff0f1;color:#d94b67}
-.cart{background:#eeeaff;color:#5944d7}
+
+.product-info h3{
+    margin:0 0 8px;
+    font-size:17px;
+}
+
+.product-info p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+}
+
+.price{
+    color:var(--primary);
+    font-size:19px;
+    font-weight:bold;
+    margin:12px 0;
+}
+
+.product-buttons{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+.product-buttons button{
+    flex:1;
+    padding:10px 5px;
+    font-size:12px;
+}
+
+.heart{background:#fff0f1;color:var(--danger)}
+.cart{background:#e8f2f5;color:var(--primary)}
+.details{background:#edf0f5;color:var(--dark)}
+
 .panel{
     background:white;
     border:1px solid var(--border);
@@ -131,21 +227,34 @@ button{cursor:pointer}
     padding:22px;
     margin-top:30px;
 }
+
 .form-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
     gap:13px;
 }
-.field label{display:block;font-weight:bold;margin-bottom:7px}
+
+.field label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
 .field input,.field select,.field textarea{
     width:100%;
     padding:12px;
     border:1px solid var(--border);
     border-radius:9px;
-    background:#fff;
+    background:white;
 }
-.field textarea{min-height:85px;resize:vertical}
+
+.field textarea{
+    min-height:85px;
+    resize:vertical;
+}
+
 .full{grid-column:1/-1}
+
 .notice{
     background:#fff8e5;
     color:#725313;
@@ -155,9 +264,16 @@ button{cursor:pointer}
     margin:15px 0;
     font-size:13px;
 }
-.cart-list{line-height:2}
-.empty{text-align:center;color:var(--muted);padding:35px}
-.hidden{display:none!important}
+
+.empty{
+    text-align:center;
+    color:var(--muted);
+    padding:35px;
+    background:white;
+    border-radius:12px;
+    grid-column:1/-1;
+}
+
 .footer{
     margin-top:40px;
     padding:28px 15px;
@@ -166,26 +282,30 @@ button{cursor:pointer}
     text-align:center;
     line-height:1.9;
 }
+
 .modal{
     position:fixed;
     inset:0;
-    z-index:10;
+    z-index:100;
     background:#0009;
     display:none;
     align-items:center;
     justify-content:center;
     padding:15px;
 }
+
 .modal.show{display:flex}
+
 .modal-box{
     width:100%;
-    max-width:480px;
+    max-width:500px;
     max-height:85vh;
     overflow:auto;
     background:white;
     border-radius:16px;
     padding:22px;
 }
+
 .close{
     float:left;
     border:0;
@@ -193,23 +313,66 @@ button{cursor:pointer}
     border-radius:8px;
     padding:7px 12px;
 }
+
+.cart-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    border-bottom:1px solid var(--border);
+    padding:12px 0;
+}
+
+.remove-btn{
+    border:0;
+    background:#fff0f1;
+    color:var(--danger);
+    padding:7px 10px;
+    border-radius:7px;
+}
+
+.hidden{display:none!important}
+
 @media(max-width:500px){
     .hero{padding:38px 5%}
     .container{padding:20px 4%}
+    .search-box{flex-wrap:wrap}
+    .search-box input{width:100%}
 }
 </style></head><body><header class="header">
-    <div class="logo">🛍️ Farwa <span>World</span></div>
-    <div class="header-actions">
-        <button class="btn btn-light" onclick="showCart()">🛒 کارٹ (<span id="cartCount">0</span>)</button>
-        <button class="btn btn-primary" onclick="scrollToSell()">+ فروخت کریں</button>
-    </div>
+    <div class="logo">🛍️ Farwa <span>World</span></div><div class="header-actions">
+    <button class="btn btn-light" onclick="showCart()">
+        🛒 کارٹ (<span id="cartCount">0</span>)
+    </button>
+
+    <button class="btn btn-light" onclick="showFavorites()">
+        ❤️ پسندیدہ
+    </button>
+
+    <button class="btn btn-gold" onclick="scrollToSell()">
+        + فروخت کریں
+    </button>
+</div>
+
 </header><section class="hero">
-    <h1>Farwa World Marketplace</h1>
-    <p>دنیا بھر کی مصنوعات ایک جگہ دریافت کریں۔ اپنی پسند کی چیز تلاش کریں، مصنوعات دیکھیں اور خرید و فروخت کے لیے اپنا سفر شروع کریں۔</p>
-    <div class="search-box">
-        <input id="searchInput" type="search" placeholder="مصنوعات تلاش کریں..." oninput="renderProducts()">
-        <button class="btn btn-primary" onclick="renderProducts()">تلاش</button>
-    </div>
+    <h1>Farwa World Marketplace</h1><p>
+    دنیا بھر کی مصنوعات ایک جگہ دریافت کریں۔
+    اپنی پسند کی چیز تلاش کریں اور مصنوعات کی تفصیلات دیکھیں۔
+</p>
+
+<div class="search-box">
+    <input
+        id="searchInput"
+        type="search"
+        placeholder="مصنوعات تلاش کریں..."
+        oninput="renderProducts()"
+    >
+
+    <button class="btn btn-primary" onclick="renderProducts()">
+        تلاش
+    </button>
+</div>
+
 </section><main class="container"><div class="section-title">
     <h2>📂 مصنوعات کی اقسام</h2>
 </div>
@@ -218,30 +381,64 @@ button{cursor:pointer}
 
 <div class="section-title">
     <h2>✨ دستیاب مصنوعات</h2>
-    <span id="productCount"></span>
+
+    <div class="toolbar">
+        <span id="productCount"></span>
+
+        <select id="sortSelect" onchange="renderProducts()">
+            <option value="default">ترتیب منتخب کریں</option>
+            <option value="low">کم قیمت پہلے</option>
+            <option value="high">زیادہ قیمت پہلے</option>
+            <option value="new">نئی مصنوعات پہلے</option>
+        </select>
+    </div>
 </div>
 
 <div class="products" id="products"></div>
 
-<section class="panel" id="sellSection">
+<section class="panel">
     <div class="section-title">
-        <h2>🏪 اپنی مصنوعات فروخت کریں</h2>
+        <h2>❤️ میری پسندیدہ مصنوعات</h2>
     </div>
-    <p>اپنی مصنوعات کی معلومات درج کرکے ایک ڈیمو لسٹنگ تیار کریں۔</p>
+
+    <div class="products" id="favoriteProducts"></div>
+</section>
+
+<section class="panel">
+    <div class="section-title">
+        <h2>🕘 حال ہی میں دیکھی گئی مصنوعات</h2>
+    </div>
+
+    <div class="products" id="recentProducts"></div>
+</section>
+
+<section class="panel" id="sellSection">
+
+    <div class="section-title">
+        <h2>🏪 اپنی مصنوعات شامل کریں</h2>
+    </div>
+
+    <p>مصنوعات کی معلومات درج کرکے ڈیمو لسٹنگ تیار کریں۔</p>
 
     <div class="notice">
-        نوٹ: یہ ابتدائی ڈیمو ہے۔ ابھی آپ کی مصنوعات صرف اسی براؤزر میں محفوظ ہوں گی۔ تمام صارفین کے لیے حقیقی لسٹنگ کے لیے سرور اور ڈیٹابیس درکار ہوگا۔
+        یہ فی الحال مقامی ڈیمو ہے۔ مصنوعات اسی براؤزر میں محفوظ ہوں گی۔
+        حقیقی مشترکہ لسٹنگ کے لیے محفوظ سرور اور ڈیٹابیس درکار ہوگا۔
     </div>
 
     <form id="sellForm" class="form-grid">
+
         <div class="field">
             <label>مصنوعات کا نام</label>
-            <input name="name" required maxlength="80" placeholder="مثلاً موبائل فون">
+            <input name="name" required maxlength="80"
+                placeholder="مثلاً موبائل فون">
         </div>
+
         <div class="field">
             <label>قیمت (PKR)</label>
-            <input name="price" type="number" min="1" max="100000000" required>
+            <input name="price" type="number" min="1"
+                max="100000000" required>
         </div>
+
         <div class="field">
             <label>کیٹیگری</label>
             <select name="category" required>
@@ -253,43 +450,77 @@ button{cursor:pointer}
                 <option value="other">دیگر</option>
             </select>
         </div>
+
         <div class="field">
-            <label>مصنوعات کی علامت (Emoji)</label>
+            <label>علامت (Emoji)</label>
             <input name="emoji" maxlength="5" placeholder="📦">
         </div>
+
         <div class="field full">
             <label>تفصیل</label>
-            <textarea name="description" maxlength="500" placeholder="مصنوعات کے بارے میں معلومات"></textarea>
+            <textarea name="description" maxlength="500"
+                placeholder="مصنوعات کے بارے میں معلومات"></textarea>
         </div>
+
         <div class="field full">
-            <button class="btn btn-green" type="submit">مصنوعات شامل کریں</button>
+            <button class="btn btn-primary" type="submit">
+                مصنوعات شامل کریں
+            </button>
         </div>
+
     </form>
 </section>
 
 <section class="panel">
     <h2>🌍 Farwa World Marketplace</h2>
+
     <p style="line-height:1.9;color:var(--muted)">
-        ایک ایسا پلیٹ فارم جہاں خریدار اور فروخت کنندگان مصنوعات دریافت کر سکیں۔ ہمارا مقصد آسان، منظم اور قابلِ اعتماد آن لائن مارکیٹ پلیس فراہم کرنا ہے۔
+        ایک منظم پلیٹ فارم جہاں صارفین مصنوعات دریافت کر سکیں،
+        ان کی تفصیلات دیکھ سکیں اور اپنی پسندیدہ مصنوعات محفوظ کر سکیں۔
     </p>
 </section>
 
 </main><footer class="footer">
     <strong>Farwa World</strong><br>
-    Products • Shopping • Buying • Selling<br>
+    Products • Shopping • Marketplace<br>
     © <span id="year"></span> Farwa World. All Rights Reserved.
-</footer><div class="modal" id="cartModal">
-    <div class="modal-box">
-        <button class="close" onclick="closeCart()">✕</button>
-        <h2>🛒 آپ کا شاپنگ کارٹ</h2>
-        <div id="cartItems" class="cart-list"></div>
-        <hr>
-        <h3>کل رقم: Rs <span id="cartTotal">0</span></h3>
-        <div class="notice">یہ صرف مقامی ڈیمو کارٹ ہے۔ ابھی حقیقی آرڈر یا ادائیگی نہیں ہوتی۔</div>
-        <button class="btn btn-primary" onclick="closeCart()">واپس جائیں</button>
+</footer><!-- CART MODAL --><div class="modal" id="cartModal">
+    <div class="modal-box">    <button class="close" onclick="closeCart()">✕</button>
+
+    <h2>🛒 آپ کا شاپنگ کارٹ</h2>
+
+    <div id="cartItems"></div>
+
+    <hr>
+
+    <h3>کل رقم: Rs <span id="cartTotal">0</span></h3>
+
+    <div class="notice">
+        یہ صرف ڈیمو کارٹ ہے۔ حقیقی آرڈر یا ادائیگی ابھی فعال نہیں۔
     </div>
+
+    <button class="btn btn-primary" onclick="closeCart()">
+        واپس جائیں
+    </button>
+
+</div>
+
+</div><!-- PRODUCT DETAILS MODAL --><div class="modal" id="detailsModal">
+    <div class="modal-box">    <button class="close" onclick="closeDetails()">✕</button>
+
+    <div id="productDetails"></div>
+
+</div>
+
 </div><script>
 "use strict";
+
+const STORAGE = {
+    products: "farwa_market_products",
+    favorites: "farwa_market_favorites",
+    cart: "farwa_market_cart",
+    recent: "farwa_market_recent"
+};
 
 const categoryData = [
     {id:"all",name:"تمام مصنوعات",icon:"🛍️"},
@@ -305,23 +536,70 @@ const initialProducts = [
     {id:1,name:"اسمارٹ فون",category:"electronics",price:35000,emoji:"📱",description:"اسمارٹ فون کی ڈیمو لسٹنگ۔"},
     {id:2,name:"وائرلیس ہیڈفون",category:"electronics",price:4500,emoji:"🎧",description:"وائرلیس ہیڈفون کی ڈیمو لسٹنگ۔"},
     {id:3,name:"مردانہ شرٹ",category:"clothing",price:1800,emoji:"👕",description:"روزمرہ استعمال کے لیے شرٹ۔"},
-    {id:4,name:"گھر کی آرائشی چیز",category:"home",price:2500,emoji:"🏡",description:"گھر کی آرائش کے لیے ایک ڈیمو آئٹم۔"},
+    {id:4,name:"گھر کی آرائشی چیز",category:"home",price:2500,emoji:"🏡",description:"گھر کی آرائش کے لیے ڈیمو آئٹم۔"},
     {id:5,name:"کتاب",category:"books",price:500,emoji:"📚",description:"مطالعے کے لیے کتاب کی ڈیمو لسٹنگ۔"},
     {id:6,name:"اسکن کیئر سیٹ",category:"beauty",price:2200,emoji:"🧴",description:"بیوٹی کیٹیگری کی ڈیمو لسٹنگ۔"}
 ];
 
-let products = [...initialProducts];
+function readStorage(key,fallback){
+    try{
+        const value=localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+    }catch(error){
+        console.warn("Storage read failed:",error);
+        return fallback;
+    }
+}
+
+function saveStorage(key,value){
+    try{
+        localStorage.setItem(key,JSON.stringify(value));
+    }catch(error){
+        console.warn("Storage save failed:",error);
+    }
+}
+
+let products = readStorage(STORAGE.products,null);
+
+if(!Array.isArray(products)){
+    products = [...initialProducts];
+    saveStorage(STORAGE.products,products);
+}
+
+let favorites = readStorage(STORAGE.favorites,[]);
+let cart = readStorage(STORAGE.cart,[]);
+let recent = readStorage(STORAGE.recent,[]);
 let activeCategory = "all";
-let cart = [];
-let favorites = [];
+
+if(!Array.isArray(favorites)) favorites=[];
+if(!Array.isArray(cart)) cart=[];
+if(!Array.isArray(recent)) recent=[];
+
+function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g,ch=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[ch]);
+}
+
+function money(value){
+    return Number(value).toLocaleString("en-PK");
+}
 
 function renderCategories(){
-    document.getElementById("categories").innerHTML = categoryData.map(c => `
-        <button class="category ${activeCategory===c.id?"active":""}"
-            onclick="selectCategory('${c.id}')">
-            <span>${c.icon}</span>${c.name}
-        </button>
-    `).join("");
+    document.getElementById("categories").innerHTML =
+        categoryData.map(category=>`
+            <button class="category ${
+                activeCategory===category.id?"active":""
+            }"
+            onclick="selectCategory('${category.id}')">
+                <span>${category.icon}</span>
+                ${category.name}
+            </button>
+        `).join("");
 }
 
 function selectCategory(id){
@@ -330,65 +608,188 @@ function selectCategory(id){
     renderProducts();
 }
 
-function renderProducts(){
-    const query=document.getElementById("searchInput").value.trim().toLowerCase();
+function productCard(product){
+    const isFavorite=favorites.includes(product.id);
 
-    const filtered=products.filter(p=>{
-        const matchesCategory=activeCategory==="all" || p.category===activeCategory;
-        const matchesSearch=p.name.toLowerCase().includes(query) ||
-            p.description.toLowerCase().includes(query);
-        return matchesCategory && matchesSearch;
+    return `
+        <article class="product">
+
+            <div class="product-image">
+                ${escapeHTML(product.emoji || "📦")}
+            </div>
+
+            <div class="product-info">
+
+                <h3>${escapeHTML(product.name)}</h3>
+
+                <p>${escapeHTML(product.description || "")}</p>
+
+                <div class="price">
+                    Rs ${money(product.price)}
+                </div>
+
+                <div class="product-buttons">
+
+                    <button class="btn heart"
+                        onclick="toggleFavorite(${product.id})">
+                        ${isFavorite?"♥ محفوظ":"♡ پسندیدہ"}
+                    </button>
+
+                    <button class="btn details"
+                        onclick="showDetails(${product.id})">
+                        تفصیل
+                    </button>
+
+                    <button class="btn cart"
+                        onclick="addToCart(${product.id})">
+                        🛒 کارٹ
+                    </button>
+
+                </div>
+            </div>
+        </article>
+    `;
+}
+
+function renderProducts(){
+
+    const query=document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    let filtered=products.filter(product=>{
+
+        const matchesCategory=
+            activeCategory==="all" ||
+            product.category===activeCategory;
+
+        const searchable=(
+            product.name+" "+
+            product.description+" "+
+            product.category
+        ).toLowerCase();
+
+        return matchesCategory && searchable.includes(query);
     });
 
-    document.getElementById("productCount").textContent =
+    const sort=document.getElementById("sortSelect").value;
+
+    if(sort==="low"){
+        filtered.sort((a,b)=>a.price-b.price);
+    }else if(sort==="high"){
+        filtered.sort((a,b)=>b.price-a.price);
+    }else if(sort==="new"){
+        filtered.sort((a,b)=>b.id-a.id);
+    }
+
+    document.getElementById("productCount").textContent=
         filtered.length+" مصنوعات";
 
     const box=document.getElementById("products");
 
-    if(!filtered.length){
-        box.innerHTML='<div class="empty">اس تلاش میں کوئی مصنوعات نہیں ملیں۔</div>';
-        return;
-    }
+    box.innerHTML=filtered.length
+        ? filtered.map(productCard).join("")
+        : '<div class="empty">اس تلاش میں کوئی مصنوعات نہیں ملیں۔</div>';
 
-    box.innerHTML=filtered.map(p=>`
-        <article class="product">
-            <div class="product-image">${escapeHTML(p.emoji || "📦")}</div>
-            <div class="product-info">
-                <h3>${escapeHTML(p.name)}</h3>
-                <p>${escapeHTML(p.description || "")}</p>
-                <div class="price">Rs ${Number(p.price).toLocaleString("en-PK")}</div>
-                <div class="product-buttons">
-                    <button class="btn heart" onclick="toggleFavorite(${p.id})">
-                        ${favorites.includes(p.id)?"♥ محفوظ":"♡ پسندیدہ"}
-                    </button>
-                    <button class="btn cart" onclick="addToCart(${p.id})">🛒 کارٹ</button>
-                </div>
-            </div>
-        </article>
-    `).join("");
-}
-
-function escapeHTML(value){
-    return String(value).replace(/[&<>"']/g,ch=>({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    })[ch]);
-}
-
-function addToCart(id){
-    const product=products.find(p=>p.id===id);
-    if(!product)return;
-    cart.push(id);
-    updateCart();
-    alert("مصنوعات کارٹ میں شامل ہوگئی!");
+    renderFavorites();
+    renderRecent();
 }
 
 function toggleFavorite(id){
+
     if(favorites.includes(id)){
-        favorites=favorites.filter(x=>x!==id);
+        favorites=favorites.filter(item=>item!==id);
     }else{
         favorites.push(id);
     }
+
+    saveStorage(STORAGE.favorites,favorites);
     renderProducts();
+}
+
+function renderFavorites(){
+
+    const box=document.getElementById("favoriteProducts");
+
+    const items=products.filter(product=>
+        favorites.includes(product.id)
+    );
+
+    box.innerHTML=items.length
+        ? items.map(productCard).join("")
+        : '<div class="empty">ابھی کوئی پسندیدہ مصنوعات محفوظ نہیں۔</div>';
+}
+
+function showFavorites(){
+    document.getElementById("favoriteProducts")
+        .scrollIntoView({behavior:"smooth"});
+}
+
+function renderRecent(){
+
+    const box=document.getElementById("recentProducts");
+
+    const items=recent
+        .map(id=>products.find(product=>product.id===id))
+        .filter(Boolean);
+
+    box.innerHTML=items.length
+        ? items.map(productCard).join("")
+        : '<div class="empty">ابھی کوئی مصنوعات نہیں دیکھی گئیں۔</div>';
+}
+
+function showDetails(id){
+
+    const product=products.find(item=>item.id===id);
+    if(!product)return;
+
+    recent=[
+        id,
+        ...recent.filter(item=>item!==id)
+    ].slice(0,8);
+
+    saveStorage(STORAGE.recent,recent);
+
+    document.getElementById("productDetails").innerHTML=`
+        <div class="product-image" style="border-radius:12px">
+            ${escapeHTML(product.emoji || "📦")}
+        </div>
+
+        <h2>${escapeHTML(product.name)}</h2>
+
+        <h3 class="price">Rs ${money(product.price)}</h3>
+
+        <p style="line-height:1.9">
+            ${escapeHTML(product.description || "تفصیل موجود نہیں۔")}
+        </p>
+
+        <p>کیٹیگری: ${escapeHTML(product.category)}</p>
+
+        <button class="btn btn-primary"
+            onclick="addToCart(${product.id});closeDetails()">
+            🛒 کارٹ میں شامل کریں
+        </button>
+    `;
+
+    document.getElementById("detailsModal").classList.add("show");
+
+    renderRecent();
+}
+
+function closeDetails(){
+    document.getElementById("detailsModal").classList.remove("show");
+}
+
+function addToCart(id){
+
+    const product=products.find(item=>item.id===id);
+    if(!product)return;
+
+    cart.push(id);
+
+    saveStorage(STORAGE.cart,cart);
+    updateCart();
+
+    alert("مصنوعات کارٹ میں شامل ہوگئی!");
 }
 
 function updateCart(){
@@ -396,30 +797,55 @@ function updateCart(){
 }
 
 function showCart(){
-    const items=document.getElementById("cartItems");
+
+    const box=document.getElementById("cartItems");
     let total=0;
 
     if(!cart.length){
-        items.innerHTML='<div class="empty">آپ کا کارٹ ابھی خالی ہے۔</div>';
+
+        box.innerHTML=
+            '<div class="empty">آپ کا کارٹ ابھی خالی ہے۔</div>';
+
     }else{
-        items.innerHTML=cart.map((id,index)=>{
-            const p=products.find(x=>x.id===id);
-            if(!p)return "";
-            total+=Number(p.price);
-            return `<div>
-                ${escapeHTML(p.emoji)} ${escapeHTML(p.name)}
-                — Rs ${Number(p.price).toLocaleString("en-PK")}
-                <button onclick="removeCartItem(${index})">❌</button>
-            </div>`;
+
+        box.innerHTML=cart.map((id,index)=>{
+
+            const product=products.find(item=>item.id===id);
+            if(!product)return "";
+
+            total+=Number(product.price);
+
+            return `
+                <div class="cart-row">
+
+                    <div>
+                        ${escapeHTML(product.emoji)}
+                        ${escapeHTML(product.name)}
+                        <br>
+                        Rs ${money(product.price)}
+                    </div>
+
+                    <button class="remove-btn"
+                        onclick="removeCartItem(${index})">
+                        حذف کریں
+                    </button>
+
+                </div>
+            `;
+
         }).join("");
     }
 
-    document.getElementById("cartTotal").textContent=total.toLocaleString("en-PK");
+    document.getElementById("cartTotal").textContent=money(total);
     document.getElementById("cartModal").classList.add("show");
 }
 
 function removeCartItem(index){
+
     cart.splice(index,1);
+
+    saveStorage(STORAGE.cart,cart);
+
     updateCart();
     showCart();
 }
@@ -429,13 +855,17 @@ function closeCart(){
 }
 
 function scrollToSell(){
-    document.getElementById("sellSection").scrollIntoView({behavior:"smooth"});
+    document.getElementById("sellSection")
+        .scrollIntoView({behavior:"smooth"});
 }
 
-document.getElementById("sellForm").addEventListener("submit",function(e){
-    e.preventDefault();
+document.getElementById("sellForm")
+.addEventListener("submit",function(event){
+
+    event.preventDefault();
 
     const data=new FormData(this);
+
     const name=String(data.get("name")).trim();
     const price=Number(data.get("price"));
 
@@ -444,28 +874,56 @@ document.getElementById("sellForm").addEventListener("submit",function(e){
         return;
     }
 
-    products.unshift({
+    const product={
         id:Date.now(),
         name:name,
         price:price,
         category:String(data.get("category")),
         emoji:String(data.get("emoji") || "📦"),
         description:String(data.get("description") || "نئی مصنوعات")
-    });
+    };
+
+    products.unshift(product);
+
+    saveStorage(STORAGE.products,products);
 
     this.reset();
+
     activeCategory="all";
+
     renderCategories();
     renderProducts();
 
-    alert("مصنوعات اس ڈیمو صفحے میں شامل ہوگئی!");
+    alert("مصنوعات ڈیمو لسٹنگ میں شامل ہوگئی!");
+
     window.scrollTo({top:500,behavior:"smooth"});
 });
 
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent=
+    new Date().getFullYear();
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key==="Escape"){
+        closeCart();
+        closeDetails();
+    }
+
+});
+
+document.getElementById("cartModal")
+.addEventListener("click",function(event){
+    if(event.target===this)closeCart();
+});
+
+document.getElementById("detailsModal")
+.addEventListener("click",function(event){
+    if(event.target===this)closeDetails();
+});
 
 renderCategories();
 renderProducts();
 updateCart();
+
 </script></body>
 </html>
