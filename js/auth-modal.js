@@ -1,6 +1,7 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", function () {
+
     const modal = document.getElementById("authModal");
     const loginButton = document.getElementById("loginButton");
     const closeButton = document.getElementById("authClose");
@@ -17,20 +18,26 @@ document.addEventListener("DOMContentLoaded", function () {
     const logoutButton = document.getElementById("logoutButton");
 
     if (!modal || !loginForm || !registerForm) {
-        console.error("Farwa World: Authentication modal elements are missing.");
+        console.error("Farwa World: Authentication elements are missing.");
         return;
     }
 
     function showMessage(text, type) {
         if (!message) return;
+
         message.textContent = text || "";
         message.className = "auth-message " + (type || "");
+    }
+
+    function setFormVisibility(form, visible) {
+        form.hidden = !visible;
+        form.style.display = visible ? "grid" : "none";
     }
 
     function openModal() {
         modal.hidden = false;
         document.body.classList.add("auth-open");
-        showMessage("");
+        showLoginForm();
     }
 
     function closeModal() {
@@ -40,23 +47,48 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function showLoginForm() {
-        loginForm.hidden = false;
-        registerForm.hidden = true;
+        setFormVisibility(loginForm, true);
+        setFormVisibility(registerForm, false);
+
+        if (accountBox) {
+            accountBox.hidden = true;
+            accountBox.style.display = "none";
+        }
+
         loginTab?.classList.add("active");
         registerTab?.classList.remove("active");
+
         showMessage("");
     }
 
     function showRegisterForm() {
-        loginForm.hidden = true;
-        registerForm.hidden = false;
+        setFormVisibility(loginForm, false);
+        setFormVisibility(registerForm, true);
+
+        if (accountBox) {
+            accountBox.hidden = true;
+            accountBox.style.display = "none";
+        }
+
         loginTab?.classList.remove("active");
         registerTab?.classList.add("active");
+
         showMessage("");
+    }
+
+    function showAccount() {
+        setFormVisibility(loginForm, false);
+        setFormVisibility(registerForm, false);
+
+        if (accountBox) {
+            accountBox.hidden = false;
+            accountBox.style.display = "block";
+        }
     }
 
     function setLoading(form, loading, label) {
         const button = form.querySelector('button[type="submit"]');
+
         if (!button) return;
 
         if (loading) {
@@ -73,17 +105,20 @@ document.addEventListener("DOMContentLoaded", function () {
         event.preventDefault();
         event.stopImmediatePropagation();
         openModal();
-        showLoginForm();
     }, true);
 
     closeButton?.addEventListener("click", closeModal);
 
     modal.addEventListener("click", function (event) {
-        if (event.target === modal) closeModal();
+        if (event.target === modal) {
+            closeModal();
+        }
     });
 
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && !modal.hidden) closeModal();
+        if (event.key === "Escape" && !modal.hidden) {
+            closeModal();
+        }
     });
 
     loginTab?.addEventListener("click", showLoginForm);
@@ -104,14 +139,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
             const result = await window.FARWA_AUTH.login(email, password);
-            showMessage(result.message, result.success ? "success" : "error");
+
+            showMessage(
+                result.message,
+                result.success ? "success" : "error"
+            );
 
             if (result.success) {
                 loginForm.reset();
                 await refreshAccount();
             }
+
         } catch (error) {
-            showMessage(error.message || "Sign in failed. Please try again.", "error");
+            showMessage(
+                error.message || "Sign in failed. Please try again.",
+                "error"
+            );
         } finally {
             setLoading(loginForm, false, "Sign In");
         }
@@ -140,44 +183,58 @@ document.addEventListener("DOMContentLoaded", function () {
                 role: role
             });
 
-            showMessage(result.message, result.success ? "success" : "error");
+            showMessage(
+                result.message,
+                result.success ? "success" : "error"
+            );
 
             if (result.success) {
                 registerForm.reset();
-
-                if (result.message && result.message.toLowerCase().includes("confirm")) {
-                    showLoginForm();
-                } else {
-                    await refreshAccount();
-                }
+                showLoginForm();
             }
+
         } catch (error) {
-            showMessage(error.message || "Registration failed. Please try again.", "error");
+            showMessage(
+                error.message || "Registration failed. Please try again.",
+                "error"
+            );
         } finally {
             setLoading(registerForm, false, "Create Account");
         }
     });
 
-    document.getElementById("forgotPassword")?.addEventListener("click", async function () {
-        if (!window.FARWA_AUTH) {
-            showMessage("Authentication system is not available.", "error");
-            return;
-        }
+    document.getElementById("forgotPassword")?.addEventListener(
+        "click",
+        async function () {
 
-        const email = document.getElementById("loginEmail").value.trim();
+            if (!window.FARWA_AUTH) {
+                showMessage("Authentication system is not available.", "error");
+                return;
+            }
 
-        if (!email) {
-            showMessage("Please enter your email address first.", "error");
-            return;
-        }
+            const email = document.getElementById("loginEmail").value.trim();
 
-        try {
-            const result = await window.FARWA_AUTH.resetPassword(email);
-            showMessage(result.message, result.success ? "success" : "error");
-        } catch (error) {
-            showMessage(error.message || "Password reset could not be requested.", "error");
+            if (!email) {
+                showMessage("Please enter your email address first.", "error");
+                return;
+            }
+
+            try {
+                const result = await window.FARWA_AUTH.resetPassword(email);
+
+                showMessage(
+                    result.message,
+                    result.success ? "success" : "error"
+                );
+
+            } catch (error) {
+                showMessage(
+                    error.message || "Password reset could not be requested.",
+                    "error"
+                );
+            }
         }
-    });
+    );
 
     async function refreshAccount() {
         if (!window.FARWA_AUTH) return;
@@ -186,35 +243,48 @@ document.addEventListener("DOMContentLoaded", function () {
             const result = await window.FARWA_AUTH.getUser();
 
             if (result && result.success && result.user) {
-                accountBox.hidden = false;
-                accountEmail.textContent = result.user.email || "";
-                loginForm.hidden = true;
-                registerForm.hidden = true;
+                if (accountEmail) {
+                    accountEmail.textContent = result.user.email || "";
+                }
+
+                showAccount();
                 showMessage("You are signed in successfully.", "success");
+
             } else {
-                accountBox.hidden = true;
+                if (accountBox) {
+                    accountBox.hidden = true;
+                    accountBox.style.display = "none";
+                }
+
                 showLoginForm();
             }
+
         } catch (error) {
             console.error("Account refresh failed:", error);
+            showLoginForm();
         }
     }
 
     logoutButton?.addEventListener("click", async function () {
+
         if (!window.FARWA_AUTH) return;
 
         logoutButton.disabled = true;
 
         try {
             const result = await window.FARWA_AUTH.logout();
-            showMessage(result.message, result.success ? "success" : "error");
+
+            showMessage(
+                result.message,
+                result.success ? "success" : "error"
+            );
 
             if (result.success) {
-                accountBox.hidden = true;
                 loginForm.reset();
                 registerForm.reset();
                 showLoginForm();
             }
+
         } catch (error) {
             showMessage(error.message || "Sign out failed.", "error");
         } finally {
@@ -222,5 +292,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    // Initial form state
+    showLoginForm();
+
+    if (accountBox) {
+        accountBox.hidden = true;
+        accountBox.style.display = "none";
+    }
+
     refreshAccount();
+
 });
