@@ -1,576 +1,593 @@
-<!DOCTYPE html><html lang="ur" dir="rtl">
+<!DOCTYPE html><html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10243a">
-  <title>My Products | Farwa World</title>  <style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243a">
+    <title>My Products | Farwa World</title>
+    <link rel="stylesheet" href="style.css"><style>
     :root {
-      --primary: #10243a;
-      --secondary: #176b87;
-      --accent: #e5ad45;
-      --background: #f4f7fa;
-      --text: #263445;
-      --muted: #718096;
-      --white: #ffffff;
-      --danger: #d64545;
-      --border: #e4eaf0;
+        --navy: #10243a;
+        --teal: #176b87;
+        --gold: #e5ad45;
+        --bg: #f4f7f9;
+        --border: #e3e9ee;
+        --muted: #718096;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: Arial, sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.6;
+        margin: 0;
+        background: var(--bg);
+        color: #243447;
+        font-family: Arial, sans-serif;
     }
 
     header {
-      background: var(--primary);
-      color: white;
-      padding: 17px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
+        background: var(--navy);
+        color: white;
+        padding: 17px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
     }
 
-    .brand {
-      font-size: 22px;
-      font-weight: bold;
-      color: white;
-      text-decoration: none;
+    header h1 {
+        margin: 0;
+        font-size: 22px;
     }
 
-    .brand span {
-      color: var(--accent);
+    header nav {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
     }
 
-    .header-link {
-      color: white;
-      text-decoration: none;
-      border: 1px solid rgba(255,255,255,.4);
-      padding: 8px 15px;
-      border-radius: 8px;
-      font-size: 14px;
+    header a {
+        color: white;
+        text-decoration: none;
+        border: 1px solid rgba(255,255,255,.4);
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 14px;
     }
 
-    .container {
-      width: min(1100px, 92%);
-      margin: 30px auto;
+    main {
+        width: min(1100px, 94%);
+        margin: 28px auto;
     }
 
     .page-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
     }
 
-    h1 {
-      color: var(--primary);
-      font-size: 27px;
+    .page-heading h2 {
+        color: var(--navy);
+        margin: 0 0 6px;
     }
 
-    .subtitle {
-      color: var(--muted);
-      margin-top: 5px;
-      font-size: 14px;
+    .page-heading p {
+        color: var(--muted);
+        margin: 0;
     }
 
-    .btn {
-      display: inline-block;
-      border: none;
-      border-radius: 9px;
-      padding: 11px 17px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: none;
-      text-align: center;
+    .add-button {
+        display: inline-block;
+        background: var(--teal);
+        color: white;
+        text-decoration: none;
+        padding: 11px 16px;
+        border-radius: 8px;
+        font-weight: 700;
     }
 
-    .btn-primary {
-      background: var(--secondary);
-      color: white;
+    .status-message {
+        display: none;
+        padding: 12px 14px;
+        margin-bottom: 16px;
+        border-radius: 8px;
+        background: #fff4dc;
+        color: #76520b;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
     }
 
-    .btn-primary:hover {
-      background: var(--primary);
+    .status-message.error {
+        background: #fdebea;
+        color: #9d2922;
     }
 
-    .summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-bottom: 22px;
-    }
-
-    .summary-card {
-      background: white;
-      padding: 19px;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-    }
-
-    .summary-card span {
-      display: block;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .summary-card strong {
-      display: block;
-      font-size: 25px;
-      color: var(--primary);
-      margin-top: 5px;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .toolbar input,
-    .toolbar select {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 12px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .toolbar input {
-      flex: 1;
-      min-width: 190px;
-    }
-
-    .toolbar select {
-      min-width: 145px;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 17px;
     }
 
     .product-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      overflow: hidden;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(16,36,58,.05);
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
     }
 
     .product-image {
-      height: 185px;
-      background: #edf2f6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .product-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .no-image {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .product-info {
-      padding: 16px;
-    }
-
-    .product-info h3 {
-      color: var(--primary);
-      font-size: 17px;
-      margin-bottom: 7px;
-      overflow-wrap: anywhere;
-    }
-
-    .category {
-      display: inline-block;
-      background: #eaf3f7;
-      color: var(--secondary);
-      padding: 4px 9px;
-      border-radius: 20px;
-      font-size: 12px;
-      margin-bottom: 9px;
-    }
-
-    .price {
-      color: #18794e;
-      font-size: 19px;
-      font-weight: bold;
-      margin: 7px 0;
-    }
-
-    .details {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 5px;
-      overflow-wrap: anywhere;
-    }
-
-    .status {
-      display: inline-block;
-      background: #fff3d8;
-      color: #8a5b00;
-      padding: 4px 9px;
-      border-radius: 20px;
-      font-size: 12px;
-      margin-top: 12px;
-    }
-
-    .delete-btn {
-      width: 100%;
-      margin-top: 14px;
-      padding: 9px;
-      border: 1px solid #f0caca;
-      background: #fff5f5;
-      color: var(--danger);
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .delete-btn:hover {
-      background: #ffe4e4;
-    }
-
-    .empty-state {
-      background: white;
-      text-align: center;
-      padding: 45px 20px;
-      border: 1px dashed #cbd5df;
-      border-radius: 13px;
-      grid-column: 1 / -1;
-    }
-
-    .empty-state .icon {
-      font-size: 42px;
-      margin-bottom: 12px;
-    }
-
-    .empty-state h2 {
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .empty-state p {
-      color: var(--muted);
-      margin-bottom: 17px;
-    }
-
-    .notice {
-      background: #fff8e8;
-      border: 1px solid #f1dfb8;
-      color: #72551c;
-      border-radius: 10px;
-      padding: 12px 15px;
-      margin-bottom: 20px;
-      font-size: 13px;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      padding: 25px 12px;
-      margin-top: 35px;
-      font-size: 13px;
-    }
-
-    @media (max-width: 800px) {
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 550px) {
-      .summary {
-        grid-template-columns: 1fr;
-      }
-
-      .products-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .page-heading {
-        align-items: stretch;
-      }
-
-      .page-heading .btn {
         width: 100%;
-      }
+        height: 185px;
+        object-fit: cover;
+        background: #edf1f4;
     }
-  </style></head><body><header>
-  <a href="index.html" class="brand">Farwa <span>World</span></a>
-  <a href="seller-dashboard.html" class="header-link">دکاندار ڈیش بورڈ</a>
-</header><main class="container">  <div class="page-heading">
+
+    .product-content {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .product-content h3 {
+        margin: 0 0 9px;
+        color: var(--navy);
+        font-size: 17px;
+        overflow-wrap: anywhere;
+    }
+
+    .product-meta {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 5px 0;
+    }
+
+    .product-price {
+        color: var(--teal);
+        font-weight: 700;
+        margin: 8px 0;
+    }
+
+    .status-badge {
+        display: inline-block;
+        width: fit-content;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        margin: 5px 0 12px;
+    }
+
+    .active-badge {
+        background: #e6f6ed;
+        color: #17633b;
+    }
+
+    .inactive-badge {
+        background: #fdebea;
+        color: #9d2922;
+    }
+
+    .product-actions {
+        display: grid;
+        gap: 8px;
+        margin-top: auto;
+    }
+
+    .product-actions a,
+    .product-actions button {
+        width: 100%;
+        display: block;
+        text-align: center;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .view-button {
+        background: var(--teal);
+        color: white;
+        border: 1px solid var(--teal);
+    }
+
+    .toggle-button {
+        background: white;
+        color: var(--navy);
+        border: 1px solid var(--border);
+    }
+
+    .toggle-button:disabled {
+        opacity: .6;
+        cursor: wait;
+    }
+
+    .state-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 32px 20px;
+        text-align: center;
+    }
+
+    .state-card h3 {
+        color: var(--navy);
+    }
+
+    .state-card p {
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
+    .state-card a {
+        display: inline-block;
+        background: var(--teal);
+        color: white;
+        padding: 11px 17px;
+        border-radius: 8px;
+        text-decoration: none;
+        margin-top: 8px;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 850px) {
+        .product-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 500px) {
+        .product-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .product-image {
+            height: 210px;
+        }
+    }
+</style>
+
+</head><body><header>
+    <h1>Farwa World</h1>
+    <nav>
+        <a href="seller-dashboard.html">Dashboard</a>
+        <a href="marketplace.html">Marketplace</a>
+    </nav>
+</header><main><section class="page-heading">
     <div>
-      <h1>میری مصنوعات</h1>
-      <p class="subtitle">اپنی محفوظ شدہ مصنوعات کی فہرست دیکھیں۔</p>
-    </div><a href="add-product.html" class="btn btn-primary">
-  + نئی پروڈکٹ شامل کریں
-</a>
+        <h2>My Products</h2>
+        <p>Manage products listed by your seller account.</p>
+    </div>
 
-  </div>  <div class="notice">
-    نوٹ: فی الحال یہ فہرست اسی ڈیوائس کے براؤزر میں محفوظ شدہ ڈرافٹس دکھاتی ہے۔
-    یہ مصنوعات ابھی عوامی Marketplace پر شائع نہیں ہوتیں۔
-  </div>  <section class="summary">
-    <div class="summary-card">
-      <span>کل محفوظ مصنوعات</span>
-      <strong id="totalProducts">0</strong>
-    </div><div class="summary-card">
-  <span>تلاش کے نتائج</span>
-  <strong id="visibleProducts">0</strong>
-</div>
+    <a class="add-button" href="add-product.html">+ Add Product</a>
+</section>
 
-<div class="summary-card">
-  <span>فہرست کی حالت</span>
-  <strong style="font-size:17px;">محفوظ ڈرافٹس</strong>
-</div>
+<div id="statusMessage" class="status-message"></div>
 
-  </section>  <div class="toolbar">
-    <input
-      type="search"
-      id="searchInput"
-      placeholder="پروڈکٹ کا نام تلاش کریں..."
-      aria-label="پروڈکٹ تلاش کریں"
-    ><select id="categoryFilter" aria-label="کیٹیگری منتخب کریں">
-  <option value="">تمام کیٹیگریز</option>
-</select>
+<section id="loadingState" class="state-card">
+    <p>Loading your products...</p>
+</section>
 
-  </div>  <section class="products-grid" id="productsGrid"></section></main><footer>
-  © 2027 Farwa World — One World, Every Need.
-</footer><script>
-  const STORAGE_KEY = "farwa_world_product_drafts";
+<section id="loginState" class="state-card" hidden>
+    <h3>Sign in required</h3>
+    <p>Sign in to view your seller products.</p>
+    <a href="auth.html">Sign In</a>
+</section>
 
-  const productsGrid = document.getElementById("productsGrid");
-  const searchInput = document.getElementById("searchInput");
-  const categoryFilter = document.getElementById("categoryFilter");
+<section id="sellerState" class="state-card" hidden>
+    <h3>Seller Profile Required</h3>
+    <p>Create a seller profile before managing products.</p>
+    <a href="seller-register.html">Create Seller Profile</a>
+</section>
 
-  let products = [];
+<section id="emptyState" class="state-card" hidden>
+    <h3>No Products Yet</h3>
+    <p>Your products will appear here after you add them.</p>
+    <a href="add-product.html">Add Your First Product</a>
+</section>
 
-  function loadProducts() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      products = Array.isArray(saved) ? saved : [];
-    } catch (error) {
-      products = [];
+<section id="errorState" class="state-card" hidden>
+    <h3>Could Not Load Products</h3>
+    <p id="errorText">Please try again.</p>
+    <button id="retryButton" type="button">Try Again</button>
+</section>
+
+<section id="productGrid" class="product-grid" hidden></section>
+
+</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+"use strict";
+
+(function () {
+    const loadingState = document.getElementById("loadingState");
+    const loginState = document.getElementById("loginState");
+    const sellerState = document.getElementById("sellerState");
+    const emptyState = document.getElementById("emptyState");
+    const errorState = document.getElementById("errorState");
+    const errorText = document.getElementById("errorText");
+    const productGrid = document.getElementById("productGrid");
+    const statusMessage = document.getElementById("statusMessage");
+
+    let currentUser = null;
+    let productRows = [];
+    let loading = false;
+    let updatingIds = new Set();
+
+    function showOnly(element) {
+        loadingState.hidden = true;
+        loginState.hidden = true;
+        sellerState.hidden = true;
+        emptyState.hidden = true;
+        errorState.hidden = true;
+        productGrid.hidden = true;
+
+        element.hidden = false;
     }
 
-    updateCategoryFilter();
-    renderProducts();
-  }
-
-  function getProductName(product) {
-    return product.name || product.title || "بغیر نام کی پروڈکٹ";
-  }
-
-  function getProductCategory(product) {
-    return product.category || "دیگر";
-  }
-
-  function getProductPrice(product) {
-    const price = Number(product.price);
-    return Number.isFinite(price) && price >= 0 ? price : null;
-  }
-
-  function updateCategoryFilter() {
-    const selected = categoryFilter.value;
-
-    const categories = [
-      ...new Set(products.map(getProductCategory))
-    ].sort();
-
-    categoryFilter.innerHTML =
-      '<option value="">تمام کیٹیگریز</option>';
-
-    categories.forEach(category => {
-      const option = document.createElement("option");
-      option.value = category;
-      option.textContent = category;
-      categoryFilter.appendChild(option);
-    });
-
-    categoryFilter.value = categories.includes(selected) ? selected : "";
-  }
-
-  function createTextElement(tag, className, text) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    element.textContent = text;
-    return element;
-  }
-
-  function renderProducts() {
-    const search = searchInput.value.trim().toLowerCase();
-    const category = categoryFilter.value;
-
-    const filtered = products.filter(product => {
-      const name = getProductName(product).toLowerCase();
-      const matchesSearch = name.includes(search);
-      const matchesCategory =
-        !category || getProductCategory(product) === category;
-
-      return matchesSearch && matchesCategory;
-    });
-
-    document.getElementById("totalProducts").textContent = products.length;
-    document.getElementById("visibleProducts").textContent = filtered.length;
-
-    productsGrid.innerHTML = "";
-
-    if (filtered.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty-state";
-
-      empty.appendChild(
-        createTextElement("div", "icon", "📦")
-      );
-
-      empty.appendChild(
-        createTextElement("h2", "", products.length
-          ? "کوئی پروڈکٹ نہیں ملی"
-          : "ابھی کوئی پروڈکٹ موجود نہیں")
-      );
-
-      empty.appendChild(
-        createTextElement("p", "", products.length
-          ? "تلاش یا کیٹیگری تبدیل کرکے دوبارہ دیکھیں۔"
-          : "اپنی پہلی پروڈکٹ شامل کرکے شروعات کریں۔")
-      );
-
-      if (products.length === 0) {
-        const link = document.createElement("a");
-        link.href = "add-product.html";
-        link.className = "btn btn-primary";
-        link.textContent = "پروڈکٹ شامل کریں";
-        empty.appendChild(link);
-      }
-
-      productsGrid.appendChild(empty);
-      return;
+    function showStatus(message, isError) {
+        statusMessage.textContent = message;
+        statusMessage.className =
+            "status-message" + (isError ? " error" : "");
+        statusMessage.style.display = "block";
     }
 
-    filtered.forEach(product => {
-      const card = document.createElement("article");
-      card.className = "product-card";
-
-      const imageBox = document.createElement("div");
-      imageBox.className = "product-image";
-
-      const imageSource = product.image || product.imageUrl || "";
-
-      if (typeof imageSource === "string" &&
-          imageSource.startsWith("data:image/")) {
-        const image = document.createElement("img");
-        image.src = imageSource;
-        image.alt = getProductName(product);
-        imageBox.appendChild(image);
-      } else {
-        imageBox.appendChild(
-          createTextElement("span", "no-image", "تصویر دستیاب نہیں")
-        );
-      }
-
-      const info = document.createElement("div");
-      info.className = "product-info";
-
-      info.appendChild(
-        createTextElement("h3", "", getProductName(product))
-      );
-
-      info.appendChild(
-        createTextElement("span", "category", getProductCategory(product))
-      );
-
-      const price = getProductPrice(product);
-
-      info.appendChild(
-        createTextElement(
-          "div",
-          "price",
-          price === null ? "قیمت درج نہیں" :
-            price.toLocaleString() + " (قیمت)"
-        )
-      );
-
-      if (product.stock !== undefined && product.stock !== "") {
-        info.appendChild(
-          createTextElement("p", "details", "اسٹاک: " + product.stock)
-        );
-      }
-
-      if (product.location) {
-        info.appendChild(
-          createTextElement("p", "details", "مقام: " + product.location)
-        );
-      }
-
-      info.appendChild(
-        createTextElement("span", "status", "محفوظ ڈرافٹ")
-      );
-
-      const deleteButton = document.createElement("button");
-      deleteButton.className = "delete-btn";
-      deleteButton.type = "button";
-      deleteButton.textContent = "پروڈکٹ حذف کریں";
-
-      deleteButton.addEventListener("click", () => {
-        deleteProduct(product);
-      });
-
-      info.appendChild(deleteButton);
-
-      card.appendChild(imageBox);
-      card.appendChild(info);
-      productsGrid.appendChild(card);
-    });
-  }
-
-  function deleteProduct(product) {
-    const confirmed = confirm(
-      "کیا آپ واقعی یہ محفوظ شدہ پروڈکٹ حذف کرنا چاہتے ہیں؟"
-    );
-
-    if (!confirmed) return;
-
-    const index = products.indexOf(product);
-
-    if (index === -1) return;
-
-    products.splice(index, 1);
-
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-      updateCategoryFilter();
-      renderProducts();
-    } catch (error) {
-      alert("پروڈکٹ حذف نہیں ہو سکی۔ براہِ کرم دوبارہ کوشش کریں۔");
-      loadProducts();
+    function hideStatus() {
+        statusMessage.style.display = "none";
     }
-  }
 
-  searchInput.addEventListener("input", renderProducts);
-  categoryFilter.addEventListener("change", renderProducts);
+    function makeElement(tag, className, text) {
+        const element = document.createElement(tag);
 
-  loadProducts();
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+
+        return element;
+    }
+
+    function safeImage(value) {
+        if (typeof value !== "string" || !value.trim()) return "";
+
+        try {
+            const url = new URL(value, window.location.href);
+
+            if (url.protocol !== "https:" && url.protocol !== "http:") {
+                return "";
+            }
+
+            return url.href;
+        } catch (error) {
+            return "";
+        }
+    }
+
+    function formatPrice(price, currency) {
+        const amount = Number(price || 0).toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        return (currency || "USD") + " " + amount;
+    }
+
+    async function getClient() {
+        if (!window.FARWA_DB ||
+            typeof window.FARWA_DB.getClient !== "function") {
+            throw new Error("Supabase client is unavailable. Check supabase-client.js.");
+        }
+
+        return window.FARWA_DB.getClient();
+    }
+
+    async function getUser() {
+        if (window.FARWA_DB &&
+            typeof window.FARWA_DB.getCurrentUser === "function") {
+            return await window.FARWA_DB.getCurrentUser();
+        }
+
+        const client = await getClient();
+        const result = await client.auth.getUser();
+
+        if (result.error) throw result.error;
+
+        return result.data.user;
+    }
+
+    async function loadProducts() {
+        if (loading) return;
+
+        loading = true;
+        hideStatus();
+        showOnly(loadingState);
+
+        try {
+            const client = await getClient();
+            currentUser = await getUser();
+
+            if (!currentUser) {
+                showOnly(loginState);
+                return;
+            }
+
+            const sellerResult = await client
+                .from("fw_marketplace_sellers")
+                .select("id")
+                .eq("id", currentUser.id)
+                .maybeSingle();
+
+            if (sellerResult.error) throw sellerResult.error;
+
+            if (!sellerResult.data) {
+                showOnly(sellerState);
+                return;
+            }
+
+            const result = await client
+                .from("fw_marketplace_products")
+                .select("id, name, description, price, currency, stock, image_url, category, brand, country, status, created_at")
+                .eq("seller_id", currentUser.id)
+                .order("created_at", { ascending: false });
+
+            if (result.error) throw result.error;
+
+            productRows = result.data || [];
+
+            if (productRows.length === 0) {
+                showOnly(emptyState);
+                return;
+            }
+
+            renderProducts();
+
+        } catch (error) {
+            console.error("Seller products error:", error);
+            errorText.textContent =
+                error.message || "Unable to load your products.";
+            showOnly(errorState);
+
+        } finally {
+            loading = false;
+        }
+    }
+
+    function renderProducts() {
+        productGrid.innerHTML = "";
+
+        productRows.forEach(product => {
+            const card = makeElement("article", "product-card");
+
+            const image = makeElement("img", "product-image");
+            image.alt = product.name || "Product image";
+
+            const imageUrl = safeImage(product.image_url);
+            if (imageUrl) image.src = imageUrl;
+
+            const content = makeElement("div", "product-content");
+
+            content.appendChild(
+                makeElement("h3", "", product.name || "Unnamed product")
+            );
+
+            content.appendChild(
+                makeElement("p", "product-meta", "Category: " + (product.category || "Not specified"))
+            );
+
+            content.appendChild(
+                makeElement("p", "product-price", formatPrice(product.price, product.currency))
+            );
+
+            content.appendChild(
+                makeElement("p", "product-meta", "Stock: " + Number(product.stock || 0))
+            );
+
+            if (product.brand) {
+                content.appendChild(
+                    makeElement("p", "product-meta", "Brand: " + product.brand)
+                );
+            }
+
+            const isActive = product.status === "active";
+
+            const badge = makeElement(
+                "span",
+                "status-badge " + (isActive ? "active-badge" : "inactive-badge"),
+                isActive ? "Active" : "Inactive"
+            );
+
+            content.appendChild(badge);
+
+            const actions = makeElement("div", "product-actions");
+
+            const viewLink = makeElement("a", "view-button", "View Product");
+            viewLink.href =
+                "product-details.html?id=" + encodeURIComponent(product.id);
+
+            const toggleButton = makeElement(
+                "button",
+                "toggle-button",
+                isActive ? "Deactivate Product" : "Activate Product"
+            );
+
+            toggleButton.type = "button";
+            toggleButton.disabled = updatingIds.has(product.id);
+
+            toggleButton.addEventListener("click", function () {
+                changeProductStatus(product);
+            });
+
+            actions.append(viewLink, toggleButton);
+            content.appendChild(actions);
+
+            card.append(image, content);
+            productGrid.appendChild(card);
+        });
+
+        showOnly(productGrid);
+    }
+
+    async function changeProductStatus(product) {
+        if (updatingIds.has(product.id)) return;
+
+        const newStatus =
+            product.status === "active" ? "inactive" : "active";
+
+        if (newStatus === "active" && Number(product.stock || 0) < 1) {
+            showStatus(
+                "This product has no stock. Update its stock before activating it.",
+                true
+            );
+            return;
+        }
+
+        updatingIds.add(product.id);
+        hideStatus();
+        renderProducts();
+
+        try {
+            const client = await getClient();
+
+            const result = await client
+                .from("fw_marketplace_products")
+                .update({ status: newStatus })
+                .eq("id", product.id)
+                .eq("seller_id", currentUser.id)
+                .select("id, status")
+                .single();
+
+            if (result.error) throw result.error;
+
+            product.status = result.data.status;
+
+            showStatus(
+                "Product status updated to " + newStatus + ".",
+                false
+            );
+
+        } catch (error) {
+            console.error("Product status update:", error);
+
+            showStatus(
+                error.message || "Could not update product status. Check database permissions.",
+                true
+            );
+
+        } finally {
+            updatingIds.delete(product.id);
+            renderProducts();
+        }
+    }
+
+    document.getElementById("retryButton")
+        .addEventListener("click", loadProducts);
+
+    loadProducts();
+})();
 </script></body>
 </html>
