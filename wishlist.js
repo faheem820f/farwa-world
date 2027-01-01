@@ -1,323 +1,362 @@
-<!DOCTYPE html><html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>My Wishlist | Farwa World</title>
-<meta name="description" content="Save your favourite products and find them easily at Farwa World.">
+"use strict";
 
-<style>
-    :root {
-        --primary: #10243a;
-        --secondary: #176b87;
-        --accent: #e5ad45;
-        --background: #f5f7fa;
-        --white: #ffffff;
-        --text: #243447;
-        --muted: #718096;
-        --border: #e5eaf0;
-        --danger: #c0392b;
+(function () {
+const wishlistContainer = document.getElementById("wishlistItems");
+const wishlistCount = document.getElementById("wishlistCount");
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+if (!wishlistContainer) {
+    console.error("Wishlist container was not found.");
+    return;
+}
+
+let currentUser = null;
+let busy = false;
+
+function showMessage(message, isError = false) {
+    wishlistContainer.innerHTML = "";
+
+    const box = document.createElement("div");
+    box.className = "empty-message";
+    box.textContent = message;
+
+    if (isError) {
+        box.style.color = "#c0392b";
     }
 
-    * {
-        box-sizing: border-box;
+    wishlistContainer.appendChild(box);
+    updateCount(0);
+}
+
+function updateCount(count) {
+    if (wishlistCount) {
+        wishlistCount.textContent = String(count);
+    }
+}
+
+function safeImage(value) {
+    if (typeof value !== "string" || !value.trim()) {
+        return "";
     }
 
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: var(--background);
-        color: var(--text);
-    }
+    try {
+        const url = new URL(value, window.location.href);
 
-    header {
-        background: var(--primary);
-        color: var(--white);
-        padding: 16px 5%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .logo {
-        color: var(--white);
-        text-decoration: none;
-        font-size: 23px;
-        font-weight: bold;
-    }
-
-    .logo span {
-        color: var(--accent);
-    }
-
-    nav {
-        display: flex;
-        gap: 18px;
-        flex-wrap: wrap;
-    }
-
-    nav a {
-        color: white;
-        text-decoration: none;
-        font-size: 14px;
-    }
-
-    nav a:hover {
-        color: var(--accent);
-    }
-
-    .page-container {
-        width: 92%;
-        max-width: 1200px;
-        margin: 35px auto;
-    }
-
-    .page-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-bottom: 25px;
-    }
-
-    .page-heading h1 {
-        margin: 0 0 8px;
-        color: var(--primary);
-    }
-
-    .page-heading p {
-        margin: 0;
-        color: var(--muted);
-    }
-
-    .wishlist-count {
-        background: #fff4dc;
-        color: #805b16;
-        padding: 10px 16px;
-        border-radius: 25px;
-        font-size: 14px;
-        font-weight: bold;
-    }
-
-    #wishlistItems {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 20px;
-    }
-
-    .wishlist-item {
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        overflow: hidden;
-        padding: 14px;
-        box-shadow: 0 4px 15px rgba(16, 36, 58, 0.05);
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .wishlist-item img {
-        width: 100%;
-        height: 190px;
-        object-fit: contain;
-        background: #f8fafc;
-        border-radius: 8px;
-    }
-
-    .wishlist-item h3 {
-        margin: 5px 0 0;
-        color: var(--primary);
-        font-size: 17px;
-    }
-
-    .product-price {
-        color: var(--secondary);
-        font-weight: bold;
-        font-size: 18px;
-        margin: 0;
-    }
-
-    .wishlist-item p {
-        margin: 0;
-        color: var(--muted);
-    }
-
-    .wishlist-item .btn,
-    .wishlist-item button {
-        display: block;
-        width: 100%;
-        text-align: center;
-        padding: 11px;
-        border-radius: 7px;
-        border: none;
-        font-size: 14px;
-        font-weight: bold;
-        cursor: pointer;
-        text-decoration: none;
-    }
-
-    .wishlist-item .btn {
-        background: var(--primary);
-        color: white;
-    }
-
-    .wishlist-item button:not(:last-child) {
-        background: var(--secondary);
-        color: white;
-    }
-
-    .wishlist-item button:last-child {
-        background: #fff0ed;
-        color: var(--danger);
-    }
-
-    .wishlist-item button:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-
-    .empty-message {
-        grid-column: 1 / -1;
-        background: white;
-        padding: 45px 20px;
-        text-align: center;
-        border-radius: 12px;
-        color: var(--muted);
-        border: 1px solid var(--border);
-    }
-
-    footer {
-        margin-top: 60px;
-        padding: 25px 15px;
-        background: var(--primary);
-        color: white;
-        text-align: center;
-    }
-
-    footer a {
-        color: var(--accent);
-        text-decoration: none;
-        margin: 0 8px;
-    }
-
-    @media (max-width: 900px) {
-        #wishlistItems {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-    }
-
-    @media (max-width: 650px) {
-        header {
-            justify-content: center;
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+            return "";
         }
 
-        nav {
-            justify-content: center;
-        }
+        return url.href;
+    } catch {
+        return "";
+    }
+}
 
-        #wishlistItems {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
+function formatPrice(price, currency) {
+    const amount = Number(price);
 
-        .wishlist-item {
-            padding: 10px;
-        }
-
-        .wishlist-item img {
-            height: 145px;
-        }
-
-        .wishlist-item h3 {
-            font-size: 14px;
-        }
-
-        .wishlist-item .btn,
-        .wishlist-item button {
-            font-size: 12px;
-            padding: 10px 5px;
-        }
+    if (!Number.isFinite(amount) || amount < 0) {
+        return "Price unavailable";
     }
 
-    @media (max-width: 350px) {
-        #wishlistItems {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
+    const code =
+        typeof currency === "string" && currency.trim()
+            ? currency.trim().toUpperCase()
+            : "USD";
 
-</head><body><header>
-    <a class="logo" href="index.html">
-        Farwa <span>World</span>
-    </a>
-
-    <nav>
-        <a href="marketplace.html">Marketplace</a>
-        <a href="cart.html">My Cart</a>
-        <a href="wishlist.html">Wishlist</a>
-        <a href="account.html">My Account</a>
-    </nav>
-</header>
-
-<main class="page-container">
-
-    <section class="page-heading">
-        <div>
-            <h1>My Wishlist ❤️</h1>
-            <p>Your favourite products, saved in one place.</p>
-        </div>
-
-        <div class="wishlist-count">
-            Saved Products:
-            <span id="wishlistCount">0</span>
-        </div>
-    </section>
-
-    <section id="wishlistItems" aria-live="polite">
-        <div class="empty-message">
-            Loading your wishlist...
-        </div>
-    </section>
-
-</main>
-
-<footer>
-    <p>© <span id="year"></span> Farwa World. All rights reserved.</p>
-
-    <p>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-    </p>
-</footer>
-
-<script src="config.js"></script>
-<script src="supabase-client.js"></script>
-<script src="wishlist.js"></script>
-
-<script>
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-
-    const wishlistContainer =
-        document.getElementById("wishlistItems");
-
-    const observer = new MutationObserver(() => {
-        const count = wishlistContainer.querySelectorAll(
-            ".wishlist-item"
-        ).length;
-
-        document.getElementById("wishlistCount").textContent =
-            count;
+    return code + " " + amount.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
     });
+}
 
-    observer.observe(wishlistContainer, {
-        childList: true
+function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (text !== undefined) {
+        element.textContent = text;
+    }
+
+    return element;
+}
+
+async function getClient() {
+    if (
+        !window.FARWA_DB ||
+        typeof window.FARWA_DB.getClient !== "function"
+    ) {
+        throw new Error(
+            "Supabase client is unavailable. Check configuration."
+        );
+    }
+
+    return window.FARWA_DB.getClient();
+}
+
+async function getCurrentUser(client) {
+    const result = await client.auth.getUser();
+
+    if (result.error) {
+        throw result.error;
+    }
+
+    return result.data.user || null;
+}
+
+async function loadWishlist() {
+    if (busy) return;
+
+    busy = true;
+    showMessage("Loading your wishlist...");
+
+    try {
+        const client = await getClient();
+
+        currentUser = await getCurrentUser(client);
+
+        if (!currentUser) {
+            showMessage("Please sign in to view your wishlist.");
+
+            const loginLink = createElement(
+                "a",
+                "",
+                "Sign In / Create Account"
+            );
+
+            loginLink.href = "auth.html";
+            loginLink.style.display = "inline-block";
+            loginLink.style.marginTop = "12px";
+            loginLink.style.color = "#176b87";
+
+            wishlistContainer.firstChild.appendChild(loginLink);
+            return;
+        }
+
+        const wishlistResult = await client
+            .from("fw_marketplace_wishlist")
+            .select("id, product_id, created_at")
+            .eq("user_id", currentUser.id)
+            .order("created_at", { ascending: false });
+
+        if (wishlistResult.error) {
+            throw wishlistResult.error;
+        }
+
+        const rows = wishlistResult.data || [];
+
+        if (rows.length === 0) {
+            showMessage("Your wishlist is empty.");
+
+            const exploreLink = createElement(
+                "a",
+                "",
+                "Explore Marketplace"
+            );
+
+            exploreLink.href = "marketplace.html";
+            exploreLink.style.display = "inline-block";
+            exploreLink.style.marginTop = "12px";
+            exploreLink.style.color = "#176b87";
+
+            wishlistContainer.firstChild.appendChild(exploreLink);
+            return;
+        }
+
+        const productIds = [
+            ...new Set(rows.map(row => row.product_id))
+        ];
+
+        const productResult = await client
+            .from("fw_marketplace_products")
+            .select("id, name, price, currency, image_url, category, status")
+            .in("id", productIds);
+
+        if (productResult.error) {
+            throw productResult.error;
+        }
+
+        const productMap = new Map(
+            (productResult.data || []).map(product => [
+                product.id,
+                product
+            ])
+        );
+
+        renderWishlist(rows, productMap);
+
+    } catch (error) {
+        console.error("Wishlist error:", error);
+
+        showMessage(
+            error.message || "Unable to load your wishlist. Please try again.",
+            true
+        );
+
+        const retryButton = createElement(
+            "button",
+            "",
+            "Try Again"
+        );
+
+        retryButton.type = "button";
+        retryButton.style.marginTop = "12px";
+        retryButton.style.padding = "10px 18px";
+        retryButton.style.border = "0";
+        retryButton.style.borderRadius = "7px";
+        retryButton.style.background = "#176b87";
+        retryButton.style.color = "#fff";
+        retryButton.style.cursor = "pointer";
+
+        retryButton.addEventListener("click", loadWishlist);
+
+        wishlistContainer.firstChild.appendChild(retryButton);
+
+    } finally {
+        busy = false;
+    }
+}
+
+function renderWishlist(rows, productMap) {
+    wishlistContainer.innerHTML = "";
+
+    const availableRows = rows.filter(row =>
+        productMap.has(row.product_id)
+    );
+
+    updateCount(availableRows.length);
+
+    if (availableRows.length === 0) {
+        showMessage("No available saved products were found.");
+        return;
+    }
+
+    availableRows.forEach(row => {
+        const product = productMap.get(row.product_id);
+
+        const card = createElement("article", "wishlist-item");
+
+        const image = createElement("img");
+        image.alt = product.name || "Product image";
+        image.loading = "lazy";
+
+        const imageUrl = safeImage(product.image_url);
+
+        if (imageUrl) {
+            image.src = imageUrl;
+        }
+
+        const title = createElement(
+            "h3",
+            "",
+            product.name || "Unnamed product"
+        );
+
+        const price = createElement(
+            "p",
+            "product-price",
+            formatPrice(product.price, product.currency)
+        );
+
+        card.append(image, title, price);
+
+        if (product.category) {
+            card.appendChild(
+                createElement("p", "", product.category)
+            );
+        }
+
+        if (product.status !== "active") {
+            card.appendChild(
+                createElement(
+                    "p",
+                    "",
+                    "Currently unavailable"
+                )
+            );
+        }
+
+        const viewButton = createElement(
+            "a",
+            "btn",
+            "View Product"
+        );
+
+        viewButton.href =
+            "product-details.html?id=" +
+            encodeURIComponent(product.id);
+
+        const removeButton = createElement(
+            "button",
+            "",
+            "Remove from Wishlist"
+        );
+
+        removeButton.type = "button";
+
+        removeButton.addEventListener("click", () => {
+            removeWishlistItem(row, removeButton);
+        });
+
+        card.append(viewButton, removeButton);
+        wishlistContainer.appendChild(card);
     });
-</script>
+}
 
-</body>
-</html>
+async function removeWishlistItem(row, button) {
+    if (busy || !currentUser) return;
+
+    busy = true;
+    button.disabled = true;
+    button.textContent = "Removing...";
+
+    try {
+        const client = await getClient();
+
+        const result = await client
+            .from("fw_marketplace_wishlist")
+            .delete()
+            .eq("id", row.id)
+            .eq("user_id", currentUser.id)
+            .select("id");
+
+        if (result.error) {
+            throw result.error;
+        }
+
+        if (!result.data || result.data.length === 0) {
+            throw new Error("Product could not be removed.");
+        }
+
+        await loadWishlist();
+
+    } catch (error) {
+        console.error("Wishlist removal error:", error);
+
+        button.disabled = false;
+        button.textContent = "Remove from Wishlist";
+
+        const message = createElement(
+            "p",
+            "",
+            error.message || "Could not remove this product."
+        );
+
+        message.style.color = "#c0392b";
+        wishlistContainer.prepend(message);
+
+    } finally {
+        busy = false;
+    }
+}
+
+loadWishlist();
+
+})();
