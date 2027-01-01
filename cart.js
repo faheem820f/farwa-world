@@ -5,324 +5,514 @@ FARWA WORLD — CART ENGINE
 Supabase Shopping Cart
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", async function(){
 
-const cartContainer =
-    document.getElementById("cartItems") ||
-    document.getElementById("cartContainer");
+const $ = id => document.getElementById(id);
 
-if (!cartContainer) return;
+const cartContainer = $("cartItems");
+const subtotalElement = $("subtotal");
+const deliveryElement = $("deliveryTotal");
+const totalElement = $("grandTotal");
+const countElement = $("itemCount");
+const checkoutButton = $("checkoutButton");
 
-const subtotalElement = document.getElementById("cartSubtotal");
-const deliveryElement = document.getElementById("cartDelivery");
-const totalElement = document.getElementById("cartTotal");
-const countElement = document.getElementById("cartCount");
-const checkoutButton = document.getElementById("checkoutButton");
+if(!cartContainer) return;
 
 let db = null;
+let currentUser = null;
 let cartItems = [];
+let busy = false;
 
-function formatPrice(value, currency = "USD") {
-    const amount = Number(value) || 0;
+const productMap = new Map();
 
-    try {
-        return new Intl.NumberFormat(undefined, {
-            style: "currency",
-            currency,
-            maximumFractionDigits: 2
+function formatPrice(value,currency){
+    const amount = Number(value || 0);
+    const code = String(currency || "IQD").toUpperCase();
+
+    try{
+        return new Intl.NumberFormat("en-US",{
+            style:"currency",
+            currency:code,
+            maximumFractionDigits:code === "IQD" ? 0 : 2
         }).format(amount);
-    } catch {
-        return amount.toFixed(2) + " " + currency;
+    }catch(error){
+        return amount.toLocaleString("en-US") + " " + code;
     }
 }
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
+function createElement(tag,className,text){
+    const element = document.createElement(tag);
+    if(className) element.className = className;
+    if(text !== undefined) element.textContent = text;
+    return element;
 }
 
-function showMessage(message) {
-    cartContainer.innerHTML = "";
+function showStatus(message,isError){
+    const status = $("statusMessage");
+    if(!status) return;
 
-    const element = document.createElement("p");
-    element.className = "empty-message";
-    element.textContent = message;
-
-    cartContainer.appendChild(element);
+    status.textContent = message;
+    status.className =
+        "status-message" + (isError ? " error" : "");
+    status.style.display = "block";
 }
 
-async function getAuthenticatedUser() {
-    const { data, error } = await db.auth.getUser();
-
-    if (error) throw error;
-
-    if (!data.user) {
-        window.location.href = "auth.html";
-        return null;
-    }
-
-    return data.user;
+function hideStatus(){
+    const status = $("statusMessage");
+    if(status) status.style.display = "none";
 }
 
-async function loadCart() {
-    try {
-        cartContainer.textContent = "Loading your cart...";
-
-        db = await window.FARWA_DB.getClient();
-
-        const user = await getAuthenticatedUser();
-        if (!user) return;
-
-        const { data, error } = await db
-            .from("fw_marketplace_cart")
-            .select(`
-                id,
-                user_id,
-                product_id,
-                quantity,
-                product:fw_marketplace_products (
-                    id,
-                    name,
-                    price,
-                    currency,
-                    stock,
-                    image_url,
-                    images,
-                    delivery_fee,
-                    status
-                )
-            `)
-            .eq("user_id", user.id);
-
-        if (error) throw error;
-
-        cartItems = (data || []).filter(item =>
-            item.product &&
-            item.product.status === "active"
-        );
-
-        renderCart();
-
-    } catch (error) {
-        console.error("Farwa World Cart:", error);
-
-        showMessage(
-            error.message || "Your cart could not be loaded."
-        );
-    }
-}
-
-function getImage(product) {
-    if (product.image_url) return product.image_url;
-
-    if (Array.isArray(product.images) && product.images.length) {
-        const first = product.images[0];
-
-        if (typeof first === "string") return first;
-
-        return first.url || first.image_url ||
-            "assets/product-placeholder.png";
-    }
-
-    return "assets/product-placeholder.png";
-}
-
-function calculateTotals() {
-    let subtotal = 0;
-    let delivery = 0;
-    let currency = "USD";
-
-    cartItems.forEach(item => {
-        const product = item.product;
-        const quantity = Math.max(1, Number(item.quantity) || 1);
-
-        currency = product.currency || currency;
-
-        subtotal += Number(product.price) * quantity;
-        delivery += Number(product.delivery_fee || 0);
+function showOnly(element){
+    [
+        $("loadingMessage"),
+        $("loginMessage"),
+        $("emptyMessage"),
+        $("cartLayout")
+    ].forEach(item => {
+        if(item) item.hidden = true;
     });
 
-    return {
-        subtotal,
-        delivery,
-        total: subtotal + delivery,
-        currency
-    };
+    if(element) element.hidden = false;
 }
 
-function renderCart() {
+async function getClient(){
+    if(!window.FARWA_DB ||
+       typeof window.FARWA_DB.getClient !== "function"){
+        throw new Error("Database connection is unavailable.");
+    }
+    return await window.FARWA_DB.getClient();
+}
+
+async function getAuthenticatedUser(){
+    const result = await db.auth.getSession();
+    if(result.error) throw result.error;
+
+    currentUser = result.data?.session?.user || null;
+    return currentUser;
+}
+
+function safeImage(url){
+    if(typeof url !== "string" || !url.trim()) return "";
+
+    try{
+        const parsed = new URL(url,window.location.href);
+        if(!["http:","https:"].includes(parsed.protocol)) return "";
+        return parsed.href;
+    }catch(error){
+        return "";
+    }
+}
+
+async function loadCart(){
+    if(busy) return;
+
+    busy = true;
+    hideStatus();
+    showOnly($("loadingMessage"));
+
+    try{
+        db = await getClient();
+
+        const user = await getAuthenticatedUser();
+
+        if(!user){
+            const loginLink = $("loginLink");
+            if(loginLink){
+                loginLink.href =
+                    "auth.html?return=" +
+                    encodeURIComponent("cart.html");
+            }
+            showOnly($("loginMessage"));
+            return;
+        }
+
+        const cartResult = await db
+            .from("fw_marketplace_cart")
+            .select("id,user_id,product_id,quantity,created_at")
+            .eq("user_id",user.id)
+            .order("created_at",{ascending:false});
+
+        if(cartResult.error) throw cartResult.error;
+
+        cartItems = cartResult.data || [];
+        productMap.clear();
+
+        if(cartItems.length === 0){
+            showOnly($("emptyMessage"));
+            updateTotals();
+            return;
+        }
+
+        const productIds = [
+            ...new Set(cartItems.map(item => item.product_id))
+        ];
+
+        const productResult = await db
+            .from("fw_marketplace_products")
+            .select(`
+                id,
+                name,
+                description,
+                price,
+                currency,
+                stock,
+                image_url,
+                images,
+                delivery_fee,
+                category,
+                status
+            `)
+            .in("id",productIds);
+
+        if(productResult.error) throw productResult.error;
+
+        (productResult.data || []).forEach(product => {
+            productMap.set(String(product.id),product);
+        });
+
+        renderCart();
+        showOnly($("cartLayout"));
+
+    }catch(error){
+        console.error("Farwa World Cart:",error);
+        showOnly($("loadingMessage"));
+        showStatus(
+            error.message || "Your cart could not be loaded.",
+            true
+        );
+    }finally{
+        busy = false;
+    }
+}
+
+function getProduct(item){
+    return productMap.get(String(item.product_id)) || null;
+}
+
+function renderCart(){
     cartContainer.innerHTML = "";
 
-    if (!cartItems.length) {
-        showMessage("Your shopping cart is empty.");
+    if(!cartItems.length){
+        showOnly($("emptyMessage"));
         updateTotals();
         return;
     }
 
-    const fragment = document.createDocumentFragment();
-
     cartItems.forEach(item => {
-        const product = item.product;
-        const row = document.createElement("article");
+        const product = getProduct(item);
+        const quantity = Math.max(1,Number(item.quantity || 1));
 
-        row.className = "cart-item";
+        const row = createElement("article","cart-item");
         row.dataset.cartId = item.id;
 
-        const image = document.createElement("img");
-        image.src = getImage(product);
-        image.alt = product.name || "Product";
-        image.loading = "lazy";
+        const image = createElement("img","product-image");
+        image.alt = product?.name || "Product image";
 
-        image.onerror = () => {
-            image.onerror = null;
-            image.src = "assets/product-placeholder.png";
+        const imageUrl = safeImage(product?.image_url);
+        if(imageUrl) image.src = imageUrl;
+
+        image.onerror = function(){
+            this.style.visibility = "hidden";
         };
 
-        const details = document.createElement("div");
-        details.className = "cart-item-details";
+        const details = createElement("div","product-info");
 
-        const name = document.createElement("h3");
-        name.textContent = product.name || "Product";
+        details.appendChild(createElement(
+            "h3","",product?.name || "Unavailable Product"
+        ));
 
-        const price = document.createElement("p");
-        price.textContent = formatPrice(
-            product.price,
-            product.currency
+        if(product){
+            details.appendChild(createElement(
+                "p","product-price",
+                formatPrice(product.price,product.currency)
+            ));
+
+            if(product.category){
+                details.appendChild(createElement(
+                    "p","product-meta",
+                    "Category: " + product.category
+                ));
+            }
+
+            const stock = Number(product.stock || 0);
+            const available =
+                product.status === "active" &&
+                stock >= quantity &&
+                Number(product.price) > 0;
+
+            details.appendChild(createElement(
+                "p",
+                available ? "product-meta" : "unavailable",
+                available
+                    ? "Available stock: " + stock
+                    : "Unavailable or insufficient stock"
+            ));
+        }else{
+            details.appendChild(createElement(
+                "p","unavailable",
+                "This product is no longer available."
+            ));
+        }
+
+        const controls = createElement("div","quantity-controls");
+
+        const decrease = createElement("button","","−");
+        decrease.type = "button";
+        decrease.disabled = quantity <= 1 || !product;
+        decrease.setAttribute("aria-label","Decrease quantity");
+        decrease.addEventListener("click",()=>{
+            updateQuantity(item,quantity - 1);
+        });
+
+        const quantityValue = createElement(
+            "span","quantity-value",String(quantity)
         );
 
-        const quantity = document.createElement("input");
-        quantity.type = "number";
-        quantity.min = "1";
-        quantity.max = String(Math.max(1, Number(product.stock) || 1));
-        quantity.value = String(item.quantity);
-        quantity.className = "cart-quantity";
-        quantity.setAttribute("aria-label", "Quantity");
-
-        quantity.addEventListener("change", async () => {
-            await updateQuantity(
-                item.id,
-                quantity.value,
-                product.stock
-            );
+        const increase = createElement("button","","+");
+        increase.type = "button";
+        increase.disabled =
+            !product ||
+            product.status !== "active" ||
+            Number(product.stock || 0) <= quantity;
+        increase.setAttribute("aria-label","Increase quantity");
+        increase.addEventListener("click",()=>{
+            updateQuantity(item,quantity + 1);
         });
 
-        const remove = document.createElement("button");
+        controls.append(decrease,quantityValue,increase);
+        details.appendChild(controls);
+
+        const actions = createElement("div","item-actions");
+
+        actions.appendChild(createElement(
+            "div","line-total",
+            product
+                ? formatPrice(
+                    Number(product.price || 0) * quantity,
+                    product.currency
+                )
+                : "Unavailable"
+        ));
+
+        const remove = createElement(
+            "button","remove-button","Remove"
+        );
         remove.type = "button";
-        remove.className = "remove-cart-item";
-        remove.textContent = "Remove";
-
-        remove.addEventListener("click", async () => {
-            await removeItem(item.id);
+        remove.addEventListener("click",()=>{
+            removeItem(item);
         });
 
-        details.append(name, price, quantity, remove);
-        row.append(image, details);
-
-        fragment.appendChild(row);
+        actions.appendChild(remove);
+        row.append(image,details,actions);
+        cartContainer.appendChild(row);
     });
-
-    cartContainer.appendChild(fragment);
 
     updateTotals();
 }
 
-function updateTotals() {
-    const totals = calculateTotals();
+function updateTotals(){
+    let subtotal = 0;
+    let delivery = 0;
+    let quantityCount = 0;
+    const currencies = new Set();
 
-    if (subtotalElement) {
-        subtotalElement.textContent =
-            formatPrice(totals.subtotal, totals.currency);
-    }
+    cartItems.forEach(item => {
+        const product = getProduct(item);
+        if(!product) return;
 
-    if (deliveryElement) {
-        deliveryElement.textContent =
-            formatPrice(totals.delivery, totals.currency);
-    }
+        const quantity = Number(item.quantity || 1);
+        subtotal += Number(product.price || 0) * quantity;
+        delivery += Number(product.delivery_fee || 0);
+        quantityCount += quantity;
 
-    if (totalElement) {
-        totalElement.textContent =
-            formatPrice(totals.total, totals.currency);
-    }
-
-    if (countElement) {
-        countElement.textContent = String(
-            cartItems.reduce(
-                (sum, item) => sum + Number(item.quantity || 0),
-                0
-            )
+        currencies.add(
+            String(product.currency || "IQD").toUpperCase()
         );
+    });
+
+    const multipleCurrencies = currencies.size > 1;
+    const currency = currencies.size === 1
+        ? [...currencies][0]
+        : "IQD";
+
+    if(countElement){
+        countElement.textContent = String(quantityCount);
     }
 
-    if (checkoutButton) {
-        checkoutButton.disabled = cartItems.length === 0;
+    if(multipleCurrencies){
+        subtotalElement.textContent = "Multiple currencies";
+        deliveryElement.textContent = "Multiple currencies";
+        totalElement.textContent = "Multiple currencies";
+    }else{
+        subtotalElement.textContent =
+            formatPrice(subtotal,currency);
+        deliveryElement.textContent =
+            formatPrice(delivery,currency);
+        totalElement.textContent =
+            formatPrice(subtotal + delivery,currency);
+    }
+
+    const unavailable = cartItems.some(item => {
+        const product = getProduct(item);
+        return !product ||
+            product.status !== "active" ||
+            Number(product.stock || 0) <
+                Number(item.quantity || 1) ||
+            Number(product.price || 0) <= 0;
+    });
+
+    const disabled =
+        cartItems.length === 0 ||
+        unavailable ||
+        multipleCurrencies;
+
+    if(checkoutButton){
+        checkoutButton.classList.toggle("disabled",disabled);
+        checkoutButton.setAttribute(
+            "aria-disabled",String(disabled)
+        );
+
+        if(disabled){
+            checkoutButton.title =
+                "Resolve unavailable products or currency differences before checkout.";
+        }else{
+            checkoutButton.removeAttribute("title");
+        }
     }
 }
 
-async function updateQuantity(cartId, value, availableStock) {
-    const quantity = Number(value);
+async function updateQuantity(item,newQuantity){
+    if(busy) return;
 
-    if (!Number.isInteger(quantity) || quantity < 1) {
-        alert("Please enter a valid quantity.");
+    const quantity = Number(newQuantity);
+    const product = getProduct(item);
+
+    if(!product){
+        showStatus("This product is unavailable.",true);
+        return;
+    }
+
+    if(!Number.isInteger(quantity) || quantity < 1){
+        showStatus("Please enter a valid quantity.",true);
+        return;
+    }
+
+    if(quantity > Number(product.stock || 0)){
+        showStatus(
+            "Requested quantity exceeds available stock.",
+            true
+        );
+        return;
+    }
+
+    busy = true;
+    hideStatus();
+
+    try{
+        const result = await db
+            .from("fw_marketplace_cart")
+            .update({quantity:quantity})
+            .eq("id",item.id)
+            .eq("user_id",currentUser.id)
+            .select("id");
+
+        if(result.error) throw result.error;
+
+        if(!result.data || result.data.length === 0){
+            throw new Error("Cart item could not be updated.");
+        }
+
+        item.quantity = quantity;
         renderCart();
-        return;
-    }
 
-    if (quantity > Number(availableStock)) {
-        alert("Requested quantity exceeds available stock.");
+        window.dispatchEvent(
+            new CustomEvent("farwa:cart-updated")
+        );
+
+    }catch(error){
+        console.error(error);
+        showStatus(
+            error.message || "Quantity could not be updated.",
+            true
+        );
+    }finally{
+        busy = false;
+    }
+}
+
+async function removeItem(item){
+    if(busy) return;
+
+    if(!window.confirm(
+        "Are you sure you want to remove this product from your cart?"
+    )) return;
+
+    busy = true;
+    hideStatus();
+
+    try{
+        const result = await db
+            .from("fw_marketplace_cart")
+            .delete()
+            .eq("id",item.id)
+            .eq("user_id",currentUser.id)
+            .select("id");
+
+        if(result.error) throw result.error;
+
+        if(!result.data || result.data.length === 0){
+            throw new Error("Cart item could not be removed.");
+        }
+
+        cartItems = cartItems.filter(
+            row => String(row.id) !== String(item.id)
+        );
+
         renderCart();
-        return;
-    }
 
-    const { error } = await db
-        .from("fw_marketplace_cart")
-        .update({ quantity })
-        .eq("id", cartId);
+        if(cartItems.length === 0){
+            showOnly($("emptyMessage"));
+        }
 
-    if (error) {
-        alert("Quantity could not be updated.");
+        window.dispatchEvent(
+            new CustomEvent("farwa:cart-updated")
+        );
+
+    }catch(error){
         console.error(error);
-        return;
+        showStatus(
+            error.message || "Product could not be removed.",
+            true
+        );
+    }finally{
+        busy = false;
     }
-
-    await loadCart();
 }
 
-async function removeItem(cartId) {
-    if (!confirm("Remove this product from your cart?")) return;
-
-    const { error } = await db
-        .from("fw_marketplace_cart")
-        .delete()
-        .eq("id", cartId);
-
-    if (error) {
-        alert("Product could not be removed.");
-        console.error(error);
-        return;
-    }
-
-    await loadCart();
-
-    window.dispatchEvent(
-        new CustomEvent("farwa:cart-updated")
-    );
-}
-
-if (checkoutButton) {
-    checkoutButton.addEventListener("click", () => {
-        if (cartItems.length) {
-            window.location.href = "checkout.html";
+if(checkoutButton){
+    checkoutButton.addEventListener("click",function(event){
+        if(
+            checkoutButton.getAttribute("aria-disabled") === "true"
+        ){
+            event.preventDefault();
+            showStatus(
+                "Please resolve unavailable products before checkout.",
+                true
+            );
         }
     });
 }
 
-if (!window.FARWA_DB) {
-    showMessage("Database connection is unavailable.");
+window.addEventListener("pageshow",function(){
+    if(!busy && db) loadCart();
+});
+
+if(!window.FARWA_DB){
+    showOnly($("loadingMessage"));
+    showStatus(
+        "Database connection is unavailable. Check Supabase configuration.",
+        true
+    );
     return;
 }
 
