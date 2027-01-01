@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243a">
-<title>Login | Farwa World</title><style>
+<title>Account Access | Farwa World</title><style>
 :root{
     --navy:#10243a;
     --teal:#176b87;
@@ -12,6 +12,7 @@
     --text:#263748;
     --muted:#788697;
     --line:#e3eaf0;
+    --green:#218653;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -25,16 +26,16 @@ body{
 }
 .card{
     width:100%;
-    max-width:450px;
+    max-width:460px;
     background:white;
-    border-radius:18px;
+    border-radius:20px;
     padding:30px;
-    box-shadow:0 15px 50px #0002;
+    box-shadow:0 18px 55px #0003;
 }
 .logo{
     text-align:center;
     color:var(--navy);
-    font-size:28px;
+    font-size:29px;
     font-weight:900;
     margin-bottom:8px;
 }
@@ -45,73 +46,48 @@ body{
     font-size:13px;
     margin-bottom:25px;
 }
-.google-btn,.method-btn,.submit{
-    width:100%;
-    min-height:48px;
-    border-radius:9px;
-    font-size:14px;
+.method-tabs{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px;
+    background:#edf3f6;
+    padding:5px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+.method-tabs button{
+    border:0;
+    padding:11px 5px;
+    border-radius:7px;
+    background:transparent;
+    color:var(--muted);
+    font-size:12px;
     font-weight:bold;
     cursor:pointer;
 }
-.google-btn{
-    background:white;
-    border:1px solid var(--line);
-    color:var(--text);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:12px;
-}
-.google-btn:hover{background:#f7f9fb}
-.google-icon{font-size:20px;font-weight:900;color:#4285f4}
-.divider{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    color:var(--muted);
-    font-size:12px;
-    margin:22px 0;
-}
-.divider:before,.divider:after{
-    content:"";
-    height:1px;
-    background:var(--line);
-    flex:1;
-}
-.methods{
-    display:flex;
-    gap:8px;
-    margin-bottom:20px;
-}
-.method-btn{
-    flex:1;
-    background:#edf3f6;
-    border:1px solid transparent;
-    color:var(--muted);
-}
-.method-btn.active{
+.method-tabs button.active{
     background:white;
     color:var(--teal);
-    border-color:var(--teal);
+    box-shadow:0 2px 8px #0001;
 }
-.tabs{
+.account-tabs{
     display:flex;
-    background:#edf3f6;
+    background:#f4f6f8;
     border-radius:9px;
     padding:4px;
     margin-bottom:20px;
 }
-.tabs button{
+.account-tabs button{
     flex:1;
     border:0;
     padding:11px;
     border-radius:7px;
     background:transparent;
-    font-weight:bold;
     color:var(--muted);
+    font-weight:bold;
     cursor:pointer;
 }
-.tabs button.active{
+.account-tabs button.active{
     background:white;
     color:var(--teal);
     box-shadow:0 2px 8px #0001;
@@ -126,25 +102,66 @@ label{
 input{
     width:100%;
     border:1px solid var(--line);
-    border-radius:8px;
-    padding:13px;
+    border-radius:9px;
+    padding:14px;
     font-size:14px;
     outline:none;
+    background:white;
 }
 input:focus{
     border-color:var(--teal);
     box-shadow:0 0 0 3px #176b8718;
 }
-.submit{
+.primary-button{
+    width:100%;
     border:0;
     background:var(--gold);
     color:var(--navy);
+    border-radius:9px;
+    padding:14px;
+    font-weight:900;
     font-size:15px;
+    cursor:pointer;
     margin-top:5px;
 }
-.submit:disabled,.google-btn:disabled{
+.primary-button:disabled{
     opacity:.6;
     cursor:wait;
+}
+.google-button{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:11px;
+    padding:13px;
+    border:1px solid var(--line);
+    background:white;
+    color:var(--text);
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-bottom:15px;
+}
+.google-button:hover{background:#f8fafc}
+.google-icon{
+    font-size:19px;
+    font-weight:bold;
+    color:#4285f4;
+}
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#9aa5b1;
+    font-size:12px;
+    margin:17px 0;
+}
+.divider:before,.divider:after{
+    content:"";
+    height:1px;
+    background:var(--line);
+    flex:1;
 }
 .message{
     display:none;
@@ -179,77 +196,72 @@ input:focus{
 }
 .hidden{display:none!important}
 .note{
+    color:var(--muted);
     font-size:12px;
     line-height:1.6;
-    color:var(--muted);
     margin:10px 0 15px;
 }
 @media(max-width:420px){
-    .card{padding:22px}
+    .card{padding:23px 18px}
+    .logo{font-size:25px}
 }
 </style></head><body><main class="card"><div class="logo">🌍 Farwa <span>World</span></div>
 <p class="subtitle">One World, Every Need.</p>
 
-<button type="button" class="google-btn" id="googleButton">
-    <span class="google-icon">G</span>
-    Continue with Google
-</button>
-
-<div class="divider">OR CONTINUE WITH</div>
-
-<div class="methods">
-    <button type="button" class="method-btn active" id="emailMethod">
-        Email
-    </button>
-    <button type="button" class="method-btn" id="phoneMethod">
-        Phone Number
-    </button>
+<div class="method-tabs">
+    <button type="button" class="active" data-method="email">Email</button>
+    <button type="button" data-method="phone">Phone OTP</button>
+    <button type="button" data-method="google">Google</button>
 </div>
 
 <div id="message" class="message" role="status" aria-live="polite"></div>
 
-<!-- EMAIL LOGIN -->
-
+<!-- EMAIL LOGIN AND SIGNUP -->
 <section id="emailPanel">
 
-    <div class="tabs">
-        <button type="button" id="loginTab" class="active">
-            Login
-        </button>
-        <button type="button" id="signupTab">
-            Create Account
-        </button>
+    <div class="account-tabs">
+        <button type="button" id="loginTab" class="active">Login</button>
+        <button type="button" id="signupTab">Create Account</button>
     </div>
 
     <form id="emailForm">
 
         <div class="field hidden" id="nameField">
             <label for="fullName">Full Name</label>
-            <input id="fullName" type="text"
+            <input
+                id="fullName"
+                type="text"
                 autocomplete="name"
                 maxlength="100"
-                placeholder="Enter your full name">
+                placeholder="Enter your full name"
+            >
         </div>
 
         <div class="field">
             <label for="email">Email Address</label>
-            <input id="email" type="email"
+            <input
+                id="email"
+                type="email"
                 autocomplete="email"
                 maxlength="254"
                 required
-                placeholder="you@example.com">
+                placeholder="you@example.com"
+            >
         </div>
 
         <div class="field">
             <label for="password">Password</label>
-            <input id="password" type="password"
+            <input
+                id="password"
+                type="password"
                 autocomplete="current-password"
                 minlength="8"
                 required
-                placeholder="At least 8 characters">
+                placeholder="At least 8 characters"
+            >
         </div>
 
-        <button class="submit" id="emailSubmit" type="submit">
+        <button class="primary-button" id="emailSubmit" type="submit">
             Login
         </button>
 
@@ -261,486 +273,487 @@ input:focus{
 
 </section>
 
-<!-- PHONE LOGIN -->
-
+<!-- PHONE OTP -->
 <section id="phonePanel" class="hidden">
 
     <form id="phoneForm">
 
         <div class="field">
-            <label for="phone">Mobile Number</label>
-            <input id="phone" type="tel"
+            <label for="phoneNumber">Mobile Number</label>
+            <input
+                id="phoneNumber"
+                type="tel"
                 autocomplete="tel"
                 maxlength="20"
-                placeholder="+9647701234567"
-                required>
+                placeholder="+964XXXXXXXXXX"
+                required
+            >
         </div>
 
         <p class="note">
-            Enter your phone number with country code.
-            Example: +9647701234567
+            Enter your complete phone number with country code.
+            Example: +964XXXXXXXXXX
         </p>
 
-        <div class="field hidden" id="otpField">
-            <label for="otp">Verification Code (OTP)</label>
-            <input id="otp" type="text"
-                inputmode="numeric"
-                autocomplete="one-time-code"
-                maxlength="6"
-                placeholder="Enter the SMS code">
-        </div>
-
-        <button class="submit" id="phoneSubmit" type="submit">
+        <button class="primary-button" id="sendOtpButton" type="submit">
             Send Verification Code
         </button>
 
     </form>
 
-    <button type="button" class="forgot hidden" id="resendButton">
-        Send a new code
+    <form id="verifyForm" class="hidden">
+
+        <div class="field">
+            <label for="otpCode">Verification Code</label>
+            <input
+                id="otpCode"
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="10"
+                placeholder="Enter the SMS code"
+                required
+            >
+        </div>
+
+        <button class="primary-button" id="verifyOtpButton" type="submit">
+            Verify & Login
+        </button>
+
+        <button type="button" class="forgot" id="changePhoneButton">
+            Change phone number
+        </button>
+
+    </form>
+
+</section>
+
+<!-- GOOGLE LOGIN -->
+<section id="googlePanel" class="hidden">
+
+    <p class="note" style="text-align:center">
+        Continue securely using your Google account.
+    </p>
+
+    <button type="button" class="google-button" id="googleButton">
+        <span class="google-icon">G</span>
+        Continue with Google
     </button>
 
 </section>
 
-<a href="index.html" class="back">
-    ← Back to Farwa World
-</a>
+<a href="index.html" class="back">← Back to Farwa World</a>
 
 </main><script src="config.js"></script><script src="supabase-client.js"></script><script>
 "use strict";
 
-document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener("DOMContentLoaded", () => {
 
-    const $ = id => document.getElementById(id);
+    const message = document.getElementById("message");
 
-    const state = {
-        db:null,
-        mode:"login",
-        method:"email",
-        otpSent:false,
-        phone:""
-    };
+    const methodButtons = document.querySelectorAll("[data-method]");
 
-    function showMessage(text,type="success"){
-        $("message").textContent = text;
-        $("message").className = "message show "+type;
+    const emailPanel = document.getElementById("emailPanel");
+    const phonePanel = document.getElementById("phonePanel");
+    const googlePanel = document.getElementById("googlePanel");
+
+    const emailForm = document.getElementById("emailForm");
+    const phoneForm = document.getElementById("phoneForm");
+    const verifyForm = document.getElementById("verifyForm");
+
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+
+    const nameField = document.getElementById("nameField");
+    const fullName = document.getElementById("fullName");
+
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+
+    const emailSubmit = document.getElementById("emailSubmit");
+    const sendOtpButton = document.getElementById("sendOtpButton");
+    const verifyOtpButton = document.getElementById("verifyOtpButton");
+    const googleButton = document.getElementById("googleButton");
+
+    const phoneNumber = document.getElementById("phoneNumber");
+    const otpCode = document.getElementById("otpCode");
+
+    const forgotButton = document.getElementById("forgotButton");
+    const changePhoneButton = document.getElementById("changePhoneButton");
+
+    let mode = "login";
+    let activeMethod = "email";
+    let pendingPhone = "";
+
+    function showMessage(text, type = "error") {
+        message.textContent = text;
+        message.className = "message show " + type;
     }
 
-    function clearMessage(){
-        $("message").textContent = "";
-        $("message").className = "message";
+    function clearMessage() {
+        message.textContent = "";
+        message.className = "message";
     }
 
-    function getRedirectUrl(){
-        return new URL("marketplace.html",window.location.href).href;
+    function setLoading(button, loading, text) {
+        button.disabled = loading;
+
+        if (loading) {
+            button.dataset.originalText = button.textContent;
+            button.textContent = text || "Please wait...";
+        } else {
+            button.textContent =
+                button.dataset.originalText || button.textContent;
+        }
     }
 
-    async function getDatabase(){
-        if(!window.FARWA_DB ||
-           typeof window.FARWA_DB.getClient !== "function"){
-            throw new Error("Farwa World account service is unavailable.");
+    function redirectToMarketplace() {
+        window.location.replace("marketplace.html");
+    }
+
+    async function getDatabase() {
+        if (!window.FARWA_DB ||
+            typeof window.FARWA_DB.getClient !== "function") {
+            throw new Error(
+                "Account service is not available. Please check Supabase configuration."
+            );
         }
 
         const db = await window.FARWA_DB.getClient();
 
-        if(!db || !db.auth){
-            throw new Error("Database authentication is unavailable.");
+        if (!db || !db.auth) {
+            throw new Error("Supabase authentication is unavailable.");
         }
 
         return db;
     }
 
-    function setBusy(button,busy,text){
-        button.disabled = busy;
+    function switchMethod(method) {
+        activeMethod = method;
+        clearMessage();
 
-        if(busy){
-            button.dataset.originalText = button.textContent;
-            button.textContent = text || "Please wait...";
-        }else{
-            button.textContent =
-                button.dataset.originalText || text || "Continue";
-        }
+        emailPanel.classList.toggle("hidden", method !== "email");
+        phonePanel.classList.toggle("hidden", method !== "phone");
+        googlePanel.classList.toggle("hidden", method !== "google");
+
+        methodButtons.forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.method === method
+            );
+        });
     }
 
-    function setEmailMode(mode){
-        state.mode = mode;
+    methodButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            switchMethod(button.dataset.method);
+        });
+    });
+
+    function setAccountMode(newMode) {
+        mode = newMode;
         clearMessage();
 
         const signup = mode === "signup";
 
-        $("nameField").classList.toggle("hidden",!signup);
-        $("fullName").required = signup;
+        nameField.classList.toggle("hidden", !signup);
+        fullName.required = signup;
 
-        $("loginTab").classList.toggle("active",!signup);
-        $("signupTab").classList.toggle("active",signup);
+        loginTab.classList.toggle("active", !signup);
+        signupTab.classList.toggle("active", signup);
 
-        $("emailSubmit").textContent =
-            signup ? "Create Account" : "Login";
+        emailSubmit.textContent = signup
+            ? "Create Account"
+            : "Login";
 
-        $("password").autocomplete =
-            signup ? "new-password" : "current-password";
+        password.autocomplete = signup
+            ? "new-password"
+            : "current-password";
 
-        $("forgotButton").classList.toggle("hidden",signup);
+        forgotButton.classList.toggle("hidden", signup);
     }
 
-    function setMethod(method){
-        state.method = method;
-        clearMessage();
-
-        const isEmail = method === "email";
-
-        $("emailPanel").classList.toggle("hidden",!isEmail);
-        $("phonePanel").classList.toggle("hidden",isEmail);
-
-        $("emailMethod").classList.toggle("active",isEmail);
-        $("phoneMethod").classList.toggle("active",!isEmail);
-    }
-
-    async function redirectIfLoggedIn(){
-        try{
-            const db = await getDatabase();
-            const {data,error} = await db.auth.getSession();
-
-            if(error) throw error;
-
-            if(data.session){
-                window.location.replace(getRedirectUrl());
-            }
-        }catch(error){
-            console.error("Session check:",error);
-        }
-    }
-
-    // GOOGLE LOGIN
-
-    $("googleButton").addEventListener("click",async()=>{
-
-        clearMessage();
-
-        const button = $("googleButton");
-        setBusy(button,true,"Connecting to Google...");
-
-        try{
-            const db = await getDatabase();
-
-            const {error} = await db.auth.signInWithOAuth({
-                provider:"google",
-                options:{
-                    redirectTo:getRedirectUrl()
-                }
-            });
-
-            if(error) throw error;
-
-        }catch(error){
-            console.error("Google login error:",error);
-            showMessage(
-                error.message || "Google login could not be started.",
-                "error"
-            );
-            setBusy(button,false);
-        }
+    loginTab.addEventListener("click", () => {
+        setAccountMode("login");
     });
+
+    signupTab.addEventListener("click", () => {
+        setAccountMode("signup");
+    });
+
+    async function redirectIfLoggedIn() {
+        try {
+            const db = await getDatabase();
+            const { data, error } = await db.auth.getSession();
+
+            if (error) throw error;
+
+            if (data.session) {
+                redirectToMarketplace();
+            }
+
+        } catch (error) {
+            console.error("Session check failed:", error);
+        }
+    }
 
     // EMAIL LOGIN AND REGISTRATION
-
-    $("loginTab").addEventListener("click",()=>{
-        setEmailMode("login");
-    });
-
-    $("signupTab").addEventListener("click",()=>{
-        setEmailMode("signup");
-    });
-
-    $("emailForm").addEventListener("submit",async event=>{
-
+    emailForm.addEventListener("submit", async event => {
         event.preventDefault();
         clearMessage();
 
-        const userEmail = $("email").value.trim();
-        const userPassword = $("password").value;
-        const fullName = $("fullName").value.trim();
+        const userEmail = email.value.trim();
+        const userPassword = password.value;
+        const name = fullName.value.trim();
 
-        if(!userEmail || !userPassword){
-            showMessage("Enter your email and password.","error");
+        if (!userEmail || !userPassword) {
+            showMessage("Please enter your email and password.");
             return;
         }
 
-        if(userPassword.length < 8){
-            showMessage(
-                "Password must contain at least 8 characters.",
-                "error"
-            );
+        if (userPassword.length < 8) {
+            showMessage("Password must contain at least 8 characters.");
             return;
         }
 
-        if(state.mode === "signup" && !fullName){
-            showMessage("Please enter your full name.","error");
+        if (mode === "signup" && !name) {
+            showMessage("Please enter your full name.");
             return;
         }
 
-        const button = $("emailSubmit");
-        setBusy(button,true,"Please wait...");
+        setLoading(emailSubmit, true, "Please wait...");
 
-        try{
+        try {
             const db = await getDatabase();
 
-            if(state.mode === "signup"){
+            if (mode === "signup") {
 
-                const {data,error} = await db.auth.signUp({
-                    email:userEmail,
-                    password:userPassword,
-                    options:{
-                        data:{
-                            full_name:fullName
+                const { data, error } = await db.auth.signUp({
+                    email: userEmail,
+                    password: userPassword,
+                    options: {
+                        data: {
+                            full_name: name
                         },
-                        emailRedirectTo:getRedirectUrl()
+                        emailRedirectTo:
+                            window.location.origin +
+                            window.location.pathname.replace(/[^/]*$/, "") +
+                            "auth.html"
                     }
                 });
 
-                if(error) throw error;
+                if (error) throw error;
 
-                if(data.session){
+                if (data.session) {
                     showMessage(
-                        "Account created successfully. Opening Marketplace..."
+                        "Your account has been created successfully.",
+                        "success"
                     );
 
-                    setTimeout(()=>{
-                        window.location.replace(getRedirectUrl());
-                    },1000);
+                    setTimeout(redirectToMarketplace, 1000);
 
-                }else{
+                } else {
                     showMessage(
-                        "Registration received. Please confirm your email, then log in."
+                        "Registration received. Please confirm your email, then log in.",
+                        "success"
                     );
                 }
 
-            }else{
+            } else {
 
-                const {data,error} =
+                const { data, error } =
                     await db.auth.signInWithPassword({
-                        email:userEmail,
-                        password:userPassword
+                        email: userEmail,
+                        password: userPassword
                     });
 
-                if(error) throw error;
+                if (error) throw error;
 
-                if(!data.session){
+                if (!data.session) {
                     throw new Error("Login session could not be created.");
                 }
 
-                showMessage("Login successful. Opening Marketplace...");
-
-                setTimeout(()=>{
-                    window.location.replace(getRedirectUrl());
-                },700);
-            }
-
-        }catch(error){
-            console.error("Email authentication error:",error);
-
-            let message = error.message || "Account operation failed.";
-
-            if(message.toLowerCase().includes("invalid login credentials")){
-                message = "Email or password is incorrect.";
-            }else if(message.toLowerCase().includes("user already registered")){
-                message = "This email already has an account. Please log in.";
-            }else if(message.toLowerCase().includes("email not confirmed")){
-                message = "Please confirm your email before logging in.";
-            }
-
-            showMessage(message,"error");
-
-        }finally{
-            setBusy(
-                button,
-                false,
-                state.mode === "signup" ? "Create Account" : "Login"
-            );
-        }
-    });
-
-    // PASSWORD RESET
-
-    $("forgotButton").addEventListener("click",async()=>{
-
-        clearMessage();
-
-        const userEmail = $("email").value.trim();
-
-        if(!userEmail){
-            showMessage("Enter your email address first.","error");
-            $("email").focus();
-            return;
-        }
-
-        const button = $("forgotButton");
-        button.disabled = true;
-
-        try{
-            const db = await getDatabase();
-
-            const {error} = await db.auth.resetPasswordForEmail(
-                userEmail,
-                {redirectTo:getRedirectUrl()}
-            );
-
-            if(error) throw error;
-
-            showMessage(
-                "If this email is registered, password reset instructions will be sent."
-            );
-
-        }catch(error){
-            showMessage(
-                error.message || "Password reset could not be requested.",
-                "error"
-            );
-        }finally{
-            button.disabled = false;
-        }
-    });
-
-    // PHONE NUMBER OTP
-
-    $("phoneMethod").addEventListener("click",()=>{
-        setMethod("phone");
-    });
-
-    $("emailMethod").addEventListener("click",()=>{
-        setMethod("email");
-    });
-
-    $("phoneForm").addEventListener("submit",async event=>{
-
-        event.preventDefault();
-        clearMessage();
-
-        const button = $("phoneSubmit");
-
-        try{
-            const db = await getDatabase();
-
-            if(!state.otpSent){
-
-                const phone = $("phone").value.trim();
-
-                if(!/^\+[1-9]\d{7,14}$/.test(phone)){
-                    showMessage(
-                        "Enter a valid international phone number, including country code.",
-                        "error"
-                    );
-                    return;
-                }
-
-                setBusy(button,true,"Sending code...");
-
-                const {error} = await db.auth.signInWithOtp({
-                    phone:phone,
-                    options:{
-                        shouldCreateUser:true
-                    }
-                });
-
-                if(error) throw error;
-
-                state.phone = phone;
-                state.otpSent = true;
-
-                $("phone").readOnly = true;
-                $("otpField").classList.remove("hidden");
-                $("otp").required = true;
-                $("phoneSubmit").textContent = "Verify Code";
-                $("resendButton").classList.remove("hidden");
-
                 showMessage(
-                    "Verification code sent. Enter the code received on your phone."
+                    "Login successful. Opening marketplace...",
+                    "success"
                 );
 
-            }else{
-
-                const otp = $("otp").value.trim();
-
-                if(!/^\d{4,8}$/.test(otp)){
-                    showMessage("Enter the valid verification code.","error");
-                    return;
-                }
-
-                setBusy(button,true,"Verifying...");
-
-                const {data,error} = await db.auth.verifyOtp({
-                    phone:state.phone,
-                    token:otp,
-                    type:"sms"
-                });
-
-                if(error) throw error;
-
-                if(!data.session){
-                    throw new Error("Phone verification did not create a login session.");
-                }
-
-                showMessage("Phone verified. Opening Marketplace...");
-
-                setTimeout(()=>{
-                    window.location.replace(getRedirectUrl());
-                },800);
+                setTimeout(redirectToMarketplace, 700);
             }
 
-        }catch(error){
-            console.error("Phone authentication error:",error);
+        } catch (error) {
+            console.error("Email authentication failed:", error);
 
-            showMessage(
-                error.message || "Phone verification failed. Please try again.",
-                "error"
-            );
+            let text = error.message || "Account operation failed.";
 
-        }finally{
-            button.disabled = false;
-
-            if(state.otpSent){
-                button.textContent = "Verify Code";
-            }else{
-                button.textContent = "Send Verification Code";
+            if (text.toLowerCase().includes("invalid login credentials")) {
+                text = "Email or password is incorrect.";
+            } else if (
+                text.toLowerCase().includes("user already registered")
+            ) {
+                text = "This email already has an account. Please login.";
+            } else if (
+                text.toLowerCase().includes("email not confirmed")
+            ) {
+                text = "Please confirm your email before logging in.";
             }
+
+            showMessage(text);
+
+        } finally {
+            setLoading(emailSubmit, false);
+            emailSubmit.textContent =
+                mode === "signup" ? "Create Account" : "Login";
         }
     });
 
-    // RESEND OTP
-
-    $("resendButton").addEventListener("click",async()=>{
-
+    // GOOGLE AUTHENTICATION
+    googleButton.addEventListener("click", async () => {
         clearMessage();
+        setLoading(googleButton, true, "Connecting to Google...");
 
-        const button = $("resendButton");
-        button.disabled = true;
-
-        try{
+        try {
             const db = await getDatabase();
 
-            const {error} = await db.auth.signInWithOtp({
-                phone:state.phone,
-                options:{
-                    shouldCreateUser:true
+            const redirectTo =
+                window.location.origin +
+                window.location.pathname.replace(/[^/]*$/, "") +
+                "marketplace.html";
+
+            const { error } = await db.auth.signInWithOAuth({
+                provider: "google",
+                options: {
+                    redirectTo: redirectTo
                 }
             });
 
-            if(error) throw error;
+            if (error) throw error;
 
-            showMessage("A new verification code has been sent.");
-
-        }catch(error){
+        } catch (error) {
+            console.error("Google login failed:", error);
             showMessage(
-                error.message || "Could not send a new code.",
-                "error"
+                error.message || "Google sign-in could not be started."
             );
-        }finally{
-            button.disabled = false;
+            setLoading(googleButton, false);
         }
     });
 
-    redirectIfLoggedIn();
+    // SEND PHONE OTP
+    phoneForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        clearMessage();
 
-});
-</script></body>
-</html>
+        const phone = phoneNumber.value.trim();
+
+        if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+            showMessage(
+                "Enter a valid international phone number, including country code. Example: +964XXXXXXXXXX"
+            );
+            return;
+        }
+
+        setLoading(sendOtpButton, true, "Sending code...");
+
+        try {
+            const db = await getDatabase();
+
+            const { error } = await db.auth.signInWithOtp({
+                phone: phone
+            });
+
+            if (error) throw error;
+
+            pendingPhone = phone;
+
+            phoneForm.classList.add("hidden");
+            verifyForm.classList.remove("hidden");
+
+            showMessage(
+                "Verification code sent. Please check your SMS.",
+                "success"
+            );
+
+        } catch (error) {
+            console.error("OTP request failed:", error);
+            showMessage(
+                error.message || "Could not send verification code."
+            );
+
+        } finally {
+            setLoading(sendOtpButton, false);
+            sendOtpButton.textContent = "Send Verification Code";
+        }
+    });
+
+    // VERIFY PHONE OTP
+    verifyForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        clearMessage();
+
+        const token = otpCode.value.trim();
+
+        if (!pendingPhone || !token) {
+            showMessage("Enter the verification code.");
+            return;
+        }
+
+        setLoading(verifyOtpButton, true, "Verifying...");
+
+        try {
+            const db = await getDatabase();
+
+            const { data, error } = await db.auth.verifyOtp({
+                phone: pendingPhone,
+                token: token,
+                type: "sms"
+            });
+
+            if (error) throw error;
+
+            if (!data.session) {
+                throw new Error("Phone verification did not create a session.");
+            }
+
+            showMessage(
+                "Phone verified successfully. Opening marketplace...",
+                "success"
+            );
+
+            setTimeout(redirectToMarketplace, 700);
+
+        } catch (error) {
+            console.error("OTP verification failed:", error);
+            showMessage(
+                error.message || "Verification failed. Check your code."
+            );
+
+        } finally {
+            setLoading(verifyOtpButton, false);
+            verifyOtpButton.textContent = "Verify & Login";
+        }
+    });
+
+    // CHANGE PHONE NUMBER
+    changePhoneButton.addEventListener("click", () => {
+        pendingPhone = "";
+        otpCode.value = "";
+
+        verifyForm.classList.add("hidden");
+        phoneForm.classList.remove("hidden");
+
+        clearMessage();
+    });
+
+    // PASSWORD RESET
+    forgotButton.addEventListener("click", async () => {
+        clearMessage();
+
+        const userEmail = email.value.trim();
+
+        if (!userEmail) {
+            showMessage("Enter your email address first.");
+            email.focus();
+            return;
+        }
+
+        setLoading(forgotButton, true, "Sendin
