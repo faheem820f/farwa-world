@@ -2,78 +2,348 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10243a">
+<meta name="theme-color" content="#F4F7F5">
 <meta name="description" content="Secure checkout at Farwa World">
 <title>محفوظ چیک آؤٹ — Farwa World</title><style>
 :root{
- --navy:#10243a;--teal:#176b87;--gold:#e5ad45;
- --bg:#f3f6fa;--white:#fff;--text:#263548;
- --muted:#718096;--border:#e5eaf0;
- --green:#16865c;--red:#d94b4b;
+ --bg:#F4F7F5;
+ --white:#fff;
+ --green:#6FA38A;
+ --dark:#244638;
+ --text:#263b32;
+ --muted:#78877f;
+ --border:#e2ebe5;
+ --red:#c74747;
+ --gold:#e5ad45;
+ --lavender:#eee9fb;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--bg);color:var(--text)}
+body{
+ margin:0;
+ font-family:Arial,Tahoma,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
 button,input,textarea{font:inherit}
 a{text-decoration:none;color:inherit}
-.header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{color:white;font-size:24px;font-weight:bold}
-.logo span{color:var(--gold)}
-.header-actions{display:flex;gap:9px;flex-wrap:wrap}
-.header-actions a{color:white;border:1px solid #ffffff40;padding:9px 12px;border-radius:9px;font-size:13px}
-.container{max-width:1150px;margin:auto;padding:25px 4%}
-.breadcrumb{color:var(--muted);font-size:13px;margin-bottom:20px}
-.breadcrumb a{color:var(--teal)}
-.heading{margin-bottom:22px}
-.heading h1{margin:0 0 8px;color:var(--navy);font-size:28px}
-.heading p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}
-.steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.step{background:white;border:1px solid var(--border);padding:10px 15px;border-radius:10px;color:var(--muted);font-size:13px}
-.step.active{background:var(--navy);color:white;border-color:var(--navy)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;align-items:start}
-.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:21px;margin-bottom:18px;box-shadow:0 5px 20px #10243a08}
-.panel h2{margin:0 0 18px;color:var(--navy);font-size:19px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-.field input,.field textarea{width:100%;padding:12px;border:1px solid #dce3eb;border-radius:9px;outline:none;background:white;color:var(--text)}
-.field input:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #176b8715}
-.field textarea{min-height:90px;resize:vertical}
+[hidden]{display:none!important}
+
+.header{
+ background:white;
+ border-bottom:1px solid var(--border);
+ padding:14px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+}
+.logo{
+ font-size:22px;
+ font-weight:bold;
+ color:var(--dark);
+}
+.logo span{color:var(--green)}
+.header-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.header-actions a{
+ padding:9px 12px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ font-size:12px;
+}
+
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:24px 4%;
+}
+.breadcrumb{
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:20px;
+}
+.breadcrumb a{color:var(--green)}
+.heading h1{
+ margin:0 0 8px;
+ color:var(--dark);
+ font-size:26px;
+}
+.heading p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+.steps{
+ display:flex;
+ gap:8px;
+ margin:20px 0;
+ flex-wrap:wrap;
+}
+.step{
+ background:white;
+ border:1px solid var(--border);
+ padding:10px 14px;
+ border-radius:10px;
+ color:var(--muted);
+ font-size:12px;
+}
+.step.active{
+ background:var(--green);
+ color:white;
+ border-color:var(--green);
+}
+
+.layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 340px;
+ gap:18px;
+ align-items:start;
+}
+.panel{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:20px;
+ margin-bottom:16px;
+ box-shadow:0 4px 16px #24463808;
+}
+.panel h2{
+ color:var(--dark);
+ font-size:17px;
+ margin:0 0 17px;
+}
+.form-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.field label{
+ display:block;
+ font-size:12px;
+ font-weight:bold;
+ margin-bottom:7px;
+}
+.field input,.field textarea{
+ width:100%;
+ border:1px solid var(--border);
+ background:white;
+ border-radius:9px;
+ padding:12px;
+ outline:none;
+ color:var(--text);
+}
+.field input:focus,.field textarea:focus{
+ border-color:var(--green);
+ box-shadow:0 0 0 3px #6FA38A20;
+}
+.field textarea{
+ min-height:85px;
+ resize:vertical;
+}
 .full{grid-column:1/-1}
 .required{color:var(--red)}
-.summary{position:sticky;top:15px}
-.product-line{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border)}
-.product-image,.product-placeholder{width:58px;height:58px;object-fit:cover;border-radius:9px;background:#f0f3f6}
-.product-placeholder{display:grid;place-items:center;font-size:25px}
+
+.summary{
+ position:sticky;
+ top:12px;
+}
+.product-line{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:11px 0;
+ border-bottom:1px solid var(--border);
+}
+.product-image,.product-placeholder{
+ width:55px;
+ height:55px;
+ border-radius:9px;
+ object-fit:cover;
+ background:#f0f4f1;
+ flex-shrink:0;
+}
+.product-placeholder{
+ display:grid;
+ place-items:center;
+ font-size:22px;
+}
 .product-info{flex:1;min-width:0}
-.product-info strong{display:block;color:var(--navy);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.product-info small{color:var(--muted);font-size:12px}
-.product-price{color:var(--teal);font-size:13px;font-weight:bold;white-space:nowrap}
-.summary-row{display:flex;justify-content:space-between;gap:10px;margin:14px 0;font-size:13px;color:var(--muted)}
-.summary-row strong{color:var(--text);text-align:left}
-.currency-total{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
-.currency-total strong{color:var(--teal)}
-.submit-btn{width:100%;border:0;background:var(--gold);color:var(--navy);padding:15px;border-radius:10px;font-weight:bold;font-size:15px;margin-top:15px;cursor:pointer}
-.submit-btn:disabled{opacity:.55;cursor:not-allowed}
-.back-btn{display:block;text-align:center;background:#edf3f6;color:var(--navy);padding:12px;border-radius:9px;margin-top:10px;font-size:13px;font-weight:bold}
-.notice{background:#fff8e8;border:1px solid #f0d99f;color:#765817;border-radius:10px;padding:13px;font-size:12px;line-height:1.8;margin-bottom:18px}
-.secure{background:#eff8f3;color:#246c4d;padding:12px;border-radius:10px;font-size:12px;line-height:1.8;margin-top:15px}
-.message{display:none;padding:12px;border-radius:9px;line-height:1.8;font-size:13px;margin-bottom:15px;overflow-wrap:anywhere}
-.message.error{display:block;background:#fff0f0;color:#a52d2d}
-.message.success{display:block;background:#eaf8f0;color:#176b4b}
-.confirmation{display:none;background:white;border:1px solid var(--border);border-radius:17px;padding:35px 20px;text-align:center;box-shadow:0 5px 20px #10243a08}
-.confirmation-icon{font-size:55px}
-.confirmation h2{color:var(--green);margin:15px 0 8px}
-.confirmation p{color:var(--muted);line-height:1.9}
-.order-number{display:inline-block;background:#edf6f8;color:var(--navy);padding:12px 20px;border-radius:9px;font-weight:bold;margin:12px 0;direction:ltr}
-.confirmation-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
-.confirmation-actions a{padding:12px 18px;border-radius:9px;background:var(--teal);color:white;font-weight:bold;font-size:13px}
-.footer{background:var(--navy);color:#dce7ef;text-align:center;padding:25px 15px;line-height:1.9;font-size:13px}
-.footer strong{color:var(--gold)}
-.loading{text-align:center;padding:30px;color:var(--muted)}
-[hidden]{display:none!important}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.summary{position:static}}
-@media(max-width:560px){.container{padding:18px 3%}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.heading h1{font-size:23px}.header-actions a{font-size:11px;padding:8px}}
+.product-info strong{
+ display:block;
+ font-size:12px;
+ color:var(--dark);
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+.product-info small{
+ color:var(--muted);
+ font-size:11px;
+}
+.product-price{
+ color:var(--green);
+ font-size:12px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+.summary-row{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin:13px 0;
+ font-size:12px;
+ color:var(--muted);
+}
+.summary-row strong{
+ color:var(--text);
+ text-align:left;
+}
+.currency-total{
+ border-top:1px solid var(--border);
+ padding-top:13px;
+}
+.currency-total strong{color:var(--green)}
+
+.notice{
+ background:#f4f0ff;
+ color:#66538d;
+ border:1px solid #e6def8;
+ border-radius:10px;
+ padding:13px;
+ font-size:12px;
+ line-height:1.8;
+ margin-bottom:16px;
+}
+.secure{
+ background:#edf7f0;
+ color:#397052;
+ padding:12px;
+ border-radius:10px;
+ font-size:11px;
+ line-height:1.8;
+ margin-top:14px;
+}
+.submit-btn{
+ display:block;
+ width:100%;
+ border:0;
+ background:var(--green);
+ color:white;
+ padding:14px;
+ border-radius:10px;
+ font-weight:bold;
+ font-size:14px;
+ margin-top:15px;
+ cursor:pointer;
+}
+.submit-btn:disabled{
+ opacity:.55;
+ cursor:not-allowed;
+}
+.back-btn{
+ display:block;
+ text-align:center;
+ background:#edf3ef;
+ color:var(--dark);
+ padding:12px;
+ border-radius:9px;
+ margin-top:10px;
+ font-size:12px;
+ font-weight:bold;
+}
+.message{
+ display:none;
+ padding:12px;
+ border-radius:9px;
+ line-height:1.8;
+ font-size:12px;
+ margin-bottom:15px;
+ overflow-wrap:anywhere;
+}
+.message.error{
+ display:block;
+ background:#fff0f0;
+ color:#a52d2d;
+}
+.message.success{
+ display:block;
+ background:#eaf8f0;
+ color:#176b4b;
+}
+.loading{
+ text-align:center;
+ padding:30px;
+ color:var(--muted);
+ line-height:1.9;
+}
+.confirmation{
+ display:none;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:35px 20px;
+ text-align:center;
+}
+.confirmation-icon{font-size:48px}
+.confirmation h2{color:#16865c}
+.confirmation p{
+ color:var(--muted);
+ line-height:1.9;
+ font-size:13px;
+}
+.order-number{
+ display:inline-block;
+ background:#edf6f0;
+ color:var(--dark);
+ padding:12px 18px;
+ border-radius:9px;
+ font-weight:bold;
+ margin:12px 0;
+ direction:ltr;
+}
+.confirmation-actions{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-top:18px;
+}
+.confirmation-actions a{
+ padding:12px 15px;
+ border-radius:9px;
+ background:var(--green);
+ color:white;
+ font-size:12px;
+ font-weight:bold;
+}
+.footer{
+ background:#244638;
+ color:#e0eee5;
+ text-align:center;
+ padding:23px 12px;
+ line-height:1.9;
+ font-size:12px;
+}
+.footer strong{color:#c9e4d2}
+
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .summary{position:static}
+}
+@media(max-width:550px){
+ .container{padding:17px 12px}
+ .panel{padding:15px}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .heading h1{font-size:22px}
+ .header{padding:12px}
+ .header-actions a{font-size:10px;padding:8px}
+}
 </style></head><body><header class="header">
- <a class="logo" href="index.html">Farwa <span>World</span> 🌍</a>
+ <a class="logo" href="index.html">FARWA <span>WORLD</span> 🌍</a>
  <nav class="header-actions">
   <a href="marketplace.html">🛍️ مارکیٹ پلیس</a>
   <a href="cart.html">🛒 ٹوکری</a>
@@ -90,23 +360,30 @@ a{text-decoration:none;color:inherit}
   <div class="step">✓ ٹوکری</div>
   <div class="step active">2 — چیک آؤٹ</div>
   <div class="step">3 — آرڈر کی تصدیق</div>
- </div> <div id="loadingBox" class="panel loading">آپ کی ٹوکری لوڈ ہو رہی ہے...</div> <div id="loginBox" class="panel" hidden>
+ </div> <div id="loadingBox" class="panel loading">
+  آپ کی ٹوکری لوڈ ہو رہی ہے...
+ </div> <div id="loginBox" class="panel" hidden>
   <h2>اکاؤنٹ میں سائن اِن کریں</h2>
-  <p>محفوظ چیک آؤٹ کے لیے اپنے Farwa World اکاؤنٹ میں سائن اِن کریں۔</p>
-  <a href="auth.html" class="submit-btn" style="display:block;text-align:center">سائن اِن / اکاؤنٹ بنائیں</a>
+  <p>محفوظ چیک آؤٹ کے لیے اپنے اکاؤنٹ میں سائن اِن کریں۔</p>
+  <a id="loginLink" href="auth.html" class="submit-btn" style="text-align:center">
+   سائن اِن / اکاؤنٹ بنائیں
+  </a>
  </div> <div id="emptyBox" class="panel" hidden>
   <h2>آپ کی ٹوکری خالی ہے</h2>
   <p>چیک آؤٹ کے لیے پہلے مارکیٹ پلیس سے مصنوعات شامل کریں۔</p>
-  <a href="marketplace.html" class="submit-btn" style="display:block;text-align:center">مارکیٹ پلیس کھولیں</a>
+  <a href="marketplace.html" class="submit-btn" style="text-align:center">
+   مارکیٹ پلیس کھولیں
+  </a>
  </div> <div id="mainContent" hidden>  <div class="notice">
    🔒 آرڈر جمع کرنے سے پہلے اپنی تمام معلومات اور مصنوعات چیک کریں۔
    سرور دوبارہ قیمت، اسٹاک اور ڈیلیوری فیس کی تصدیق کرے گا۔
-  </div>  <div id="message" class="message" role="alert" aria-live="polite"></div>  <form id="checkoutForm">   <div class="layout"><div>
+  </div>  <div id="message" class="message" role="alert" aria-live="polite"></div>  <form id="checkoutForm">
+   <div class="layout"><div>
 
  <section class="panel">
   <h2>👤 کسٹمر کی معلومات</h2>
-
   <div class="form-grid">
+
    <div class="field">
     <label for="firstName">پہلا نام <span class="required">*</span></label>
     <input id="firstName" required maxlength="60" autocomplete="given-name">
@@ -119,18 +396,19 @@ a{text-decoration:none;color:inherit}
 
    <div class="field full">
     <label for="phone">فون نمبر <span class="required">*</span></label>
-    <input id="phone" type="tel" required maxlength="25" autocomplete="tel" placeholder="+92 300 1234567">
+    <input id="phone" type="tel" required maxlength="25" autocomplete="tel" placeholder="+964 7XX XXX XXXX">
    </div>
+
   </div>
  </section>
 
  <section class="panel">
   <h2>📍 ڈیلیوری کا پتہ</h2>
-
   <div class="form-grid">
+
    <div class="field">
     <label for="country">ملک <span class="required">*</span></label>
-    <input id="country" required maxlength="80" autocomplete="country-name" placeholder="Pakistan">
+    <input id="country" required maxlength="80" autocomplete="country-name">
    </div>
 
    <div class="field">
@@ -157,33 +435,34 @@ a{text-decoration:none;color:inherit}
     <label for="instructions">ڈیلیوری کی اضافی ہدایات</label>
     <textarea id="instructions" maxlength="500" placeholder="اختیاری ہدایات"></textarea>
    </div>
+
   </div>
  </section>
 
  <section class="panel">
-  <h2>💳 ادائیگی کا طریقہ</h2>
-
-  <label style="display:flex;align-items:flex-start;gap:10px;line-height:1.8;font-size:14px">
+  <h2>💵 ادائیگی کا طریقہ</h2>
+  <label style="display:flex;align-items:flex-start;gap:10px;line-height:1.8;font-size:13px">
    <input type="radio" checked disabled style="margin-top:5px">
    <span>
     <strong>Cash on Delivery (COD)</strong><br>
-    <small style="color:#718096">فی الحال آرڈر کی درخواست COD کے طور پر بنے گی۔ COD کی دستیابی فروخت کنندہ اور علاقے کی تصدیق سے مشروط ہے۔</small>
+    <small style="color:#78877f">
+     فی الحال آرڈر COD کی درخواست کے طور پر بنے گا۔
+     COD کی دستیابی فروخت کنندہ اور علاقے کی تصدیق سے مشروط ہے۔
+    </small>
    </span>
   </label>
-
-  <p style="font-size:12px;color:#718096;line-height:1.8;margin-top:14px">
-   آن لائن ادائیگی ابھی فعال نہیں۔ اسے لائسنس یافتہ ادائیگی فراہم کنندہ اور سرور کی تصدیق کے بعد شامل کیا جائے گا۔
+  <p style="font-size:11px;color:#78877f;line-height:1.8;margin-top:14px">
+   آن لائن ادائیگی ابھی فعال نہیں۔ اسے محفوظ ادائیگی فراہم کنندہ کے ذریعے بعد میں شامل کیا جائے گا۔
   </p>
  </section>
 
  <section class="panel">
   <h2>📋 شرائط کی تصدیق</h2>
-
-  <label style="display:flex;align-items:flex-start;gap:10px;line-height:1.8;font-size:13px">
-   <input type="checkbox" id="terms" required style="margin-top:5px;accent-color:#176b87">
+  <label style="display:flex;align-items:flex-start;gap:10px;line-height:1.8;font-size:12px">
+   <input type="checkbox" id="terms" required style="margin-top:5px;accent-color:#6FA38A">
    <span>
-    میں نے آرڈر، رابطہ اور ڈیلیوری کی معلومات چیک کر لی ہیں اور
-    <a href="terms.html" style="color:#176b87">شرائط و ضوابط</a>
+    میں نے آرڈر اور ڈیلیوری کی معلومات چیک کر لی ہیں اور
+    <a href="terms.html" style="color:#6FA38A">شرائط و ضوابط</a>
     سے اتفاق کرتا ہوں۔
    </span>
   </label>
@@ -205,7 +484,7 @@ a{text-decoration:none;color:inherit}
   <div id="currencyTotals"></div>
 
   <div class="secure">
-   🔐 آرڈر سرور پر بنایا جائے گا۔ سرور تازہ قیمت، دستیاب اسٹاک اور ڈیلیوری فیس دوبارہ چیک کرے گا۔ حتمی رقم آرڈر بننے کے بعد دکھائی جائے گی۔
+   🔐 سرور آرڈر بنانے سے پہلے تازہ قیمت، دستیاب اسٹاک اور ڈیلیوری فیس دوبارہ چیک کرے گا۔
   </div>
 
   <button type="submit" class="submit-btn" id="submitButton">
@@ -221,11 +500,14 @@ a{text-decoration:none;color:inherit}
  </div> <section class="confirmation" id="confirmation">
   <div class="confirmation-icon">✅</div>
   <h2>آرڈر کی درخواست بن گئی!</h2>
-  <p>آپ کا آرڈر سرور پر محفوظ ہو گیا ہے۔ یہ COD آرڈر ہے اور ابھی ادائیگی موصول ہونے کا مطلب نہیں ہے۔</p>
+  <p>
+   آپ کا آرڈر سرور پر محفوظ ہو گیا ہے۔
+   یہ COD آرڈر ہے؛ اس کا مطلب یہ نہیں کہ ادائیگی وصول ہو چکی ہے۔
+  </p>
   <div class="order-number" id="orderNumber"></div>
   <p id="confirmationDetails"></p>  <div class="confirmation-actions">
    <a id="receiptLink" href="my-orders.html">🧾 آرڈر کی رسید</a>
-   <a href="my-orders.html">📦 میرے آرڈرز</a>
+   <a id="ordersLink" href="my-orders.html">📦 میرے آرڈرز</a>
    <a href="marketplace.html">🛍️ مزید خریداری</a>
   </div>
  </section></main><footer class="footer">
@@ -235,7 +517,7 @@ a{text-decoration:none;color:inherit}
 </footer><script src="config.js"></script><script src="supabase-client.js"></script><script>
 "use strict";
 
-(function(){
+document.addEventListener("DOMContentLoaded", () => {
 
  const $ = id => document.getElementById(id);
 
@@ -253,6 +535,15 @@ a{text-decoration:none;color:inherit}
 
  $("year").textContent = new Date().getFullYear();
 
+ function showOnly(element){
+  loadingBox.hidden = true;
+  loginBox.hidden = true;
+  emptyBox.hidden = true;
+  mainContent.hidden = true;
+  confirmation.style.display = "none";
+  element.hidden = false;
+ }
+
  function showMessage(message,type){
   const box = $("message");
   box.textContent = message;
@@ -267,30 +558,24 @@ a{text-decoration:none;color:inherit}
   box.textContent = "";
  }
 
- function showOnly(element){
-  loadingBox.hidden = true;
-  loginBox.hidden = true;
-  emptyBox.hidden = true;
-  mainContent.hidden = true;
-  confirmation.style.display = "none";
-  element.hidden = false;
- }
-
  function formatMoney(value,currency){
   const amount = Number(value || 0);
+  const code = currency || "IQD";
+
   try{
    return new Intl.NumberFormat("en-US",{
     style:"currency",
-    currency:currency || "USD",
-    maximumFractionDigits:2
+    currency:code,
+    maximumFractionDigits:code === "IQD" ? 0 : 2
    }).format(amount);
   }catch(error){
-   return (currency || "USD") + " " + amount.toFixed(2);
+   return amount.toLocaleString("en-US") + " " + code;
   }
  }
 
  function safeImage(url){
   if(typeof url !== "string" || !url.trim()) return "";
+
   try{
    const parsed = new URL(url,window.location.href);
    return ["http:","https:"].includes(parsed.protocol) ? parsed.href : "";
@@ -302,35 +587,30 @@ a{text-decoration:none;color:inherit}
  function getIdempotencyKey(){
   const keyName = "fw_checkout_idempotency_v2";
 
-  try{
-   let key = sessionStorage.getItem(keyName);
+  let key = sessionStorage.getItem(keyName);
 
-   if(!key){
-    if(window.crypto && typeof crypto.randomUUID === "function"){
-     key = crypto.randomUUID();
-    }else{
-     key = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{
-      const r = Math.random()*16|0;
-      return (c==="x"?r:(r&3|8)).toString(16);
-     });
-    }
-    sessionStorage.setItem(keyName,key);
+  if(!key){
+   if(window.crypto && typeof window.crypto.randomUUID === "function"){
+    key = window.crypto.randomUUID();
+   }else{
+    key = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{
+     const r = Math.random()*16|0;
+     return (c==="x"?r:(r&3|8)).toString(16);
+    });
    }
 
-   return key;
-  }catch(error){
-   if(window.crypto && typeof crypto.randomUUID === "function"){
-    return crypto.randomUUID();
-   }
-   throw new Error("محفوظ آرڈر درخواست کی شناخت تیار نہیں ہو سکی۔ دوبارہ کوشش کریں۔");
+   sessionStorage.setItem(keyName,key);
   }
+
+  return key;
  }
 
  async function getClient(){
   if(!window.FARWA_DB ||
      typeof window.FARWA_DB.getClient !== "function"){
-   throw new Error("Supabase client دستیاب نہیں۔ supabase-client.js چیک کریں۔");
+   throw new Error("Supabase client دستیاب نہیں۔");
   }
+
   return await window.FARWA_DB.getClient();
  }
 
@@ -341,7 +621,9 @@ a{text-decoration:none;color:inherit}
   }
 
   const result = await client.auth.getUser();
+
   if(result.error) throw result.error;
+
   return result.data.user;
  }
 
@@ -355,6 +637,8 @@ a{text-decoration:none;color:inherit}
    currentUser = await getUser();
 
    if(!currentUser){
+    $("loginLink").href =
+     "auth.html?return=" + encodeURIComponent("checkout.html");
     showOnly(loginBox);
     return;
    }
@@ -387,7 +671,7 @@ a{text-decoration:none;color:inherit}
    );
 
    if(products.size !== ids.length){
-    throw new Error("آپ کی ٹوکری میں ایک یا زیادہ مصنوعات دستیاب نہیں۔ ٹوکری کھول کر دوبارہ چیک کریں۔");
+    throw new Error("ٹوکری کی ایک یا زیادہ مصنوعات دستیاب نہیں۔");
    }
 
    const currencies = new Set();
@@ -396,19 +680,19 @@ a{text-decoration:none;color:inherit}
     const product = products.get(row.product_id);
 
     if(!product || product.status !== "active"){
-     throw new Error("آپ کی ٹوکری میں ایک یا زیادہ مصنوعات اب دستیاب نہیں۔");
+     throw new Error("ٹوکری میں ایک یا زیادہ مصنوعات اب دستیاب نہیں۔");
     }
 
     if(Number(row.quantity) < 1 ||
        Number(product.stock) < Number(row.quantity)){
-     throw new Error("کسی پروڈکٹ کا مطلوبہ اسٹاک دستیاب نہیں۔ ٹوکری میں مقدار درست کریں۔");
+     throw new Error("کسی پروڈکٹ کا مطلوبہ اسٹاک دستیاب نہیں۔ ٹوکری میں مقدار چیک کریں۔");
     }
 
-    currencies.add(String(product.currency || "USD").toUpperCase());
+    currencies.add(String(product.currency || "IQD").toUpperCase());
    }
 
    if(currencies.size > 1){
-    throw new Error("ایک آرڈر میں مختلف کرنسیوں کی مصنوعات شامل نہیں ہو سکتیں۔ براہ کرم ٹوکری درست کریں۔");
+    throw new Error("ایک آرڈر میں مختلف کرنسیوں کی مصنوعات شامل نہیں ہو سکتیں۔");
    }
 
    renderSummary();
@@ -418,7 +702,7 @@ a{text-decoration:none;color:inherit}
    console.error("Checkout load error:",error);
    showOnly(loadingBox);
    loadingBox.textContent =
-    error.message || "چیک آؤٹ لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔";
+    error.message || "چیک آؤٹ لوڈ نہیں ہو سکا۔";
   }
  }
 
@@ -430,7 +714,7 @@ a{text-decoration:none;color:inherit}
   let count = 0;
   let subtotal = 0;
   let delivery = 0;
-  let currency = "USD";
+  let currency = "IQD";
 
   cartRows.forEach(row=>{
 
@@ -438,11 +722,10 @@ a{text-decoration:none;color:inherit}
    const quantity = Number(row.quantity || 1);
    const price = Number(product.price || 0);
 
-   currency = String(product.currency || "USD").toUpperCase();
+   currency = String(product.currency || "IQD").toUpperCase();
+
    count += quantity;
    subtotal += price * quantity;
-
-   // موجودہ SQL Checkout V2 کے مطابق فی کارٹ پروڈکٹ لائن ڈیلیوری فیس
    delivery += Number(product.delivery_fee || 0);
 
    const line = document.createElement("div");
@@ -497,8 +780,8 @@ a{text-decoration:none;color:inherit}
 
   const rows = [
    ["مصنوعات کی رقم",subtotal],
-   ["ڈیلیوری فیس",delivery],
-   ["موجودہ اندازاً کل",subtotal+delivery]
+   ["ڈیلیوری فیس (اندازاً)",delivery],
+   ["اندازاً کل رقم",subtotal+delivery]
   ];
 
   rows.forEach((entry,index)=>{
@@ -541,13 +824,6 @@ a{text-decoration:none;color:inherit}
    return null;
   }
 
-  if(firstName.length > 60 || lastName.length > 60 ||
-     phone.length > 25 || country.length > 80 ||
-     city.length > 80 || address.length > 500){
-   showMessage("درج کی گئی معلومات مقررہ حد سے زیادہ ہیں۔","error");
-   return null;
-  }
-
   return {
    recipient_name:(firstName+" "+lastName).trim(),
    phone:phone,
@@ -562,6 +838,6 @@ a{text-decoration:none;color:inherit}
 
  function setSubmitting(value){
   submitting = value;
+
   const button = $("submitButton");
   button.disabled = value;
-  butt
