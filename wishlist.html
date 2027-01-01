@@ -1,525 +1,369 @@
-<!DOCTYPE html><html lang="ur" dir="rtl">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10243a">
-<title>My Wishlist — Farwa World</title><style>
-:root{
---navy:#10243a;
---teal:#176b87;
---gold:#e5ad45;
---bg:#f3f6fa;
---white:#fff;
---text:#243447;
---muted:#7b8998;
---border:#e7edf2;
---red:#e65353;
---green:#159b69;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>My Wishlist | Farwa World</title>  <style>
+    :root {
+      --navy: #10243a;
+      --teal: #176b87;
+      --gold: #e5ad45;
+      --bg: #f4f7fa;
+      --text: #243447;
+      --muted: #718096;
+      --border: #e5eaf0;
+      --white: #fff;
+    }
 
-.header{
-background:var(--navy);color:white;padding:15px 5%;
-display:flex;justify-content:space-between;align-items:center;
-gap:15px;flex-wrap:wrap;
-}
-.logo{font-size:25px;font-weight:900;color:var(--gold)}
-.header-actions{display:flex;gap:9px;align-items:center}
-.header-btn{
-border:1px solid #ffffff35;background:#ffffff12;
-color:white;padding:9px 13px;border-radius:10px;
-}
-.container{max-width:1250px;margin:auto;padding:24px 15px}
-.hero{
-background:linear-gradient(120deg,#10243a,#176b87);
-color:white;padding:30px;border-radius:20px;
-position:relative;overflow:hidden;
-}
-.hero h1{font-size:29px;margin-bottom:8px}
-.hero p{color:#e0edf3;font-size:14px}
-.hero-icon{position:absolute;left:25px;top:15px;font-size:65px;opacity:.18}
+    * { box-sizing: border-box; }
 
-.stats{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:13px;margin:20px 0;
-}
-.stat{
-background:white;padding:18px;border-radius:14px;
-box-shadow:0 3px 15px #10243a08;
-}
-.stat-icon{font-size:24px}
-.stat strong{display:block;font-size:23px;color:var(--navy);margin-top:6px}
-.stat small{color:var(--muted)}
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
 
-.toolbar{
-background:white;border-radius:15px;padding:15px;
-display:flex;justify-content:space-between;
-gap:12px;flex-wrap:wrap;margin-bottom:18px;
-}
-.search{
-flex:1;min-width:180px;
-padding:11px 13px;border:1px solid var(--border);
-border-radius:10px;outline:none;
-}
-.search:focus{border-color:var(--teal)}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters select{
-border:1px solid var(--border);border-radius:9px;
-padding:10px;background:white;color:var(--text);
-}
-.tool-btn{
-border:0;background:#edf4f7;color:var(--navy);
-padding:10px 13px;border-radius:9px;font-weight:bold;
-}
-.tool-btn.primary{background:var(--navy);color:white}
-.tool-btn.danger{background:#fff0f0;color:var(--red)}
+    a { text-decoration: none; color: inherit; }
 
-.collection-bar{
-display:flex;gap:9px;overflow-x:auto;
-padding:5px 0 15px;
-}
-.collection{
-white-space:nowrap;padding:9px 15px;
-border:1px solid var(--border);background:white;
-border-radius:20px;
-}
-.collection.active{background:var(--navy);color:white}
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 10px 5%;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
 
-.section-title{
-display:flex;justify-content:space-between;
-align-items:center;margin:15px 0;
-}
-.section-title h2{font-size:21px;color:var(--navy)}
-.product-grid{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:16px;
-}
-.card{
-background:white;border:1px solid var(--border);
-border-radius:15px;overflow:hidden;position:relative;
-transition:.2s;
-}
-.card:hover{transform:translateY(-4px);box-shadow:0 9px 25px #10243a12}
-.product-image{
-height:190px;background:#f3f6f8;
-position:relative;display:flex;align-items:center;
-justify-content:center;
-}
-.product-image img{width:100%;height:100%;object-fit:contain}
-.heart{
-position:absolute;top:10px;right:10px;
-border:0;background:white;border-radius:50%;
-width:36px;height:36px;color:var(--red);font-size:19px;
-box-shadow:0 2px 10px #0001;
-}
-.product-badge{
-position:absolute;top:12px;left:10px;
-background:#fff0e8;color:#d75b39;
-padding:5px 9px;border-radius:6px;font-size:11px;
-}
-.card-body{padding:13px}
-.card-body h3{font-size:15px;margin-bottom:7px}
-.category{font-size:11px;color:var(--teal)}
-.rating{color:#e6a72c;font-size:13px}
-.price-row{display:flex;align-items:center;gap:8px;margin:10px 0}
-.price{font-weight:900;color:var(--navy);font-size:19px}
-.old-price{font-size:12px;text-decoration:line-through;color:#999}
-.stock{font-size:12px;color:var(--green)}
-.card-actions{display:flex;gap:7px;margin-top:12px}
-.card-actions button{
-flex:1;border:0;padding:10px 5px;
-border-radius:8px;font-size:12px;font-weight:bold;
-}
-.add{background:var(--navy);color:white}
-.details{background:#edf4f7;color:var(--navy)}
-.compare-select{font-size:12px;margin-top:10px;color:var(--muted)}
+    header {
+      background: white;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,.04);
+    }
 
-.panel{
-background:white;border-radius:16px;
-padding:20px;margin-top:22px;
-}
-.panel h2{color:var(--navy);font-size:19px;margin-bottom:15px}
-.panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.panel-item{
-background:#f5f8fa;padding:15px;border-radius:12px;
-font-size:13px;
-}
-.panel-item strong{display:block;margin:5px 0;color:var(--navy)}
-.panel-item p{color:var(--muted)}
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--navy);
+    }
 
-.compare-table{
-width:100%;border-collapse:collapse;
-font-size:13px;overflow:auto;
-}
-.compare-table th,.compare-table td{
-padding:12px;border:1px solid var(--border);
-text-align:center;
-}
-.compare-table th{background:#f3f6fa}
+    .logo span { color: var(--gold); }
 
-.empty{
-background:white;text-align:center;padding:60px 20px;
-border-radius:17px;grid-column:1/-1;
-}
-.empty .icon{font-size:55px}
-.empty h2{margin:12px;color:var(--navy)}
-.empty p{color:var(--muted);margin-bottom:15px}
-.hidden{display:none!important}
+    .back {
+      background: var(--navy);
+      color: white;
+      padding: 11px 17px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
 
-.footer{
-background:var(--navy);color:white;
-text-align:center;padding:25px;margin-top:35px;
-}
-.toast{
-position:fixed;bottom:20px;left:50%;
-transform:translate(-50%,100px);
-background:var(--navy);color:white;
-padding:13px 20px;border-radius:12px;
-z-index:99;transition:.3s;
-}
-.toast.show{transform:translate(-50%,0)}
+    .container {
+      max-width: 1200px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
 
-@media(max-width:850px){
-.product-grid{grid-template-columns:repeat(2,1fr)}
-.stats{grid-template-columns:repeat(2,1fr)}
-.panel-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:450px){
-.hero h1{font-size:23px}
-.product-image{height:145px}
-.card-body h3{font-size:13px}
-.product-grid{gap:10px}
-.panel-grid{grid-template-columns:1fr}
-.header{padding:12px}
-}
-</style></head><body><header class="header">
-<a href="index.html" class="logo">🌍 Farwa World</a>
-<div class="header-actions">
-<a href="marketplace.html" class="header-btn">🛍️ Shop</a>
-<a href="cart.html" class="header-btn">🛒 Cart</a>
+    .heading {
+      margin-bottom: 25px;
+    }
+
+    .heading h1 {
+      color: var(--navy);
+      font-size: 30px;
+      margin: 0 0 8px;
+    }
+
+    .heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 6px 22px rgba(16,36,58,.05);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      padding: 12px;
+      background: #f5f7f9;
+    }
+
+    .product-info { padding: 15px; }
+
+    .product-name {
+      font-weight: bold;
+      color: var(--navy);
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .category {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: var(--teal);
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      border: 0;
+      padding: 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .view {
+      background: var(--navy);
+      color: white;
+      flex: 1;
+    }
+
+    .remove {
+      background: #fff0f0;
+      color: #b83b3b;
+    }
+
+    .empty {
+      background: white;
+      border-radius: 14px;
+      padding: 60px 20px;
+      text-align: center;
+      box-shadow: 0 6px 22px rgba(16,36,58,.05);
+    }
+
+    .empty-icon {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
+
+    .empty h2 { color: var(--navy); }
+
+    .empty p { color: var(--muted); }
+
+    .shop {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 13px 20px;
+      border-radius: 9px;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .note {
+      background: #fff8e9;
+      color: #85651e;
+      padding: 14px;
+      border-radius: 9px;
+      margin-top: 25px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 28px 15px;
+      margin-top: 45px;
+      font-size: 13px;
+    }
+
+    @media(max-width: 950px) {
+      .wishlist-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media(max-width: 650px) {
+      .wishlist-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .product-card img { height: 145px; }
+      .product-info { padding: 11px; }
+      .heading h1 { font-size: 25px; }
+    }
+
+    @media(max-width: 360px) {
+      .wishlist-grid { grid-template-columns: 1fr; }
+    }
+  </style></head><body>  <div class="topbar">
+    <span>Welcome to Farwa World</span>
+    <span>One World, Every Need</span>
+  </div>  <header>
+    <a href="index.html" class="logo">Farwa <span>World</span></a>
+    <a href="marketplace.html" class="back">← Marketplace</a>
+  </header>  <main class="container"><div class="heading">
+  <h1>♡ My Wishlist</h1>
+  <p>Your saved and favorite products.</p>
 </div>
-</header><main class="container"><section class="hero">
-<div class="hero-icon">♥</div>
-<h1>❤️ My Smart Wishlist</h1>
-<p>Your favorite products, smart shopping and personalized collections — all in one place.</p>
-</section><section class="stats">
-<div class="stat">
-<div class="stat-icon">❤️</div>
-<strong id="totalCount">0</strong>
-<small>Saved Products</small>
+
+<div id="wishlistContent"></div>
+
+<div class="note">
+  <strong>Note:</strong> Your wishlist is currently saved on this device
+  using browser storage. Account-based synchronization will be added later.
 </div>
-<div class="stat">
-<div class="stat-icon">🛒</div>
-<strong id="cartCount">0</strong>
-<small>Cart Items</small>
-</div>
-<div class="stat">
-<div class="stat-icon">📁</div>
-<strong id="collectionCount">3</strong>
-<small>Collections</small>
-</div>
-<div class="stat">
-<div class="stat-icon">💰</div>
-<strong id="totalValue">$0</strong>
-<small>Wishlist Value</small>
-</div>
-</section><section class="toolbar">
-<input class="search" id="search" type="search" placeholder="🔍 Search your favorite products...">
-<div class="filters">
-<select id="sort">
-<option value="default">Sort: Default</option>
-<option value="low">Price: Low to High</option>
-<option value="high">Price: High to Low</option>
-<option value="name">Name: A to Z</option>
-</select>
-<select id="category">
-<option value="all">All Categories</option>
-<option value="Electronics">Electronics</option>
-<option value="Fashion">Fashion</option>
-<option value="Home">Home</option>
-<option value="Sports">Sports</option>
-</select>
-</div>
-<button class="tool-btn primary" onclick="shareWishlist()">📤 Share</button>
-<button class="tool-btn" onclick="exportWishlist()">⬇ Export</button>
-</section><div class="collection-bar">
-<button class="collection active" data-collection="all">All Favorites</button>
-<button class="collection" data-collection="Electronics">📱 Electronics</button>
-<button class="collection" data-collection="Fashion">👕 Fashion</button>
-<button class="collection" data-collection="Home">🏠 Home</button>
-<button class="collection" data-collection="Sports">⚽ Sports</button>
-</div><div class="section-title">
-<h2>My Favorite Products</h2>
-<button class="tool-btn danger" onclick="clearWishlist()">Clear All</button>
-</div><section class="product-grid" id="productGrid"></section><section class="panel">
-<h2>⚖️ Smart Product Comparison</h2>
-<p style="font-size:13px;color:#788696;margin-bottom:15px">
-Select products using the comparison checkbox to compare their prices and details.
-</p>
-<div id="comparisonArea">
-<p style="color:#788696;font-size:13px">No products selected for comparison.</p>
-</div>
-<button class="tool-btn primary" style="margin-top:15px" onclick="clearComparison()">Clear Comparison</button>
-</section><section class="panel">
-<h2>✨ Smart Shopping Center</h2>
-<div class="panel-grid">
-<div class="panel-item">🔔<strong>Price Drop Alerts</strong><p>Save your target prices. Real price notifications require a connected seller/database service.</p></div>
-<div class="panel-item">📊<strong>Price History</strong><p>Historical price charts become available when seller price data is connected.</p></div>
-<div class="panel-item">🧠<strong>Smart Suggestions</strong><p>Discover products based on your saved categories.</p></div>
-<div class="panel-item">📦<strong>Stock Monitor</strong><p>See availability information supplied by the seller.</p></div>
-<div class="panel-item">📁<strong>Collections</strong><p>Organize favorite products by shopping category.</p></div>
-<div class="panel-item">🌐<strong>Global Shopping</strong><p>Prepare your favorites for worldwide shopping features.</p></div>
-</div>
-</section><section class="panel">
-<h2>🔔 My Price Watchlist</h2>
-<p style="font-size:13px;color:#788696">
-Price tracking requires live seller price feeds. Your saved products remain available in this browser.
-</p>
-</section></main><footer class="footer">
-<h2>🌍 Farwa World</h2>
-<p>Everything the World Needs, All in One Place.</p>
-<p>© 2027 Farwa World. All Rights Reserved.</p>
-</footer><div class="toast" id="toast"></div><script>
-const sampleProducts=[
-{id:"FW-DEMO-01",name:"Premium Wireless Headphones",price:89.99,oldPrice:129.99,category:"Electronics",rating:4.8,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30a?w=600"},
-{id:"FW-DEMO-02",name:"Modern Smart Watch",price:65,oldPrice:89,category:"Electronics",rating:4.7,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
-{id:"FW-DEMO-03",name:"Premium Sports Shoes",price:55,oldPrice:75,category:"Fashion",rating:4.6,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
-{id:"FW-DEMO-04",name:"Modern Home Chair",price:120,oldPrice:150,category:"Home",rating:4.9,image:"https://images.unsplash.com/photo-1503602642458-232111445657?w=600"},
-{id:"FW-DEMO-05",name:"Classic Camera",price:220,oldPrice:250,category:"Electronics",rating:4.8,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600"},
-{id:"FW-DEMO-06",name:"Travel Backpack",price:42,oldPrice:60,category:"Fashion",rating:4.5,image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
-{id:"FW-DEMO-07",name:"Fitness Equipment",price:75,oldPrice:99,category:"Sports",rating:4.7,image:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600"},
-{id:"FW-DEMO-08",name:"Modern Table Lamp",price:35,oldPrice:49,category:"Home",rating:4.6,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"}
-];
 
-function read(key,fallback=[]){
-try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}
-catch{return fallback}
-}
+  </main>  <footer>
+    <div>© 2027 Farwa World. All Rights Reserved.</div>
+    <div style="margin-top:8px;">Everything the World Needs, All in One Place.</div>
+  </footer>  <script>
+    const WISHLIST_KEY = "farwa_world_wishlist";
+    const PLACEHOLDER =
+      "https://placehold.co/400x300/f1f5f9/10243a?text=Farwa+World";
 
-function write(key,value){
-localStorage.setItem(key,JSON.stringify(value));
-}
+    const content = document.getElementById("wishlistContent");
 
-let wishlist=read("farwa_world_wishlist");
-let comparison=[];
-let activeCollection="all";
+    function getWishlist() {
+      try {
+        const data = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+        return Array.isArray(data) ? data : [];
+      } catch {
+        return [];
+      }
+    }
 
-function toast(message){
-const el=document.getElementById("toast");
-el.textContent=message;
-el.classList.add("show");
-setTimeout(()=>el.classList.remove("show"),2400);
-}
+    function saveWishlist(items) {
+      localStorage.setItem(WISHLIST_KEY, JSON.stringify(items));
+    }
 
-function money(value){
-return "$"+Number(value||0).toFixed(2);
-}
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
 
-function getProducts(){
-return wishlist.map(item=>{
-const sample=sampleProducts.find(p=>p.id===item.id);
-return {...(sample||{}),...item};
-}).filter(item=>item.id);
-}
+    function safeImage(value) {
+      try {
+        const url = new URL(value, window.location.href);
+        if (url.protocol === "https:" ||
+            url.origin === window.location.origin) {
+          return url.href;
+        }
+      } catch {}
+      return PLACEHOLDER;
+    }
 
-function updateStats(){
-const products=getProducts();
-document.getElementById("totalCount").textContent=products.length;
-document.getElementById("cartCount").textContent=read("farwa_world_cart").reduce((sum,item)=>sum+Number(item.quantity||0),0);
-document.getElementById("totalValue").textContent=money(products.reduce((sum,item)=>sum+Number(item.price||0),0));
-}
+    function getPrice(item) {
+      const price = Number(item.price);
+      if (item.price === null || item.price === undefined ||
+          item.price === "" || !Number.isFinite(price) || price < 0) {
+        return "Price unavailable";
+      }
+      return "$" + price.toLocaleString("en-US");
+    }
 
-function render(){
-const grid=document.getElementById("productGrid");
-let products=getProducts();
+    function renderWishlist() {
+      const items = getWishlist();
 
-const query=document.getElementById("search").value.toLowerCase();
-const category=document.getElementById("category").value;
-const sort=document.getElementById("sort").value;
+      if (!items.length) {
+        content.innerHTML = `
+          <div class="empty">
+            <div class="empty-icon">♡</div>
+            <h2>Your Wishlist is Empty</h2>
+            <p>Save products you like to find them here later.</p>
+            <a href="marketplace.html" class="shop">
+              Explore Marketplace
+            </a>
+          </div>
+        `;
+        return;
+      }
 
-if(activeCollection!=="all"){
-products=products.filter(p=>p.category===activeCollection);
-}
-if(category!=="all"){
-products=products.filter(p=>p.category===category);
-}
-if(query){
-products=products.filter(p=>(p.name||"").toLowerCase().includes(query));
-}
-if(sort==="low")products.sort((a,b)=>a.price-b.price);
-if(sort==="high")products.sort((a,b)=>b.price-a.price);
-if(sort==="name")products.sort((a,b)=>a.name.localeCompare(b.name));
+      content.innerHTML = `
+        <div class="wishlist-grid">
+          ${items.map((item, index) => {
+            const name = escapeHTML(item.name || "Product");
+            const category = escapeHTML(item.category || "General");
+            const seller = escapeHTML(item.seller || "Demo Seller");
+            const image = escapeHTML(safeImage(item.image));
+            const price = escapeHTML(getPrice(item));
 
-if(!products.length){
-grid.innerHTML=`
-<div class="empty">
-<div class="icon">❤️</div>
-<h2>Your Wishlist is Waiting!</h2>
-<p>No matching favorite products found.</p>
-<a href="marketplace.html"><button class="tool-btn primary">Explore Marketplace</button></a>
-</div>`;
-}else{
-grid.innerHTML=products.map(p=>`
-<article class="card">
-<div class="product-image">
-<img src="${p.image||""}" alt="${escapeHTML(p.name)}" loading="lazy">
-<span class="product-badge">FAVORITE</span>
-<button class="heart" onclick="removeProduct('${p.id}')" aria-label="Remove favorite">♥</button>
-</div>
-<div class="card-body">
-<div class="category">${escapeHTML(p.category||"Product")}</div>
-<h3>${escapeHTML(p.name||"Product")}</h3>
-<div class="rating">★★★★★ <span style="color:#788696">${p.rating||"New"}</span></div>
-<div class="price-row">
-<span class="price">${money(p.price)}</span>
-${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}
-</div>
-<div class="stock">● Saved in your wishlist</div>
-<label class="compare-select">
-<input type="checkbox" ${comparison.includes(p.id)?"checked":""} onchange="toggleCompare('${p.id}')">
- Compare
-</label>
-<div class="card-actions">
-<button class="add" onclick="addCart('${p.id}')">🛒 Add to Cart</button>
-<button class="details" onclick="openDetails('${p.id}')">View</button>
-</div>
-</div>
-</article>
-`).join("");
-}
-updateStats();
-renderComparison();
-}
+            const query = new URLSearchParams({
+              name: item.name || "Product",
+              category: item.category || "General",
+              seller: item.seller || "Demo Seller",
+              image: safeImage(item.image),
+              price: item.price ?? ""
+            }).toString();
 
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[char]);
-}
+            return `
+              <article class="product-card">
+                <img
+                  src="${image}"
+                  alt="${name}"
+                  onerror="this.src='${PLACEHOLDER}'"
+                >
 
-function removeProduct(id){
-wishlist=wishlist.filter(item=>item.id!==id);
-write("farwa_world_wishlist",wishlist);
-comparison=comparison.filter(item=>item!==id);
-render();
-toast("Product removed from Wishlist");
-}
+                <div class="product-info">
+                  <div class="product-name">${name}</div>
+                  <div class="category">${category}</div>
+                  <div class="category">Seller: ${seller}</div>
+                  <div class="price">${price}</div>
 
-function clearWishlist(){
-if(!wishlist.length)return toast("Wishlist is already empty");
-if(!confirm("Remove all favorite products?"))return;
-wishlist=[];
-write("farwa_world_wishlist",wishlist);
-comparison=[];
-render();
-toast("Wishlist cleared");
-}
+                  <div class="actions">
+                    <a class="view" href="product-details.html?${query}">
+                      <button class="view" type="button">View Product</button>
+                    </a>
 
-function addCart(id){
-const product=getProducts().find(p=>p.id===id);
-if(!product)return;
-const cart=read("farwa_world_cart");
-const existing=cart.find(item=>item.id===id);
-if(existing)existing.quantity=(Number(existing.quantity)||1)+1;
-else cart.push({
-id:product.id,
-name:product.name,
-price:product.price,
-image:product.image,
-quantity:1
-});
-write("farwa_world_cart",cart);
-updateStats();
-toast("✓ Added to Shopping Cart");
-}
+                    <button class="remove" type="button"
+                      data-remove="${index}">
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
 
-function openDetails(id){
-if(id.startsWith("FW-DEMO-")){
-return toast("Demo product: connect real marketplace product links");
-}
-window.location.href="product-details.html?id="+encodeURIComponent(id);
-}
+    content.addEventListener("click", event => {
+      const button = event.target.closest("[data-remove]");
+      if (!button) return;
 
-function toggleCompare(id){
-if(comparison.includes(id)){
-comparison=comparison.filter(item=>item!==id);
-}else{
-if(comparison.length>=4){
-toast("You can compare up to 4 products");
-render();
-return;
-}
-comparison.push(id);
-}
-renderComparison();
-}
+      const index = Number(button.dataset.remove);
+      const items = getWishlist();
 
-function renderComparison(){
-const area=document.getElementById("comparisonArea");
-const products=getProducts().filter(p=>comparison.includes(p.id));
-if(!products.length){
-area.innerHTML='<p style="color:#788696;font-size:13px">No products selected for comparison.</p>';
-return;
-}
-area.innerHTML=`
-<div style="overflow-x:auto">
-<table class="compare-table">
-<tr><th>Feature</th>${products.map(p=>`<th>${escapeHTML(p.name)}</th>`).join("")}</tr>
-<tr><td>Price</td>${products.map(p=>`<td>${money(p.price)}</td>`).join("")}</tr>
-<tr><td>Category</td>${products.map(p=>`<td>${escapeHTML(p.category||"Product")}</td>`).join("")}</tr>
-<tr><td>Rating</td>${products.map(p=>`<td>${p.rating||"Not available"}</td>`).join("")}</tr>
-</table></div>`;
-}
+      if (!Number.isInteger(index) || index < 0 || index >= items.length) {
+        return;
+      }
 
-function clearComparison(){
-comparison=[];
-render();
-toast("Comparison cleared");
-}
+      items.splice(index, 1);
+      saveWishlist(items);
+      renderWishlist();
+    });
 
-function shareWishlist(){
-const products=getProducts();
-if(!products.length)return toast("Your Wishlist is empty");
-const textContent="My Farwa World Wishlist:\n"+products.map(p=>p.name+" - "+money(p.price)).join("\n");
-if(navigator.share){
-navigator.share({title:"Farwa World Wishlist",text:textContent}).catch(()=>{});
-}else if(navigator.clipboard){
-navigator.clipboard.writeText(textContent).then(()=>toast("Wishlist copied!"));
-}else{
-toast("Sharing is not supported on this browser");
-}
-}
-
-function exportWishlist(){
-const products=getProducts();
-if(!products.length)return toast("Nothing to export");
-const blob=new Blob([JSON.stringify(products,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const link=document.createElement("a");
-link.href=url;
-link.download="farwa-world-wishlist.json";
-link.click();
-URL.revokeObjectURL(url);
-toast("Wishlist exported");
-}
-
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("sort").addEventListener("change",render);
-document.getElementById("category").addEventListener("change",render);
-
-document.querySelectorAll(".collection").forEach(button=>{
-button.addEventListener("click",()=>{
-document.querySelectorAll(".collection").forEach(el=>el.classList.remove("active"));
-button.classList.add("active");
-activeCollection=button.dataset.collection;
-render();
-});
-});
-
-render();
-</script></body>
-</html>
+    renderWishlist();
+  </script></body>
+</html> 
