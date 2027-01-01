@@ -1059,3 +1059,625 @@ footer span {
 
         <button
           type="reset"
+          class="secondary-btn"
+        >
+          Reset Form
+        </button>
+
+      </div>
+
+      <div
+        id="message"
+        class="message"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <div class="notice">
+
+        <strong>🔒 Important Development Notice</strong><br>
+
+        This version saves product drafts privately in the
+        browser's IndexedDB storage on this device.
+
+        <br><br>
+
+        Products are not published publicly, and images are
+        not uploaded to an online server.
+
+        <br><br>
+
+        Seller authentication, cloud storage, moderation,
+        product approval, online publishing and secure
+        inventory synchronization will be integrated
+        when the Farwa World backend is ready.
+
+      </div>
+
+    </section>
+
+  </form>
+
+</main>
+
+<footer>
+
+  © 2027 <span>Farwa World</span>. All Rights Reserved.
+
+  <br>
+  Everything the World Needs, All in One Place.
+
+</footer>
+
+<script>
+
+/* ==================================
+   FARWA WORLD PRODUCT MANAGEMENT
+================================== */
+
+const DB_NAME = "FarwaWorldDatabase";
+const DB_VERSION = 1;
+const STORE_NAME = "productDrafts";
+
+const form = document.getElementById("productForm");
+const imageInput = document.getElementById("productImages");
+const imageGrid = document.getElementById("imageGrid");
+const uploadArea = document.getElementById("uploadArea");
+const message = document.getElementById("message");
+const saveButton = document.getElementById("saveButton");
+
+let selectedImages = [];
+let database = null;
+
+/* MESSAGE */
+
+function showMessage(text, type) {
+
+  message.textContent = text;
+  message.className = "message " + type;
+
+  message.scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
+
+}
+
+/* DATABASE */
+
+function openDatabase() {
+
+  return new Promise((resolve, reject) => {
+
+    if (!("indexedDB" in window)) {
+      reject(new Error("IndexedDB is not supported."));
+      return;
+    }
+
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+    request.onupgradeneeded = event => {
+
+      const db = event.target.result;
+
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+
+        const store = db.createObjectStore(
+          STORE_NAME,
+          { keyPath:"id" }
+        );
+
+        store.createIndex(
+          "createdAt",
+          "createdAt",
+          { unique:false }
+        );
+
+        store.createIndex(
+          "status",
+          "status",
+          { unique:false }
+        );
+
+      }
+
+    };
+
+    request.onsuccess = () => {
+
+      database = request.result;
+
+      database.onversionchange = () => {
+        database.close();
+      };
+
+      resolve(database);
+
+    };
+
+    request.onerror = () => {
+      reject(request.error);
+    };
+
+  });
+
+}
+
+/* IMAGE PREVIEW */
+
+function renderImages() {
+
+  imageGrid.innerHTML = "";
+
+  selectedImages.forEach((item, index) => {
+
+    const objectURL = URL.createObjectURL(item.file);
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className = "image-item";
+
+    const img = document.createElement("img");
+
+    img.src = objectURL;
+    img.alt = "Product image " + (index + 1);
+
+    img.onload = () => {
+      URL.revokeObjectURL(objectURL);
+    };
+
+    const remove = document.createElement("button");
+
+    remove.type = "button";
+    remove.className = "remove-image";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Remove image " + (index + 1));
+
+    remove.addEventListener("click", () => {
+
+      selectedImages.splice(index, 1);
+
+      renderImages();
+
+    });
+
+    wrapper.appendChild(img);
+
+    if (index === 0) {
+
+      const badge = document.createElement("div");
+
+      badge.className = "main-image-label";
+      badge.textContent = "MAIN IMAGE";
+
+      wrapper.appendChild(badge);
+
+    }
+
+    wrapper.appendChild(remove);
+
+    imageGrid.appendChild(wrapper);
+
+  });
+
+}
+
+/* ADD IMAGES */
+
+function addImages(files) {
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  for (const file of Array.from(files)) {
+
+    if (!allowedTypes.includes(file.type)) {
+
+      showMessage(
+        "Only JPG, PNG and WebP images are allowed.",
+        "error"
+      );
+
+      continue;
+
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+
+      showMessage(
+        "Each image must be 5 MB or smaller.",
+        "error"
+      );
+
+      continue;
+
+    }
+
+    if (selectedImages.length >= 5) {
+
+      showMessage(
+        "You can upload a maximum of 5 images.",
+        "error"
+      );
+
+      break;
+
+    }
+
+    selectedImages.push({
+      file:file,
+      name:file.name,
+      type:file.type,
+      size:file.size
+    });
+
+  }
+
+  renderImages();
+
+  imageInput.value = "";
+
+}
+
+/* FILE INPUT */
+
+imageInput.addEventListener("change", () => {
+
+  addImages(imageInput.files);
+
+});
+
+/* DRAG AND DROP */
+
+uploadArea.addEventListener("dragover", event => {
+
+  event.preventDefault();
+
+  uploadArea.classList.add("dragover");
+
+});
+
+uploadArea.addEventListener("dragleave", () => {
+
+  uploadArea.classList.remove("dragover");
+
+});
+
+uploadArea.addEventListener("drop", event => {
+
+  event.preventDefault();
+
+  uploadArea.classList.remove("dragover");
+
+  addImages(event.dataTransfer.files);
+
+});
+
+/* DESCRIPTION COUNTER */
+
+const description = document.getElementById("description");
+
+description.addEventListener("input", () => {
+
+  document.getElementById("descriptionCount").textContent =
+    description.value.length;
+
+});
+
+/* VALIDATE NUMBERS */
+
+function getNumber(id, optional = false) {
+
+  const input = document.getElementById(id);
+
+  const raw = input.value.trim();
+
+  if (optional && raw === "") {
+    return null;
+  }
+
+  const number = Number(raw);
+
+  if (!Number.isFinite(number)) {
+    throw new Error("Please enter a valid number.");
+  }
+
+  return number;
+
+}
+
+/* COLLECT PRODUCT */
+
+function collectProduct() {
+
+  const price = getNumber("price");
+
+  const comparePrice = getNumber("comparePrice", true);
+
+  const stock = getNumber("stock");
+
+  const shippingCost = getNumber("shippingCost", true);
+
+  const minOrder = getNumber("minOrder");
+
+  if (price <= 0) {
+    throw new Error("Selling price must be greater than zero.");
+  }
+
+  if (comparePrice !== null) {
+
+    if (comparePrice <= price) {
+
+      throw new Error(
+        "Original price must be greater than selling price."
+      );
+
+    }
+
+  }
+
+  if (!Number.isInteger(stock) || stock < 0) {
+
+    throw new Error(
+      "Stock quantity must be a whole number greater than or equal to zero."
+    );
+
+  }
+
+  if (!Number.isInteger(minOrder) || minOrder < 1) {
+
+    throw new Error(
+      "Minimum order quantity must be at least 1."
+    );
+
+  }
+
+  if (shippingCost !== null && shippingCost < 0) {
+
+    throw new Error(
+      "Shipping cost cannot be negative."
+    );
+
+  }
+
+  if (minOrder > stock && stock > 0) {
+
+    throw new Error(
+      "Minimum order quantity cannot exceed available stock."
+    );
+
+  }
+
+  if (stock === 0 && document.getElementById("stockStatus").value !== "Out of Stock") {
+
+    throw new Error(
+      "Please select Out of Stock when quantity is zero."
+    );
+
+  }
+
+  const product = {
+
+    id:"FW-DRAFT-" + Date.now() + "-" +
+       Math.random().toString(36).slice(2,7),
+
+    name:document.getElementById("productName").value.trim(),
+
+    category:document.getElementById("category").value,
+
+    subcategory:document.getElementById("subcategory").value.trim(),
+
+    brand:document.getElementById("brand").value.trim(),
+
+    sku:document.getElementById("sku").value.trim(),
+
+    condition:document.getElementById("condition").value,
+
+    unit:document.getElementById("unit").value,
+
+    description:description.value.trim(),
+
+    tags:document.getElementById("tags").value
+      .split(",")
+      .map(tag => tag.trim())
+      .filter(Boolean),
+
+    currency:document.getElementById("currency").value,
+
+    price:price,
+
+    comparePrice:comparePrice,
+
+    stock:stock,
+
+    stockStatus:stock === 0
+      ? "Out of Stock"
+      : document.getElementById("stockStatus").value,
+
+    minOrder:minOrder,
+
+    shipping:document.getElementById("shipping").value,
+
+    deliveryTime:document.getElementById("deliveryTime").value,
+
+    shippingCost:shippingCost,
+
+    returnPolicy:document.getElementById("returnPolicy").value,
+
+    seller:document.getElementById("seller").value.trim(),
+
+    sellerType:document.getElementById("sellerType").value,
+
+    country:document.getElementById("country").value.trim(),
+
+    location:document.getElementById("location").value.trim(),
+
+    images:selectedImages.map(item => ({
+
+      name:item.name,
+
+      type:item.type,
+
+      size:item.size,
+
+      blob:item.file
+
+    })),
+
+    status:"draft",
+
+    createdAt:new Date().toISOString(),
+
+    updatedAt:new Date().toISOString()
+
+  };
+
+  return product;
+
+}
+
+/* SAVE TO DATABASE */
+
+function saveProduct(product) {
+
+  return new Promise((resolve, reject) => {
+
+    if (!database) {
+
+      reject(new Error("Database is not ready."));
+
+      return;
+
+    }
+
+    const transaction = database.transaction(
+      [STORE_NAME],
+      "readwrite"
+    );
+
+    const store = transaction.objectStore(STORE_NAME);
+
+    store.add(product);
+
+    transaction.oncomplete = () => {
+      resolve(true);
+    };
+
+    transaction.onerror = () => {
+      reject(transaction.error);
+    };
+
+    transaction.onabort = () => {
+      reject(transaction.error || new Error("Save cancelled."));
+    };
+
+  });
+
+}
+
+/* FORM SUBMISSION */
+
+form.addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  if (!form.reportValidity()) {
+    return;
+  }
+
+  saveButton.disabled = true;
+
+  saveButton.textContent = "Saving Product...";
+
+  try {
+
+    if (!database) {
+      await openDatabase();
+    }
+
+    const product = collectProduct();
+
+    await saveProduct(product);
+
+    showMessage(
+      "✓ Product draft saved successfully! Product ID: " +
+      product.id +
+      ". Your product is still private and has not been published.",
+      "success"
+    );
+
+    form.reset();
+
+    selectedImages = [];
+
+    renderImages();
+
+    document.getElementById("descriptionCount").textContent = "0";
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+  } catch(error) {
+
+    console.error("Farwa World Product Error:", error);
+
+    showMessage(
+      error.message ||
+      "Unable to save the product. Please check your browser storage.",
+      "error"
+    );
+
+  } finally {
+
+    saveButton.disabled = false;
+
+    saveButton.textContent = "💾 Save Product Draft";
+
+  }
+
+});
+
+/* RESET FORM */
+
+form.addEventListener("reset", () => {
+
+  selectedImages = [];
+
+  imageGrid.innerHTML = "";
+
+  document.getElementById("descriptionCount").textContent = "0";
+
+  message.textContent = "";
+
+  message.className = "message";
+
+});
+
+/* INITIALIZE */
+
+openDatabase()
+  .then(() => {
+
+    console.log("Farwa World Product Database Ready.");
+
+  })
+  .catch(error => {
+
+    console.error("Database Initialization Error:", error);
+
+    showMessage(
+      "Browser database could not be initialized. Please use an updated browser with storage enabled.",
+      "error"
+    );
+
+  });
+
+</script>
+
+</body>
+</html>
