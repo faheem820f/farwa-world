@@ -52,7 +52,8 @@
         margin: 32px auto;
     }
 
-    .form-card {
+    .form-card,
+    .state-card {
         background: white;
         border: 1px solid var(--border);
         border-radius: 15px;
@@ -60,20 +61,25 @@
         box-shadow: 0 5px 20px rgba(16,36,58,.06);
     }
 
-    h2 {
-        color: var(--navy);
-        margin: 0 0 8px;
+    .state-card {
+        text-align: center;
+        padding: 30px 20px;
     }
 
-    .intro {
+    h2, .state-card h3 {
+        color: var(--navy);
+        margin-top: 0;
+    }
+
+    .intro,
+    .state-card p {
         color: var(--muted);
         line-height: 1.6;
-        margin: 0 0 23px;
     }
 
-    .field {
-        margin-bottom: 17px;
-    }
+    .intro { margin-bottom: 23px; }
+
+    .field { margin-bottom: 17px; }
 
     label {
         display: block;
@@ -148,23 +154,6 @@
         color: #17633b;
     }
 
-    .state-card {
-        background: white;
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 30px 20px;
-        text-align: center;
-    }
-
-    .state-card h3 {
-        color: var(--navy);
-    }
-
-    .state-card p {
-        color: var(--muted);
-        line-height: 1.6;
-    }
-
     .state-card a {
         display: inline-block;
         margin-top: 10px;
@@ -191,83 +180,77 @@
 
 <section id="loginState" class="state-card" hidden>
     <h3>Sign in required</h3>
-    <p>Please sign in to your Farwa World account before creating a seller profile.</p>
+    <p>Please sign in before creating a seller profile.</p>
     <a href="auth.html">Sign In / Create Account</a>
 </section>
 
+<section id="errorState" class="state-card" hidden>
+    <h3>Unable to Verify Account</h3>
+    <p id="errorStateMessage">
+        We could not verify your account. Please try again.
+    </p>
+    <button id="retryButton" class="submit-button" type="button">
+        Try Again
+    </button>
+</section>
+
 <section id="existingState" class="state-card" hidden>
-    <h3>Seller profile already exists</h3>
+    <h3>Seller Profile Already Exists</h3>
     <p>Your account already has a seller profile.</p>
     <a href="seller-dashboard.html">Open Seller Dashboard</a>
 </section>
 
 <section id="formSection" class="form-card" hidden>
     <h2>Become a Seller</h2>
+
     <p class="intro">
         Create your business profile on Farwa World.
-        Use accurate information so customers can identify your store.
+        Provide accurate information about your store.
     </p>
 
-    <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+    <div id="formMessage" class="message"
+         role="status" aria-live="polite"></div>
 
     <form id="sellerForm">
 
         <div class="field">
             <label for="storeName">Store / Business Name *</label>
-            <input
-                id="storeName"
-                name="storeName"
-                type="text"
-                maxlength="100"
-                required
-                autocomplete="organization"
-                placeholder="Enter your store name">
+            <input id="storeName" name="storeName"
+                   type="text" maxlength="100" required
+                   autocomplete="organization"
+                   placeholder="Enter your store name">
         </div>
 
         <div class="field">
             <label for="displayName">Public Display Name</label>
-            <input
-                id="displayName"
-                name="displayName"
-                type="text"
-                maxlength="100"
-                autocomplete="name"
-                placeholder="Name customers will see">
+            <input id="displayName" name="displayName"
+                   type="text" maxlength="100"
+                   autocomplete="name"
+                   placeholder="Name customers will see">
         </div>
 
         <div class="field">
             <label for="description">Business Description</label>
-            <textarea
-                id="description"
-                name="description"
-                maxlength="1500"
-                placeholder="Describe your business and what you offer"></textarea>
+            <textarea id="description" name="description"
+                      maxlength="1500"
+                      placeholder="Describe your business and products"></textarea>
             <p class="help">Maximum 1,500 characters.</p>
         </div>
 
         <div class="field">
             <label for="country">Country</label>
-            <input
-                id="country"
-                name="country"
-                type="text"
-                maxlength="80"
-                autocomplete="country-name"
-                placeholder="Enter your country">
+            <input id="country" name="country"
+                   type="text" maxlength="80"
+                   autocomplete="country-name"
+                   placeholder="Enter your country">
         </div>
 
         <div class="field">
             <label for="phone">Business Contact Number</label>
-            <input
-                id="phone"
-                name="phone"
-                type="tel"
-                maxlength="30"
-                autocomplete="tel"
-                placeholder="Enter your business contact number">
-            <p class="help">
-                Enter a contact number you are authorized to use for your business.
-            </p>
+            <input id="phone" name="phone"
+                   type="tel" maxlength="30"
+                   autocomplete="tel"
+                   placeholder="Enter your business contact number">
         </div>
 
         <button id="submitButton" class="submit-button" type="submit">
@@ -283,16 +266,19 @@
     <a href="seller-dashboard.html">Continue to Seller Dashboard</a>
 </section>
 
-</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+</main><script src="js/config.js"></script><script src="supabase-client.js"></script><script>
 "use strict";
 
 (function () {
     const loadingState = document.getElementById("loadingState");
     const loginState = document.getElementById("loginState");
+    const errorState = document.getElementById("errorState");
     const existingState = document.getElementById("existingState");
     const formSection = document.getElementById("formSection");
     const successState = document.getElementById("successState");
 
+    const errorStateMessage = document.getElementById("errorStateMessage");
+    const retryButton = document.getElementById("retryButton");
     const sellerForm = document.getElementById("sellerForm");
     const formMessage = document.getElementById("formMessage");
     const submitButton = document.getElementById("submitButton");
@@ -301,11 +287,16 @@
     let submitting = false;
 
     function showOnly(element) {
-        loadingState.hidden = true;
-        loginState.hidden = true;
-        existingState.hidden = true;
-        formSection.hidden = true;
-        successState.hidden = true;
+        [
+            loadingState,
+            loginState,
+            errorState,
+            existingState,
+            formSection,
+            successState
+        ].forEach(section => {
+            section.hidden = true;
+        });
 
         element.hidden = false;
     }
@@ -318,30 +309,29 @@
     async function getClient() {
         if (!window.FARWA_DB ||
             typeof window.FARWA_DB.getClient !== "function") {
-            throw new Error("Supabase client is unavailable. Check supabase-client.js.");
+            throw new Error(
+                "Supabase client is unavailable. Check js/config.js and supabase-client.js."
+            );
         }
 
-        return window.FARWA_DB.getClient();
+        return await window.FARWA_DB.getClient();
     }
 
-    async function getUser() {
-        if (window.FARWA_DB &&
-            typeof window.FARWA_DB.getCurrentUser === "function") {
-            return await window.FARWA_DB.getCurrentUser();
-        }
-
-        const client = await getClient();
+    async function getUser(client) {
         const result = await client.auth.getUser();
 
         if (result.error) throw result.error;
 
-        return result.data.user;
+        return result.data.user || null;
     }
 
     async function checkSeller() {
+        currentUser = null;
+        showOnly(loadingState);
+
         try {
             const client = await getClient();
-            currentUser = await getUser();
+            currentUser = await getUser(client);
 
             if (!currentUser) {
                 showOnly(loginState);
@@ -365,33 +355,43 @@
 
         } catch (error) {
             console.error("Seller profile check:", error);
-            showOnly(formSection);
-            showMessage(
-                error.message || "Could not verify your seller profile.",
-                "error"
-            );
-            submitButton.disabled = true;
+
+            errorStateMessage.textContent =
+                error.message || "Could not verify your seller profile.";
+
+            showOnly(errorState);
         }
     }
+
+    retryButton.addEventListener("click", checkSeller);
 
     sellerForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         if (submitting) return;
 
-        const storeName = document.getElementById("storeName").value.trim();
-        const displayName = document.getElementById("displayName").value.trim();
-        const description = document.getElementById("description").value.trim();
-        const country = document.getElementById("country").value.trim();
-        const phone = document.getElementById("phone").value.trim();
-
-        if (!storeName) {
-            showMessage("Please enter your store or business name.", "error");
+        if (!currentUser) {
+            showOnly(loginState);
             return;
         }
 
-        if (!currentUser) {
-            showOnly(loginState);
+        const storeName =
+            document.getElementById("storeName").value.trim();
+
+        const displayName =
+            document.getElementById("displayName").value.trim();
+
+        const description =
+            document.getElementById("description").value.trim();
+
+        const country =
+            document.getElementById("country").value.trim();
+
+        const phone =
+            document.getElementById("phone").value.trim();
+
+        if (!storeName) {
+            showMessage("Please enter your store or business name.", "error");
             return;
         }
 
@@ -424,12 +424,16 @@
         } catch (error) {
             console.error("Seller profile creation:", error);
 
-            let message = error.message || "Could not create seller profile.";
+            let message = error.message ||
+                "Could not create seller profile.";
 
             if (error.code === "23505") {
                 message = "A seller profile already exists for this account.";
             } else if (error.code === "42501") {
-                message = "Database permission denied. Seller registration policy needs to be checked.";
+                message = "Database permission denied. Please check seller registration policies.";
+            } else if (error.code === "23502" ||
+                       error.code === "42703") {
+                message = "The seller database columns do not match this form. Database schema needs to be checked.";
             }
 
             showMessage(message, "error");
