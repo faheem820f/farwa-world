@@ -3,12 +3,12 @@
 /*
 
 * FARWA WORLD — SUPABASE CLIENT
-* Shared connection for the real production backend.
-* Uses the public Publishable Key only.
+* Shared connection for authentication and database.
+* Uses public Publishable Key only.
   */
 
 (function () {
-if (window.FARWA_SUPABASE_READY) return;
+if (window.FARWA_DB) return;
 
 const config = window.FARWA_CONFIG;
 
@@ -47,12 +47,13 @@ function loadSupabaseLibrary() {
             if (window.supabase?.createClient) {
                 resolve();
             } else {
-                reject(new Error("Supabase library could not initialize."));
+                reject(new Error("Supabase library initialization failed."));
             }
         };
 
         script.onerror = () => {
-            reject(new Error("Could not load Supabase library."));
+            loadingScript = null;
+            reject(new Error("Unable to load Supabase library."));
         };
 
         document.head.appendChild(script);
@@ -86,18 +87,20 @@ async function initialize() {
 
     window.FARWA_SUPABASE = client;
 
-    console.info("Farwa World: Supabase connection initialized.");
+    console.info("Farwa World: Supabase connected.");
 
     return client;
 }
 
-window.FARWA_SUPABASE_READY = initialize();
+const readyPromise = initialize();
+
+window.FARWA_SUPABASE_READY = readyPromise;
 
 window.FARWA_DB = {
-    ready: window.FARWA_SUPABASE_READY,
+    ready: readyPromise,
 
     async getClient() {
-        return await window.FARWA_SUPABASE_READY;
+        return await readyPromise;
     },
 
     async getCurrentUser() {
@@ -141,28 +144,70 @@ window.FARWA_DB = {
         });
     },
 
+    async signInWithGoogle(redirectTo) {
+        const db = await this.getClient();
+
+        return await db.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: redirectTo || window.location.origin + "/marketplace.html"
+            }
+        });
+    },
+
+    async sendPhoneOTP(phone) {
+        const db = await this.getClient();
+
+        return await db.auth.signInWithOtp({
+            phone
+        });
+    },
+
+    async verifyPhoneOTP(phone, token) {
+        const db = await this.getClient();
+
+        return await db.auth.verifyOtp({
+            phone,
+            token,
+            type: "sms"
+        });
+    },
+
+    async resetPassword(email, redirectTo) {
+        const db = await this.getClient();
+
+        return await db.auth.resetPasswordForEmail(email, {
+            redirectTo: redirectTo || window.location.origin + "/auth.html"
+        });
+    },
+
     async signOut() {
         const db = await this.getClient();
         return await db.auth.signOut();
     },
 
-    onAuthStateChange(callback) {
+    async onAuthStateChange(callback) {
         if (typeof callback !== "function") {
             throw new TypeError("A callback function is required.");
         }
 
-        return this.getClient().then(db =>
-            db.auth.onAuthStateChange(callback)
-        );
+        const db = await this.getClient();
+
+        return db.auth.onAuthStateChange(callback);
     }
 };
 
-window.FARWA_SUPABASE_READY.catch(error => {
-    console.error("Farwa World Supabase initialization failed:", error);
+readyPromise.catch(error => {
+    console.error(
+        "Farwa World Supabase initialization failed:",
+        error
+    );
 
     window.dispatchEvent(
         new CustomEvent("farwa:supabase-error", {
-            detail: { message: error.message }
+            detail: {
+                message: error.message
+            }
         })
     );
 });
