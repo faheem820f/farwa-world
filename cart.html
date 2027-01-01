@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#10243a">
 <title>My Cart | Farwa World</title>
 <link rel="stylesheet" href="style.css"><style>
-:root {
+:root{
     --fw-navy:#10243a;
     --fw-teal:#176b87;
     --fw-gold:#e5ad45;
@@ -13,11 +13,12 @@
     --fw-text:#243447;
     --fw-muted:#718096;
     --fw-border:#e3e9ee;
-    --fw-white:#fff;
     --fw-danger:#c0392b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
 .cart-header{background:var(--fw-navy);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .cart-header h1{margin:0;font-size:23px}
 .cart-header a{color:white;text-decoration:none;border:1px solid #ffffff59;padding:9px 15px;border-radius:8px}
@@ -36,22 +37,21 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 .product-meta{color:var(--fw-muted);font-size:13px;margin:5px 0}
 .product-price{color:var(--fw-teal);font-weight:700;margin:8px 0}
 .quantity-controls{display:flex;align-items:center;gap:10px;margin-top:12px}
-.quantity-controls button{width:31px;height:31px;border:1px solid var(--fw-border);background:white;border-radius:7px;cursor:pointer;font-size:18px}
+.quantity-controls button{width:31px;height:31px;border:1px solid var(--fw-border);background:white;border-radius:7px;font-size:18px}
 .quantity-controls button:disabled{opacity:.4;cursor:not-allowed}
 .quantity-value{min-width:20px;text-align:center;font-weight:700}
 .item-actions{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:12px}
 .line-total{color:var(--fw-navy);font-weight:700;white-space:nowrap}
-.remove-button{border:0;background:transparent;color:var(--fw-danger);cursor:pointer;font-size:13px;padding:7px 0}
+.remove-button{border:0;background:transparent;color:var(--fw-danger);font-size:13px;padding:7px 0}
 .summary-card{padding:20px;position:sticky;top:18px}
 .summary-card h3{margin:0 0 18px;color:var(--fw-navy)}
 .summary-row{display:flex;justify-content:space-between;gap:10px;margin:13px 0;color:var(--fw-muted);font-size:14px}
 .summary-row strong{text-align:right;color:var(--fw-navy)}
 .summary-total{border-top:1px solid var(--fw-border);padding-top:16px;margin-top:18px;color:var(--fw-navy);font-size:18px;font-weight:700}
 .checkout-button,.continue-button{display:block;width:100%;text-align:center;padding:13px 15px;border-radius:9px;text-decoration:none;font-weight:700;margin-top:15px}
-.checkout-button{border:0;background:var(--fw-teal);color:white;cursor:pointer}
+.checkout-button{border:0;background:var(--fw-teal);color:white}
 .checkout-button:hover{background:#12576e}
-.checkout-button:focus,.continue-button:focus{outline:3px solid #e5ad45}
-.checkout-button.disabled{opacity:.5;pointer-events:none}
+.checkout-button.disabled{opacity:.45;pointer-events:none}
 .continue-button{border:1px solid var(--fw-teal);color:var(--fw-teal)}
 .message-card{padding:35px 20px;text-align:center}
 .message-card h3{color:var(--fw-navy);margin-top:0}
@@ -61,8 +61,14 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 .status-message.error{background:#fdebea;color:#9d2922}
 .loading{padding:35px 15px;text-align:center;color:var(--fw-muted)}
 .currency-note{font-size:12px;color:var(--fw-muted);line-height:1.5;margin-top:13px}
+.unavailable{color:var(--fw-danger);font-size:12px}
 @media(max-width:760px){.cart-layout{grid-template-columns:1fr}.summary-card{position:static}}
-@media(max-width:480px){.cart-item{grid-template-columns:78px minmax(0,1fr);gap:12px}.product-image{width:78px;height:78px}.item-actions{grid-column:2;flex-direction:row;align-items:center}.cart-items{padding:13px}}
+@media(max-width:480px){
+    .cart-item{grid-template-columns:78px minmax(0,1fr);gap:12px}
+    .product-image{width:78px;height:78px}
+    .item-actions{grid-column:2;flex-direction:row;align-items:center}
+    .cart-items{padding:13px}
+}
 </style></head><body><header class="cart-header">
     <h1>Farwa World</h1>
     <a href="marketplace.html">← Continue Shopping</a>
@@ -71,7 +77,7 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
     <p>Review and manage the products in your cart.</p>
 </div>
 
-<div id="statusMessage" class="status-message"></div>
+<div id="statusMessage" class="status-message" role="alert"></div>
 
 <div id="loadingMessage" class="message-card">
     <div class="loading">Loading your cart...</div>
@@ -80,7 +86,7 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 <div id="loginMessage" class="message-card" hidden>
     <h3>Sign in to view your cart</h3>
     <p>Your shopping cart is connected to your Farwa World account.</p>
-    <a href="auth.html">Sign In / Create Account</a>
+    <a id="loginLink" href="auth.html">Sign In / Create Account</a>
 </div>
 
 <div id="emptyMessage" class="message-card" hidden>
@@ -103,17 +109,17 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
         <div class="summary-row">
             <span>Subtotal</span>
-            <strong id="subtotal">0.00</strong>
+            <strong id="subtotal">0 IQD</strong>
         </div>
 
         <div class="summary-row">
             <span>Delivery</span>
-            <strong id="deliveryTotal">0.00</strong>
+            <strong id="deliveryTotal">0 IQD</strong>
         </div>
 
         <div class="summary-row summary-total">
             <span>Total</span>
-            <strong id="grandTotal">0.00</strong>
+            <strong id="grandTotal">0 IQD</strong>
         </div>
 
         <a href="checkout.html" id="checkoutButton" class="checkout-button">
@@ -125,16 +131,14 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
         </a>
 
         <p class="currency-note">
-            The displayed total is a preview. The secure server
-            recalculates product prices, stock and delivery charges
-            before creating your order. The checkout page shows
-            the final amount returned by the server.
+            This total is an estimate. Final prices, stock and delivery
+            charges are checked again by the server during checkout.
         </p>
     </aside>
 
 </div>
 
-</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+</main><script src="js/config.js"></script><script src="supabase-client.js"></script><script>
 "use strict";
 
 (function(){
@@ -149,17 +153,16 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
     const statusMessage = $("statusMessage");
 
     const itemCount = $("itemCount");
-    const subtotal = $("subtotal");
-    const deliveryTotal = $("deliveryTotal");
-    const grandTotal = $("grandTotal");
+    const subtotalElement = $("subtotal");
+    const deliveryTotalElement = $("deliveryTotal");
+    const grandTotalElement = $("grandTotal");
     const checkoutButton = $("checkoutButton");
 
+    let db = null;
     let currentUser = null;
     let cartRows = [];
     let productMap = new Map();
     let busy = false;
-    let currentCurrency = null;
-    let hasMultipleCurrencies = false;
 
     function showStatus(message,isError){
         statusMessage.textContent = message;
@@ -182,11 +185,17 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
     function formatPrice(value,currency){
         const number = Number(value || 0);
-        const amount = number.toLocaleString(undefined,{
-            minimumFractionDigits:2,
-            maximumFractionDigits:2
-        });
-        return (currency || "USD") + " " + amount;
+        const code = String(currency || "IQD").toUpperCase();
+
+        try{
+            return new Intl.NumberFormat("en-US",{
+                style:"currency",
+                currency:code,
+                maximumFractionDigits:code === "IQD" ? 0 : 2
+            }).format(number);
+        }catch(error){
+            return number.toLocaleString("en-US") + " " + code;
+        }
     }
 
     function safeImage(url){
@@ -194,7 +203,11 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
         try{
             const parsed = new URL(url,window.location.href);
-            if(!["http:","https:"].includes(parsed.protocol)) return "";
+
+            if(!["http:","https:"].includes(parsed.protocol)){
+                return "";
+            }
+
             return parsed.href;
         }catch(error){
             return "";
@@ -203,8 +216,10 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
     function createElement(tag,className,text){
         const element = document.createElement(tag);
+
         if(className) element.className = className;
         if(text !== undefined) element.textContent = text;
+
         return element;
     }
 
@@ -212,27 +227,15 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
         if(!window.FARWA_DB ||
            typeof window.FARWA_DB.getClient !== "function"){
             throw new Error(
-                "Supabase client is not available. Check supabase-client.js."
+                "Database client is unavailable. Check Supabase configuration."
             );
         }
 
         return await window.FARWA_DB.getClient();
     }
 
-    async function getUser(){
-        if(window.FARWA_DB &&
-           typeof window.FARWA_DB.getCurrentUser === "function"){
-            return await window.FARWA_DB.getCurrentUser();
-        }
-
-        const client = await getClient();
-        const result = await client.auth.getUser();
-
-        if(result.error) throw result.error;
-        return result.data.user;
-    }
-
     async function loadCart(){
+
         if(busy) return;
 
         busy = true;
@@ -241,15 +244,27 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
         try{
 
-            const client = await getClient();
-            currentUser = await getUser();
+            db = await getClient();
+
+            const sessionResult = await db.auth.getSession();
+
+            if(sessionResult.error) throw sessionResult.error;
+
+            currentUser =
+                sessionResult.data?.session?.user || null;
 
             if(!currentUser){
+
+                const returnUrl = encodeURIComponent("cart.html");
+
+                $("loginLink").href =
+                    "auth.html?return=" + returnUrl;
+
                 showOnly(loginMessage);
                 return;
             }
 
-            const cartResult = await client
+            const cartResult = await db
                 .from("fw_marketplace_cart")
                 .select("id,product_id,quantity,created_at")
                 .eq("user_id",currentUser.id)
@@ -270,16 +285,27 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
                 ...new Set(cartRows.map(row => row.product_id))
             ];
 
-            const productsResult = await client
+            const productsResult = await db
                 .from("fw_marketplace_products")
-                .select("id,name,description,price,currency,stock,image_url,category,status,delivery_fee")
+                .select(`
+                    id,
+                    name,
+                    description,
+                    price,
+                    currency,
+                    stock,
+                    image_url,
+                    category,
+                    status,
+                    delivery_fee
+                `)
                 .in("id",productIds);
 
             if(productsResult.error) throw productsResult.error;
 
             productMap = new Map(
                 (productsResult.data || []).map(
-                    product => [product.id,product]
+                    product => [String(product.id),product]
                 )
             );
 
@@ -288,7 +314,7 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
         }catch(error){
 
-            console.error("Farwa World cart error:",error);
+            console.error("Farwa World Cart:",error);
 
             showOnly(loadingMessage);
             loadingMessage.innerHTML = "";
@@ -297,7 +323,7 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
                 createElement(
                     "p",
                     "loading",
-                    "Could not load your cart. Please refresh and try again."
+                    "Could not load your cart. Please try again."
                 )
             );
 
@@ -305,6 +331,11 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
                 error.message || "Unable to load cart data.",
                 true
             );
+
+            const retry = createElement("button","","Try Again");
+            retry.type = "button";
+            retry.addEventListener("click",loadCart);
+            loadingMessage.appendChild(retry);
 
         }finally{
             busy = false;
@@ -315,132 +346,128 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
         cartItems.innerHTML = "";
 
-        const validRows = cartRows.filter(
-            row => productMap.has(row.product_id)
-        );
-
-        if(validRows.length === 0){
+        if(cartRows.length === 0){
             showOnly(emptyMessage);
             updateSummary();
             return;
         }
 
-        validRows.forEach(row => {
+        cartRows.forEach(row => {
 
-            const product = productMap.get(row.product_id);
-            const quantity = Number(row.quantity || 1);
-            const price = Number(product.price || 0);
-            const stock = Number(product.stock || 0);
+            const product = productMap.get(String(row.product_id));
+            const quantity = Math.max(1,Number(row.quantity || 1));
 
             const item = createElement("article","cart-item");
 
             const image = createElement("img","product-image");
-            image.alt = product.name || "Product image";
-
-            const imageUrl = safeImage(product.image_url);
-
-            if(imageUrl){
-                image.src = imageUrl;
-            }else{
-                image.alt = "Product image unavailable";
-            }
+            image.alt = product?.name || "Product image";
+            image.src = safeImage(product?.image_url) ||
+                "assets/product-placeholder.png";
 
             image.onerror = function(){
-                this.style.visibility = "hidden";
+                this.onerror = null;
+                this.src = "assets/product-placeholder.png";
             };
 
             const info = createElement("div","product-info");
 
             info.appendChild(
-                createElement("h3","",product.name || "Unnamed product")
+                createElement(
+                    "h3",
+                    "",
+                    product?.name || "Unavailable Product"
+                )
             );
 
-            if(product.category){
+            if(product){
+
+                if(product.category){
+                    info.appendChild(
+                        createElement(
+                            "p",
+                            "product-meta",
+                            "Category: " + product.category
+                        )
+                    );
+                }
+
                 info.appendChild(
                     createElement(
                         "p",
-                        "product-meta",
-                        "Category: " + product.category
+                        "product-price",
+                        formatPrice(product.price,product.currency)
+                    )
+                );
+
+                const stock = Number(product.stock || 0);
+
+                const available =
+                    product.status === "active" &&
+                    stock >= quantity &&
+                    Number(product.price) > 0;
+
+                info.appendChild(
+                    createElement(
+                        "p",
+                        available ? "product-meta" : "unavailable",
+                        available
+                            ? "Available stock: " + stock
+                            : "Unavailable or insufficient stock"
+                    )
+                );
+
+            }else{
+                info.appendChild(
+                    createElement(
+                        "p",
+                        "unavailable",
+                        "This product is no longer available."
                     )
                 );
             }
 
-            info.appendChild(
-                createElement(
-                    "p",
-                    "product-price",
-                    formatPrice(price,product.currency)
-                )
-            );
-
-            const stockText = product.status !== "active"
-                ? "Currently unavailable"
-                : stock > 0
-                    ? "Available stock: " + stock
-                    : "Out of stock";
-
-            info.appendChild(
-                createElement("p","product-meta",stockText)
-            );
-
             const quantityControls =
                 createElement("div","quantity-controls");
 
-            const decreaseButton =
-                createElement("button","","−");
+            const decrease = createElement("button","","−");
+            decrease.type = "button";
+            decrease.setAttribute("aria-label","Decrease quantity");
+            decrease.disabled = quantity <= 1 || !product;
 
-            decreaseButton.type = "button";
-            decreaseButton.setAttribute(
-                "aria-label",
-                "Decrease quantity"
-            );
-            decreaseButton.disabled = quantity <= 1;
-
-            decreaseButton.addEventListener("click",()=>{
+            decrease.addEventListener("click",()=>{
                 updateQuantity(row,quantity - 1);
             });
 
             const quantityText =
-                createElement(
-                    "span",
-                    "quantity-value",
-                    String(quantity)
-                );
+                createElement("span","quantity-value",String(quantity));
 
-            const increaseButton =
-                createElement("button","","+");
+            const increase = createElement("button","","+");
+            increase.type = "button";
+            increase.setAttribute("aria-label","Increase quantity");
 
-            increaseButton.type = "button";
-            increaseButton.setAttribute(
-                "aria-label",
-                "Increase quantity"
-            );
-
-            increaseButton.disabled =
+            increase.disabled =
+                !product ||
                 product.status !== "active" ||
-                stock <= 0 ||
-                quantity >= stock;
+                Number(product.stock || 0) <= quantity;
 
-            increaseButton.addEventListener("click",()=>{
+            increase.addEventListener("click",()=>{
                 updateQuantity(row,quantity + 1);
             });
 
-            quantityControls.append(
-                decreaseButton,
-                quantityText,
-                increaseButton
-            );
-
+            quantityControls.append(decrease,quantityText,increase);
             info.appendChild(quantityControls);
 
             const actions = createElement("div","item-actions");
 
-            actions.appendChild(
-                createElement(
-                    "div",
-                    "line-total",
-                    formatPrice(price * quantity,product.currency)
+            const lineTotal = product
+                ? formatPrice(
+                    Number(product.price || 0) * quantity,
+                    product.currency
                 )
+                : "Unavailable";
+
+            actions.appendChild(
+                createElement("div","line-total",lineTotal)
             );
 
             const removeButton =
@@ -467,12 +494,11 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
         let totalQuantity = 0;
         let totalAmount = 0;
         let totalDelivery = 0;
-
         const currencies = new Set();
 
         cartRows.forEach(row => {
 
-            const product = productMap.get(row.product_id);
+            const product = productMap.get(String(row.product_id));
             if(!product) return;
 
             const quantity = Number(row.quantity || 1);
@@ -482,38 +508,43 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
             totalQuantity += quantity;
             totalAmount += price * quantity;
 
-            // Matches the current server checkout calculation:
-            // delivery_fee is added once per cart product line.
+            // Current checkout function adds delivery fee per cart line.
             totalDelivery += fee;
 
             currencies.add(
-                String(product.currency || "USD").toUpperCase()
+                String(product.currency || "IQD").toUpperCase()
             );
-
         });
 
-        hasMultipleCurrencies = currencies.size > 1;
+        const multipleCurrencies = currencies.size > 1;
 
-        currentCurrency = currencies.size === 1
+        const currency = currencies.size === 1
             ? [...currencies][0]
-            : null;
-
-        const currencyLabel = currentCurrency ||
-            (hasMultipleCurrencies ? "Multiple currencies" : "USD");
+            : "IQD";
 
         itemCount.textContent = String(totalQuantity);
 
-        subtotal.textContent =
-            formatPrice(totalAmount,currencyLabel);
+        if(multipleCurrencies){
 
-        deliveryTotal.textContent =
-            formatPrice(totalDelivery,currencyLabel);
+            subtotalElement.textContent = "Multiple currencies";
+            deliveryTotalElement.textContent = "Multiple currencies";
+            grandTotalElement.textContent = "Multiple currencies";
 
-        grandTotal.textContent =
-            formatPrice(totalAmount + totalDelivery,currencyLabel);
+        }else{
+
+            subtotalElement.textContent =
+                formatPrice(totalAmount,currency);
+
+            deliveryTotalElement.textContent =
+                formatPrice(totalDelivery,currency);
+
+            grandTotalElement.textContent =
+                formatPrice(totalAmount + totalDelivery,currency);
+        }
 
         const unavailable = cartRows.some(row => {
-            const product = productMap.get(row.product_id);
+
+            const product = productMap.get(String(row.product_id));
 
             return !product ||
                 product.status !== "active" ||
@@ -521,15 +552,26 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
                 Number(product.price || 0) <= 0;
         });
 
-        if(hasMultipleCurrencies || unavailable || cartRows.length === 0){
-            checkoutButton.classList.add("disabled");
-            checkoutButton.setAttribute("aria-disabled","true");
-            checkoutButton.title = hasMultipleCurrencies
-                ? "Use products with the same currency."
-                : "Please resolve unavailable products before checkout.";
+        const cannotCheckout =
+            multipleCurrencies ||
+            unavailable ||
+            cartRows.length === 0;
+
+        checkoutButton.classList.toggle(
+            "disabled",
+            cannotCheckout
+        );
+
+        checkoutButton.setAttribute(
+            "aria-disabled",
+            String(cannotCheckout)
+        );
+
+        if(cannotCheckout){
+            checkoutButton.title = multipleCurrencies
+                ? "All products must use the same currency."
+                : "Resolve unavailable products before checkout.";
         }else{
-            checkoutButton.classList.remove("disabled");
-            checkoutButton.removeAttribute("aria-disabled");
             checkoutButton.removeAttribute("title");
         }
     }
@@ -538,7 +580,7 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
         if(busy || newQuantity < 1) return;
 
-        const product = productMap.get(row.product_id);
+        const product = productMap.get(String(row.product_id));
 
         if(!product){
             showStatus("This product is no longer available.",true);
@@ -547,7 +589,7 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
         if(newQuantity > Number(product.stock || 0)){
             showStatus(
-                "The requested quantity is greater than available stock.",
+                "The requested quantity exceeds available stock.",
                 true
             );
             return;
@@ -558,9 +600,7 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
         try{
 
-            const client = await getClient();
-
-            const result = await client
+            const result = await db
                 .from("fw_marketplace_cart")
                 .update({quantity:newQuantity})
                 .eq("id",row.id)
@@ -569,45 +609,4 @@ body{margin:0;background:var(--fw-bg);color:var(--fw-text);font-family:Arial,san
 
             if(result.error) throw result.error;
 
-            if(!result.data || result.data.length === 0){
-                throw new Error(
-                    "Cart item could not be updated. Please sign in again."
-                );
-            }
-
-            row.quantity = newQuantity;
-            renderCart();
-
-        }catch(error){
-
-            console.error(error);
-
-            showStatus(
-                error.message || "Could not update quantity.",
-                true
-            );
-
-        }finally{
-            busy = false;
-        }
-    }
-
-    async function removeItem(row){
-
-        if(busy) return;
-
-        const confirmed = window.confirm(
-            "Are you sure you want to remove this product from your cart?"
-        );
-
-        if(!confirmed) return;
-
-        busy = true;
-        hideStatus();
-
-        try{
-
-            const client = await getClient();
-
-            const result = await client
-         
+            if(!result
