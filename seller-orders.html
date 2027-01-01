@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Seller Orders | Farwa World</title>
+<style>
+:root {
+    --navy:#10243a;
+    --teal:#176b87;
+    --gold:#e5ad45;
+    --bg:#f4f7f9;
+    --border:#e1e8ee;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:#263747;
+}
+header {
+    background:var(--navy);
+    color:white;
+    padding:17px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+header h1 { margin:0;font-size:22px; }
+header a {
+    color:white;
+    text-decoration:none;
+    border:1px solid #ffffff66;
+    padding:9px 12px;
+    border-radius:8px;
+}
+main {
+    width:min(1100px,94%);
+    margin:28px auto;
+}
+.heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:20px;
+}
+.heading h2 { margin:0;color:var(--navy); }
+.heading p { color:#718096; }
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:20px;
+}
+.stat {
+    background:white;
+    padding:17px;
+    border:1px solid var(--border);
+    border-radius:11px;
+}
+.stat span { display:block;color:#718096;font-size:13px; }
+.stat strong {
+    display:block;
+    color:var(--navy);
+    font-size:24px;
+    margin-top:8px;
+}
+.message {
+    display:none;
+    padding:13px;
+    border-radius:8px;
+    margin-bottom:15px;
+    overflow-wrap:anywhere;
+}
+.error { display:block;background:#fdebea;color:#9d2922; }
+.success { display:block;background:#e6f6ed;color:#17633b; }
+.order-list {
+    display:grid;
+    gap:15px;
+}
+.order-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+}
+.order-top {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:12px;
+}
+.order-top h3 { margin:0;color:var(--navy); }
+.order-meta {
+    color:#718096;
+    font-size:13px;
+    margin-top:7px;
+}
+.badge {
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:20px;
+    background:#fff3d8;
+    color:#805b0b;
+    font-size:12px;
+    font-weight:bold;
+}
+.item {
+    display:grid;
+    grid-template-columns:70px 1fr;
+    gap:13px;
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+}
+.item img {
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:8px;
+    background:#edf1f4;
+}
+.item h4 { margin:3px 0 8px;color:var(--navy); }
+.item p { margin:5px 0;color:#718096;font-size:13px; }
+.order-footer {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    padding-top:14px;
+}
+.total { color:var(--teal);font-weight:bold; }
+.state {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:28px;
+    text-align:center;
+}
+.state h3 { color:var(--navy); }
+.state p { color:#718096;line-height:1.6; }
+.state a,.retry {
+    display:inline-block;
+    background:var(--teal);
+    color:white;
+    border:0;
+    padding:11px 16px;
+    border-radius:8px;
+    text-decoration:none;
+    cursor:pointer;
+}
+[hidden] { display:none!important; }
+@media(max-width:600px) {
+    .stats { grid-template-columns:1fr; }
+    .order-card { padding:14px; }
+}
+</style>
+</head>
+<body><header>
+    <h1>Farwa World</h1>
+    <nav>
+        <a href="seller-dashboard.html">Dashboard</a>
+        <a href="seller-products.html">My Products</a>
+    </nav>
+</header><main>
+    <section class="heading">
+        <div>
+            <h2>Seller Orders</h2>
+            <p>Orders containing your products.</p>
+        </div>
+    </section><section id="stats" class="stats" hidden>
+    <div class="stat">
+        <span>Order Records</span>
+        <strong id="orderCount">0</strong>
+    </div>
+    <div class="stat">
+        <span>Your Items</span>
+        <strong id="itemCount">0</strong>
+    </div>
+    <div class="stat">
+        <span>Your Item Value</span>
+        <strong id="itemValue">—</strong>
+    </div>
+</section>
+
+<div id="message" class="message"></div>
+
+<section id="loading" class="state">
+    Loading orders...
+</section>
+
+<section id="loginState" class="state" hidden>
+    <h3>Sign In Required</h3>
+    <p>Please sign in to view your seller orders.</p>
+    <a href="auth.html">Sign In</a>
+</section>
+
+<section id="sellerState" class="state" hidden>
+    <h3>Seller Profile Required</h3>
+    <p>Create your seller profile before viewing orders.</p>
+    <a href="seller-register.html">Create Seller Profile</a>
+</section>
+
+<section id="emptyState" class="state" hidden>
+    <h3>No Orders Yet</h3>
+    <p>Orders containing your products will appear here.</p>
+</section>
+
+<section id="errorState" class="state" hidden>
+    <h3>Could Not Load Orders</h3>
+    <p id="errorText">Please try again.</p>
+    <button id="retryButton" class="retry">Try Again</button>
+</section>
+
+<section id="orderList" class="order-list" hidden></section>
+
+</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+"use strict";
+
+(function() {
+    const ids = [
+        "loading","loginState","sellerState",
+        "emptyState","errorState","orderList"
+    ];
+
+    const elements = {};
+    ids.forEach(id => elements[id] = document.getElementById(id));
+
+    const message = document.getElementById("message");
+    const stats = document.getElementById("stats");
+
+    let currentUser = null;
+    let busy = false;
+
+    function showOnly(id) {
+        ids.forEach(key => elements[key].hidden = key !== id);
+    }
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = "message " + type;
+    }
+
+    function clearMessage() {
+        message.textContent = "";
+        message.className = "message";
+    }
+
+    function node(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined) el.textContent = text;
+        return el;
+    }
+
+    function imageUrl(value) {
+        if (!value) return "";
+        try {
+            const url = new URL(value);
+            return ["https:","http:"].includes(url.protocol)
+                ? url.href : "";
+        } catch {
+            return "";
+        }
+    }
+
+    function money(amount, currency) {
+        const value = Number(amount || 0).toLocaleString(
+            undefined,
+            {minimumFractionDigits:2,maximumFractionDigits:2}
+        );
+        return (currency || "USD") + " " + value;
+    }
+
+    async function client() {
+        if (!window.FARWA_DB ||
+            typeof window.FARWA_DB.getClient !== "function") {
+            throw new Error("Supabase client is unavailable.");
+        }
+        return window.FARWA_DB.getClient();
+    }
+
+    async function getUser(db) {
+        if (window.FARWA_DB &&
+            typeof window.FARWA_DB.getCurrentUser === "function") {
+            return await window.FARWA_DB.getCurrentUser();
+        }
+
+        const result = await db.auth.getUser();
+        if (result.error) throw result.error;
+        return result.data.user;
+    }
+
+    async function loadOrders() {
+        if (busy) return;
+        busy = true;
+
+        clearMessage();
+        stats.hidden = true;
+        showOnly("loading");
+
+        try {
+            const db = await client();
+            currentUser = await getUser(db);
+
+            if (!currentUser) {
+                showOnly("loginState");
+                return;
+            }
+
+            const seller = await db
+                .from("fw_marketplace_sellers")
+                .select("id")
+                .eq("id", currentUser.id)
+                .maybeSingle();
+
+            if (seller.error) throw seller.error;
+
+            if (!seller.data) {
+                showOnly("sellerState");
+                return;
+            }
+
+            // Load only order items belonging to this seller.
+            const itemResult = await db
+                .from("fw_marketplace_order_items")
+                .select(
+                    "id, order_id, product_id, seller_id, product_name, product_image, quantity, unit_price, currency, created_at"
+                )
+                .eq("seller_id", currentUser.id)
+                .order("created_at", {ascending:false});
+
+            if (itemResult.error) throw itemResult.error;
+
+            const items = itemResult.data || [];
+
+            if (!items.length) {
+                showOnly("emptyState");
+                return;
+            }
+
+            const orderIds = [...new Set(
+                items.map(item => item.order_id).filter(Boolean)
+            )];
+
+            const orderResult = await db
+                .from("fw_marketplace_orders")
+                .select(
+                    "id, order_number, buyer_id, total_amount, currency, payment_method, payment_status, order_status, shipping_details, created_at"
+                )
+                .in("id", orderIds);
+
+            if (orderResult.error) throw orderResult.error;
+
+            const orderMap = new Map(
+                (orderResult.data || []).map(order => [order.id, order])
+            );
+
+            const groups = new Map();
+
+            items.forEach(item => {
+                const order = orderMap.get(item.order_id);
+                if (!order) return;
+
+                if (!groups.has(item.order_id)) {
+                    groups.set(item.order_id, {
+                        order,
+                        items: []
+                    });
+                }
+
+                groups.get(item.order_id).items.push(item);
+            });
+
+            const orders = [...groups.values()];
+
+            if (!orders.length) {
+                showOnly("emptyState");
+                return;
+            }
+
+            renderOrders(orders);
+
+        } catch (error) {
+            console.error("Seller orders error:", error);
+            document.getElementById("errorText").textContent =
+                error.message || "Unable to load seller orders.";
+            showOnly("errorState");
+        } finally {
+            busy = false;
+        }
+    }
+
+    function renderOrders(orders) {
+        const list = elements.orderList;
+        list.innerHTML = "";
+
+        let totalItems = 0;
+        let totalValue = 0;
+        let currency = null;
+        let mixedCurrencies = false;
+
+        orders.forEach(group => {
+            const order = group.order;
+            const card = node("article","order-card");
+
+            const top = node("div","order-top");
+            const left = node("div");
+
+            left.appendChild(node(
+                "h3",
+                "",
+                "Order #" + (order.order_number || order.id)
+            ));
+
+            left.appendChild(node(
+                "div",
+                "order-meta",
+                "Date: " + new Date(order.created_at).toLocaleString()
+            ));
+
+            const badge = node(
+                "span",
+                "badge",
+                order.order_status || "Pending"
+            );
+
+            top.append(left,badge);
+            card.appendChild(top);
+
+            group.items.forEach(item => {
+                const row = node("div","item");
+                const img = node("img");
+
+                img.alt = item.product_name || "Product";
+                const src = imageUrl(item.product_image);
+                if (src) img.src = src;
+
+                const details = node("div");
+                details.appendChild(node(
+                    "h4","",item.product_name || "Product"
+                ));
+
+                details.appendChild(node(
+                    "p","",
+                    "Quantity: " + Number(item.quantity || 0)
+                ));
+
+                details.appendChild(node(
+                    "p","",
+                    "Unit Price: " + money(item.unit_price,item.currency)
+                ));
+
+                details.appendChild(node(
+                    "p","",
+                    "Item Total: " + money(
+                        Number(item.unit_price || 0) *
+                        Number(item.quantity || 0),
+                        item.currency
+                    )
+                ));
+
+                row.append(img,details);
+                card.appendChild(row);
+
+                totalItems += Number(item.quantity || 0);
+
+                const itemCurrency = item.currency || "USD";
+
+                if (currency === null) currency = itemCurrency;
+                else if (currency !== itemCurrency) mixedCurrencies = true;
+
+                if (!mixedCurrencies) {
+                    totalValue +=
+                        Number(item.unit_price || 0) *
+                        Number(item.quantity || 0);
+                }
+            });
+
+            const footer = node("div","order-footer");
+
+            footer.appendChild(node(
+                "span",
+                "",
+                "Payment: " + (order.payment_status || "Unpaid")
+            ));
+
+            footer.appendChild(node(
+                "span",
+                "",
+                "Method: " + (order.payment_method || "Not specified")
+            ));
+
+            card.appendChild(footer);
+            list.appendChild(card);
+        });
+
+        document.getElementById("orderCount").textContent =
+            orders.length;
+
+        document.getElementById("itemCount").textContent =
+            totalItems;
+
+        document.getElementById("itemValue").textContent =
+            mixedCurrencies ? "Multiple currencies" :
+            money(totalValue,currency || "USD");
+
+        stats.hidden = false;
+        showOnly("orderList");
+    }
+
+    document.getElementById("retryButton")
+        .addEventListener("click",loadOrders);
+
+    loadOrders();
+})();
+</script></body>
+</html>
