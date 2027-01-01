@@ -1,36 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10243a">
-<title>Product Details | Farwa World</title>
-
-<style>
+<meta name="theme-color" content="#10243a"><title>Farwa World Marketplace | Global Online Shopping</title><meta name="description" content="Shop products from multiple categories, discover global sellers, compare prices and enjoy a convenient shopping experience with Farwa World."><meta name="keywords" content="Farwa World, online shopping, global marketplace, products, sellers, electronics, fashion, home products"><meta name="robots" content="index, follow"><meta property="og:type" content="website">
+<meta property="og:title" content="Farwa World Marketplace | Global Online Shopping">
+<meta property="og:description" content="Discover products from multiple categories and explore global sellers at Farwa World.">
+<meta property="og:site_name" content="Farwa World"><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Farwa World Marketplace">
+<meta name="twitter:description" content="Explore products and global sellers with Farwa World."><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json"><style>
 :root{
     --navy:#10243a;
     --teal:#176b87;
     --gold:#e5ad45;
     --bg:#f5f7fa;
+    --white:#ffffff;
     --text:#172536;
     --muted:#718096;
     --border:#e5eaf0;
-    --white:#fff;
+    --green:#218653;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
     margin:0;
     font-family:Arial,Helvetica,sans-serif;
     background:var(--bg);
     color:var(--text);
 }
-button,input{font:inherit}
 a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+
 .topbar{
     background:var(--navy);
     color:white;
     padding:10px 5%;
     font-size:13px;
+    text-align:center;
 }
 .header{
     background:white;
@@ -43,756 +49,606 @@ a{text-decoration:none;color:inherit}
     border-bottom:1px solid var(--border);
 }
 .logo{
-    font-size:25px;
+    font-size:26px;
     font-weight:900;
     color:var(--navy);
 }
 .logo span{color:var(--gold)}
 .header-links{
     display:flex;
-    gap:10px;
+    align-items:center;
+    gap:9px;
     flex-wrap:wrap;
 }
 .header-links a{
     padding:10px 13px;
     border:1px solid var(--border);
     border-radius:8px;
-    font-weight:bold;
     font-size:13px;
+    font-weight:bold;
+}
+.header-links a:hover{
+    border-color:var(--teal);
+    color:var(--teal);
 }
 .nav{
     background:white;
     padding:13px 5%;
     display:flex;
-    gap:22px;
+    gap:23px;
     overflow-x:auto;
     white-space:nowrap;
+    border-bottom:1px solid var(--border);
     font-size:14px;
 }
+.nav a:hover{color:var(--teal)}
+
 .container{
-    max-width:1250px;
-    padding:25px 4%;
+    max-width:1400px;
     margin:auto;
+    padding:25px 4%;
 }
-.breadcrumb{
-    color:var(--muted);
-    font-size:13px;
-    margin-bottom:20px;
-}
-.product-layout{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:30px;
-    background:white;
-    padding:25px;
-    border:1px solid var(--border);
-    border-radius:15px;
-}
-.main-image{
-    height:420px;
-    background:#f1f4f7;
-    border-radius:12px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+
+.hero{
+    background:linear-gradient(120deg,#10243a,#176b87);
+    color:white;
+    border-radius:17px;
+    padding:45px 35px;
+    position:relative;
     overflow:hidden;
 }
-.main-image img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
+.hero-content{
+    max-width:750px;
+    position:relative;
+    z-index:1;
 }
-.placeholder{
-    font-size:65px;
-    color:#aab5c1;
+.hero h1{
+    font-size:36px;
+    line-height:1.3;
+    margin:0 0 12px;
 }
-.thumbnails{
+.hero p{
+    color:#e0edf4;
+    line-height:1.7;
+    margin:0 0 24px;
+}
+.search-form{
+    display:flex;
+    max-width:700px;
+    background:white;
+    padding:6px;
+    border-radius:10px;
+    gap:7px;
+}
+.search-form input{
+    flex:1;
+    min-width:0;
+    border:0;
+    outline:none;
+    padding:13px;
+    color:var(--text);
+}
+.search-form button{
+    background:var(--gold);
+    color:var(--navy);
+    border:0;
+    border-radius:7px;
+    padding:12px 23px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.search-form button:hover{filter:brightness(.96)}
+
+.quick-links{
     display:flex;
     gap:10px;
-    margin-top:12px;
-    overflow-x:auto;
-}
-.thumbnail{
-    width:75px;
-    height:75px;
-    border:2px solid var(--border);
-    border-radius:8px;
-    overflow:hidden;
-    background:white;
-    flex:0 0 auto;
-    padding:0;
-}
-.thumbnail.active{border-color:var(--teal)}
-.thumbnail img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-.category{
-    color:var(--teal);
-    font-weight:bold;
-    text-transform:uppercase;
-    font-size:12px;
-}
-h1{
-    font-size:29px;
-    line-height:1.35;
-    margin:12px 0;
-}
-.price-area{
-    display:flex;
-    align-items:center;
-    gap:12px;
     flex-wrap:wrap;
-    margin:20px 0;
+    margin-top:20px;
 }
-.price{
-    font-size:30px;
-    font-weight:900;
-    color:var(--navy);
-}
-.old-price{
-    color:#9aa4af;
-    text-decoration:line-through;
-}
-.stock{
-    display:inline-block;
-    padding:7px 12px;
-    border-radius:6px;
-    background:#e8f6ee;
-    color:#237446;
+.quick-links a{
+    border:1px solid rgba(255,255,255,.35);
+    padding:9px 13px;
+    border-radius:7px;
+    color:white;
     font-size:13px;
-    font-weight:bold;
 }
-.stock.out{
-    background:#fff0f0;
-    color:#a83232;
+.quick-links a:hover{
+    background:rgba(255,255,255,.12);
 }
-.description{
-    color:#536273;
-    line-height:1.8;
-    white-space:pre-wrap;
-    margin:18px 0;
-    overflow-wrap:anywhere;
+
+.section{
+    margin-top:35px;
 }
-.details{
-    border-top:1px solid var(--border);
-    border-bottom:1px solid var(--border);
-    padding:15px 0;
-    margin:18px 0;
-}
-.detail-row{
+.section-heading{
     display:flex;
     justify-content:space-between;
+    align-items:center;
     gap:15px;
-    padding:8px 0;
-    font-size:14px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
 }
-.detail-row span:first-child{color:var(--muted)}
-.quantity-area{
+.section-heading h2{
+    color:var(--navy);
+    font-size:23px;
+    margin:0;
+}
+.section-heading p{
+    color:var(--muted);
+    font-size:13px;
+    margin:6px 0 0;
+}
+.text-link{
+    color:var(--teal);
+    font-weight:bold;
+    font-size:13px;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:13px;
+}
+.category-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:19px 10px;
+    text-align:center;
+    transition:.2s;
+}
+.category-card:hover{
+    transform:translateY(-3px);
+    border-color:var(--teal);
+    box-shadow:0 7px 20px rgba(16,36,58,.07);
+}
+.category-icon{
+    font-size:29px;
+    display:block;
+    margin-bottom:9px;
+}
+.category-card strong{
+    font-size:13px;
+    color:var(--navy);
+}
+
+.marketplace-layout{
+    display:grid;
+    grid-template-columns:220px minmax(0,1fr);
+    gap:22px;
+    align-items:start;
+}
+.sidebar{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+}
+.sidebar h3{
+    margin:0 0 15px;
+    color:var(--navy);
+    font-size:17px;
+}
+.sidebar a{
+    display:block;
+    padding:11px 5px;
+    border-bottom:1px solid #f0f2f5;
+    color:#536273;
+    font-size:13px;
+}
+.sidebar a:last-child{border:0}
+.sidebar a:hover{color:var(--teal)}
+
+.marketplace-main{
+    min-width:0;
+}
+.toolbar{
     display:flex;
+    justify-content:space-between;
     align-items:center;
     gap:12px;
-    margin:20px 0;
+    flex-wrap:wrap;
+    margin-bottom:17px;
 }
-.quantity-area input{
-    width:85px;
-    padding:11px;
-    border:1px solid var(--border);
-    border-radius:7px;
+.toolbar p{
+    color:var(--muted);
+    font-size:13px;
+    margin:0;
 }
-.actions{
+.toolbar-actions{
     display:flex;
-    gap:10px;
+    gap:8px;
     flex-wrap:wrap;
 }
-.primary-btn{
+.toolbar-actions a{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:10px 13px;
+    font-size:12px;
+    font-weight:bold;
+}
+.toolbar-actions a:hover{
+    border-color:var(--teal);
+    color:var(--teal);
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+}
+.product-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    min-width:0;
+    transition:.2s;
+}
+.product-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 22px rgba(16,36,58,.08);
+}
+.product-card img{
+    width:100%;
+    height:190px;
+    object-fit:contain;
+    background:#f1f4f7;
+    padding:10px;
+}
+.product-card h3{
+    font-size:15px;
+    line-height:1.45;
+    margin:13px 13px 7px;
+    color:var(--navy);
+    overflow-wrap:anywhere;
+}
+.product-card p{
+    margin:6px 13px;
+    color:var(--muted);
+    font-size:12px;
+}
+.product-card .product-price{
+    color:var(--teal);
+    font-size:17px;
+    font-weight:900;
+    margin-top:12px;
+}
+.product-card .btn{
+    display:block;
+    text-align:center;
     background:var(--navy);
     color:white;
-    border:0;
-    border-radius:8px;
-    padding:14px 22px;
-    font-weight:bold;
-    flex:1;
-}
-.primary-btn:hover{background:var(--teal)}
-.secondary-btn{
-    background:white;
-    color:var(--navy);
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:14px 20px;
+    padding:11px;
+    margin:13px;
+    border-radius:7px;
+    font-size:13px;
     font-weight:bold;
 }
-button:disabled{
-    opacity:.5;
-    cursor:not-allowed;
-}
-.trust{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:12px;
-    margin-top:22px;
-}
-.trust-item{
+.product-card .btn:hover{background:var(--teal)}
+
+.loading-message,
+.empty-message{
     background:white;
-    padding:17px;
     border:1px solid var(--border);
     border-radius:10px;
+    padding:30px;
+    text-align:center;
+    color:var(--muted);
+    grid-column:1/-1;
+    line-height:1.7;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+.info-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:20px;
+    line-height:1.7;
+}
+.info-card strong{
+    display:block;
+    color:var(--navy);
+    margin-bottom:7px;
+}
+.info-card p{
+    color:var(--muted);
+    font-size:13px;
+    margin:0;
+}
+
+.seller-banner{
+    background:#fff8e8;
+    border:1px solid #f0dfb7;
+    border-radius:12px;
+    padding:24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+.seller-banner h2{
+    color:var(--navy);
+    margin:0 0 7px;
+    font-size:21px;
+}
+.seller-banner p{
+    color:#70551e;
+    margin:0;
     font-size:13px;
     line-height:1.6;
 }
-.trust-item strong{
-    display:block;
-    color:var(--navy);
-    margin-bottom:5px;
-}
-.notice{
-    padding:16px;
-    background:#fff8e8;
-    border:1px solid #f0dfb7;
-    border-radius:9px;
-    color:#70551e;
+.seller-banner a{
+    background:var(--navy);
+    color:white;
+    border-radius:8px;
+    padding:13px 19px;
+    font-weight:bold;
     font-size:13px;
-    line-height:1.7;
-    margin-top:18px;
 }
-.state-box{
-    background:white;
-    padding:35px;
-    border-radius:12px;
-    text-align:center;
-    line-height:1.8;
-}
+
 .footer{
     background:var(--navy);
     color:white;
-    padding:30px 5%;
-    margin-top:35px;
+    padding:35px 5%;
+    margin-top:40px;
 }
-.footer p{color:#c6d1dc;font-size:13px}
-.toast{
-    display:none;
-    position:fixed;
-    bottom:20px;
-    left:50%;
-    transform:translateX(-50%);
-    background:var(--navy);
-    color:white;
-    padding:13px 20px;
-    border-radius:9px;
-    z-index:20;
-    max-width:90%;
-    text-align:center;
+.footer-inner{
+    max-width:1300px;
+    margin:auto;
+}
+.footer h2{margin:0 0 10px}
+.footer p{
+    color:#c6d1dc;
+    font-size:13px;
+    line-height:1.7;
+}
+.footer-links{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin:18px 0;
+    font-size:13px;
+}
+.footer-links a:hover{color:var(--gold)}
+
+@media(max-width:1050px){
+    .category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:750px){
-    .product-layout{
-        grid-template-columns:1fr;
-        padding:15px;
-        gap:20px;
-    }
-    .main-image{height:300px}
-    h1{font-size:23px}
-    .price{font-size:25px}
-    .trust{grid-template-columns:1fr}
+    .container{padding:18px 4%}
+    .hero{padding:30px 20px}
+    .hero h1{font-size:27px}
+    .marketplace-layout{grid-template-columns:1fr}
+    .sidebar{display:none}
+    .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .product-card img{height:145px}
+    .category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .category-card{padding:15px 7px}
+    .category-icon{font-size:25px}
+    .info-grid{grid-template-columns:1fr}
 }
-</style>
-</head>
-
-<body>
-
-<div class="topbar">
+@media(max-width:420px){
+    .header{padding:14px 4%}
+    .logo{font-size:22px}
+    .header-links a{padding:8px;font-size:11px}
+    .hero h1{font-size:24px}
+    .search-form button{padding:11px 13px}
+    .product-card h3{font-size:13px}
+    .product-card .product-price{font-size:15px}
+}
+</style></head><body><div class="topbar">
     🌍 Farwa World — Everything the World Needs, All in One Place.
+</div><header class="header">
+    <a href="index.html" class="logo">FARWA <span>WORLD</span></a><div class="header-links">
+    <a href="auth.html">Sign In</a>
+    <a href="shopping-hub.html">My Shopping</a>
+    <a href="wishlist.html">♡ Wishlist</a>
+    <a href="cart.html">🛒 Cart</a>
 </div>
 
-<header class="header">
-    <a href="index.html" class="logo">FARWA <span>WORLD</span></a>
-    <div class="header-links">
-        <a href="marketplace.html">Marketplace</a>
-        <a href="wishlist.html">♡ Wishlist</a>
-        <a href="cart.html">🛒 Cart</a>
-        <a href="account.html">Account</a>
-    </div>
-</header>
-
-<nav class="nav">
+</header><nav class="nav">
     <a href="index.html">Home</a>
-    <a href="marketplace.html">All Products</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="books.html">Books</a>
+    <a href="services.html">Services</a>
     <a href="seller-register.html">Become a Seller</a>
     <a href="my-orders.html">My Orders</a>
-</nav>
+    <a href="about.html">About Us</a>
+</nav><main class="container"><section class="hero">
+    <div class="hero-content">
+        <h1>Discover Products from Around the World</h1>
+        <p>
+            Explore different categories, discover participating sellers
+            and find products in one convenient marketplace.
+        </p>
 
-<main class="container">
+        <form class="search-form" id="globalSearch">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search products or categories..."
+                aria-label="Search products or categories"
+            >
+            <button type="submit">Search</button>
+        </form>
 
-    <div class="breadcrumb">
-        <a href="marketplace.html">Marketplace</a>
-        / Product Details
+        <div class="quick-links">
+            <a href="#categories">Browse Categories</a>
+            <a href="#marketplace">Explore Products</a>
+            <a href="compare-products.html">Compare Products</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <div class="section-heading">
+        <div>
+            <h2>Explore Categories</h2>
+            <p>Discover different areas of Farwa World.</p>
+        </div>
     </div>
 
-    <div id="loading" class="state-box">
-        Loading product details...
+    <div class="category-grid">
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">📱</span>
+            <strong>Electronics</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">👕</span>
+            <strong>Fashion</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">🏠</span>
+            <strong>Home & Living</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">💻</span>
+            <strong>Computers</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">📚</span>
+            <strong>Books</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">🚗</span>
+            <strong>Vehicles</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">💄</span>
+            <strong>Beauty</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">⚽</span>
+            <strong>Sports</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">🧸</span>
+            <strong>Toys</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">🌾</span>
+            <strong>Agriculture</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">🛠️</span>
+            <strong>Tools</strong>
+        </a>
+        <a class="category-card" href="#marketplace">
+            <span class="category-icon">🎁</span>
+            <strong>More Products</strong>
+        </a>
     </div>
+</section>
 
-    <div id="error" class="state-box" hidden>
-        <h2>Product unavailable</h2>
-        <p id="errorText">This product could not be found.</p>
-        <a href="marketplace.html" class="secondary-btn">
-            Return to Marketplace
+<section class="section" id="marketplace">
+
+    <div class="section-heading">
+        <div>
+            <h2>Marketplace Products</h2>
+            <p>Browse products listed in the Farwa World catalogue.</p>
+        </div>
+        <a href="compare-products.html" class="text-link">
+            Compare Products →
         </a>
     </div>
 
-    <section id="productContent" hidden>
+    <div class="marketplace-layout">
 
-        <div class="product-layout">
+        <aside class="sidebar">
+            <h3>Shop Categories</h3>
+            <a href="#marketplace">All Products</a>
+            <a href="#marketplace">Electronics</a>
+            <a href="#marketplace">Fashion</a>
+            <a href="#marketplace">Home & Living</a>
+            <a href="#marketplace">Computers</a>
+            <a href="#marketplace">Books</a>
+            <a href="#marketplace">Vehicles</a>
+            <a href="#marketplace">Beauty</a>
+            <a href="#marketplace">Sports</a>
+            <a href="#marketplace">Agriculture</a>
+        </aside>
 
-            <div>
-                <div class="main-image" id="mainImage">
-                    <span class="placeholder">▧</span>
+        <div class="marketplace-main">
+
+            <div class="toolbar">
+                <p>Explore available catalogue products.</p>
+
+                <div class="toolbar-actions">
+                    <a href="compare-products.html">⚖ Compare</a>
+                    <a href="shopping-hub.html">My Shopping Hub</a>
                 </div>
-                <div class="thumbnails" id="thumbnails"></div>
             </div>
 
-            <div>
-                <div class="category" id="category"></div>
-
-                <h1 id="productName"></h1>
-
-                <div class="price-area">
-                    <span class="price" id="price"></span>
-                    <span class="old-price" id="oldPrice"></span>
+            <div id="productGrid" class="product-grid">
+                <div class="loading-message">
+                    Loading products...
                 </div>
-
-                <span class="stock" id="stock"></span>
-
-                <div class="description" id="description"></div>
-
-                <div class="details">
-                    <div class="detail-row">
-                        <span>Brand</span>
-                        <strong id="brand">Not specified</strong>
-                    </div>
-                    <div class="detail-row">
-                        <span>Country</span>
-                        <strong id="country">Not specified</strong>
-                    </div>
-                    <div class="detail-row">
-                        <span>Delivery Fee</span>
-                        <strong id="deliveryFee"></strong>
-                    </div>
-                    <div class="detail-row">
-                        <span>Available Stock</span>
-                        <strong id="stockCount"></strong>
-                    </div>
-                </div>
-
-                <div class="quantity-area">
-                    <label for="quantity">Quantity:</label>
-                    <input type="number" id="quantity"
-                        min="1" value="1" inputmode="numeric">
-                </div>
-
-                <div class="actions">
-                    <button id="addButton" class="primary-btn">
-                        Add to Cart
-                    </button>
-                    <a href="cart.html" class="secondary-btn">
-                        View Cart
-                    </a>
-                </div>
-
-                <div class="notice">
-                    The final delivery cost and total order amount will be
-                    shown before you confirm checkout. Review all charges
-                    before placing your order.
-                </div>
-
             </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <h2>Shopping with Confidence</h2>
+            <p>Important information for marketplace customers.</p>
+        </div>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <strong>🔎 Discover Products</strong>
+            <p>Explore products and review their available descriptions and prices.</p>
         </div>
 
-        <div class="trust">
-            <div class="trust-item">
-                <strong>🔒 Secure Shopping</strong>
-                Your account and order information are protected by
-                platform access controls.
-            </div>
-            <div class="trust-item">
-                <strong>📦 Order Information</strong>
-                Review your order details and available delivery
-                information before confirmation.
-            </div>
-            <div class="trust-item">
-                <strong>🌍 Farwa World Marketplace</strong>
-                Explore products from participating marketplace sellers.
-            </div>
+        <div class="info-card">
+            <strong>🛒 Review Your Orders</strong>
+            <p>Check your cart and review the order total before confirming a purchase.</p>
         </div>
 
-    </section>
+        <div class="info-card">
+            <strong>🌍 Participating Sellers</strong>
+            <p>Discover products listed by sellers participating in Farwa World.</p>
+        </div>
+    </div>
+</section>
 
-</main>
+<section class="section">
+    <div class="seller-banner">
+        <div>
+            <h2>Start Selling on Farwa World</h2>
+            <p>Create a seller account and explore opportunities to list your products.</p>
+        </div>
+        <a href="seller-register.html">Become a Seller</a>
+    </div>
+</section>
 
-<footer class="footer">
-    <h2>FARWA WORLD</h2>
-    <p>Everything the World Needs, All in One Place.</p>
-    <p>
-        <a href="about.html">About Us</a> |
-        <a href="contact.html">Contact</a> |
-        <a href="privacy.html">Privacy</a> |
+</main><footer class="footer">
+    <div class="footer-inner">
+        <h2>FARWA WORLD</h2>
+        <p>Everything the World Needs, All in One Place.</p>    <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
-    </p>
+        <a href="support.html">Support</a>
+    </div>
+
     <p>© <span id="year"></span> Farwa World. All rights reserved.</p>
-</footer>
-
-<div class="toast" id="toast" role="status"></div>
-
-<script src="config.js"></script>
-<script src="supabase-client.js"></script>
-
-<script>
-(() => {
-    "use strict";
-
-    const params = new URLSearchParams(location.search);
-    const productId = params.get("id");
-
-    const state = {
-        client:null,
-        user:null,
-        product:null
-    };
-
-    const $ = id => document.getElementById(id);
-
-    function escapeHTML(value){
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&":"&amp;",
-            "<":"&lt;",
-            ">":"&gt;",
-            '"':"&quot;",
-            "'":"&#039;"
-        })[char]);
-    }
-
-    function formatPrice(value,currency){
-        const amount = Number(value);
-        if(!Number.isFinite(amount)) return "Price unavailable";
-
-        try{
-            return new Intl.NumberFormat(undefined,{
-                style:"currency",
-                currency:currency || "USD",
-                maximumFractionDigits:2
-            }).format(amount);
-        }catch{
-            return amount.toFixed(2)+" "+(currency || "USD");
-        }
-    }
-
-    function showToast(message){
-        $("toast").textContent = message;
-        $("toast").style.display = "block";
-        clearTimeout(showToast.timer);
-        showToast.timer = setTimeout(()=>{
-            $("toast").style.display = "none";
-        },3000);
-    }
-
-    function getImages(product){
-        const images = [];
-
-        if(product.image_url) images.push(product.image_url);
-
-        if(Array.isArray(product.images)){
-            product.images.forEach(item=>{
-                const url = typeof item === "string"
-                    ? item
-                    : item && (item.url || item.image_url);
-
-                if(url && !images.includes(url)) images.push(url);
-            });
-        }
-
-        return images;
-    }
-
-    function setMainImage(url){
-        const container = $("mainImage");
-        container.innerHTML = "";
-
-        if(!url){
-            container.innerHTML = '<span class="placeholder">▧</span>';
-            return;
-        }
-
-        const img = document.createElement("img");
-        img.src = url;
-        img.alt = state.product?.name || "Product image";
-
-        img.onerror = ()=>{
-            container.innerHTML =
-                '<span class="placeholder">▧</span>';
-        };
-
-        container.appendChild(img);
-
-        document.querySelectorAll(".thumbnail").forEach(button=>{
-            button.classList.toggle(
-                "active",
-                button.dataset.image === url
-            );
-        });
-    }
-
-    function renderProduct(product){
-        state.product = product;
-
-        document.title =
-            (product.name || "Product") + " | Farwa World";
-
-        $("category").textContent = product.category || "General";
-        $("productName").textContent = product.name || "Unnamed Product";
-
-        $("price").textContent =
-            formatPrice(product.price,product.currency);
-
-        $("description").textContent =
-            product.description || "No additional description provided.";
-
-        $("brand").textContent = product.brand || "Not specified";
-        $("country").textContent = product.country || "Not specified";
-
-        $("deliveryFee").textContent =
-            formatPrice(product.delivery_fee || 0,product.currency);
-
-        const stock = Math.max(0,Number(product.stock || 0));
-
-        $("stockCount").textContent = stock;
-
-        $("stock").textContent = stock > 0
-            ? "In Stock"
-            : "Out of Stock";
-
-        $("stock").classList.toggle("out",stock <= 0);
-
-        const oldPrice = Number(product.old_price || 0);
-
-        $("oldPrice").textContent =
-            oldPrice > Number(product.price)
-                ? formatPrice(oldPrice,product.currency)
-                : "";
-
-        $("quantity").max = Math.max(1,stock);
-        $("quantity").value = 1;
-
-        $("addButton").disabled = stock <= 0;
-
-        if(stock <= 0){
-            $("addButton").textContent = "Out of Stock";
-        }
-
-        const images = getImages(product);
-        const thumbnails = $("thumbnails");
-        thumbnails.innerHTML = "";
-
-        images.forEach((url,index)=>{
-            const button = document.createElement("button");
-            button.className = "thumbnail";
-            button.type = "button";
-            button.dataset.image = url;
-
-            const img = document.createElement("img");
-            img.src = url;
-            img.alt = "Product image "+(index+1);
-
-            button.appendChild(img);
-
-            button.addEventListener("click",()=>{
-                setMainImage(url);
-            });
-
-            thumbnails.appendChild(button);
-        });
-
-        setMainImage(images[0] || "");
-
-        $("loading").hidden = true;
-        $("error").hidden = true;
-        $("productContent").hidden = false;
-    }
-
-    async function loadProduct(){
-        if(!productId){
-            throw new Error("Product ID is missing from the page address.");
-        }
-
-        const {data,error} = await state.client
-            .from("fw_marketplace_products")
-            .select(`
-                id,
-                seller_id,
-                name,
-                description,
-                category,
-                price,
-                currency,
-                old_price,
-                stock,
-                image_url,
-                images,
-                brand,
-                country,
-                delivery_fee,
-                status,
-                views,
-                created_at
-            `)
-            .eq("id",productId)
-            .eq("status","active")
-            .maybeSingle();
-
-        if(error) throw error;
-
-        if(!data){
-            throw new Error("This product is unavailable or no longer active.");
-        }
-
-        renderProduct(data);
-    }
-
-    async function addToCart(){
-        const product = state.product;
-        if(!product || !state.client) return;
-
-        const quantity = Number($("quantity").value);
-        const stock = Number(product.stock || 0);
-
-        if(!Number.isInteger(quantity) || quantity < 1){
-            showToast("Please enter a valid quantity.");
-            return;
-        }
-
-        if(quantity > stock){
-            showToast("Requested quantity exceeds available stock.");
-            return;
-        }
-
-        if(!state.user){
-            location.href =
-                "auth.html?redirect="+
-                encodeURIComponent("product-details.html?id="+product.id);
-            return;
-        }
-
-        const button = $("addButton");
-        button.disabled = true;
-        button.textContent = "Adding...";
-
-        try{
-            const {data:existing,error:findError} = await state.client
-                .from("fw_marketplace_cart")
-                .select("id,quantity")
-                .eq("user_id",state.user.id)
-                .eq("product_id",product.id)
-                .maybeSingle();
-
-            if(findError) throw findError;
-
-            const newQuantity =
-                Number(existing?.quantity || 0) + quantity;
-
-            if(newQuantity > stock){
-                throw new Error("Your cart quantity would exceed available stock.");
-            }
-
-            if(existing){
-                const {error} = await state.client
-                    .from("fw_marketplace_cart")
-                    .update({quantity:newQuantity})
-                    .eq("id",existing.id)
-                    .eq("user_id",state.user.id);
-
-                if(error) throw error;
-
-            }else{
-                const {error} = await state.client
-                    .from("fw_marketplace_cart")
-                    .insert({
-                        user_id:state.user.id,
-                        product_id:product.id,
-                        quantity:quantity
-                    });
-
-                if(error) throw error;
-            }
-
-            showToast("Product added to your cart!");
-            button.textContent = "Added ✓";
-
-        }catch(error){
-            console.error("Add to cart error:",error);
-            showToast(error.message || "Could not add product to cart.");
-            button.disabled = false;
-            button.textContent = "Add to Cart";
-        }
-    }
-
-    async function initialize(){
-        $("year").textContent = new Date().getFullYear();
-
-        try{
-            if(!window.FARWA_DB ||
-               typeof window.FARWA_DB.getClient !== "function"){
-                throw new Error("Farwa World database client is unavailable.");
-            }
-
-            state.client = window.FARWA_DB.getClient();
-
-            if(!state.client){
-                throw new Error("Supabase connection is unavailable.");
-            }
-
-            if(typeof window.FARWA_DB.getCurrentUser === "function"){
-                const result =
-                    await window.FARWA_DB.getCurrentUser();
-
-                state.user = result && result.data
-                    ? result.data.user || result.data
-                    : result && result.user
-                        ? result.user
-                        : result;
-
-                if(state.user && !state.user.id){
-                    state.user = null;
-                }
-            }
-
-            await loadProduct();
-
-        }catch(error){
-            console.error("Product page error:",error);
-            $("loading").hidden = true;
-            $("productContent").hidden = true;
-            $("error").hidden = false;
-            $("errorText").textContent =
-                error.message || "Unable to load product details.";
-        }
-    }
-
-    $("addButton").addEventListener("click",addToCart);
-
-    $("quantity").addEventListener("change",()=>{
-        const stock = Number(state.product?.stock || 0);
-        let value = Number($("quantity").value);
-
-        if(!Number.isInteger(value) || value < 1) value = 1;
-        if(stock > 0) value = Math.min(value,stock);
-
-        $("quantity").value = value;
-    });
-
-    initialize();
-
-})();
-</script>
-
-</body>
+</div>
+
+</footer><script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script><script src="marketplace.js"></script></body>
 </html>
