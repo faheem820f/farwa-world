@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html><html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -246,46 +246,32 @@ main {
     }
 }
 </style></head><body><header>
-    <h1>Farwa World</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="marketplace.html">Marketplace</a>
-        <a href="cart.html">Cart</a>
-    </nav>
+    <h1>Farwa World 🌍</h1><nav>
+    <a href="index.html">Home</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="cart.html">Cart</a>
+</nav>
+
 </header><main><section class="heading">
     <h2>My Orders</h2>
-    <p>View your purchases and track their recorded status.</p>
-</section>
-
-<div id="message" class="message"></div>
-
-<section id="loadingState" class="state">
+    <p>View your purchases and track their order status.</p>
+</section><div id="message" class="message"></div><section id="loadingState" class="state">
     Loading your orders...
-</section>
-
-<section id="loginState" class="state" hidden>
+</section><section id="loginState" class="state" hidden>
     <h3>Sign In Required</h3>
     <p>Please sign in to view your orders.</p>
-    <a href="auth.html">Sign In</a>
-</section>
-
-<section id="emptyState" class="state" hidden>
+    <a href="auth.html?return=my-orders.html">Sign In</a>
+</section><section id="emptyState" class="state" hidden>
     <h3>No Orders Yet</h3>
-    <p>Your confirmed orders will appear here when available.</p>
+    <p>Your orders will appear here after you place an order.</p>
     <a href="marketplace.html">Explore Marketplace</a>
-</section>
+</section><section id="errorState" class="state" hidden>
+    <h3>Unable to Load Orders</h3>
+    <p id="errorText">Please try again.</p><button id="retryButton" class="retry" type="button">
+    Try Again
+</button>
 
-<section id="errorState" class="state" hidden>
-    <h3>Could Not Load Orders</h3>
-    <p id="errorText">Please try again.</p>
-    <button id="retryButton" class="retry" type="button">
-        Try Again
-    </button>
-</section>
-
-<section id="orderList" class="order-list" hidden></section>
-
-</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+</section><section id="orderList" class="order-list" hidden></section></main><script src="config.js"></script><script src="supabase-client.js"></script><script>
 "use strict";
 
 (function() {
@@ -314,20 +300,66 @@ main {
     }
 
     function money(amount, currency) {
-        return (currency || "USD") + " " +
-            Number(amount || 0).toLocaleString(undefined, {
-                minimumFractionDigits:2,
-                maximumFractionDigits:2
-            });
+        const code = String(currency || "IQD").toUpperCase();
+
+        try {
+            return new Intl.NumberFormat("en-US", {
+                style:"currency",
+                currency:code,
+                maximumFractionDigits:code === "IQD" ? 0 : 2
+            }).format(Number(amount || 0));
+        } catch {
+            return code + " " +
+                Number(amount || 0).toLocaleString("en-US");
+        }
+    }
+
+    function formatDate(value) {
+        if (!value) return "Not available";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not available";
+        }
+
+        return date.toLocaleString("en-US", {
+            year:"numeric",
+            month:"short",
+            day:"numeric",
+            hour:"2-digit",
+            minute:"2-digit"
+        });
+    }
+
+    function displayStatus(value) {
+        const labels = {
+            pending:"Pending",
+            confirmed:"Confirmed",
+            processing:"Processing",
+            shipped:"Shipped",
+            delivered:"Delivered",
+            cancelled:"Cancelled",
+            unpaid:"Unpaid",
+            paid:"Paid",
+            refunded:"Refunded",
+            failed:"Failed"
+        };
+
+        const key = String(value || "").toLowerCase();
+
+        return labels[key] || value || "Not available";
     }
 
     async function getClient() {
         if (!window.FARWA_DB ||
             typeof window.FARWA_DB.getClient !== "function") {
-            throw new Error("Supabase client is unavailable.");
+            throw new Error(
+                "Supabase client is unavailable. Check supabase-client.js."
+            );
         }
 
-        return window.FARWA_DB.getClient();
+        return await window.FARWA_DB.getClient();
     }
 
     async function getUser(db) {
@@ -379,7 +411,7 @@ main {
             renderOrders(orders);
 
         } catch (error) {
-            console.error("My orders error:", error);
+            console.error("My Orders Error:", error);
 
             document.getElementById("errorText").textContent =
                 error.message || "Unable to load your orders.";
@@ -392,13 +424,13 @@ main {
     }
 
     function renderOrders(orders) {
-        orderList.innerHTML = "";
+        orderList.replaceChildren();
 
         orders.forEach(order => {
 
-            const card = node("article","order-card");
+            const card = node("article", "order-card");
 
-            const top = node("div","order-top");
+            const top = node("div", "order-top");
             const heading = node("div");
 
             heading.appendChild(
@@ -413,20 +445,17 @@ main {
                 node(
                     "div",
                     "order-date",
-                    "Date: " +
-                    (order.created_at
-                        ? new Date(order.created_at).toLocaleString()
-                        : "Not available")
+                    "Date: " + formatDate(order.created_at)
                 )
             );
 
-            const badges = node("div","badges");
+            const badges = node("div", "badges");
 
             badges.appendChild(
                 node(
                     "span",
                     "badge",
-                    order.order_status || "Pending"
+                    displayStatus(order.order_status)
                 )
             );
 
@@ -434,39 +463,39 @@ main {
                 node(
                     "span",
                     "badge payment-badge",
-                    "Payment: " + (order.payment_status || "Unpaid")
+                    "Payment: " + displayStatus(order.payment_status)
                 )
             );
 
-            top.append(heading,badges);
+            top.append(heading, badges);
             card.appendChild(top);
 
-            const info = node("div","order-info");
+            const info = node("div", "order-info");
 
             const fields = [
-                ["Payment Method",order.payment_method || "Not specified"],
-                ["Currency",order.currency || "USD"],
-                ["Order Reference",order.order_number || order.id]
+                ["Payment Method", order.payment_method || "Not specified"],
+                ["Currency", order.currency || "IQD"],
+                ["Order Reference", order.order_number || order.id]
             ];
 
-            fields.forEach(([label,value]) => {
-                const box = node("div","info-box");
+            fields.forEach(([label, value]) => {
+                const box = node("div", "info-box");
 
-                box.appendChild(node("span","",label));
-                box.appendChild(node("strong","",String(value)));
+                box.appendChild(node("span", "", label));
+                box.appendChild(node("strong", "", String(value)));
 
                 info.appendChild(box);
             });
 
             card.appendChild(info);
 
-            const footer = node("div","order-footer");
+            const footer = node("div", "order-footer");
 
             footer.appendChild(
                 node(
                     "strong",
                     "total",
-                    money(order.total_amount,order.currency)
+                    money(order.total_amount, order.currency)
                 )
             );
 
@@ -490,7 +519,7 @@ main {
     }
 
     document.getElementById("retryButton")
-        .addEventListener("click",loadOrders);
+        .addEventListener("click", loadOrders);
 
     loadOrders();
 
