@@ -12,7 +12,6 @@
     --text:#263748;
     --muted:#788697;
     --line:#e3eaf0;
-    --green:#218653;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -55,15 +54,18 @@ body{
     border-radius:10px;
     margin-bottom:20px;
 }
-.method-tabs button{
+.method-tabs button,
+.account-tabs button{
     border:0;
+    cursor:pointer;
+    font-weight:bold;
+}
+.method-tabs button{
     padding:11px 5px;
     border-radius:7px;
     background:transparent;
     color:var(--muted);
     font-size:12px;
-    font-weight:bold;
-    cursor:pointer;
 }
 .method-tabs button.active{
     background:white;
@@ -79,13 +81,10 @@ body{
 }
 .account-tabs button{
     flex:1;
-    border:0;
     padding:11px;
     border-radius:7px;
     background:transparent;
     color:var(--muted);
-    font-weight:bold;
-    cursor:pointer;
 }
 .account-tabs button.active{
     background:white;
@@ -124,7 +123,8 @@ input:focus{
     cursor:pointer;
     margin-top:5px;
 }
-.primary-button:disabled{
+.primary-button:disabled,
+.google-button:disabled{
     opacity:.6;
     cursor:wait;
 }
@@ -175,7 +175,7 @@ input:focus{
 .message.show{display:block}
 .message.error{background:#fff0f0;color:#a52b36}
 .message.success{background:#eaf8f0;color:#176b48}
-.forgot{
+.forgot,.secondary-button{
     display:block;
     text-align:center;
     margin-top:15px;
@@ -205,10 +205,11 @@ input:focus{
     .card{padding:23px 18px}
     .logo{font-size:25px}
 }
-</style></head><body><main class="card"><div class="logo">🌍 Farwa <span>World</span></div>
+</style></head><body>
+<main class="card"><div class="logo">🌍 Farwa <span>World</span></div>
 <p class="subtitle">One World, Every Need.</p>
 
-<div class="method-tabs">
+<div class="method-tabs" id="methodTabs">
     <button type="button" class="active" data-method="email">Email</button>
     <button type="button" data-method="phone">Phone OTP</button>
     <button type="button" data-method="google">Google</button>
@@ -317,7 +318,7 @@ input:focus{
         </div>
 
         <button class="primary-button" id="verifyOtpButton" type="submit">
-            Verify & Login
+            Verify &amp; Login
         </button>
 
         <button type="button" class="forgot" id="changePhoneButton">
@@ -342,6 +343,49 @@ input:focus{
 
 </section>
 
+<!-- PASSWORD RECOVERY -->
+<section id="recoveryPanel" class="hidden">
+
+    <h3 style="margin-bottom:12px">Create a New Password</h3>
+
+    <p class="note">
+        Enter a new password for your Farwa World account.
+    </p>
+
+    <form id="recoveryForm">
+
+        <div class="field">
+            <label for="newPassword">New Password</label>
+            <input
+                id="newPassword"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+                placeholder="At least 8 characters"
+            >
+        </div>
+
+        <div class="field">
+            <label for="confirmPassword">Confirm New Password</label>
+            <input
+                id="confirmPassword"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+                placeholder="Enter password again"
+            >
+        </div>
+
+        <button class="primary-button" id="recoverySubmit" type="submit">
+            Update Password
+        </button>
+
+    </form>
+
+</section>
+
 <a href="index.html" class="back">← Back to Farwa World</a>
 
 </main><script src="config.js"></script><script src="supabase-client.js"></script><script>
@@ -349,41 +393,46 @@ input:focus{
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const message = document.getElementById("message");
+    const $ = id => document.getElementById(id);
+
+    const message = $("message");
 
     const methodButtons = document.querySelectorAll("[data-method]");
 
-    const emailPanel = document.getElementById("emailPanel");
-    const phonePanel = document.getElementById("phonePanel");
-    const googlePanel = document.getElementById("googlePanel");
+    const emailPanel = $("emailPanel");
+    const phonePanel = $("phonePanel");
+    const googlePanel = $("googlePanel");
+    const recoveryPanel = $("recoveryPanel");
 
-    const emailForm = document.getElementById("emailForm");
-    const phoneForm = document.getElementById("phoneForm");
-    const verifyForm = document.getElementById("verifyForm");
+    const emailForm = $("emailForm");
+    const phoneForm = $("phoneForm");
+    const verifyForm = $("verifyForm");
+    const recoveryForm = $("recoveryForm");
 
-    const loginTab = document.getElementById("loginTab");
-    const signupTab = document.getElementById("signupTab");
+    const loginTab = $("loginTab");
+    const signupTab = $("signupTab");
 
-    const nameField = document.getElementById("nameField");
-    const fullName = document.getElementById("fullName");
+    const nameField = $("nameField");
+    const fullName = $("fullName");
 
-    const email = document.getElementById("email");
-    const password = document.getElementById("password");
+    const email = $("email");
+    const password = $("password");
 
-    const emailSubmit = document.getElementById("emailSubmit");
-    const sendOtpButton = document.getElementById("sendOtpButton");
-    const verifyOtpButton = document.getElementById("verifyOtpButton");
-    const googleButton = document.getElementById("googleButton");
+    const emailSubmit = $("emailSubmit");
+    const sendOtpButton = $("sendOtpButton");
+    const verifyOtpButton = $("verifyOtpButton");
+    const googleButton = $("googleButton");
+    const recoverySubmit = $("recoverySubmit");
 
-    const phoneNumber = document.getElementById("phoneNumber");
-    const otpCode = document.getElementById("otpCode");
+    const phoneNumber = $("phoneNumber");
+    const otpCode = $("otpCode");
 
-    const forgotButton = document.getElementById("forgotButton");
-    const changePhoneButton = document.getElementById("changePhoneButton");
+    const forgotButton = $("forgotButton");
+    const changePhoneButton = $("changePhoneButton");
 
     let mode = "login";
-    let activeMethod = "email";
     let pendingPhone = "";
+    let recoveryMode = false;
 
     function showMessage(text, type = "error") {
         message.textContent = text;
@@ -395,27 +444,57 @@ document.addEventListener("DOMContentLoaded", () => {
         message.className = "message";
     }
 
-    function setLoading(button, loading, text) {
-        button.disabled = loading;
-
+    function setLoading(button, loading, loadingText) {
         if (loading) {
-            button.dataset.originalText = button.textContent;
-            button.textContent = text || "Please wait...";
+            if (!button.dataset.originalText) {
+                button.dataset.originalText = button.textContent.trim();
+            }
+            button.disabled = true;
+            button.textContent = loadingText || "Please wait...";
         } else {
-            button.textContent =
-                button.dataset.originalText || button.textContent;
+            button.disabled = false;
+            if (button.dataset.originalText) {
+                button.textContent = button.dataset.originalText;
+                delete button.dataset.originalText;
+            }
         }
     }
 
-    function redirectToMarketplace() {
-        window.location.replace("marketplace.html");
+    function getSafeReturnPath() {
+        const params = new URLSearchParams(window.location.search);
+        const requested = params.get("return");
+
+        if (!requested) return "marketplace.html";
+
+        try {
+            const url = new URL(requested, window.location.origin);
+
+            if (url.origin !== window.location.origin) {
+                return "marketplace.html";
+            }
+
+            if (!url.pathname.endsWith(".html")) {
+                return "marketplace.html";
+            }
+
+            return url.pathname.split("/").pop() + url.search + url.hash;
+
+        } catch (error) {
+            return "marketplace.html";
+        }
+    }
+
+    function redirectAfterLogin() {
+        window.location.replace(getSafeReturnPath());
     }
 
     async function getDatabase() {
-        if (!window.FARWA_DB ||
-            typeof window.FARWA_DB.getClient !== "function") {
+        if (
+            !window.FARWA_DB ||
+            typeof window.FARWA_DB.getClient !== "function"
+        ) {
             throw new Error(
-                "Account service is not available. Please check Supabase configuration."
+                "Account service is unavailable. Please check Supabase configuration."
             );
         }
 
@@ -429,12 +508,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function switchMethod(method) {
-        activeMethod = method;
         clearMessage();
 
         emailPanel.classList.toggle("hidden", method !== "email");
         phonePanel.classList.toggle("hidden", method !== "phone");
         googlePanel.classList.toggle("hidden", method !== "google");
+
+        recoveryPanel.classList.add("hidden");
+        $("methodTabs").classList.remove("hidden");
 
         methodButtons.forEach(button => {
             button.classList.toggle(
@@ -481,15 +562,27 @@ document.addEventListener("DOMContentLoaded", () => {
         setAccountMode("signup");
     });
 
-    async function redirectIfLoggedIn() {
+    function showRecoveryPanel() {
+        recoveryMode = true;
+
+        emailPanel.classList.add("hidden");
+        phonePanel.classList.add("hidden");
+        googlePanel.classList.add("hidden");
+
+        $("methodTabs").classList.add("hidden");
+        recoveryPanel.classList.remove("hidden");
+    }
+
+    async function checkExistingSession() {
         try {
             const db = await getDatabase();
+
             const { data, error } = await db.auth.getSession();
 
             if (error) throw error;
 
-            if (data.session) {
-                redirectToMarketplace();
+            if (data.session && !recoveryMode) {
+                redirectAfterLogin();
             }
 
         } catch (error) {
@@ -497,7 +590,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // EMAIL LOGIN AND REGISTRATION
+    // EMAIL LOGIN AND SIGNUP
     emailForm.addEventListener("submit", async event => {
         event.preventDefault();
         clearMessage();
@@ -550,7 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         "success"
                     );
 
-                    setTimeout(redirectToMarketplace, 1000);
+                    setTimeout(redirectAfterLogin, 1000);
 
                 } else {
                     showMessage(
@@ -578,27 +671,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     "success"
                 );
 
-                setTimeout(redirectToMarketplace, 700);
+                setTimeout(redirectAfterLogin, 700);
             }
 
         } catch (error) {
             console.error("Email authentication failed:", error);
 
-            let text = error.message || "Account operation failed.";
+            let errorText = error.message || "Account operation failed.";
+            const lower = errorText.toLowerCase();
 
-            if (text.toLowerCase().includes("invalid login credentials")) {
-                text = "Email or password is incorrect.";
-            } else if (
-                text.toLowerCase().includes("user already registered")
-            ) {
-                text = "This email already has an account. Please login.";
-            } else if (
-                text.toLowerCase().includes("email not confirmed")
-            ) {
-                text = "Please confirm your email before logging in.";
+            if (lower.includes("invalid login credentials")) {
+                errorText = "Email or password is incorrect.";
+            } else if (lower.includes("user already registered")) {
+                errorText = "This email already has an account. Please login.";
+            } else if (lower.includes("email not confirmed")) {
+                errorText = "Please confirm your email before logging in.";
             }
 
-            showMessage(text);
+            showMessage(errorText);
 
         } finally {
             setLoading(emailSubmit, false);
@@ -618,7 +708,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const redirectTo =
                 window.location.origin +
                 window.location.pathname.replace(/[^/]*$/, "") +
-                "marketplace.html";
+                getSafeReturnPath();
 
             const { error } = await db.auth.signInWithOAuth({
                 provider: "google",
@@ -631,9 +721,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
             console.error("Google login failed:", error);
+
             showMessage(
                 error.message || "Google sign-in could not be started."
             );
+
             setLoading(googleButton, false);
         }
     });
@@ -647,7 +739,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
             showMessage(
-                "Enter a valid international phone number, including country code. Example: +964XXXXXXXXXX"
+                "Enter a valid international phone number, including country code."
             );
             return;
         }
@@ -675,13 +767,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
             console.error("OTP request failed:", error);
+
             showMessage(
                 error.message || "Could not send verification code."
             );
 
         } finally {
             setLoading(sendOtpButton, false);
-            sendOtpButton.textContent = "Send Verification Code";
         }
     });
 
@@ -711,7 +803,9 @@ document.addEventListener("DOMContentLoaded", () => {
             if (error) throw error;
 
             if (!data.session) {
-                throw new Error("Phone verification did not create a session.");
+                throw new Error(
+                    "Phone verification did not create a session."
+                );
             }
 
             showMessage(
@@ -719,17 +813,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 "success"
             );
 
-            setTimeout(redirectToMarketplace, 700);
+            setTimeout(redirectAfterLogin, 700);
 
         } catch (error) {
             console.error("OTP verification failed:", error);
+
             showMessage(
                 error.message || "Verification failed. Check your code."
             );
 
         } finally {
             setLoading(verifyOtpButton, false);
-            verifyOtpButton.textContent = "Verify & Login";
         }
     });
 
@@ -744,7 +838,7 @@ document.addEventListener("DOMContentLoaded", () => {
         clearMessage();
     });
 
-    // PASSWORD RESET
+    // PASSWORD RESET EMAIL
     forgotButton.addEventListener("click", async () => {
         clearMessage();
 
@@ -756,4 +850,138 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        setLoading(forgotButton, true, "Sendin
+        setLoading(forgotButton, true, "Sending reset email...");
+
+        try {
+            const db = await getDatabase();
+
+            const redirectTo =
+                window.location.origin +
+                window.location.pathname.replace(/[^/]*$/, "") +
+                "auth.html";
+
+            const { error } = await db.auth.resetPasswordForEmail(
+                userEmail,
+                {
+                    redirectTo: redirectTo
+                }
+            );
+
+            if (error) throw error;
+
+            showMessage(
+                "Password reset instructions have been sent to your email.",
+                "success"
+            );
+
+        } catch (error) {
+            console.error("Password reset failed:", error);
+
+            showMessage(
+                error.message || "Could not send password reset email."
+            );
+
+        } finally {
+            setLoading(forgotButton, false);
+        }
+    });
+
+    // UPDATE PASSWORD AFTER RESET LINK
+    recoveryForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        clearMessage();
+
+        const newPassword = $("newPassword").value;
+        const confirmPassword = $("confirmPassword").value;
+
+        if (newPassword.length < 8) {
+            showMessage("Password must contain at least 8 characters.");
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            showMessage("The passwords do not match.");
+            return;
+        }
+
+        setLoading(recoverySubmit, true, "Updating password...");
+
+        try {
+            const db = await getDatabase();
+
+            const { error } = await db.auth.updateUser({
+                password: newPassword
+            });
+
+            if (error) throw error;
+
+            showMessage(
+                "Your password has been updated successfully. Opening marketplace...",
+                "success"
+            );
+
+            setTimeout(redirectAfterLogin, 1200);
+
+        } catch (error) {
+            console.error("Password update failed:", error);
+
+            showMessage(
+                error.message || "Could not update your password."
+            );
+
+        } finally {
+            setLoading(recoverySubmit, false);
+        }
+    });
+
+    // AUTH STATE AND PASSWORD RECOVERY CALLBACKS
+    async function initializeAuthentication() {
+        try {
+            const db = await getDatabase();
+
+            const { data: { subscription } } =
+                db.auth.onAuthStateChange((event, session) => {
+
+                    if (event === "PASSWORD_RECOVERY") {
+                        showRecoveryPanel();
+
+                        showMessage(
+                            "Enter and confirm your new password.",
+                            "success"
+                        );
+
+                    } else if (
+                        event === "SIGNED_IN" &&
+                        session &&
+                        !recoveryMode
+                    ) {
+                        redirectAfterLogin();
+                    }
+                });
+
+            window.addEventListener("beforeunload", () => {
+                subscription.unsubscribe();
+            });
+
+            const params = new URLSearchParams(window.location.search);
+
+            if (params.has("recovery")) {
+                showRecoveryPanel();
+            }
+
+            await checkExistingSession();
+
+        } catch (error) {
+            console.error("Authentication initialization failed:", error);
+
+            showMessage(
+                error.message || "Could not initialize account services."
+            );
+        }
+    }
+
+    initializeAuthentication();
+
+});
+</script></body>
+</html>
