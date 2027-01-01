@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>My Shopping Hub | Farwa World</title>
+
+<style>
+:root{
+    --navy:#10243a;
+    --teal:#176b87;
+    --gold:#e5ad45;
+    --bg:#f4f7fa;
+    --white:#fff;
+    --text:#172536;
+    --muted:#718096;
+    --border:#e5eaf0;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+a{text-decoration:none;color:inherit}
+.topbar{
+    background:var(--navy);
+    color:#fff;
+    padding:10px 5%;
+    font-size:13px;
+}
+.header{
+    background:#fff;
+    padding:17px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+}
+.logo{
+    font-size:25px;
+    font-weight:900;
+    color:var(--navy);
+}
+.logo span{color:var(--gold)}
+.header-links{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.header-links a{
+    padding:10px 13px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
+}
+.nav{
+    display:flex;
+    gap:22px;
+    padding:13px 5%;
+    background:#fff;
+    overflow-x:auto;
+    white-space:nowrap;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+}
+.container{
+    max-width:1250px;
+    padding:25px 4%;
+    margin:auto;
+}
+.hero{
+    background:linear-gradient(115deg,#10243a,#176b87);
+    color:#fff;
+    border-radius:17px;
+    padding:35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+.hero h1{
+    font-size:clamp(27px,4vw,39px);
+    margin:0 0 12px;
+}
+.hero p{
+    color:#e4edf2;
+    line-height:1.7;
+    max-width:620px;
+}
+.hero-badge{
+    min-width:155px;
+    text-align:center;
+    background:rgba(255,255,255,.12);
+    padding:22px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.2);
+}
+.hero-badge strong{
+    display:block;
+    color:var(--gold);
+    font-size:22px;
+    margin-bottom:7px;
+}
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin:30px 0 16px;
+}
+.section-heading h2{
+    margin:0;
+    font-size:22px;
+}
+.section-heading p{
+    margin:5px 0 0;
+    color:var(--muted);
+    font-size:13px;
+}
+.account-panel{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+.account-info strong{
+    display:block;
+    font-size:17px;
+    margin-bottom:6px;
+}
+.account-info span{
+    color:var(--muted);
+    font-size:13px;
+}
+.status-pill{
+    background:#e8f6ee;
+    color:#237446;
+    border-radius:30px;
+    padding:8px 13px;
+    font-size:12px;
+    font-weight:bold;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;
+}
+.feature{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:20px;
+    min-height:175px;
+    display:flex;
+    flex-direction:column;
+    transition:.2s;
+}
+.feature:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 25px rgba(16,36,58,.08);
+    border-color:#b7d3df;
+}
+.feature-icon{
+    width:47px;
+    height:47px;
+    display:grid;
+    place-items:center;
+    background:#edf5f8;
+    border-radius:12px;
+    font-size:23px;
+    margin-bottom:13px;
+}
+.feature h3{
+    margin:0 0 8px;
+    font-size:17px;
+}
+.feature p{
+    margin:0 0 15px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+    flex:1;
+}
+.feature-link{
+    color:var(--teal);
+    font-size:13px;
+    font-weight:bold;
+}
+.feature.primary{
+    border-top:4px solid var(--gold);
+}
+.quick-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+.quick-item{
+    background:#fff;
+    border:1px solid var(--border);
+    padding:17px;
+    border-radius:11px;
+    text-align:center;
+}
+.quick-item strong{
+    display:block;
+    color:var(--navy);
+    margin-bottom:6px;
+    font-size:14px;
+}
+.quick-item span{
+    color:var(--muted);
+    font-size:12px;
+}
+.info-box{
+    background:#fff8e8;
+    border:1px solid #f0dfb7;
+    padding:18px;
+    border-radius:11px;
+    color:#70551e;
+    font-size:13px;
+    line-height:1.7;
+    margin-top:25px;
+}
+.footer{
+    background:var(--navy);
+    color:#fff;
+    padding:30px 5%;
+    margin-top:35px;
+}
+.footer p{
+    color:#c6d1dc;
+    font-size:13px;
+}
+@media(max-width:800px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .quick-strip{grid-template-columns:repeat(2,1fr)}
+    .hero-badge{display:none}
+}
+@media(max-width:500px){
+    .grid{grid-template-columns:1fr}
+    .container{padding:18px 3%}
+    .hero{padding:25px}
+    .account-panel{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    🌍 Farwa World — One World, Every Need
+</div>
+
+<header class="header">
+    <a href="index.html" class="logo">FARWA <span>WORLD</span></a>
+
+    <div class="header-links">
+        <a href="marketplace.html">Discover Products</a>
+        <a href="account.html">My Account</a>
+    </div>
+</header>
+
+<nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="shopping-hub.html">My Shopping Hub</a>
+    <a href="seller-register.html">Become a Seller</a>
+    <a href="account.html">Account</a>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <h1>My Shopping Hub</h1>
+            <p>
+                Your personal shopping control center.
+                Manage your cart, discover products, organize
+                your shopping lists and follow your orders
+                in one convenient place.
+            </p>
+        </div>
+
+        <div class="hero-badge">
+            <strong>MY HUB</strong>
+            Your Shopping Space
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <div>
+                <h2>Your Shopping Account</h2>
+                <p>Your personal shopping space at Farwa World.</p>
+            </div>
+        </div>
+
+        <div class="account-panel">
+            <div class="account-info">
+                <strong id="welcomeText">Welcome to My Shopping Hub</strong>
+                <span id="accountText">Sign in to access your personal shopping features.</span>
+            </div>
+
+            <span class="status-pill" id="accountStatus">
+                Guest Mode
+            </span>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <div>
+                <h2>Shopping Management</h2>
+                <p>Everything you need to manage your purchases.</p>
+            </div>
+        </div>
+
+        <div class="grid">
+
+            <a href="cart.html" class="feature primary">
+                <div class="feature-icon">🛍️</div>
+                <h3>My Cart</h3>
+                <p>Review selected products, quantities and your order total before checkout.</p>
+                <span class="feature-link">Open My Cart →</span>
+            </a>
+
+            <a href="wishlist.html" class="feature">
+                <div class="feature-icon">❤️</div>
+                <h3>My Wishlist</h3>
+                <p>Keep your favorite products together for future shopping.</p>
+                <span class="feature-link">View Wishlist →</span>
+            </a>
+
+            <a href="my-orders.html" class="feature">
+                <div class="feature-icon">📦</div>
+                <h3>My Orders</h3>
+                <p>View your orders, order numbers and available order statuses.</p>
+                <span class="feature-link">Manage Orders →</span>
+            </a>
+
+            <a href="marketplace.html" class="feature">
+                <div class="feature-icon">🔎</div>
+                <h3>Discover Products</h3>
+                <p>Explore products, categories, sellers and new marketplace listings.</p>
+                <span class="feature-link">Explore Marketplace →</span>
+            </a>
+
+            <a href="marketplace.html" class="feature">
+                <div class="feature-icon">⚖️</div>
+                <h3>Compare Products</h3>
+                <p>Open products and compare their details before deciding what to buy.</p>
+                <span class="feature-link">Find Products to Compare →</span>
+            </a>
+
+            <a href="account.html" class="feature">
+                <div class="feature-icon">👤</div>
+                <h3>My Account</h3>
+                <p>Manage your account information and personal settings.</p>
+                <span class="feature-link">Open Account →</span>
+            </a>
+
+            <a href="marketplace.html" class="feature">
+                <div class="feature-icon">📋</div>
+                <h3>Shopping Lists</h3>
+                <p>Plan the products you want to purchase and explore the marketplace.</p>
+                <span class="feature-link">Start Shopping →</span>
+            </a>
+
+            <a href="order-confirmation.html" class="feature">
+                <div class="feature-icon">🧾</div>
+                <h3>Order Receipts</h3>
+                <p>Open your order confirmation and review available receipt information.</p>
+                <span class="feature-link">View Order Receipts →</span>
+            </a>
+
+            <a href="seller-register.html" class="feature">
+                <div class="feature-icon">🏪</div>
+                <h3>Become a Seller</h3>
+                <p>Create your seller presence and introduce products to customers.</p>
+                <span class="feature-link">Start Selling →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <div>
+                <h2>Your Shopping Shortcuts</h2>
+                <p>Quick access to the main shopping areas.</p>
+            </div>
+        </div>
+
+        <div class="quick-strip">
+            <a href="marketplace.html" class="quick-item">
+                <strong>🌟 New Products</strong>
+                <span>Discover listings</span>
+            </a>
+
+            <a href="wishlist.html" class="quick-item">
+                <strong>💖 Favorites</strong>
+                <span>Your saved products</span>
+            </a>
+
+            <a href="cart.html" class="quick-item">
+                <strong>🛒 Checkout</strong>
+                <span>Review your cart</span>
+            </a>
+
+            <a href="my-orders.html" class="quick-item">
+                <strong>🚚 Orders</strong>
+                <span>Order information</span>
+            </a>
+        </div>
+    </section>
+
+    <div class="info-box">
+        <strong>Shopping safely at Farwa World</strong><br>
+        Always review product information, delivery fees and the
+        final order total before confirming a purchase. Your
+        shopping features depend on your account permissions
+        and the services currently available.
+    </div>
+
+</main>
+
+<footer class="footer">
+    <h2>FARWA WORLD</h2>
+    <p>Everything the World Needs, All in One Place.</p>
+    <p>
+        <a href="about.html">About Us</a> |
+        <a href="contact.html">Contact</a> |
+        <a href="privacy.html">Privacy</a> |
+        <a href="terms.html">Terms</a>
+    </p>
+    <p>© <span id="year"></span> Farwa World. All rights reserved.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+(() => {
+    "use strict";
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    async function initializeHub(){
+        try{
+            if(!window.FARWA_DB ||
+               typeof window.FARWA_DB.getClient !== "function"){
+                return;
+            }
+
+            const client = window.FARWA_DB.getClient();
+            if(!client) return;
+
+            if(typeof window.FARWA_DB.getCurrentUser !== "function"){
+                return;
+            }
+
+            const result =
+                await window.FARWA_DB.getCurrentUser();
+
+            const user = result && result.data
+                ? result.data.user || result.data
+                : result && result.user
+                    ? result.user
+                    : result;
+
+            if(user && user.id){
+                document.getElementById("welcomeText").textContent =
+                    "Welcome to Your Shopping Hub";
+
+                document.getElementById("accountText").textContent =
+                    user.email || "Your Farwa World account is active.";
+
+                document.getElementById("accountStatus").textContent =
+                    "Signed In";
+            }
+
+        }catch(error){
+            console.error("Shopping Hub account check:",error);
+        }
+    }
+
+    initializeHub();
+})();
+</script>
+
+</body>
+</html>
