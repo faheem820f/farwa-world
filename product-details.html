@@ -3,8 +3,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243a">
-<title>Product Details | Farwa World</title>
-<style>
+<meta name="description" content="View product details, compare products and shop securely on Farwa World.">
+<title>Product Details | Farwa World</title><style>
 :root{
     --navy:#10243a;
     --teal:#176b87;
@@ -13,87 +13,411 @@
     --text:#263748;
     --muted:#788697;
     --line:#e7edf1;
+    --green:#16865b;
+    --red:#b63838;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.6;
+}
 a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 button{cursor:pointer}
-.container{width:min(1150px,94%);margin:auto}
-.header{background:var(--navy);color:white;padding:16px 3%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button:disabled{opacity:.5;cursor:not-allowed}
+.container{width:min(1180px,94%);margin:auto}
+
+.header{
+    background:var(--navy);
+    color:white;
+    padding:15px 3%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
 .logo{font-size:24px;font-weight:900}
 .logo span{color:var(--gold)}
 .header-actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    border-radius:9px;
+    padding:11px 16px;
+    font-weight:bold;
+    transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
 .gold{background:var(--gold);color:var(--navy)}
 .white{background:white;color:var(--navy)}
 .teal{background:var(--teal);color:white}
-.breadcrumb{padding:18px 0;color:var(--muted);font-size:13px}
-.product-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:22px}
+.outline{
+    background:white;
+    color:var(--navy);
+    border:1px solid var(--line);
+}
+
+.breadcrumb{
+    padding:18px 0;
+    color:var(--muted);
+    font-size:13px;
+}
+.breadcrumb a:hover{color:var(--teal)}
+
+.product-layout{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:27px;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:23px;
+    margin-bottom:22px;
+    box-shadow:0 8px 25px rgba(16,36,58,.04);
+}
+
 .gallery{min-width:0}
-.main-image{height:410px;background:#f1f4f6;border-radius:12px;display:grid;place-items:center;overflow:hidden}
-.main-image img{width:100%;height:100%;object-fit:contain}
+.main-image{
+    height:420px;
+    background:#f1f4f6;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    cursor:zoom-in;
+}
+.main-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transition:transform .25s;
+}
+.main-image:hover img{transform:scale(1.025)}
 .placeholder{font-size:85px}
-.thumbnails{display:flex;gap:9px;overflow-x:auto;margin-top:12px}
-.thumbnail{width:68px;height:68px;flex:0 0 68px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f1f4f6;cursor:pointer}
-.thumbnail img{width:100%;height:100%;object-fit:cover}
+
+.thumbnails{
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    margin-top:12px;
+    padding-bottom:5px;
+}
+.thumbnail{
+    width:70px;
+    height:70px;
+    flex:0 0 70px;
+    border:2px solid var(--line);
+    border-radius:9px;
+    overflow:hidden;
+    background:#f1f4f6;
+    padding:0;
+}
+.thumbnail.active{border-color:var(--teal)}
+.thumbnail img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
 .details{padding:7px 3px}
-.category{font-size:12px;color:var(--teal);font-weight:bold}
-h1{font-size:29px;color:var(--navy);line-height:1.35;margin:10px 0}
-.price{font-size:30px;color:var(--teal);font-weight:900;margin:15px 0}
-.old-price{font-size:15px;color:var(--muted);text-decoration:line-through;margin-left:8px}
-.stock{display:inline-block;padding:6px 11px;border-radius:20px;background:#eaf8f0;color:#16865b;font-size:12px;font-weight:bold;margin-bottom:15px}
-.stock.out{background:#fff0f0;color:#b63838}
-.meta{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}
-.meta-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13px}
+.category{
+    font-size:12px;
+    color:var(--teal);
+    font-weight:bold;
+    text-transform:uppercase;
+}
+h1{
+    font-size:29px;
+    color:var(--navy);
+    line-height:1.35;
+    margin:10px 0;
+}
+.price{
+    font-size:30px;
+    color:var(--teal);
+    font-weight:900;
+    margin:13px 0 3px;
+}
+.old-price{
+    font-size:15px;
+    color:var(--muted);
+    text-decoration:line-through;
+    margin-left:8px;
+}
+.discount{
+    display:inline-block;
+    background:#fff3dc;
+    color:#8b5b0c;
+    padding:4px 9px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:bold;
+    margin:5px 0 12px;
+}
+.stock{
+    display:inline-block;
+    padding:6px 11px;
+    border-radius:20px;
+    background:#eaf8f0;
+    color:var(--green);
+    font-size:12px;
+    font-weight:bold;
+    margin:9px 0;
+}
+.stock.out{background:#fff0f0;color:var(--red)}
+
+.meta{
+    border-top:1px solid var(--line);
+    margin-top:17px;
+    padding-top:13px;
+}
+.meta-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:7px 0;
+    font-size:13px;
+}
 .meta-row span:first-child{color:var(--muted)}
-.quantity{display:flex;align-items:center;gap:12px;margin:20px 0}
-.quantity input{width:75px;padding:10px;border:1px solid var(--line);border-radius:7px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.actions button{flex:1;min-width:135px}
-.description{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:30px}
-.description h2{font-size:19px;color:var(--navy);margin-bottom:12px}
-.description p{white-space:pre-wrap;line-height:1.9;color:#536475}
-.state{background:white;border:1px dashed #ccd6df;border-radius:12px;text-align:center;padding:45px 15px;margin:25px 0;color:var(--muted)}
-.footer{background:var(--navy);color:white;text-align:center;padding:30px 15px;margin-top:35px;font-size:13px}
+.meta-row strong{text-align:right;overflow-wrap:anywhere}
+
+.delivery-box{
+    background:#f5f9fb;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-top:14px;
+}
+.delivery-row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-size:13px;
+    padding:3px 0;
+}
+.delivery-row.total{
+    border-top:1px solid var(--line);
+    margin-top:7px;
+    padding-top:9px;
+    font-weight:bold;
+    color:var(--navy);
+}
+
+.quantity{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:19px 0;
+}
+.quantity input{
+    width:85px;
+    padding:10px;
+    border:1px solid var(--line);
+    border-radius:8px;
+}
+.actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+}
+.actions button{min-height:46px}
+.secondary-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin-top:10px;
+}
+
+.description,.similar-section{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px;
+    margin-bottom:25px;
+}
+.description h2,.similar-section h2{
+    font-size:20px;
+    color:var(--navy);
+    margin-bottom:12px;
+}
+.description p{
+    white-space:pre-wrap;
+    line-height:1.9;
+    color:#536475;
+}
+
+.similar-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+}
+.similar-card{
+    border:1px solid var(--line);
+    border-radius:11px;
+    overflow:hidden;
+    background:white;
+    transition:.2s;
+}
+.similar-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(16,36,58,.08);
+}
+.similar-image{
+    height:150px;
+    background:#f1f4f6;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+}
+.similar-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+.similar-info{padding:12px}
+.similar-name{
+    font-size:14px;
+    font-weight:bold;
+    color:var(--navy);
+    min-height:42px;
+}
+.similar-price{
+    color:var(--teal);
+    font-weight:900;
+    margin-top:6px;
+}
+.similar-link{
+    display:block;
+    margin-top:9px;
+    background:#edf5f8;
+    color:var(--teal);
+    text-align:center;
+    border-radius:7px;
+    padding:8px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.state{
+    background:white;
+    border:1px dashed #ccd6df;
+    border-radius:12px;
+    text-align:center;
+    padding:45px 15px;
+    margin:25px 0;
+    color:var(--muted);
+}
+.footer{
+    background:var(--navy);
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+    margin-top:35px;
+    font-size:13px;
+}
 .footer a{color:#f4d28c;margin:0 8px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:13px 20px;border-radius:9px;display:none;z-index:10;max-width:90%}
+
+.toast{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--navy);
+    color:white;
+    padding:13px 20px;
+    border-radius:9px;
+    display:none;
+    z-index:100;
+    max-width:90%;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
 .toast.show{display:block}
+
+/* Image zoom */
+.image-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:rgba(0,0,0,.92);
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+}
+.image-modal.open{display:flex}
+.image-modal img{
+    max-width:95%;
+    max-height:90vh;
+    object-fit:contain;
+}
+.modal-close{
+    position:absolute;
+    top:15px;
+    right:20px;
+    border:0;
+    background:white;
+    color:var(--navy);
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    font-size:23px;
+}
+
+@media(max-width:850px){
+    .similar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:750px){
     .product-layout{grid-template-columns:1fr;padding:14px;gap:18px}
-    .main-image{height:300px}
+    .main-image{height:310px}
     h1{font-size:23px}
     .price{font-size:26px}
 }
-</style>
-</head>
-<body><header class="header">
+@media(max-width:420px){
+    .header{justify-content:center}
+    .header-actions{justify-content:center}
+    .actions,.secondary-actions{grid-template-columns:1fr}
+    .similar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .similar-image{height:120px}
+}
+</style></head><body><header class="header">
     <a href="index.html" class="logo">🌍 Farwa <span>World</span></a>
     <div class="header-actions">
         <a class="btn white" href="marketplace.html">Marketplace</a>
-        <a class="btn white" href="wishlist.html">❤️ Wishlist</a>
+        <a class="btn white" href="shopping-hub.html">My Shopping Hub</a>
         <a class="btn gold" href="cart.html">🛒 Cart</a>
     </div>
-</header><main class="container">
-    <div class="breadcrumb">
-        <a href="index.html">Home</a> ›
-        <a href="marketplace.html">Marketplace</a> ›
-        Product Details
-    </div><div id="productState" class="state">
+</header><main class="container"><div class="breadcrumb">
+    <a href="index.html">Home</a> ›
+    <a href="marketplace.html">Marketplace</a> ›
+    Product Details
+</div>
+
+<div id="productState" class="state">
     Loading product from Farwa World database...
 </div>
 
 <div id="productContent" hidden>
+
     <section class="product-layout">
+
         <div class="gallery">
-            <div class="main-image" id="mainImage"></div>
+            <div class="main-image" id="mainImage" title="Click to zoom"></div>
             <div class="thumbnails" id="thumbnails"></div>
         </div>
 
         <div class="details">
+
             <div class="category" id="productCategory"></div>
             <h1 id="productName"></h1>
+
             <div class="price" id="productPrice"></div>
+            <div id="discountInfo"></div>
             <div id="stockStatus"></div>
 
             <div class="meta">
@@ -115,6 +439,24 @@ h1{font-size:29px;color:var(--navy);line-height:1.35;margin:10px 0}
                 </div>
             </div>
 
+            <div class="delivery-box">
+                <div class="delivery-row">
+                    <span>Product Price</span>
+                    <strong id="deliveryProductPrice"></strong>
+                </div>
+                <div class="delivery-row">
+                    <span>Delivery Fee</span>
+                    <strong id="deliveryFee"></strong>
+                </div>
+                <div class="delivery-row total">
+                    <span>Price + Delivery (1 item)</span>
+                    <strong id="estimatedTotal"></strong>
+                </div>
+                <small style="color:var(--muted);font-size:11px">
+                    Final delivery charges are confirmed during checkout.
+                </small>
+            </div>
+
             <div class="quantity">
                 <label for="quantity">Quantity:</label>
                 <input type="number" id="quantity" min="1" value="1">
@@ -125,9 +467,19 @@ h1{font-size:29px;color:var(--navy);line-height:1.35;margin:10px 0}
                     🛒 Add to Cart
                 </button>
                 <button class="btn teal" id="addWishlist" type="button">
-                    ♡ Wishlist
+                    ♡ Add to Wishlist
                 </button>
             </div>
+
+            <div class="secondary-actions">
+                <button class="btn outline" id="compareButton" type="button">
+                    ⚖️ Add to Compare
+                </button>
+                <button class="btn outline" id="shareButton" type="button">
+                    🔗 Share Product
+                </button>
+            </div>
+
         </div>
     </section>
 
@@ -135,7 +487,13 @@ h1{font-size:29px;color:var(--navy);line-height:1.35;margin:10px 0}
         <h2>Product Description</h2>
         <p id="productDescription"></p>
     </section>
+
 </div>
+
+<section class="similar-section" id="similarSection" hidden>
+    <h2>🛍️ Similar Products</h2>
+    <div class="similar-grid" id="similarProducts"></div>
+</section>
 
 </main><footer class="footer">
     <strong>🌍 Farwa World</strong>
@@ -143,23 +501,39 @@ h1{font-size:29px;color:var(--navy);line-height:1.35;margin:10px 0}
     <a href="index.html">Home</a>
     <a href="marketplace.html">Marketplace</a>
     <a href="contact.html">Contact</a>
-</footer><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="config.js"></script><script src="supabase-client.js"></script><script>
+    <a href="privacy.html">Privacy</a>
+</footer><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="image-modal" id="imageModal" role="dialog"
+     aria-modal="true" aria-label="Product image preview">
+    <button class="modal-close" id="closeImageModal"
+            type="button" aria-label="Close image preview">×</button>
+    <img id="zoomImage" src="" alt="Product image enlarged">
+</div><script src="config.js"></script><script src="supabase-client.js"></script><script>
 "use strict";
 
 document.addEventListener("DOMContentLoaded", async () => {
+
     const $ = id => document.getElementById(id);
+
+    const COMPARE_KEY = "farwa_world_compare_products";
+    const RECENT_KEY = "farwa_world_recently_viewed";
+    const MAX_COMPARE = 4;
+    const MAX_RECENT = 20;
 
     let db = null;
     let product = null;
+    let imageURLs = [];
+    let selectedImage = 0;
 
-    function showToast(text) {
+    function showToast(message) {
         const box = $("toast");
-        box.textContent = text;
+        box.textContent = message;
         box.classList.add("show");
+
         clearTimeout(showToast.timer);
-        showToast.timer = setTimeout(
-            () => box.classList.remove("show"), 3500
-        );
+
+        showToast.timer = setTimeout(() => {
+            box.classList.remove("show");
+        }, 3500);
     }
 
     function escapeHTML(value) {
@@ -172,246 +546,223 @@ document.addEventListener("DOMContentLoaded", async () => {
         })[char]);
     }
 
+    function safeImageURL(value) {
+        try {
+            const url = new URL(String(value), window.location.href);
+
+            if (url.protocol === "https:" || url.protocol === "http:") {
+                return url.href;
+            }
+        } catch {}
+
+        return "";
+    }
+
     function showState(message) {
         $("productState").hidden = false;
         $("productState").textContent = message;
         $("productContent").hidden = true;
+        $("similarSection").hidden = true;
     }
 
     function formatMoney(value, currency) {
+        const amount = Number(value);
+
+        if (!Number.isFinite(amount)) return "Price unavailable";
+
         try {
             return new Intl.NumberFormat(undefined, {
                 style:"currency",
                 currency:currency || "USD"
-            }).format(Number(value));
+            }).format(amount);
         } catch {
-            return `${currency || "USD"} ${Number(value).toFixed(2)}`;
+            return `${currency || "USD"} ${amount.toFixed(2)}`;
         }
     }
 
-    function renderImages(item) {
+    function getCompareList() {
+        try {
+            const list = JSON.parse(localStorage.getItem(COMPARE_KEY) || "[]");
+            return Array.isArray(list) ? list : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function updateCompareButton() {
+        if (!product) return;
+
+        const list = getCompareList();
+        const exists = list.some(id => String(id) === String(product.id));
+
+        $("compareButton").textContent = exists
+            ? "✓ Added to Compare"
+            : "⚖️ Add to Compare";
+    }
+
+    function addToCompare() {
+        if (!product) return;
+
+        let list = getCompareList();
+
+        if (list.some(id => String(id) === String(product.id))) {
+            window.location.href = "compare-products.html";
+            return;
+        }
+
+        if (list.length >= MAX_COMPARE) {
+            showToast("You can compare up to 4 products. Remove one first.");
+            return;
+        }
+
+        list.push(product.id);
+
+        try {
+            localStorage.setItem(COMPARE_KEY, JSON.stringify(list));
+            updateCompareButton();
+            showToast("Product added to comparison.");
+        } catch {
+            showToast("Could not save comparison on this device.");
+        }
+    }
+
+    function saveRecentlyViewed(productId) {
+        try {
+            let list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+
+            if (!Array.isArray(list)) list = [];
+
+            list = list.filter(id => String(id) !== String(productId));
+            list.unshift(productId);
+            list = list.slice(0, MAX_RECENT);
+
+            localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+        } catch (error) {
+            console.warn("Recently viewed storage unavailable:", error);
+        }
+    }
+
+    function getProductImages(item) {
         const urls = [];
 
-        if (item.image_url) urls.push(item.image_url);
+        const primary = safeImageURL(item.image_url);
+        if (primary) urls.push(primary);
 
         if (Array.isArray(item.images)) {
-            item.images.forEach(url => {
-                if (typeof url === "string" && url.trim()) {
-                    urls.push(url.trim());
+            item.images.forEach(image => {
+                if (typeof image === "string") {
+                    const url = safeImageURL(image);
+                    if (url) urls.push(url);
                 }
             });
         }
 
-        const unique = [...new Set(urls)];
+        return [...new Set(urls)];
+    }
 
-        if (!unique.length) {
+    function selectImage(index) {
+        if (!imageURLs.length) return;
+
+        selectedImage = index;
+
+        const url = imageURLs[index];
+
+        $("mainImage").innerHTML = "";
+
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = product.name || "Product image";
+        image.loading = "eager";
+
+        $("mainImage").appendChild(image);
+
+        document.querySelectorAll(".thumbnail").forEach((button, i) => {
+            button.classList.toggle("active", i === index);
+        });
+    }
+
+    function renderImages(item) {
+        imageURLs = getProductImages(item);
+        selectedImage = 0;
+
+        $("thumbnails").innerHTML = "";
+        $("mainImage").innerHTML = "";
+
+        if (!imageURLs.length) {
             $("mainImage").innerHTML =
-                '<span class="placeholder">📦</span>';
-            $("thumbnails").innerHTML = "";
+                '<span class="placeholder" aria-label="No product image">📦</span>';
             return;
         }
 
-        function selectImage(url) {
-            const safeURL = escapeHTML(url);
-            $("mainImage").innerHTML =
-                `<img src="${safeURL}" alt="${escapeHTML(product.name)}">`;
-        }
+        imageURLs.forEach((url, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "thumbnail";
+            button.setAttribute("aria-label", `View product image ${index + 1}`);
 
-        selectImage(unique[0]);
+            const image = document.createElement("img");
+            image.src = url;
+            image.alt = "";
+            image.loading = "lazy";
 
-        $("thumbnails").innerHTML = unique.map((url, index) => `
-            <button type="button" class="thumbnail"
-                    data-image-index="${index}"
-                    aria-label="View product image ${index + 1}">
-                <img src="${escapeHTML(url)}" alt="" loading="lazy">
-            </button>
-        `).join("");
+            button.appendChild(image);
 
-        $("thumbnails").addEventListener("click", event => {
-            const button = event.target.closest("[data-image-index]");
-            if (!button) return;
-            selectImage(unique[Number(button.dataset.imageIndex)]);
+            button.addEventListener("click", () => selectImage(index));
+
+            $("thumbnails").appendChild(button);
         });
+
+        selectImage(0);
     }
 
     function renderProduct(item) {
         product = item;
 
         $("productCategory").textContent = item.category || "Other";
-        $("productName").textContent = item.name;
+        $("productName").textContent = item.name || "Product";
         $("productPrice").textContent =
             formatMoney(item.price, item.currency);
+
         $("productId").textContent = item.id;
         $("productBrand").textContent = item.brand || "Not specified";
         $("productCountry").textContent = item.country || "Not specified";
-        $("sellerId").textContent = item.seller_id;
+        $("sellerId").textContent = item.seller_id || "Not available";
+
         $("productDescription").textContent =
             item.description || "No description provided by the seller.";
 
-        const stock = Number(item.stock || 0);
+        const stock = Math.max(0, Number(item.stock) || 0);
+        const price = Number(item.price) || 0;
+        const delivery = Math.max(0, Number(item.delivery_fee) || 0);
 
         $("stockStatus").innerHTML = stock > 0
             ? `<span class="stock">In Stock · ${stock} available</span>`
             : `<span class="stock out">Currently unavailable</span>`;
 
+        const oldPrice = Number(item.old_price);
+
+        if (oldPrice > price && price > 0) {
+            const discount = Math.round((1 - price / oldPrice) * 100);
+
+            $("discountInfo").innerHTML = `
+                <span class="old-price">${escapeHTML(formatMoney(oldPrice, item.currency))}</span>
+                <span class="discount">${discount}% OFF</span>
+            `;
+        } else {
+            $("discountInfo").innerHTML = "";
+        }
+
+        $("deliveryProductPrice").textContent =
+            formatMoney(price, item.currency);
+
+        $("deliveryFee").textContent =
+            formatMoney(delivery, item.currency);
+
+        $("estimatedTotal").textContent =
+            formatMoney(price + delivery, item.currency);
+
         $("quantity").max = Math.max(stock, 1);
         $("quantity").value = "1";
-
         $("addCart").disabled = stock < 1;
-        $("addWishlist").disabled = false;
 
-        renderImages(item);
-
-        $("productState").hidden = true;
-        $("productContent").hidden = false;
-
-        document.title = `${item.name} | Farwa World`;
-    }
-
-    async function loadProduct() {
-        const id = new URLSearchParams(window.location.search).get("id");
-
-        if (!id) {
-            showState("Product ID is missing. Please return to Marketplace.");
-            return;
-        }
-
-        try {
-            if (!window.FARWA_DB) {
-                throw new Error("Supabase client is not available.");
-            }
-
-            db = await window.FARWA_DB.getClient();
-
-            const { data, error } = await db
-                .from("fw_marketplace_products")
-                .select("id,seller_id,name,description,category,price,currency,old_price,stock,image_url,images,brand,country,status,created_at")
-                .eq("id", id)
-                .eq("status", "active")
-                .maybeSingle();
-
-            if (error) throw error;
-
-            if (!data) {
-                showState("This product is unavailable or no longer published.");
-                return;
-            }
-
-            renderProduct(data);
-
-        } catch (error) {
-            console.error("Product details error:", error);
-            showState(error.message || "Could not load product details.");
-        }
-    }
-
-    async function getUser() {
-        const { data, error } = await db.auth.getUser();
-
-        if (error || !data.user) {
-            showToast("Please login first.");
-            setTimeout(() => {
-                window.location.href = "auth.html";
-            }, 900);
-            return null;
-        }
-
-        return data.user;
-    }
-
-    async function addCart() {
-        try {
-            const user = await getUser();
-            if (!user) return;
-
-            const quantity = Number($("quantity").value);
-            const stock = Number(product.stock);
-
-            if (!Number.isInteger(quantity) || quantity < 1) {
-                showToast("Enter a valid quantity.");
-                return;
-            }
-
-            if (quantity > stock) {
-                showToast("Requested quantity exceeds available stock.");
-                return;
-            }
-
-            const { data: existing, error: findError } = await db
-                .from("fw_marketplace_cart")
-                .select("id,quantity")
-                .eq("user_id", user.id)
-                .eq("product_id", product.id)
-                .maybeSingle();
-
-            if (findError) throw findError;
-
-            const newQuantity = Number(existing?.quantity || 0) + quantity;
-
-            if (newQuantity > stock) {
-                showToast("Your cart quantity would exceed available stock.");
-                return;
-            }
-
-            let result;
-
-            if (existing) {
-                result = await db
-                    .from("fw_marketplace_cart")
-                    .update({ quantity:newQuantity })
-                    .eq("id", existing.id);
-            } else {
-                result = await db
-                    .from("fw_marketplace_cart")
-                    .insert({
-                        user_id:user.id,
-                        product_id:product.id,
-                        quantity
-                    });
-            }
-
-            if (result.error) throw result.error;
-
-            showToast("Product added to your account cart.");
-
-        } catch (error) {
-            console.error("Cart error:", error);
-            showToast(error.message || "Could not update cart.");
-        }
-    }
-
-    async function addWishlist() {
-        try {
-            const user = await getUser();
-            if (!user) return;
-
-            const { error } = await db
-                .from("fw_marketplace_wishlist")
-                .upsert(
-                    {
-                        user_id:user.id,
-                        product_id:product.id
-                    },
-                    {
-                        onConflict:"user_id,product_id",
-                        ignoreDuplicates:true
-                    }
-                );
-
-            if (error) throw error;
-
-            showToast("Product saved to your wishlist.");
-
-        } catch (error) {
-            console.error("Wishlist error:", error);
-            showToast(error.message || "Could not update wishlist.");
-        }
-    }
-
-    $("addCart").addEventListener("click", addCart);
-    $("addWishlist").addEventListener("click", addWishlist);
-
-    await loadProduct();
-});
-</script></body>
-</html>
+        renderIm
