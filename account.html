@@ -1,0 +1,655 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>My Account | Farwa World</title><style>
+:root {
+    --navy:#10243a;
+    --teal:#176b87;
+    --gold:#e5ad45;
+    --bg:#f4f7f9;
+    --border:#e1e8ee;
+    --muted:#718096;
+}
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:#263747;
+}
+
+header {
+    background:var(--navy);
+    color:white;
+    padding:17px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+header h1 {
+    margin:0;
+    font-size:22px;
+}
+
+header a {
+    color:white;
+    text-decoration:none;
+    border:1px solid #ffffff66;
+    padding:9px 12px;
+    border-radius:8px;
+}
+
+main {
+    width:min(850px,94%);
+    margin:30px auto;
+}
+
+.page-heading {
+    margin-bottom:20px;
+}
+
+.page-heading h2 {
+    color:var(--navy);
+    margin:0 0 7px;
+}
+
+.page-heading p {
+    color:var(--muted);
+    margin:0;
+}
+
+.profile-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:22px;
+    margin-bottom:18px;
+}
+
+.profile-header {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:22px;
+}
+
+.avatar {
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:var(--navy);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    font-weight:bold;
+    flex-shrink:0;
+}
+
+.profile-header h3 {
+    margin:0 0 6px;
+    color:var(--navy);
+}
+
+.profile-header p {
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+    overflow-wrap:anywhere;
+}
+
+.info-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px;
+}
+
+.info-box {
+    background:#f7f9fb;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    min-width:0;
+}
+
+.info-box span {
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:7px;
+}
+
+.info-box strong {
+    display:block;
+    color:var(--navy);
+    overflow-wrap:anywhere;
+    font-size:14px;
+}
+
+.section-title {
+    color:var(--navy);
+    margin:0 0 15px;
+}
+
+.links-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+}
+
+.action-link {
+    display:block;
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    text-decoration:none;
+    color:var(--navy);
+    background:#fff;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.action-link:hover {
+    border-color:var(--teal);
+    background:#f5fafc;
+}
+
+.action-link small {
+    display:block;
+    color:var(--muted);
+    font-weight:normal;
+    margin-top:6px;
+    line-height:1.4;
+}
+
+.button-row {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+button {
+    border:0;
+    border-radius:8px;
+    padding:12px 17px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.logout-button {
+    background:#fdebea;
+    color:#9d2922;
+}
+
+.refresh-button {
+    background:var(--teal);
+    color:white;
+}
+
+button:disabled {
+    opacity:.6;
+    cursor:wait;
+}
+
+.state {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:30px 20px;
+    text-align:center;
+}
+
+.state h3 {
+    color:var(--navy);
+}
+
+.state p {
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.state a {
+    display:inline-block;
+    background:var(--teal);
+    color:white;
+    padding:11px 16px;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.message {
+    display:none;
+    padding:13px;
+    border-radius:8px;
+    margin-bottom:15px;
+    overflow-wrap:anywhere;
+}
+
+.error {
+    display:block;
+    background:#fdebea;
+    color:#9d2922;
+}
+
+.success {
+    display:block;
+    background:#e6f6ed;
+    color:#17633b;
+}
+
+[hidden] {
+    display:none!important;
+}
+
+@media(max-width:550px) {
+    .info-grid,.links-grid {
+        grid-template-columns:1fr;
+    }
+
+    .profile-card {
+        padding:17px;
+    }
+}
+</style></head><body><header>
+    <h1>Farwa World</h1>
+    <a href="index.html">Home</a>
+</header><main><section class="page-heading">
+    <h2>My Account</h2>
+    <p>Manage your account and access your Farwa World services.</p>
+</section>
+
+<div id="message" class="message"></div>
+
+<section id="loadingState" class="state">
+    Loading account information...
+</section>
+
+<section id="loginState" class="state" hidden>
+    <h3>Sign In Required</h3>
+    <p>Please sign in to access your account.</p>
+    <a href="auth.html">Sign In</a>
+</section>
+
+<section id="errorState" class="state" hidden>
+    <h3>Account Information Unavailable</h3>
+    <p id="errorText"></p>
+    <button id="retryButton" class="refresh-button">
+        Try Again
+    </button>
+</section>
+
+<div id="accountContent" hidden>
+
+    <section class="profile-card">
+
+        <div class="profile-header">
+            <div id="avatar" class="avatar">U</div>
+
+            <div>
+                <h3 id="displayName">User</h3>
+                <p id="emailAddress"></p>
+            </div>
+        </div>
+
+        <h3 class="section-title">Account Information</h3>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <span>Full Name</span>
+                <strong id="fullName">—</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Email Address</span>
+                <strong id="emailInfo">—</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Account Role</span>
+                <strong id="accountRole">—</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Account Created</span>
+                <strong id="createdDate">—</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Email Verification</span>
+                <strong id="emailVerified">—</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Account ID</span>
+                <strong id="accountId">—</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="profile-card">
+
+        <h3 class="section-title">My Shopping</h3>
+
+        <div class="links-grid">
+
+            <a class="action-link" href="my-orders.html">
+                My Orders
+                <small>View your purchase history.</small>
+            </a>
+
+            <a class="action-link" href="wishlist.html">
+                My Wishlist
+                <small>View your saved products.</small>
+            </a>
+
+            <a class="action-link" href="cart.html">
+                My Cart
+                <small>View products in your cart.</small>
+            </a>
+
+            <a class="action-link" href="marketplace.html">
+                Marketplace
+                <small>Explore available products.</small>
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="profile-card">
+
+        <h3 class="section-title">My Seller Business</h3>
+
+        <div id="sellerLinks" class="links-grid" hidden>
+
+            <a class="action-link" href="seller-dashboard.html">
+                Seller Dashboard
+                <small>View your seller dashboard.</small>
+            </a>
+
+            <a class="action-link" href="seller-products.html">
+                My Products
+                <small>Manage your listed products.</small>
+            </a>
+
+            <a class="action-link" href="seller-orders.html">
+                Seller Orders
+                <small>View orders containing your products.</small>
+            </a>
+
+            <a class="action-link" href="add-product.html">
+                Add Product
+                <small>List a new marketplace product.</small>
+            </a>
+
+        </div>
+
+        <div id="sellerRegister" hidden>
+            <p class="muted">
+                You have not registered a seller profile yet.
+            </p>
+            <a class="action-link" href="seller-register.html">
+                Become a Seller
+                <small>Create your seller profile.</small>
+            </a>
+        </div>
+
+    </section>
+
+    <section class="profile-card">
+
+        <h3 class="section-title">Account Actions</h3>
+
+        <div class="button-row">
+            <button id="refreshButton" class="refresh-button">
+                Refresh Account
+            </button>
+
+            <button id="logoutButton" class="logout-button">
+                Sign Out
+            </button>
+        </div>
+
+    </section>
+
+</div>
+
+</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+"use strict";
+
+(function() {
+
+    const loading = document.getElementById("loadingState");
+    const login = document.getElementById("loginState");
+    const errorState = document.getElementById("errorState");
+    const accountContent = document.getElementById("accountContent");
+    const message = document.getElementById("message");
+
+    let currentUser = null;
+    let busy = false;
+
+    function showMessage(text,type) {
+        message.textContent = text;
+        message.className = "message " + type;
+    }
+
+    function clearMessage() {
+        message.textContent = "";
+        message.className = "message";
+    }
+
+    function showError(text) {
+        loading.hidden = true;
+        login.hidden = true;
+        accountContent.hidden = true;
+        errorState.hidden = false;
+
+        document.getElementById("errorText").textContent = text;
+    }
+
+    async function getClient() {
+        if (!window.FARWA_DB ||
+            typeof window.FARWA_DB.getClient !== "function") {
+            throw new Error("Supabase client is unavailable.");
+        }
+
+        return window.FARWA_DB.getClient();
+    }
+
+    async function getUser(db) {
+        if (window.FARWA_DB &&
+            typeof window.FARWA_DB.getCurrentUser === "function") {
+            return await window.FARWA_DB.getCurrentUser();
+        }
+
+        const result = await db.auth.getUser();
+
+        if (result.error) throw result.error;
+
+        return result.data.user;
+    }
+
+    function setText(id,value) {
+        document.getElementById(id).textContent =
+            value || "Not available";
+    }
+
+    function renderUser(user,profile) {
+
+        const metadata = user.user_metadata || {};
+
+        const name =
+            profile?.display_name ||
+            metadata.full_name ||
+            metadata.name ||
+            "Farwa World User";
+
+        const email = user.email || "Not available";
+
+        setText("displayName",name);
+        setText("fullName",name);
+        setText("emailAddress",email);
+        setText("emailInfo",email);
+
+        setText(
+            "accountRole",
+            profile?.role || "buyer"
+        );
+
+        setText(
+            "createdDate",
+            user.created_at
+                ? new Date(user.created_at).toLocaleDateString()
+                : "Not available"
+        );
+
+        setText(
+            "emailVerified",
+            user.email_confirmed_at ? "Verified" : "Not verified"
+        );
+
+        setText("accountId",user.id);
+
+        document.getElementById("avatar").textContent =
+            name.trim().charAt(0).toUpperCase() || "U";
+    }
+
+    async function loadAccount() {
+
+        if (busy) return;
+
+        busy = true;
+        clearMessage();
+
+        loading.hidden = false;
+        login.hidden = true;
+        errorState.hidden = true;
+        accountContent.hidden = true;
+
+        try {
+
+            const db = await getClient();
+
+            currentUser = await getUser(db);
+
+            if (!currentUser) {
+                loading.hidden = true;
+                login.hidden = false;
+                return;
+            }
+
+            const profileResult = await db
+                .from("profiles")
+                .select("id, display_name, role, created_at")
+                .eq("id",currentUser.id)
+                .maybeSingle();
+
+            if (profileResult.error) {
+                throw profileResult.error;
+            }
+
+            const profile = profileResult.data;
+
+            renderUser(currentUser,profile);
+
+            const sellerResult = await db
+                .from("fw_marketplace_sellers")
+                .select("id")
+                .eq("id",currentUser.id)
+                .maybeSingle();
+
+            if (sellerResult.error) {
+                throw sellerResult.error;
+            }
+
+            const hasSellerProfile = !!sellerResult.data;
+
+            document.getElementById("sellerLinks").hidden =
+                !hasSellerProfile;
+
+            document.getElementById("sellerRegister").hidden =
+                hasSellerProfile;
+
+            loading.hidden = true;
+            accountContent.hidden = false;
+
+        } catch(error) {
+
+            console.error("Account loading error:",error);
+
+            showError(
+                error.message || "Unable to load account information."
+            );
+
+        } finally {
+            busy = false;
+        }
+    }
+
+    async function signOut() {
+
+        const button = document.getElementById("logoutButton");
+
+        if (!confirm("Are you sure you want to sign out?")) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Signing Out...";
+
+        try {
+
+            if (window.FARWA_DB &&
+                typeof window.FARWA_DB.signOut === "function") {
+
+                await window.FARWA_DB.signOut();
+
+            } else {
+
+                const db = await getClient();
+                const result = await db.auth.signOut();
+
+                if (result.error) throw result.error;
+            }
+
+            window.location.href = "auth.html";
+
+        } catch(error) {
+
+            console.error("Sign out error:",error);
+
+            showMessage(
+                error.message || "Unable to sign out.",
+                "error"
+            );
+
+            button.disabled = false;
+            button.textContent = "Sign Out";
+        }
+    }
+
+    document.getElementById("refreshButton")
+        .addEventListener("click",loadAccount);
+
+    document.getElementById("retryButton")
+        .addEventListener("click",loadAccount);
+
+    document.getElementById("logoutButton")
+        .addEventListener("click",signOut);
+
+    loadAccount();
+
+})();
+</script></body>
+</html>
