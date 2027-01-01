@@ -2,595 +2,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F4F7F5"><title>FARWA WORLD — Marketplace</title>
-<meta name="description" content="Discover products, deals and global sellers at Farwa World."><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F4F7F5">
+<title>FARWA WORLD — Marketplace</title>
+<meta name="description" content="Discover products, deals and global sellers at Farwa World.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json"><style>
-:root{
-    --bg:#F4F7F5;
-    --white:#fff;
-    --green:#6FA38A;
-    --green-dark:#477e66;
-    --green-light:#e7f1eb;
-    --lavender:#eee9fb;
-    --text:#263b31;
-    --muted:#84938b;
-    --border:#e7ece8;
-    --gold:#e9b85d;
-    --shadow:0 3px 14px rgba(39,73,54,.07);
-}
+:root{--bg:#F4F7F5;--white:#fff;--green:#6FA38A;--green-dark:#477e66;--green-light:#e7f1eb;--lavender:#eee9fb;--text:#263b31;--muted:#84938b;--border:#e7ece8;--shadow:0 3px 14px rgba(39,73,54,.07)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-    margin:0;
-    background:#e9efeb;
-    color:var(--text);
-    font-family:Arial,Helvetica,sans-serif;
-}
+body{margin:0;background:#e9efeb;color:var(--text);font-family:Arial,Helvetica,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-
-.app{
-    width:100%;
-    max-width:430px;
-    min-height:100vh;
-    margin:auto;
-    background:var(--bg);
-    position:relative;
-    padding-bottom:85px;
-    overflow:hidden;
-    box-shadow:0 0 35px rgba(0,0,0,.08);
-}
-
-/* HEADER */
-.header{
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(255,255,255,.97);
-    border-bottom:1px solid var(--border);
-    padding:13px 14px 10px;
-}
-.header-top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:9px;
-}
-.logo{
-    font-size:20px;
-    font-weight:900;
-    letter-spacing:-.7px;
-    color:#315b46;
-    white-space:nowrap;
-}
+.app{width:100%;max-width:430px;min-height:100vh;margin:auto;background:var(--bg);position:relative;padding-bottom:85px;overflow:hidden;box-shadow:0 0 35px rgba(0,0,0,.08)}
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);padding:13px 14px 10px}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.logo{font-size:20px;font-weight:900;letter-spacing:-.7px;color:#315b46;white-space:nowrap}
 .logo span{color:var(--green)}
-.header-actions{
-    display:flex;
-    align-items:center;
-    gap:7px;
-}
-.icon-btn{
-    width:36px;
-    height:36px;
-    border:1px solid var(--border);
-    background:white;
-    border-radius:12px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:17px;
-    position:relative;
-}
-.badge{
-    position:absolute;
-    top:-5px;
-    right:-5px;
-    min-width:17px;
-    height:17px;
-    padding:0 4px;
-    background:#e86b70;
-    color:white;
-    font-size:10px;
-    border-radius:20px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-.header-links{
-    display:flex;
-    gap:7px;
-    margin-top:11px;
-    overflow-x:auto;
-    scrollbar-width:none;
-}
-.header-links::-webkit-scrollbar{display:none}
-.header-links a{
-    flex-shrink:0;
-    font-size:11px;
-    font-weight:700;
-    color:#64766b;
-    background:#f4f7f5;
-    border-radius:20px;
-    padding:8px 12px;
-}
-.header-links a.active{
-    background:var(--green);
-    color:white;
-}
-
-/* SEARCH */
+.header-actions{display:flex;align-items:center;gap:7px}
+.icon-btn{width:36px;height:36px;border:1px solid var(--border);background:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative}
+.badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;background:#e86b70;color:white;font-size:10px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.header-links{display:flex;gap:7px;margin-top:11px;overflow-x:auto;scrollbar-width:none}
+.header-links::-webkit-scrollbar,.tabs::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
+.header-links a{flex-shrink:0;font-size:11px;font-weight:700;color:#64766b;background:#f4f7f5;border-radius:20px;padding:8px 12px}
+.header-links a.active{background:var(--green);color:white}
 .search-area{padding:13px 13px 5px}
-.search-box{
-    background:white;
-    border:1px solid #e4ebe6;
-    border-radius:13px;
-    height:46px;
-    display:flex;
-    align-items:center;
-    padding:0 10px;
-    gap:8px;
-    box-shadow:var(--shadow);
-}
-.search-box input{
-    flex:1;
-    min-width:0;
-    border:0;
-    outline:0;
-    color:var(--text);
-    font-size:12px;
-    background:transparent;
-}
-.search-box button{
-    border:0;
-    background:transparent;
-    font-size:18px;
-    padding:4px;
-}
-.search-tools{
-    display:flex;
-    justify-content:space-between;
-    color:var(--muted);
-    font-size:10px;
-    padding:8px 3px 0;
-}
-
-/* MAIN TABS */
-.tabs{
-    display:flex;
-    gap:7px;
-    padding:11px 13px;
-    overflow-x:auto;
-    scrollbar-width:none;
-}
-.tabs::-webkit-scrollbar{display:none}
-.tab{
-    flex-shrink:0;
-    border:1px solid var(--border);
-    background:white;
-    color:#718078;
-    padding:9px 13px;
-    border-radius:22px;
-    font-size:11px;
-    font-weight:700;
-}
-.tab.active{
-    color:white;
-    background:var(--green);
-    border-color:var(--green);
-}
-
-/* ACTION CARDS */
-.action-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:8px;
-    padding:2px 13px 13px;
-}
-.action-card{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:13px;
-    min-height:83px;
-    padding:12px 7px;
-    text-align:center;
-    box-shadow:var(--shadow);
-}
-.action-card .emoji{
-    font-size:23px;
-    display:block;
-    margin-bottom:7px;
-}
-.action-card strong{
-    font-size:10px;
-    display:block;
-    line-height:1.3;
-}
-.action-card small{
-    color:var(--muted);
-    font-size:9px;
-    display:block;
-    margin-top:4px;
-}
-
-/* SHIPPING BANNER */
-.shipping-banner{
-    margin:0 13px 14px;
-    background:linear-gradient(110deg,#e6f2e9,#f0f5ed);
-    border:1px solid #dcebe0;
-    border-radius:13px;
-    padding:13px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
+.search-box{background:white;border:1px solid #e4ebe6;border-radius:13px;height:46px;display:flex;align-items:center;padding:0 10px;gap:8px;box-shadow:var(--shadow)}
+.search-box input{flex:1;min-width:0;border:0;outline:0;color:var(--text);font-size:12px;background:transparent}
+.search-box button{border:0;background:transparent;font-size:18px;padding:4px}
+.search-tools{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding:8px 3px 0}
+.tabs{display:flex;gap:7px;padding:11px 13px;overflow-x:auto;scrollbar-width:none}
+.tab{flex-shrink:0;border:1px solid var(--border);background:white;color:#718078;padding:9px 13px;border-radius:22px;font-size:11px;font-weight:700}
+.tab.active{color:white;background:var(--green);border-color:var(--green)}
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 13px 13px}
+.action-card{background:white;border:1px solid var(--border);border-radius:13px;min-height:83px;padding:12px 7px;text-align:center;box-shadow:var(--shadow)}
+.action-card .emoji{font-size:23px;display:block;margin-bottom:7px}
+.action-card strong{font-size:10px;display:block;line-height:1.3}
+.action-card small{color:var(--muted);font-size:9px;display:block;margin-top:4px}
+.shipping-banner{margin:0 13px 14px;background:linear-gradient(110deg,#e6f2e9,#f0f5ed);border:1px solid #dcebe0;border-radius:13px;padding:13px;display:flex;align-items:center;gap:10px}
 .shipping-icon{font-size:25px}
-.shipping-banner strong{
-    display:block;
-    font-size:12px;
-    color:#3e7155;
-}
-.shipping-banner p{
-    margin:4px 0 0;
-    font-size:10px;
-    color:#74887b;
-}
-
-/* FILTERS */
-.filter-heading{
-    padding:4px 13px 9px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-}
+.shipping-banner strong{display:block;font-size:12px;color:#3e7155}
+.shipping-banner p{margin:4px 0 0;font-size:10px;color:#74887b}
+.filter-heading{padding:4px 13px 9px;display:flex;align-items:center;justify-content:space-between}
 .filter-heading strong{font-size:14px}
 .filter-heading span{font-size:10px;color:var(--muted)}
-.filters{
-    display:flex;
-    gap:7px;
-    overflow-x:auto;
-    padding:0 13px 14px;
-    scrollbar-width:none;
-}
-.filters::-webkit-scrollbar{display:none}
-.filter-chip{
-    flex-shrink:0;
-    border:1px solid #e2eae4;
-    background:white;
-    color:#68796f;
-    border-radius:20px;
-    padding:8px 11px;
-    font-size:10px;
-}
-.filter-chip.active{
-    background:var(--green-light);
-    border-color:#a9cbb5;
-    color:#477e5d;
-    font-weight:700;
-}
-
-/* PRODUCT SECTION */
+.filters{display:flex;gap:7px;overflow-x:auto;padding:0 13px 14px;scrollbar-width:none}
+.filter-chip{flex-shrink:0;border:1px solid #e2eae4;background:white;color:#68796f;border-radius:20px;padding:8px 11px;font-size:10px}
+.filter-chip.active{background:var(--green-light);border-color:#a9cbb5;color:#477e5d;font-weight:700}
 .products-section{padding:0 13px}
-.products-heading{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:11px;
-}
-.products-heading h2{
-    font-size:16px;
-    margin:0;
-}
-.products-heading a{
-    font-size:10px;
-    color:var(--green-dark);
-    font-weight:bold;
-}
-.product-toolbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:11px;
-    gap:8px;
-}
-.product-toolbar p{
-    margin:0;
-    font-size:10px;
-    color:var(--muted);
-}
-.product-toolbar select{
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:7px;
-    background:white;
-    color:#607267;
-    font-size:10px;
-    max-width:125px;
-}
-.product-grid{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:11px;
-}
-.product-card{
-    min-width:0;
-    background:white;
-    border:1px solid var(--border);
-    border-radius:14px;
-    overflow:hidden;
-    box-shadow:var(--shadow);
-    position:relative;
-}
-.product-card img{
-    display:block;
-    width:100%;
-    height:155px;
-    object-fit:contain;
-    padding:9px;
-    background:#f0f4f1;
-}
-.product-card h3{
-    margin:10px 10px 5px;
-    font-size:12px;
-    line-height:1.4;
-    color:#354b3d;
-    overflow-wrap:anywhere;
-}
-.product-card p{
-    margin:5px 10px;
-    color:var(--muted);
-    font-size:10px;
-}
-.product-card .product-price{
-    font-size:14px;
-    font-weight:900;
-    color:#477e5d;
-    margin-top:9px;
-}
-.product-card .btn{
-    display:block;
-    margin:10px;
-    padding:10px 5px;
-    background:var(--green);
-    color:white;
-    border-radius:9px;
-    text-align:center;
-    font-size:11px;
-    font-weight:bold;
-    border:0;
-}
+.products-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.products-heading h2{font-size:16px;margin:0}
+.products-heading a{font-size:10px;color:var(--green-dark);font-weight:bold}
+.product-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;gap:8px}
+.product-toolbar p{margin:0;font-size:10px;color:var(--muted)}
+.product-toolbar select{border:1px solid var(--border);border-radius:8px;padding:7px;background:white;color:#607267;font-size:10px;max-width:125px}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product-card{min-width:0;background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.product-card img{display:block;width:100%;height:155px;object-fit:contain;padding:9px;background:#f0f4f1}
+.product-card h3{margin:10px 10px 5px;font-size:12px;line-height:1.4;color:#354b3d;overflow-wrap:anywhere}
+.product-card p{margin:5px 10px;color:var(--muted);font-size:10px}
+.product-card .product-price{font-size:14px;font-weight:900;color:#477e5d;margin-top:9px}
+.product-card .btn{display:block;margin:10px;padding:10px 5px;background:var(--green);color:white;border-radius:9px;text-align:center;font-size:11px;font-weight:bold;border:0}
 .product-card .btn:hover{background:var(--green-dark)}
-.product-card .product-badge{
-    position:absolute;
-    top:8px;
-    left:8px;
-    background:#f4e8ff;
-    color:#8262a6;
-    padding:5px 7px;
-    border-radius:7px;
-    font-size:9px;
-    font-weight:bold;
-}
-.loading-message,.empty-message{
-    grid-column:1/-1;
-    background:white;
-    border-radius:13px;
-    padding:30px 15px;
-    text-align:center;
-    font-size:12px;
-    color:var(--muted);
-    line-height:1.7;
-}
-
-/* AI BUTTON */
-.ai-button{
-    position:fixed;
-    z-index:60;
-    bottom:83px;
-    right:max(17px,calc((100vw - 430px)/2 + 17px));
-    border:0;
-    border-radius:30px;
-    background:var(--lavender);
-    color:#7659a2;
-    box-shadow:0 5px 18px rgba(90,70,130,.16);
-    padding:11px 14px;
-    font-size:11px;
-    font-weight:800;
-}
-
-/* BOTTOM NAV */
-.bottom-nav{
-    position:fixed;
-    z-index:55;
-    bottom:0;
-    left:50%;
-    transform:translateX(-50%);
-    width:100%;
-    max-width:430px;
-    background:white;
-    border-top:1px solid var(--border);
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    padding:9px 4px calc(9px + env(safe-area-inset-bottom));
-}
-.bottom-nav a{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:4px;
-    color:#829087;
-    font-size:9px;
-    font-weight:600;
-    position:relative;
-}
+.product-card .product-badge{position:absolute;top:8px;left:8px;background:#f4e8ff;color:#8262a6;padding:5px 7px;border-radius:7px;font-size:9px;font-weight:bold}
+.loading-message,.empty-message{grid-column:1/-1;background:white;border-radius:13px;padding:30px 15px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+.ai-button{position:fixed;z-index:60;bottom:83px;right:max(17px,calc((100vw - 430px)/2 + 17px));border:0;border-radius:30px;background:var(--lavender);color:#7659a2;box-shadow:0 5px 18px rgba(90,70,130,.16);padding:11px 14px;font-size:11px;font-weight:800}
+.bottom-nav{position:fixed;z-index:55;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#829087;font-size:9px;font-weight:600;position:relative}
 .bottom-nav a.active{color:var(--green-dark)}
 .bottom-nav .nav-icon{font-size:20px}
-.nav-badge{
-    position:absolute;
-    top:-5px;
-    left:calc(50% + 5px);
-    background:#e66e73;
-    color:white;
-    border-radius:15px;
-    min-width:16px;
-    height:16px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:9px;
-}
-
-/* DESKTOP PRESENTATION */
-@media(min-width:600px){
-    body{padding:20px 0}
-    .app{
-        border-radius:22px;
-        min-height:calc(100vh - 40px);
-    }
-    .header{border-radius:22px 22px 0 0}
-    .bottom-nav{bottom:20px;border-radius:0 0 22px 22px}
-}
-@media(max-width:360px){
-    .logo{font-size:17px}
-    .header-actions{gap:4px}
-    .icon-btn{width:32px;height:32px}
-    .product-card img{height:135px}
-}
+.nav-badge{position:absolute;top:-5px;left:calc(50% + 5px);background:#e66e73;color:white;border-radius:15px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:22px;min-height:calc(100vh - 40px)}.header{border-radius:22px 22px 0 0}.bottom-nav{bottom:20px;border-radius:0 0 22px 22px}}
+@media(max-width:360px){.logo{font-size:17px}.header-actions{gap:4px}.icon-btn{width:32px;height:32px}.product-card img{height:135px}}
 </style></head><body>
 <div class="app"><header class="header">
-    <div class="header-top">
-        <a href="marketplace.html" class="logo">FARWA <span>WORLD</span></a>    <div class="header-actions">
-        <button class="icon-btn" type="button" aria-label="Notifications">🔔</button>
-        <a class="icon-btn" href="cart.html" aria-label="Cart">🛒</a>
-        <a class="icon-btn" href="account.html" aria-label="My Account">👤</a>
-    </div>
+<div class="header-top">
+<a href="marketplace.html" class="logo">FARWA <span>WORLD</span></a>
+<div class="header-actions">
+<button class="icon-btn" type="button" aria-label="Notifications">🔔</button>
+<a class="icon-btn" href="cart.html" aria-label="Cart">🛒</a>
+<a class="icon-btn" href="account.html" aria-label="My Account">👤</a>
 </div>
-
-<nav class="header-links">
-    <a href="#products" class="active">All</a>
-    <a href="#categories">Categories</a>
-    <a href="#products">Top Deals</a>
-    <a href="#products">Trending 2027</a>
-    <a href="#products">AI Choice ✨</a>
-    <a href="seller-register.html">Become a Seller</a>
+</div><nav class="header-links">
+<a href="#products" class="active">All</a>
+<a href="#categories">Categories</a>
+<a href="#products">Top Deals</a>
+<a href="#products">Trending 2027</a>
+<a href="#products">AI Choice ✨</a>
+<a href="seller-register.html">Become a Seller</a>
 </nav>
-
 </header><section class="search-area">
-    <form class="search-box" id="globalSearch">
-        <span>🔎</span>
-        <input type="search" id="searchInput" placeholder="Search products, brands and more..." aria-label="Search products">
-        <button type="button" id="imageSearchButton" aria-label="Image search">📷</button>
-        <button type="button" id="voiceSearchButton" aria-label="Voice search">🎙️</button>
-    </form>
-    <div class="search-tools">
-        <span>🌍 Discover products worldwide</span>
-        <span>فروہ ورلڈ</span>
-    </div>
+<form class="search-box" id="globalSearch">
+<span>🔎</span>
+<input type="search" id="searchInput" placeholder="Search products, brands and more..." aria-label="Search products">
+<button type="button" id="imageSearchButton" aria-label="Image search">📷</button>
+<button type="button" id="voiceSearchButton" aria-label="Voice search">🎙️</button>
+</form>
+<div class="search-tools">
+<span>🌍 Discover products worldwide</span>
+<span>Farwa World</span>
+</div>
 </section><div class="tabs">
-    <button class="tab active" type="button">All</button>
-    <button class="tab" type="button" onclick="document.getElementById('categories').scrollIntoView()">Categories</button>
-    <button class="tab" type="button" onclick="document.getElementById('products').scrollIntoView()">Top Deals</button>
-    <button class="tab" type="button" onclick="document.getElementById('products').scrollIntoView()">Trending 2027</button>
-    <button class="tab" type="button" onclick="document.getElementById('products').scrollIntoView()">✨ AI Choice</button>
+<button class="tab active" type="button">All</button>
+<button class="tab" type="button" onclick="document.getElementById('categories').scrollIntoView()">Categories</button>
+<button class="tab" type="button" onclick="document.getElementById('products').scrollIntoView()">Top Deals</button>
+<button class="tab" type="button" onclick="document.getElementById('products').scrollIntoView()">Trending 2027</button>
+<button class="tab" type="button" onclick="document.getElementById('products').scrollIntoView()">✨ AI Choice</button>
 </div><section class="action-grid">
-    <a href="shopping-hub.html" class="action-card">
-        <span class="emoji">🚀</span>
-        <strong>Fast Sourcing</strong>
-        <small>Find products</small>
-    </a>
-    <a href="contact.html" class="action-card">
-        <span class="emoji">📋</span>
-        <strong>Request Quote</strong>
-        <small>Ask for a price</small>
-    </a>
-    <a href="contact.html" class="action-card">
-        <span class="emoji">🎨</span>
-        <strong>Customization</strong>
-        <small>Made your way</small>
-    </a>
+<a href="shopping-hub.html" class="action-card"><span class="emoji">🚀</span><strong>Fast Sourcing</strong><small>Find products</small></a>
+<a href="contact.html" class="action-card"><span class="emoji">📋</span><strong>Request Quote</strong><small>Ask for a price</small></a>
+<a href="contact.html" class="action-card"><span class="emoji">🎨</span><strong>Customization</strong><small>Made your way</small></a>
 </section><section class="shipping-banner">
-    <span class="shipping-icon">🚚</span>
-    <div>
-        <strong>Free Shipping on 1st Order</strong>
-        <p>🛡️ Buyer Protection • Shop with confidence</p>
-    </div>
+<span class="shipping-icon">🚚</span>
+<div>
+<strong>Free Shipping on 1st Order</strong>
+<p>🛡️ Buyer Protection • Shop with confidence</p>
+</div>
 </section><section id="categories">
-    <div class="filter-heading">
-        <strong>Discover Categories</strong>
-        <span>Explore more →</span>
-    </div><div class="filters">
-    <button class="filter-chip active" type="button" data-category="all">All Products</button>
-    <button class="filter-chip" type="button" data-category="deals">🔥 Best Deals</button>
-    <button class="filter-chip" type="button" data-category="new">✨ New In</button>
-    <button class="filter-chip" type="button" data-category="free">🚚 Free Shipping</button>
-    <button class="filter-chip" type="button" data-category="fashion">Fashion</button>
-    <button class="filter-chip" type="button" data-category="beauty">Beauty & Care</button>
-    <button class="filter-chip" type="button" data-category="tech">Tech & Devices</button>
+<div class="filter-heading">
+<strong>Discover Categories</strong>
+<span>Explore more →</span>
 </div>
-
+<div class="filters">
+<button class="filter-chip active" type="button" data-category="all">All Products</button>
+<button class="filter-chip" type="button" data-category="deals">🔥 Best Deals</button>
+<button class="filter-chip" type="button" data-category="new">✨ New In</button>
+<button class="filter-chip" type="button" data-category="free">🚚 Free Shipping</button>
+<button class="filter-chip" type="button" data-category="fashion">Fashion</button>
+<button class="filter-chip" type="button" data-category="beauty">Beauty & Care</button>
+<button class="filter-chip" type="button" data-category="tech">Tech & Devices</button>
+</div>
 </section><main class="products-section" id="products">
-    <div class="products-heading">
-        <h2>🛍️ Products For You</h2>
-        <a href="compare-products.html">Compare Products</a>
-    </div><div class="product-toolbar">
-    <p>Discover your next favourite item</p>
-    <select id="sortProducts" aria-label="Sort products">
-        <option value="newest">Latest Products</option>
-        <option value="price-low">Price: Low to High</option>
-        <option value="price-high">Price: High to Low</option>
-    </select>
+<div class="products-heading">
+<h2>🛍️ Products For You</h2>
+<a href="compare-products.html">Compare Products</a>
 </div>
-
+<div class="product-toolbar">
+<p>Discover your next favourite item</p>
+<select id="sortProducts" aria-label="Sort products">
+<option value="newest">Latest Products</option>
+<option value="price-low">Price: Low to High</option>
+<option value="price-high">Price: High to Low</option>
+</select>
+</div>
 <div id="productGrid" class="product-grid">
-    <div class="loading-message">
-        🛍️ Loading products...<br>
-        Please wait.
-    </div>
+<div class="loading-message">🛍️ Loading products...<br>Please wait.</div>
 </div>
-
 </main><section style="padding:22px 13px 10px">
-    <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:15px">
-        <strong style="font-size:13px">🌿 Shopping with Farwa World</strong>
-        <p style="font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:0">
-            Explore products from participating sellers. Review product details, prices and delivery information before placing your order.
-        </p>
-    </div>
+<div style="background:white;border:1px solid var(--border);border-radius:14px;padding:15px">
+<strong style="font-size:13px">🌿 Shopping with Farwa World</strong>
+<p style="font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:0">Explore products from participating sellers. Review product details, prices and delivery information before placing your order.</p>
+</div>
 </section><footer style="padding:20px 14px;text-align:center;color:var(--muted);font-size:10px">
-    <strong style="color:var(--green-dark)">FARWA WORLD</strong>
-    <p>Everything the World Needs, All in One Place.</p>
-    <a href="about.html">About</a> ·
-    <a href="contact.html">Contact</a> ·
-    <a href="privacy.html">Privacy</a> ·
-    <a href="terms.html">Terms</a>
-    <p>© <span id="year"></span> Farwa World</p>
-</footer></div><button class="ai-button" type="button" id="aiAssistantButton">✨ AI Assistant</button>
+<strong style="color:var(--green-dark)">FARWA WORLD</strong>
+<p>Everything the World Needs, All in One Place.</p>
+<a href="about.html">About</a> ·
+<a href="contact.html">Contact</a> ·
+<a href="privacy.html">Privacy</a> ·
+<a href="terms.html">Terms</a>
+<p>© <span id="year"></span> Farwa World</p>
+</footer>
+</div><button class="ai-button" type="button" id="aiAssistantButton">✨ AI Assistant</button>
 
 <nav class="bottom-nav">
-    <a href="marketplace.html" class="active">
-        <span class="nav-icon">🏠</span>
-        <span>ہوم</span>
-    </a>
-    <a href="#categories">
-        <span class="nav-icon">▦</span>
-        <span>کیٹیگریز</span>
-    </a>
-    <a href="contact.html">
-        <span class="nav-icon">💬</span>
-        <span>پیغامات</span>
-        <span class="nav-badge">12</span>
-    </a>
-    <a href="cart.html">
-        <span class="nav-icon">🛒</span>
-        <span>کارٹ</span>
-    </a>
-    <a href="account.html">
-        <span class="nav-icon">👤</span>
-        <span>میرا فروا</span>
-    </a>
+<a href="marketplace.html" class="active"><span class="nav-icon">🏠</span><span>Home</span></a>
+<a href="#categories"><span class="nav-icon">▦</span><span>Categories</span></a>
+<a href="contact.html"><span class="nav-icon">💬</span><span>Messages</span></a>
+<a href="cart.html"><span class="nav-icon">🛒</span><span>Cart</span></a>
+<a href="account.html"><span class="nav-icon">👤</span><span>My Account</span></a>
 </nav><script>
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* Search controls */
 const imageSearchButton = document.getElementById("imageSearchButton");
 const voiceSearchButton = document.getElementById("voiceSearchButton");
 
@@ -607,14 +189,12 @@ voiceSearchButton.addEventListener("click", function(){
     const recognition = new SpeechRecognition();
     recognition.lang = "en-US";
     recognition.onresult = function(event){
-        document.getElementById("searchInput").value =
-            event.results[0][0].transcript;
+        document.getElementById("searchInput").value = event.results[0][0].transcript;
         document.getElementById("globalSearch").requestSubmit();
     };
     recognition.start();
 });
 
-/* Visual tab selection */
 document.querySelectorAll(".tab").forEach(function(tab){
     tab.addEventListener("click", function(){
         document.querySelectorAll(".tab").forEach(function(item){
@@ -624,9 +204,8 @@ document.querySelectorAll(".tab").forEach(function(tab){
     });
 });
 
-/* AI assistant placeholder */
 document.getElementById("aiAssistantButton").addEventListener("click", function(){
     alert("Farwa World AI Assistant is planned for a future update.");
 });
-</script><script src="config.js"></script><script src="supabase-client.js"></script><script src="marketplace.js"></script></body>
+</script><script src="js/config.js"></script><script src="supabase-client.js"></script><script src="marketplace.js"></script></body>
 </html>
