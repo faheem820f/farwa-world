@@ -8,14 +8,15 @@
     :root {
         --navy: #10243a;
         --teal: #176b87;
-        --gold: #e5ad45;
         --bg: #f4f7f9;
         --border: #e3e9ee;
         --muted: #718096;
         --danger: #c0392b;
     }
 
-    * { box-sizing: border-box; }
+    * {
+        box-sizing: border-box;
+    }
 
     body {
         margin: 0;
@@ -27,7 +28,7 @@
     header {
         background: var(--navy);
         color: white;
-        padding: 18px 5%;
+        padding: 16px 5%;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -37,7 +38,7 @@
 
     header h1 {
         margin: 0;
-        font-size: 23px;
+        font-size: 22px;
     }
 
     header a {
@@ -50,7 +51,7 @@
 
     main {
         width: min(1100px, 94%);
-        margin: 30px auto;
+        margin: 28px auto;
     }
 
     .heading h2 {
@@ -68,8 +69,8 @@
         padding: 12px 14px;
         border-radius: 8px;
         margin: 15px 0;
-        background: #fff4dc;
-        color: #76520b;
+        background: #e7f6ed;
+        color: #21633b;
         line-height: 1.5;
     }
 
@@ -97,14 +98,17 @@
         line-height: 1.6;
     }
 
-    .state-card a {
+    .state-card a,
+    .state-card button {
         display: inline-block;
         margin-top: 10px;
         padding: 11px 18px;
         background: var(--teal);
         color: white;
         text-decoration: none;
+        border: 0;
         border-radius: 8px;
+        cursor: pointer;
     }
 
     .product-grid {
@@ -188,8 +192,13 @@
         border: 1px solid #e6b9b5;
     }
 
-    .loading {
-        color: var(--muted);
+    .remove-button:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    [hidden] {
+        display: none !important;
     }
 
     @media (max-width: 900px) {
@@ -204,9 +213,13 @@
             gap: 12px;
         }
 
-        .product-image { height: 145px; }
+        .product-image {
+            height: 145px;
+        }
 
-        .product-content { padding: 11px; }
+        .product-content {
+            padding: 11px;
+        }
     }
 
     @media (max-width: 350px) {
@@ -223,10 +236,10 @@
     <section class="heading">
         <h2>My Wishlist</h2>
         <p>Your saved products in one place.</p>
-    </section><div id="statusMessage" class="status"></div>
+    </section><div id="statusMessage" class="status" role="status" aria-live="polite"></div>
 
 <div id="loadingState" class="state-card">
-    <p class="loading">Loading your wishlist...</p>
+    <p>Loading your wishlist...</p>
 </div>
 
 <div id="loginState" class="state-card" hidden>
@@ -249,7 +262,7 @@
 
 <section id="productGrid" class="product-grid" hidden></section>
 
-</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+</main><script src="js/config.js"></script><script src="supabase-client.js"></script><script>
 "use strict";
 
 (function () {
@@ -268,15 +281,18 @@
     let busy = false;
 
     function showOnly(element) {
-        loadingState.hidden = true;
-        loginState.hidden = true;
-        emptyState.hidden = true;
-        errorState.hidden = true;
-        productGrid.hidden = true;
-        element.hidden = false;
+        [
+            loadingState,
+            loginState,
+            emptyState,
+            errorState,
+            productGrid
+        ].forEach(item => {
+            item.hidden = item !== element;
+        });
     }
 
-    function showStatus(message, isError) {
+    function showStatus(message, isError = false) {
         statusMessage.textContent = message;
         statusMessage.className = "status" + (isError ? " error" : "");
         statusMessage.style.display = "block";
@@ -284,19 +300,27 @@
 
     function hideStatus() {
         statusMessage.style.display = "none";
+        statusMessage.textContent = "";
     }
 
     function makeElement(tag, className, text) {
         const element = document.createElement(tag);
 
-        if (className) element.className = className;
-        if (text !== undefined) element.textContent = text;
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+            element.textContent = text;
+        }
 
         return element;
     }
 
     function safeImage(value) {
-        if (typeof value !== "string" || !value.trim()) return "";
+        if (typeof value !== "string" || !value.trim()) {
+            return "";
+        }
 
         try {
             const url = new URL(value, window.location.href);
@@ -306,41 +330,49 @@
             }
 
             return url.href;
-        } catch (error) {
+        } catch {
             return "";
         }
     }
 
     function formatPrice(price, currency) {
-        const amount = Number(price || 0).toLocaleString(undefined, {
+        const amount = Number(price);
+
+        if (!Number.isFinite(amount) || amount < 0) {
+            return "Price unavailable";
+        }
+
+        const code = typeof currency === "string" && currency.trim()
+            ? currency.trim().toUpperCase()
+            : "USD";
+
+        return code + " " + amount.toLocaleString(undefined, {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         });
-
-        return (currency || "USD") + " " + amount;
     }
 
     async function getClient() {
-        if (!window.FARWA_DB ||
-            typeof window.FARWA_DB.getClient !== "function") {
-            throw new Error("Supabase client is unavailable. Check supabase-client.js.");
+        if (
+            !window.FARWA_DB ||
+            typeof window.FARWA_DB.getClient !== "function"
+        ) {
+            throw new Error(
+                "Supabase client is unavailable. Check the configuration files."
+            );
         }
 
         return window.FARWA_DB.getClient();
     }
 
-    async function getUser() {
-        if (window.FARWA_DB &&
-            typeof window.FARWA_DB.getCurrentUser === "function") {
-            return await window.FARWA_DB.getCurrentUser();
-        }
-
-        const client = await getClient();
+    async function getUser(client) {
         const result = await client.auth.getUser();
 
-        if (result.error) throw result.error;
+        if (result.error) {
+            throw result.error;
+        }
 
-        return result.data.user;
+        return result.data.user || null;
     }
 
     async function loadWishlist() {
@@ -352,9 +384,11 @@
 
         try {
             const client = await getClient();
-            currentUser = await getUser();
+            currentUser = await getUser(client);
 
             if (!currentUser) {
+                wishlistRows = [];
+                products.clear();
                 showOnly(loginState);
                 return;
             }
@@ -365,14 +399,15 @@
                 .eq("user_id", currentUser.id)
                 .order("created_at", { ascending: false });
 
-            if (wishlistResult.error) throw wishlistResult.error;
+            if (wishlistResult.error) {
+                throw wishlistResult.error;
+            }
 
             wishlistRows = wishlistResult.data || [];
 
             if (wishlistRows.length === 0) {
                 products.clear();
-                renderSummary();
-                showOnly(emptyState);
+                renderWishlist();
                 return;
             }
 
@@ -385,18 +420,27 @@
                 .select("id, name, price, currency, image_url, category, status")
                 .in("id", productIds);
 
-            if (productResult.error) throw productResult.error;
+            if (productResult.error) {
+                throw productResult.error;
+            }
 
             products = new Map(
-                (productResult.data || []).map(product => [product.id, product])
+                (productResult.data || []).map(product => [
+                    product.id,
+                    product
+                ])
             );
 
             renderWishlist();
 
         } catch (error) {
             console.error("Wishlist loading error:", error);
-            errorText.textContent = error.message || "Please refresh and try again.";
+
+            errorText.textContent =
+                error.message || "Please refresh and try again.";
+
             showOnly(errorState);
+
         } finally {
             busy = false;
         }
@@ -405,10 +449,21 @@
     function renderWishlist() {
         productGrid.innerHTML = "";
 
-        const availableRows = wishlistRows.filter(row => products.has(row.product_id));
+        if (wishlistRows.length === 0) {
+            showOnly(emptyState);
+            return;
+        }
+
+        const availableRows = wishlistRows.filter(row =>
+            products.has(row.product_id)
+        );
 
         if (availableRows.length === 0) {
             showOnly(emptyState);
+            showStatus(
+                "Your saved products are currently unavailable.",
+                false
+            );
             return;
         }
 
@@ -419,20 +474,33 @@
 
             const image = makeElement("img", "product-image");
             image.alt = product.name || "Product image";
+            image.loading = "lazy";
 
             const imageUrl = safeImage(product.image_url);
 
-            if (imageUrl) image.src = imageUrl;
+            if (imageUrl) {
+                image.src = imageUrl;
+            } else {
+                image.alt = "Product image unavailable";
+            }
 
             const content = makeElement("div", "product-content");
 
             content.appendChild(
-                makeElement("h3", "", product.name || "Unnamed product")
+                makeElement(
+                    "h3",
+                    "",
+                    product.name || "Unnamed product"
+                )
             );
 
             if (product.category) {
                 content.appendChild(
-                    makeElement("p", "product-category", product.category)
+                    makeElement(
+                        "p",
+                        "product-category",
+                        product.category
+                    )
                 );
             }
 
@@ -446,23 +514,40 @@
 
             if (product.status !== "active") {
                 content.appendChild(
-                    makeElement("p", "product-category", "Currently unavailable")
+                    makeElement(
+                        "p",
+                        "product-category",
+                        "Currently unavailable"
+                    )
                 );
             }
 
             const actions = makeElement("div", "product-actions");
 
-            const viewLink = makeElement("a", "view-button", "View Product");
-            viewLink.href = "product-details.html?id=" +
+            const viewLink = makeElement(
+                "a",
+                "view-button",
+                "View Product"
+            );
+
+            viewLink.href =
+                "product-details.html?id=" +
                 encodeURIComponent(product.id);
 
-            const removeButton = makeElement("button", "remove-button", "Remove from Wishlist");
+            const removeButton = makeElement(
+                "button",
+                "remove-button",
+                "Remove from Wishlist"
+            );
+
             removeButton.type = "button";
-            removeButton.addEventListener("click", () => removeWishlistItem(row));
+
+            removeButton.addEventListener("click", () => {
+                removeWishlistItem(row, removeButton);
+            });
 
             actions.append(viewLink, removeButton);
             content.appendChild(actions);
-
             card.append(image, content);
             productGrid.appendChild(card);
         });
@@ -470,14 +555,11 @@
         showOnly(productGrid);
     }
 
-    function renderSummary() {
-        productGrid.innerHTML = "";
-    }
-
-    async function removeWishlistItem(row) {
-        if (busy) return;
+    async function removeWishlistItem(row, button) {
+        if (busy || !currentUser) return;
 
         busy = true;
+        button.disabled = true;
         hideStatus();
 
         try {
@@ -490,25 +572,37 @@
                 .eq("user_id", currentUser.id)
                 .select("id");
 
-            if (result.error) throw result.error;
+            if (result.error) {
+                throw result.error;
+            }
 
             if (!result.data || result.data.length === 0) {
-                throw new Error("Wishlist item could not be removed.");
+                throw new Error(
+                    "Wishlist item could not be removed."
+                );
             }
 
-            wishlistRows = wishlistRows.filter(item => item.id !== row.id);
+            wishlistRows = wishlistRows.filter(
+                item => item.id !== row.id
+            );
 
-            if (wishlistRows.length === 0) {
-                showOnly(emptyState);
-            } else {
-                renderWishlist();
-            }
+            renderWishlist();
 
-            showStatus("Product removed from your wishlist.", false);
+            showStatus(
+                "Product removed from your wishlist.",
+                false
+            );
 
         } catch (error) {
-            console.error(error);
-            showStatus(error.message || "Could not remove this product.", true);
+            console.error("Wishlist removal error:", error);
+
+            showStatus(
+                error.message || "Could not remove this product.",
+                true
+            );
+
+            button.disabled = false;
+
         } finally {
             busy = false;
         }
