@@ -1,0 +1,562 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>Add Product | Farwa World</title>  <style>
+    :root {
+      --navy: #10243a;
+      --teal: #176b87;
+      --gold: #e5ad45;
+      --bg: #f3f6f9;
+      --text: #26384a;
+      --muted: #718096;
+      --border: #e1e7ed;
+      --white: #fff;
+      --green: #21875a;
+      --red: #bd4545;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 11px 5%;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    header {
+      background: white;
+      padding: 17px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,.04);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .logo span { color: var(--gold); }
+
+    .back {
+      background: var(--navy);
+      color: white;
+      padding: 11px 17px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    .heading { margin-bottom: 23px; }
+
+    .heading h1 {
+      color: var(--navy);
+      font-size: 29px;
+      margin: 0 0 8px;
+    }
+
+    .heading p {
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 15px;
+      padding: 28px;
+      box-shadow: 0 7px 25px rgba(16,36,58,.06);
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 18px;
+      margin: 0 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 19px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--navy);
+    }
+
+    label span {
+      color: var(--red);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: white;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(23,107,135,.09);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .image-upload {
+      border: 2px dashed #cbd6df;
+      background: #f8fafc;
+      padding: 25px;
+      border-radius: 11px;
+      text-align: center;
+    }
+
+    .upload-icon {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .image-upload input {
+      border: 0;
+      background: transparent;
+      padding: 10px 0;
+    }
+
+    .preview {
+      display: none;
+      max-width: 190px;
+      max-height: 180px;
+      object-fit: contain;
+      margin: 15px auto 0;
+      border-radius: 9px;
+      background: white;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .checkbox-row input {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 14px 20px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .submit {
+      background: var(--teal);
+      color: white;
+      flex: 1;
+    }
+
+    .reset {
+      background: #edf1f5;
+      color: var(--navy);
+    }
+
+    .notice {
+      background: #fff8e9;
+      color: #806020;
+      padding: 15px;
+      border-radius: 9px;
+      margin-top: 20px;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .message {
+      display: none;
+      padding: 13px;
+      border-radius: 8px;
+      margin-top: 17px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .message.success {
+      display: block;
+      background: #eaf7ef;
+      color: var(--green);
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0f0;
+      color: var(--red);
+    }
+
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 27px 15px;
+      margin-top: 45px;
+      font-size: 13px;
+    }
+
+    @media(max-width: 650px) {
+      .form-card { padding: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .heading h1 { font-size: 24px; }
+    }
+  </style></head><body>  <div class="topbar">
+    <span>Farwa World Business Center</span>
+    <span>Product Management</span>
+  </div>  <header>
+    <a href="index.html" class="logo">Farwa <span>World</span></a>
+    <a href="seller-dashboard.html" class="back">← Seller Dashboard</a>
+  </header>  <main class="container"><div class="heading">
+  <h1>＋ Add New Product</h1>
+  <p>Create a product listing for your Farwa World store.</p>
+</div>
+
+<form class="form-card" id="productForm">
+
+  <h2 class="section-title">Product Information</h2>
+
+  <div class="form-grid">
+
+    <div class="field full">
+      <label for="productName">Product Name <span>*</span></label>
+      <input
+        id="productName"
+        name="name"
+        type="text"
+        maxlength="120"
+        placeholder="Enter product name"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="category">Category <span>*</span></label>
+      <select id="category" name="category" required>
+        <option value="">Select Category</option>
+        <option>Electronics</option>
+        <option>Phones & Accessories</option>
+        <option>Computers</option>
+        <option>Clothing & Fashion</option>
+        <option>Home & Furniture</option>
+        <option>Beauty & Personal Care</option>
+        <option>Sports & Outdoors</option>
+        <option>Books & Education</option>
+        <option>Tools & Equipment</option>
+        <option>Automotive Parts</option>
+        <option>Agriculture</option>
+        <option>Food & Grocery</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="condition">Product Condition</label>
+      <select id="condition" name="condition">
+        <option value="New">New</option>
+        <option value="Used">Used</option>
+        <option value="Refurbished">Refurbished</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="price">Price (USD) <span>*</span></label>
+      <input
+        id="price"
+        name="price"
+        type="number"
+        min="0.01"
+        step="0.01"
+        placeholder="Example: 49.99"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="stock">Available Quantity <span>*</span></label>
+      <input
+        id="stock"
+        name="stock"
+        type="number"
+        min="0"
+        step="1"
+        placeholder="Enter stock quantity"
+        required
+      >
+    </div>
+
+    <div class="field full">
+      <label for="description">Product Description <span>*</span></label>
+      <textarea
+        id="description"
+        name="description"
+        maxlength="3000"
+        placeholder="Describe the product, its features and specifications..."
+        required
+      ></textarea>
+      <span class="hint">Maximum 3,000 characters.</span>
+    </div>
+
+    <div class="field full">
+      <label for="productImage">Product Image</label>
+
+      <div class="image-upload">
+        <div class="upload-icon">📸</div>
+        <strong>Choose a Product Image</strong>
+        <p class="hint">Select an image from your device. Maximum 2 MB.</p>
+
+        <input
+          type="file"
+          id="productImage"
+          accept="image/jpeg,image/png,image/webp"
+        >
+
+        <img id="imagePreview" class="preview" alt="Product preview">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="seller">Store / Seller Name</label>
+      <input
+        id="seller"
+        name="seller"
+        type="text"
+        maxlength="100"
+        placeholder="Your business name"
+      >
+    </div>
+
+    <div class="field">
+      <label for="location">Product Location</label>
+      <input
+        id="location"
+        name="location"
+        type="text"
+        maxlength="100"
+        placeholder="City and country"
+      >
+    </div>
+
+  </div>
+
+  <label class="checkbox-row">
+    <input type="checkbox" id="terms" required>
+    <span>
+      I confirm that this listing contains accurate information,
+      that I have the right to offer this product, and that it follows
+      Farwa World's platform rules.
+    </span>
+  </label>
+
+  <div class="buttons">
+    <button type="submit" class="submit">Save Product Draft</button>
+    <button type="reset" class="reset">Reset Form</button>
+  </div>
+
+  <div id="message" class="message" role="status"></div>
+
+  <div class="notice">
+    <strong>Development Notice:</strong>
+    This page currently saves a draft on this device only.
+    It does not publish products publicly or upload images to a server.
+    Seller authentication, moderation and secure product storage
+    will be connected later.
+  </div>
+
+</form>
+
+  </main>  <footer>
+    © 2027 Farwa World. All Rights Reserved.
+  </footer>  <script>
+    const STORAGE_KEY = "farwa_world_product_drafts";
+    const form = document.getElementById("productForm");
+    const imageInput = document.getElementById("productImage");
+    const preview = document.getElementById("imagePreview");
+    const message = document.getElementById("message");
+
+    let selectedImage = "";
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files[0];
+
+      selectedImage = "";
+      preview.removeAttribute("src");
+      preview.style.display = "none";
+
+      if (!file) return;
+
+      const allowed = ["image/jpeg", "image/png", "image/webp"];
+
+      if (!allowed.includes(file.type)) {
+        imageInput.value = "";
+        showMessage("Please select a JPG, PNG or WebP image.", "error");
+        return;
+      }
+
+      if (file.size > 2 * 1024 * 1024) {
+        imageInput.value = "";
+        showMessage("Image size must be 2 MB or less.", "error");
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        selectedImage = reader.result;
+        preview.src = selectedImage;
+        preview.style.display = "block";
+      };
+
+      reader.onerror = () => {
+        showMessage("Unable to read this image.", "error");
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const price = Number(document.getElementById("price").value);
+      const stock = Number(document.getElementById("stock").value);
+
+      if (!Number.isFinite(price) || price <= 0) {
+        showMessage("Please enter a valid price greater than zero.", "error");
+        return;
+      }
+
+      if (!Number.isInteger(stock) || stock < 0) {
+        showMessage("Please enter a valid whole-number stock quantity.", "error");
+        return;
+      }
+
+      const product = {
+        id: "FW-DRAFT-" + Date.now(),
+        name: document.getElementById("productName").value.trim(),
+        category: document.getElementById("category").value,
+        condition: document.getElementById("condition").value,
+        price: price,
+        stock: stock,
+        description: document.getElementById("description").value.trim(),
+        image: selectedImage,
+        seller: document.getElementById("seller").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        status: "draft",
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const drafts = JSON.parse(
+          localStorage.getItem(STORAGE_KEY) || "[]"
+        );
+
+        if (!Array.isArray(drafts)) {
+          throw new Error("Invalid draft storage");
+        }
+
+        drafts.push(product);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts));
+
+        showMessage(
+          "Product draft saved on this device. It is not publicly published.",
+          "success"
+        );
+
+        form.reset();
+        selectedImage = "";
+        preview.removeAttribute("src");
+        preview.style.display = "none";
+
+      } catch (error) {
+        showMessage(
+          "Unable to save the draft. Browser storage may be full.",
+          "error"
+        );
+      }
+    });
+
+    form.addEventListener("reset", () => {
+      selectedImage = "";
+      preview.removeAttribute("src");
+      preview.style.display = "none";
+      message.className = "message";
+      message.textContent = "";
+    });
+  </script></body>
+</html>
