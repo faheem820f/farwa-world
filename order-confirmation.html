@@ -1,9 +1,9 @@
-<!DOCTYPE html><html lang="ur" dir="rtl">
+<!DOCTYPE html><html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243a">
-<title>آرڈر کی رسید — Farwa World</title><style>
+<title>Order Receipt — Farwa World</title><style>
 :root{
  --navy:#10243a;--teal:#176b87;--gold:#e5ad45;
  --bg:#f3f6fa;--white:#fff;--text:#263548;
@@ -11,7 +11,7 @@
  --green:#16865c;--red:#d94b4b;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
 .header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-size:23px;font-weight:bold;color:white}
@@ -33,7 +33,7 @@ p{line-height:1.8}
 .badge.gold{background:#fff5df;color:#856019}
 .row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}
 .row span:first-child{color:var(--muted)}
-.row strong{text-align:left;overflow-wrap:anywhere}
+.row strong{text-align:right;overflow-wrap:anywhere}
 .item{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--border)}
 .item-info{min-width:0}
 .item-info strong{display:block;color:var(--navy);line-height:1.6}
@@ -52,6 +52,7 @@ p{line-height:1.8}
 .footer{text-align:center;background:var(--navy);color:#dce7ef;padding:24px;font-size:13px;line-height:1.9}
 .footer strong{color:var(--gold)}
 [hidden]{display:none!important}
+
 @media(max-width:550px){
  .card{padding:17px}
  h1{font-size:23px}
@@ -67,70 +68,83 @@ p{line-height:1.8}
 </style></head><body><header class="header">
  <a class="logo" href="index.html">Farwa <span>World</span> 🌍</a>
  <nav>
-  <a href="index.html">ہوم</a>
-  <a href="marketplace.html">مارکیٹ پلیس</a>
-  <a href="my-orders.html">میرے آرڈرز</a>
+  <a href="index.html">Home</a>
+  <a href="marketplace.html">Marketplace</a>
+  <a href="my-orders.html">My Orders</a>
  </nav>
 </header><main class="container"> <div id="loading" class="card loading">
-  آپ کی رسید لوڈ ہو رہی ہے...
+  Loading your receipt...
  </div> <div id="errorBox" class="card" hidden>
-  <h2>رسید دستیاب نہیں</h2>
+  <h2>Receipt Unavailable</h2>
   <p id="errorText" class="message error">
-   آرڈر کی معلومات حاصل نہیں ہو سکیں۔
+   Unable to retrieve order information.
   </p>
   <div class="actions">
-   <a class="btn" href="my-orders.html">میرے آرڈرز دیکھیں</a>
-   <a class="btn light" href="index.html">ہوم پیج</a>
+   <a class="btn" href="my-orders.html">View My Orders</a>
+   <a class="btn light" href="index.html">Home Page</a>
   </div>
  </div> <div id="receipt" hidden>  <section class="card center">
    <div class="icon">✅</div>
-   <h1>آپ کا آرڈر محفوظ ہو گیا!</h1>
-   <p class="muted">Farwa World پر خریداری کرنے کا شکریہ۔ آپ کی آرڈر رسید نیچے موجود ہے۔</p>   <div class="order-number" id="orderNumber">—</div>   <div class="badges">
-    <span class="badge green" id="orderStatus">آرڈر کی حالت</span>
-    <span class="badge gold" id="paymentStatus">ادائیگی کی حالت</span>
+   <h1>Your Order Has Been Placed!</h1>
+   <p class="muted">
+    Thank you for shopping with Farwa World.
+    Your order receipt is displayed below.
+   </p>   <div class="order-number" id="orderNumber">—</div>   <div class="badges">
+    <span class="badge green" id="orderStatus">Order Status</span>
+    <span class="badge gold" id="paymentStatus">Payment Status</span>
    </div>
   </section>  <section class="card">
-   <h2>🧾 آرڈر کی تفصیلات</h2>   <div class="row">
-    <span>آرڈر نمبر</span>
+   <h2>🧾 Order Details</h2>   <div class="row">
+    <span>Order Number</span>
     <strong id="detailOrderNumber">—</strong>
    </div>   <div class="row">
-    <span>آرڈر کی تاریخ</span>
+    <span>Order Date</span>
     <strong id="orderDate">—</strong>
    </div>   <div class="row">
-    <span>ادائیگی کا طریقہ</span>
+    <span>Payment Method</span>
     <strong id="paymentMethod">—</strong>
    </div>   <div class="row">
-    <span>آرڈر کی حالت</span>
+    <span>Order Status</span>
     <strong id="detailOrderStatus">—</strong>
    </div>   <div class="row">
-    <span>ادائیگی کی حالت</span>
+    <span>Payment Status</span>
     <strong id="detailPaymentStatus">—</strong>
    </div>
   </section>  <section class="card">
-   <h2>🛍️ خریدی گئی مصنوعات</h2>
+   <h2>🛍️ Purchased Products</h2>
    <div id="itemsList"></div>
   </section>  <section class="card">
-   <h2>💰 رقم کی تفصیل</h2>   <div class="row">
-    <span>مصنوعات کی رقم</span>
+   <h2>💰 Payment Summary</h2>   <div class="row">
+    <span>Subtotal</span>
     <strong id="subtotal">—</strong>
    </div>   <div class="row">
-    <span>ڈیلیوری فیس</span>
+    <span>Delivery Fee</span>
     <strong id="deliveryFee">—</strong>
    </div>   <div class="row total">
-    <span>کل رقم</span>
+    <span>Grand Total</span>
     <strong id="grandTotal">—</strong>
    </div>   <p class="muted" id="currencyNote"></p>
   </section>  <section class="card">
-   <h2>📍 ڈیلیوری کی معلومات</h2>
+   <h2>📍 Delivery Information</h2>
    <div class="address-box" id="shippingDetails">—</div>
   </section>  <section class="card">
    <div class="message">
-    <strong>اہم اطلاع:</strong>
-    اگر ادائیگی کا طریقہ Cash on Delivery ہے تو یہ رسید آرڈر محفوظ ہونے کی تصدیق ہے، رقم وصول ہونے کی نہیں۔ ادائیگی کی حالت صرف تصدیق شدہ ادائیگی کے بعد تبدیل ہونی چاہیے۔
+    <strong>Important Notice:</strong>
+    If your payment method is Cash on Delivery (COD),
+    this receipt confirms that your order was placed,
+    not that payment was received. Payment status should
+    only change after verified payment.
    </div>   <div class="actions">
-    <button class="btn gold" id="printButton" type="button">🖨️ رسید پرنٹ / PDF</button>
-    <a class="btn" href="my-orders.html">📦 میرے آرڈرز</a>
-    <a class="btn light" href="marketplace.html">🛍️ مارکیٹ پلیس</a>
+    <button class="btn gold" id="printButton" type="button">
+     🖨️ Print / Save PDF
+    </button><a class="btn" href="my-orders.html">
+ 📦 My Orders
+</a>
+
+<a class="btn light" href="marketplace.html">
+ 🛍️ Marketplace
+</a>
+
    </div>
   </section> </div></main><footer class="footer">
  <strong>Farwa World</strong><br>
@@ -157,11 +171,11 @@ p{line-height:1.8}
   try{
    return new Intl.NumberFormat("en-US",{
     style:"currency",
-    currency:currency || "USD",
-    maximumFractionDigits:2
+    currency:currency || "IQD",
+    maximumFractionDigits:currency === "IQD" ? 0 : 2
    }).format(amount);
   }catch(error){
-   return (currency || "USD")+" "+amount.toFixed(2);
+   return (currency || "IQD")+" "+amount.toFixed(2);
   }
  }
 
@@ -169,22 +183,23 @@ p{line-height:1.8}
   if(!value) return "—";
   const date = new Date(value);
   if(Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleString();
+  return date.toLocaleString("en-US");
  }
 
  function displayStatus(value){
   const labels = {
-   pending:"زیرِ التوا",
-   confirmed:"تصدیق شدہ",
-   processing:"تیاری جاری",
-   shipped:"روانہ کر دیا گیا",
-   delivered:"ڈیلیور ہو گیا",
-   cancelled:"منسوخ",
-   unpaid:"ادائیگی باقی",
-   paid:"ادائیگی موصول",
-   refunded:"رقم واپس",
-   failed:"ناکام"
+   pending:"Pending",
+   confirmed:"Confirmed",
+   processing:"Processing",
+   shipped:"Shipped",
+   delivered:"Delivered",
+   cancelled:"Cancelled",
+   unpaid:"Unpaid",
+   paid:"Paid",
+   refunded:"Refunded",
+   failed:"Failed"
   };
+
   const key = String(value || "").toLowerCase();
   return labels[key] || value || "—";
  }
@@ -200,7 +215,7 @@ p{line-height:1.8}
  function getClient(){
   if(!window.FARWA_DB ||
      typeof window.FARWA_DB.getClient !== "function"){
-   throw new Error("Supabase client دستیاب نہیں۔ supabase-client.js چیک کریں۔");
+   throw new Error("Supabase client is unavailable. Check supabase-client.js.");
   }
   return window.FARWA_DB.getClient();
  }
@@ -228,6 +243,7 @@ p{line-height:1.8}
 
  function getShipping(order){
   const snapshot = order.receipt_snapshot || {};
+
   return snapshot.shipping ||
          snapshot.shipping_details ||
          order.shipping_details ||
@@ -240,7 +256,12 @@ p{line-height:1.8}
   container.replaceChildren();
 
   if(!items || !items.length){
-   addText(container,"p","اس رسید میں مصنوعات کی تفصیل دستیاب نہیں۔","muted");
+   addText(
+    container,
+    "p",
+    "Product details are not available for this receipt.",
+    "muted"
+   );
    return;
   }
 
@@ -252,14 +273,20 @@ p{line-height:1.8}
    const info = document.createElement("div");
    info.className = "item-info";
 
-   addText(info,"strong",
-    item.product_name || item.name || "Product");
+   addText(
+    info,
+    "strong",
+    item.product_name || item.name || "Product"
+   );
 
    const quantity = Number(item.quantity || 1);
    const price = Number(item.unit_price || item.price || 0);
 
-   addText(info,"small",
-    "مقدار: "+quantity+" × "+formatMoney(price,currency));
+   addText(
+    info,
+    "small",
+    "Quantity: "+quantity+" × "+formatMoney(price,currency)
+   );
 
    const lineTotal =
     item.line_total != null
@@ -281,14 +308,14 @@ p{line-height:1.8}
   container.replaceChildren();
 
   const fields = [
-   ["نام",shipping.recipient_name],
-   ["فون",shipping.phone],
-   ["ملک",shipping.country],
-   ["شہر",shipping.city],
-   ["پتہ",shipping.address],
-   ["پوسٹل کوڈ",shipping.postal_code],
-   ["پتے کی قسم",shipping.address_type],
-   ["ڈیلیوری ہدایات",shipping.delivery_instructions]
+   ["Name",shipping.recipient_name],
+   ["Phone",shipping.phone],
+   ["Country",shipping.country],
+   ["City",shipping.city],
+   ["Address",shipping.address],
+   ["Postal Code",shipping.postal_code],
+   ["Address Type",shipping.address_type],
+   ["Delivery Instructions",shipping.delivery_instructions]
   ];
 
   let found = false;
@@ -303,7 +330,7 @@ p{line-height:1.8}
   });
 
   if(!found){
-   container.textContent = "ڈیلیوری کی تفصیلات دستیاب نہیں۔";
+   container.textContent = "Delivery details are not available.";
   }
  }
 
@@ -316,14 +343,14 @@ p{line-height:1.8}
    const orderId = params.get("id");
 
    if(!orderNumber && !orderId){
-    throw new Error("رسید کا آرڈر نمبر یا شناخت URL میں موجود نہیں۔");
+    throw new Error("Order number or order ID is missing from the URL.");
    }
 
    const client = await getClient();
    const user = await getUser(client);
 
    if(!user){
-    throw new Error("رسید دیکھنے کے لیے اپنے اکاؤنٹ میں سائن اِن کریں۔");
+    throw new Error("Please sign in to view your receipt.");
    }
 
    let query = client
@@ -344,10 +371,10 @@ p{line-height:1.8}
    const order = orderResult.data;
 
    if(!order){
-    throw new Error("یہ آرڈر آپ کے اکاؤنٹ میں نہیں ملا یا آپ کو اسے دیکھنے کی اجازت نہیں۔");
+    throw new Error("This order was not found in your account or you do not have permission to view it.");
    }
 
-   const currency = String(order.currency || "USD").toUpperCase();
+   const currency = String(order.currency || "IQD").toUpperCase();
 
    const snapshot = order.receipt_snapshot || {};
 
@@ -378,10 +405,10 @@ p{line-height:1.8}
     String(order.payment_method || "—").toUpperCase();
 
    $("orderStatus").textContent =
-    "آرڈر: "+displayStatus(order.order_status);
+    "Order: "+displayStatus(order.order_status);
 
    $("paymentStatus").textContent =
-    "ادائیگی: "+displayStatus(order.payment_status);
+    "Payment: "+displayStatus(order.payment_status);
 
    $("detailOrderStatus").textContent =
     displayStatus(order.order_status);
@@ -409,7 +436,7 @@ p{line-height:1.8}
    $("grandTotal").textContent = formatMoney(total,currency);
 
    $("currencyNote").textContent =
-    "تمام رقوم "+currency+" میں ظاہر کی گئی ہیں۔";
+    "All amounts are displayed in "+currency+".";
 
    renderItems(items,currency);
    renderShipping(getShipping(order));
@@ -425,7 +452,7 @@ p{line-height:1.8}
    showError(
     error && error.message
      ? error.message
-     : "رسید لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
+     : "Unable to load the receipt. Please try again."
    );
   }
  }
