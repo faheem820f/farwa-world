@@ -1,505 +1,748 @@
-<!DOCTYPE html><html lang="ur" dir="rtl">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10243a">
-<title>Buyer Dashboard — Farwa World</title>
-<style>
-:root{
-  --navy:#10243a;
-  --teal:#176b87;
-  --gold:#e5ad45;
-  --bg:#f3f6fa;
-  --text:#263548;
-  --muted:#718096;
-  --border:#e3eaf0;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,"Noto Sans Arabic",sans-serif;
-  line-height:1.8;
-}
-header{
-  background:var(--navy);
-  color:white;
-  padding:15px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  border-bottom:3px solid var(--gold);
-}
-.brand{
-  color:white;
-  text-decoration:none;
-  font-size:23px;
-  font-weight:800;
-}
-.brand span{color:var(--gold)}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-.layout{
-  max-width:1200px;
-  margin:25px auto;
-  padding:0 15px;
-  display:grid;
-  grid-template-columns:245px 1fr;
-  gap:20px;
-}
-.sidebar,.panel{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px;
-}
-.profile{
-  text-align:center;
-  padding-bottom:17px;
-  border-bottom:1px solid var(--border);
-}
-.avatar{
-  width:75px;
-  height:75px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  background:#eaf5f8;
-  color:var(--teal);
-  font-size:34px;
-}
-.profile h3{margin:9px 0 0;color:var(--navy)}
-.profile p{margin:2px 0;color:var(--muted);font-size:13px;word-break:break-word}
-.menu{margin-top:17px;display:grid;gap:7px}
-.menu button{
-  width:100%;
-  text-align:right;
-  padding:11px 12px;
-  background:white;
-  color:var(--text);
-  border:0;
-  border-radius:9px;
-  font:inherit;
-  cursor:pointer;
-}
-.menu button.active,.menu button:hover{
-  background:#eaf5f8;
-  color:var(--teal);
-  font-weight:700;
-}
-main{min-width:0}
-.welcome{
-  background:linear-gradient(120deg,var(--navy),var(--teal));
-  color:white;
-  padding:25px;
-  border-radius:15px;
-  margin-bottom:18px;
-}
-.welcome h1{margin:0;font-size:26px}
-.welcome p{margin:5px 0 0;color:#e2edf4}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;
-  margin-bottom:18px;
-}
-.stat{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:17px;
-}
-.stat span{color:var(--muted);font-size:13px}
-.stat strong{display:block;font-size:25px;color:var(--teal)}
-.panel{margin-bottom:18px}
-.panel h2{margin:0 0 15px;color:var(--navy);font-size:20px}
-.tab{display:none}
-.tab.active{display:block}
-.quick-links{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-.quick{
-  padding:17px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  text-decoration:none;
-  color:var(--navy);
-}
-.quick strong{display:block}
-.quick span{font-size:13px;color:var(--muted)}
-.order-row{
-  padding:13px 0;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.order-row:last-child{border:0}
-.muted{color:var(--muted);font-size:13px}
-.badge{
-  display:inline-block;
-  border-radius:20px;
-  background:#eaf5f8;
-  color:var(--teal);
-  padding:3px 10px;
-  font-size:12px;
-}
-.form{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-}
-.field{display:grid;gap:5px}
-.field.full{grid-column:1/-1}
-label{font-weight:700;font-size:14px}
-input{
-  width:100%;
-  padding:11px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  font:inherit;
-}
-button.primary{
-  background:var(--navy);
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:11px 18px;
-  font:inherit;
-  cursor:pointer;
-}
-button.primary:hover{background:var(--teal)}
-.empty{
-  color:var(--muted);
-  text-align:center;
-  padding:20px;
-  background:#f7f9fb;
-  border-radius:10px;
-}
-.notice{
-  background:#fff8e9;
-  border-right:4px solid var(--gold);
-  color:#71551d;
-  border-radius:9px;
-  padding:12px;
-  font-size:13px;
-  margin-bottom:15px;
-}
-footer{text-align:center;padding:25px;color:var(--muted)}
-footer a{color:var(--teal);text-decoration:none;margin:0 8px}
-@media(max-width:800px){
-  .layout{grid-template-columns:1fr}
-  .menu{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
-  .stats{grid-template-columns:1fr}
-  .quick-links{grid-template-columns:1fr}
-  .form{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .welcome h1{font-size:22px}
-}
-</style>
-</head>
-<body><header>
-  <a class="brand" href="index.html">Farwa <span>World</span></a>
-  <nav>
-    <a href="index.html">ہوم</a>
-    <a href="marketplace.html">مارکیٹ پلیس</a>
-    <a href="cart.html">کارٹ</a>
-  </nav>
-</header><div class="layout"><aside class="sidebar">
-  <div class="profile">
-    <div class="avatar">👤</div>
-    <h3 id="profileName">خریدار</h3>
-    <p id="profileEmail">مقامی براؤزر پروفائل</p>
-  </div>  <div class="menu">
-    <button class="active" data-tab="overview">🏠 ڈیش بورڈ</button>
-    <button data-tab="orders">📦 میرے آرڈرز</button>
-    <button data-tab="wishlist">❤️ پسندیدہ</button>
-    <button data-tab="profile">👤 پروفائل</button>
-  </div>
-</aside><main>
-  <section class="welcome">
-    <h1>خوش آمدید، <span id="welcomeName">خریدار</span>!</h1>
-    <p>آپ کے Farwa World خریدار اکاؤنٹ کا مرکز۔</p>
-  </section>  <div class="stats">
-    <div class="stat">
-      <span>کل آرڈرز</span>
-      <strong id="orderCount">0</strong>
-    </div>
-    <div class="stat">
-      <span>زیرِ انتظار آرڈرز</span>
-      <strong id="pendingCount">0</strong>
-    </div>
-    <div class="stat">
-      <span>پسندیدہ مصنوعات</span>
-      <strong id="wishlistCount">0</strong>
-    </div>
-  </div>  <section class="panel tab active" id="tab-overview">
-    <h2>آپ کا ڈیش بورڈ</h2>
-    <div class="quick-links">
-      <a class="quick" href="marketplace.html">
-        <strong>🛍️ خریداری شروع کریں</strong>
-        <span>تمام مصنوعات دیکھیں</span>
-      </a>
-      <a class="quick" href="orders.html">
-        <strong>📦 آرڈر ہسٹری</strong>
-        <span>اپنے آرڈرز دیکھیں</span>
-      </a>
-      <a class="quick" href="cart.html">
-        <strong>🛒 شاپنگ کارٹ</strong>
-        <span>اپنی منتخب مصنوعات</span>
-      </a>
-      <a class="quick" href="support.html">
-        <strong>💬 مدد اور سپورٹ</strong>
-        <span>مدد حاصل کریں</span>
-      </a>
-    </div>
-  </section>  <section class="panel tab" id="tab-orders">
-    <h2>میرے حالیہ آرڈرز</h2>
-    <div id="recentOrders"></div>
-    <a href="orders.html">تمام آرڈرز دیکھیں ←</a>
-  </section>  <section class="panel tab" id="tab-wishlist">
-    <h2>میری پسندیدہ مصنوعات</h2>
-    <div id="wishlistItems"></div>
-  </section>  <section class="panel tab" id="tab-profile">
-    <h2>پروفائل کی معلومات</h2>
-    <div class="notice">
-      یہ پروفائل فی الحال اسی براؤزر میں محفوظ ہوگا۔
-      یہ Supabase اکاؤنٹ یا سرور کے ساتھ ابھی منسلک نہیں ہے۔
-    </div><form id="profileForm" class="form">
-  <div class="field">
-    <label for="name">پورا نام</label>
-    <input id="name" maxlength="100" required>
-  </div>
-  <div class="field">
-    <label for="email">ای میل</label>
-    <input id="email" type="email" maxlength="150">
-  </div>
-  <div class="field">
-    <label for="country">ملک</label>
-    <input id="country" maxlength="80">
-  </div>
-  <div class="field">
-    <label for="phone">فون نمبر</label>
-    <input id="phone" type="tel" maxlength="30">
-  </div>
-  <div class="field full">
-    <button class="primary" type="submit">پروفائل محفوظ کریں</button>
-  </div>
-</form>
-<p id="profileMessage" class="muted" role="status"></p>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10243a">
+    <title>Buyer Dashboard | Farwa World</title>
+    <meta name="description" content="Manage your Farwa World shopping account, orders and wishlist.">
+    <link rel="stylesheet" href="style.css"><style>
+    :root {
+        --navy: #10243a;
+        --teal: #176b87;
+        --gold: #e5ad45;
+        --bg: #f3f6fa;
+        --text: #263548;
+        --muted: #718096;
+        --border: #e3eaf0;
+        --success: #217a46;
+        --danger: #b83232;
+    }
 
-  </section>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+    }
+
+    header {
+        background: var(--navy);
+        color: white;
+        padding: 15px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-bottom: 3px solid var(--gold);
+    }
+
+    .brand {
+        color: white;
+        text-decoration: none;
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .brand span { color: var(--gold); }
+
+    nav {
+        display: flex;
+        gap: 17px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .layout {
+        max-width: 1200px;
+        margin: 25px auto;
+        padding: 0 15px;
+        display: grid;
+        grid-template-columns: 245px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .sidebar, .panel {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 20px;
+    }
+
+    .sidebar { align-self: start; }
+
+    .profile {
+        text-align: center;
+        padding-bottom: 17px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+        width: 75px;
+        height: 75px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #eaf5f8;
+        color: var(--teal);
+        font-size: 30px;
+        font-weight: bold;
+    }
+
+    .profile h3 {
+        margin: 9px 0 0;
+        color: var(--navy);
+        overflow-wrap: anywhere;
+    }
+
+    .profile p {
+        margin: 3px 0;
+        color: var(--muted);
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .menu {
+        margin-top: 17px;
+        display: grid;
+        gap: 7px;
+    }
+
+    .menu button {
+        width: 100%;
+        text-align: left;
+        padding: 11px 12px;
+        background: white;
+        color: var(--text);
+        border: 0;
+        border-radius: 9px;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .menu button.active,
+    .menu button:hover {
+        background: #eaf5f8;
+        color: var(--teal);
+        font-weight: 700;
+    }
+
+    main { min-width: 0; }
+
+    .welcome {
+        background: linear-gradient(120deg, var(--navy), var(--teal));
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 18px;
+    }
+
+    .welcome h1 {
+        margin: 0;
+        font-size: 26px;
+    }
+
+    .welcome p {
+        margin: 5px 0 0;
+        color: #e2edf4;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 13px;
+        margin-bottom: 18px;
+    }
+
+    .stat {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 17px;
+    }
+
+    .stat span {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .stat strong {
+        display: block;
+        font-size: 25px;
+        color: var(--teal);
+    }
+
+    .panel { margin-bottom: 18px; }
+
+    .panel h2 {
+        margin: 0 0 15px;
+        color: var(--navy);
+        font-size: 20px;
+    }
+
+    .tab { display: none; }
+    .tab.active { display: block; }
+
+    .quick-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .quick {
+        padding: 17px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--navy);
+        transition: .2s;
+    }
+
+    .quick:hover {
+        border-color: var(--teal);
+        transform: translateY(-2px);
+    }
+
+    .quick strong { display: block; }
+
+    .quick span {
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .order-row {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .order-row:last-child { border: 0; }
+
+    .muted {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .badge {
+        display: inline-block;
+        border-radius: 20px;
+        background: #eaf5f8;
+        color: var(--teal);
+        padding: 4px 10px;
+        font-size: 12px;
+        text-transform: capitalize;
+    }
+
+    .badge.success {
+        background: #e6f5eb;
+        color: var(--success);
+    }
+
+    .badge.danger {
+        background: #fdebea;
+        color: var(--danger);
+    }
+
+    .tab-link {
+        display: inline-block;
+        margin-top: 12px;
+        color: var(--teal);
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .empty {
+        color: var(--muted);
+        text-align: center;
+        padding: 22px;
+        background: #f7f9fb;
+        border-radius: 10px;
+    }
+
+    .notice {
+        background: #fff8e9;
+        border-left: 4px solid var(--gold);
+        color: #71551d;
+        border-radius: 9px;
+        padding: 12px;
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    .info-list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .info-item {
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+    }
+
+    .info-item span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .info-item strong { overflow-wrap: anywhere; }
+
+    .primary {
+        display: inline-block;
+        background: var(--navy);
+        color: white;
+        border: 0;
+        border-radius: 9px;
+        padding: 11px 18px;
+        text-decoration: none;
+        cursor: pointer;
+        font: inherit;
+    }
+
+    .primary:hover { background: var(--teal); }
+
+    .message {
+        padding: 12px;
+        margin-bottom: 15px;
+        background: #eaf5f8;
+        color: var(--teal);
+        border-radius: 9px;
+        display: none;
+    }
+
+    .message.error {
+        background: #fdebea;
+        color: var(--danger);
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+    }
+
+    footer a {
+        color: var(--teal);
+        text-decoration: none;
+        margin: 0 8px;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media(max-width: 800px) {
+        .layout { grid-template-columns: 1fr; }
+        .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media(max-width: 520px) {
+        header { justify-content: center; }
+        nav { justify-content: center; }
+        .stats { grid-template-columns: 1fr; }
+        .quick-links { grid-template-columns: 1fr; }
+        .welcome h1 { font-size: 22px; }
+    }
+</style>
+
+</head><body><header>
+    <a class="brand" href="index.html">Farwa <span>World</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="cart.html">My Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+    </nav>
+</header><div class="layout"><aside class="sidebar">
+    <div class="profile">
+        <div class="avatar" id="avatar">FW</div>
+        <h3 id="profileName">Loading...</h3>
+        <p id="profileEmail">Loading account...</p>
+    </div>
+
+    <div class="menu">
+        <button type="button" class="active" data-tab="overview">Dashboard</button>
+        <button type="button" data-tab="orders">My Orders</button>
+        <button type="button" data-tab="wishlist">Wishlist</button>
+        <button type="button" data-tab="profile">My Profile</button>
+    </div>
+</aside>
+
+<main>
+    <section class="welcome">
+        <h1>Welcome, <span id="welcomeName">Customer</span>!</h1>
+        <p>Your Farwa World shopping account.</p>
+    </section>
+
+    <div id="dashboardMessage" class="message" role="status"></div>
+
+    <section class="stats">
+        <div class="stat">
+            <span>Total Orders</span>
+            <strong id="orderCount">0</strong>
+        </div>
+        <div class="stat">
+            <span>Pending Orders</span>
+            <strong id="pendingCount">0</strong>
+        </div>
+        <div class="stat">
+            <span>Wishlist Products</span>
+            <strong id="wishlistCount">0</strong>
+        </div>
+    </section>
+
+    <section class="panel tab active" id="tab-overview">
+        <h2>Your Dashboard</h2>
+        <div class="quick-links">
+            <a class="quick" href="marketplace.html">
+                <strong>Start Shopping</strong>
+                <span>Explore available products.</span>
+            </a>
+            <a class="quick" href="orders.html">
+                <strong>Order History</strong>
+                <span>View all your orders.</span>
+            </a>
+            <a class="quick" href="cart.html">
+                <strong>Shopping Cart</strong>
+                <span>Review your selected products.</span>
+            </a>
+            <a class="quick" href="support.html">
+                <strong>Help & Support</strong>
+                <span>Get assistance.</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="panel tab" id="tab-orders">
+        <h2>Recent Orders</h2>
+        <div id="recentOrders">
+            <div class="empty">Loading orders...</div>
+        </div>
+        <a class="tab-link" href="orders.html">View All Orders →</a>
+    </section>
+
+    <section class="panel tab" id="tab-wishlist">
+        <h2>My Wishlist</h2>
+        <div id="wishlistItems">
+            <div class="empty">Loading wishlist...</div>
+        </div>
+        <a class="tab-link" href="wishlist.html">Open Wishlist →</a>
+    </section>
+
+    <section class="panel tab" id="tab-profile">
+        <h2>Account Information</h2>
+        <div class="notice">
+            Your account details are provided by your signed-in Farwa World account.
+            Contact support if you need to update account information.
+        </div>
+
+        <div class="info-list">
+            <div class="info-item">
+                <span>Full Name</span>
+                <strong id="accountName">—</strong>
+            </div>
+            <div class="info-item">
+                <span>Email Address</span>
+                <strong id="accountEmail">—</strong>
+            </div>
+            <div class="info-item">
+                <span>Account ID</span>
+                <strong id="accountId">—</strong>
+            </div>
+            <div class="info-item">
+                <span>Account Status</span>
+                <strong id="accountStatus">Signed In</strong>
+            </div>
+        </div>
+
+        <p><a class="primary" href="support.html">Contact Support</a></p>
+    </section>
 </main>
+
 </div><footer>
-  © <span id="year"></span> Farwa World. All rights reserved.
-  <br>
-  <a href="about.html">ہمارے بارے میں</a>
-  <a href="privacy.html">رازداری</a>
-  <a href="support.html">سپورٹ</a>
-</footer><script>
+    © <span id="year"></span> Farwa World. All rights reserved.
+    <p>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+    </p>
+</footer><script src="js/config.js"></script><script src="supabase-client.js"></script><script>
 "use strict";
 
-const PROFILE_KEY = "farwa_world_buyer_profile";
-const ORDERS_KEY = "farwa_world_orders";
-const WISHLIST_KEY = "farwa_world_wishlist";
-const PRODUCTS_KEY = "farwa_world_products";
+(function () {
+    const elements = {
+        year: document.getElementById("year"),
+        profileName: document.getElementById("profileName"),
+        profileEmail: document.getElementById("profileEmail"),
+        welcomeName: document.getElementById("welcomeName"),
+        avatar: document.getElementById("avatar"),
+        orderCount: document.getElementById("orderCount"),
+        pendingCount: document.getElementById("pendingCount"),
+        wishlistCount: document.getElementById("wishlistCount"),
+        recentOrders: document.getElementById("recentOrders"),
+        wishlistItems: document.getElementById("wishlistItems"),
+        message: document.getElementById("dashboardMessage"),
+        accountName: document.getElementById("accountName"),
+        accountEmail: document.getElementById("accountEmail"),
+        accountId: document.getElementById("accountId"),
+        accountStatus: document.getElementById("accountStatus")
+    };
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+    let client = null;
+    let currentUser = null;
+    let orders = [];
+    let wishlist = [];
 
-function readJSON(key,fallback){
-  try{
-    const value = JSON.parse(localStorage.getItem(key) || "null");
-    return value ?? fallback;
-  }catch(error){
-    return fallback;
-  }
-}
+    elements.year.textContent = new Date().getFullYear();
 
-function saveJSON(key,value){
-  localStorage.setItem(key,JSON.stringify(value));
-}
+    function showMessage(message, isError = false) {
+        elements.message.textContent = message;
+        elements.message.className = "message" + (isError ? " error" : "");
+        elements.message.style.display = "block";
+    }
 
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[char]);
-}
+    function hideMessage() {
+        elements.message.style.display = "none";
+        elements.message.textContent = "";
+    }
 
-function getProfile(){
-  return readJSON(PROFILE_KEY,{
-    name:"خریدار",email:"",country:"",phone:""
-  });
-}
+    function makeElement(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+    }
 
-function getOrders(){
-  const orders = readJSON(ORDERS_KEY,[]);
-  return Array.isArray(orders) ? orders : [];
-}
+    function displayUser(user) {
+        const metadata = user.user_metadata || {};
 
-function getWishlist(){
-  const items = readJSON(WISHLIST_KEY,[]);
-  return Array.isArray(items) ? items : [];
-}
+        const name =
+            metadata.full_name ||
+            metadata.name ||
+            metadata.display_name ||
+            (user.email ? user.email.split("@")[0] : "Customer");
 
-function updateProfileDisplay(){
-  const profile = getProfile();
-  document.getElementById("profileName").textContent =
-    profile.name || "خریدار";
-  document.getElementById("profileEmail").textContent =
-    profile.email || "مقامی براؤزر پروفائل";
-  document.getElementById("welcomeName").textContent =
-    profile.name || "خریدار";
+        const email = user.email || "No email available";
 
-  document.getElementById("name").value = profile.name || "";
-  document.getElementById("email").value = profile.email || "";
-  document.getElementById("country").value = profile.country || "";
-  document.getElementById("phone").value = profile.phone || "";
-}
+        elements.profileName.textContent = name;
+        elements.profileEmail.textContent = email;
+        elements.welcomeName.textContent = name;
+        elements.avatar.textContent = name.trim().charAt(0).toUpperCase() || "FW";
 
-function statusOf(order){
-  return String(order.status || "pending").toLowerCase();
-}
+        elements.accountName.textContent = name;
+        elements.accountEmail.textContent = email;
+        elements.accountId.textContent = user.id;
+        elements.accountStatus.textContent = "Signed In";
+    }
 
-function updateStats(){
-  const orders = getOrders();
-  const wishlist = getWishlist();
+    function getOrderStatus(order) {
+        return String(order.status || "pending").toLowerCase();
+    }
 
-  document.getElementById("orderCount").textContent = orders.length;
-  document.getElementById("pendingCount").textContent =
-    orders.filter(order=>statusOf(order)==="pending").length;
-  document.getElementById("wishlistCount").textContent = wishlist.length;
-}
+    function renderStats() {
+        elements.orderCount.textContent = orders.length;
 
-function renderRecentOrders(){
-  const container = document.getElementById("recentOrders");
-  const orders = getOrders().slice().reverse().slice(0,5);
+        elements.pendingCount.textContent = orders.filter(order => {
+            return ["pending", "processing", "confirmed"].includes(
+                getOrderStatus(order)
+            );
+        }).length;
 
-  container.replaceChildren();
+        elements.wishlistCount.textContent = wishlist.length;
+    }
 
-  if(!orders.length){
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "ابھی کوئی آرڈر موجود نہیں۔";
-    container.appendChild(empty);
-    return;
-  }
+    function formatDate(value) {
+        if (!value) return "Date unavailable";
 
-  orders.forEach(order=>{
-    const row = document.createElement("div");
-    row.className = "order-row";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "Date unavailable";
 
-    const info = document.createElement("div");
-    const id = document.createElement("strong");
-    id.textContent = "آرڈر: " +
-      (order.orderId || order.order_id || order.id || "نامعلوم");
+        return date.toLocaleDateString();
+    }
 
-    const date = document.createElement("div");
-    date.className = "muted";
-    date.textContent = order.createdAt || order.created_at || order.date || "";
+    function renderOrders() {
+        elements.recentOrders.replaceChildren();
 
-    info.append(id,date);
+        const recent = orders.slice(0, 5);
 
-    const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = statusOf(order);
+        if (recent.length === 0) {
+            elements.recentOrders.appendChild(
+                makeElement("div", "empty", "You have not placed any orders yet.")
+            );
+            return;
+        }
 
-    row.append(info,badge);
-    container.appendChild(row);
-  });
-}
+        recent.forEach(order => {
+            const row = makeElement("div", "order-row");
+            const info = makeElement("div");
 
-function renderWishlist(){
-  const container = document.getElementById("wishlistItems");
-  const wishlist = getWishlist();
+            const orderNumber = makeElement(
+                "strong",
+                "",
+                order.order_number || "Order"
+            );
 
-  container.replaceChildren();
+            const date = makeElement(
+                "div",
+                "muted",
+                formatDate(order.created_at)
+            );
 
-  if(!wishlist.length){
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "آپ کی پسندیدہ فہرست ابھی خالی ہے۔";
-    container.appendChild(empty);
-    return;
-  }
+            const amount = Number(order.subtotal_amount || 0) +
+                Number(order.delivery_fee || 0);
 
-  wishlist.forEach(item=>{
-    const row = document.createElement("div");
-    row.className = "order-row";
+            const total = makeElement(
+                "div",
+                "muted",
+                (order.currency || "") + " " +
+                amount.toLocaleString(undefined, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                })
+            );
 
-    const title = typeof item === "object"
-      ? (item.title || item.name || item.id || "پروڈکٹ")
-      : item;
+            info.append(orderNumber, date, total);
 
-    const name = document.createElement("strong");
-    name.textContent = String(title);
+            const status = getOrderStatus(order);
+            const badge = makeElement("span", "badge", status);
 
-    row.appendChild(name);
-    container.appendChild(row);
-  });
-}
+            if (["delivered", "completed"].includes(status)) {
+                badge.classList.add("success");
+            }
 
-document.querySelectorAll(".menu button").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll(".menu button").forEach(item=>
-      item.classList.remove("active")
-    );
-    document.querySelectorAll(".tab").forEach(tab=>
-      tab.classList.remove("active")
-    );
+            if (["cancelled", "rejected"].includes(status)) {
+                badge.classList.add("danger");
+            }
 
-    button.classList.add("active");
-    document.getElementById("tab-"+button.dataset.tab)
-      .classList.add("active");
-  });
-});
+            row.append(info, badge);
+            elements.recentOrders.appendChild(row);
+        });
+    }
 
-document.getElementById("profileForm").addEventListener("submit",event=>{
-  event.preventDefault();
+    function renderWishlist() {
+        elements.wishlistItems.replaceChildren();
 
-  const profile = {
-    name:document.getElementById("name").value.trim(),
-    email:document.getElementById("email").value.trim(),
-    country:document.getElementById("country").value.trim(),
-    phone:document.getElementById("phone").value.trim()
-  };
+        if (wishlist.length === 0) {
+            elements.wishlistItems.appendChild(
+                makeElement("div", "empty", "Your wishlist is currently empty.")
+            );
+            return;
+        }
 
-  if(!profile.name){
-    alert("براہ کرم اپنا نام درج کریں۔");
-    return;
-  }
+        wishlist.slice(0, 5).forEach(item => {
+            const row = makeElement("div", "order-row");
 
-  try{
-    saveJSON(PROFILE_KEY,profile);
-    updateProfileDisplay();
-    document.getElementById("profileMessage").textContent =
-      "آپ کی پروفائل اسی براؤزر میں محفوظ ہو گئی ہے۔";
-  }catch(error){
-    document.getElementById("profileMessage").textContent =
-      "پروفائل محفوظ نہیں ہو سکی۔ براؤزر اسٹوریج چیک کریں۔";
-  }
-});
+            const name = makeElement(
+                "strong",
+                "",
+                item.product_name || item.name || "Saved Product"
+            );
 
-window.addEventListener("storage",()=>{
-  updateStats();
-  renderRecentOrders();
-  renderWishlist();
-  updateProfileDisplay();
-});
+            const link = makeElement("a", "tab-link", "View");
+            link.href = "product-details.html?id=" +
+                encodeURIComponent(item.product_id);
 
-updateProfileDisplay();
-updateStats();
-renderRecentOrders();
-renderWishlist();
-</script></body>
-</html>
+            row.append(name, link);
+            elements.wishlistItems.appendChild(row);
+        });
+    }
+
+    async function loadOrders() {
+        const result = await client
+            .from("fw_marketplace_orders")
+            .select("id, order_number, status, currency, subtotal_amount, delivery_fee, created_at")
+            .eq("buyer_id", currentUser.id)
+            .order("created_at", { ascending: false })
+            .limit(50);
+
+        if (result.error) throw result.error;
+
+        orders = result.data || [];
+    }
+
+    async function loadWishlist() {
+        const result = await client
+            .from("fw_marketplace_wishlist")
+            .select("id, product_id, created_at")
+            .eq("user_id", currentUser.id)
+            .order("created_at", { ascending: false });
+
+        if (result.error) throw result.error;
+
+        const rows = result.data || [];
+
+        if (rows.length === 0) {
+            wishlist = [];
+            return;
+        }
+
+        const productIds = [...new Set(rows.map(row => row.product_id))];
+
+        const productResult = await client
+            .from("fw_marketplace_products")
+            .select("id, name")
+            .in("id", productIds);
+
+        if (productResult.error) throw productResult.error;
+
+        const productMap = new Map(
+            (productResult.data || []).map(product => [product.id, product.name])
+        );
+
+        wishlist = rows
+            .filter(row => productMap.has(row.product_id))
+            .map(row => ({
+                ...row,
+                product_name: productMap.get(row.product_id)
+            }));
+    }
+
+    async function initializeDashboard() {
+        try {
+            hideMessage();
+
+            if (
+                !window.FARWA_DB ||
+                typeof window.FARWA_DB.getClient !== "function"
+            ) {
+                throw new Error(
+                    "Supabase is unavailable. Please check the configuration."
+                );
+            }
+
+            client = await window.FARWA_DB.getClient();
+
+            const authResult = await client.auth.getUser();
+
+            if (authResult.error) throw authResult.error;
+
+            currentUser = authResult.data.user;
+
+            if (!currentUser) {
+                window.location.replace("auth.html");
+                return;
+            }
+
+            displayUser(currentUser);
+
+            await Promise.all([loadOrders(), loadWishlist()]);
+
+            renderStats();
+            renderOrders();
+            renderWishlist
