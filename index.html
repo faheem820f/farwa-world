@@ -1,240 +1,126 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html><html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243a"><title>Farwa World — One World, Every Need</title>
 <meta name="description" content="Farwa World — Everything the World Needs, All in One Place.">
-<meta name="theme-color" content="#10243a">
 
-<title>Farwa World — One World, Every Need</title>
-
-<link rel="stylesheet" href="style.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
 
-<style>
-.auth-modal[hidden], .auth-form[hidden], .auth-account[hidden] {
-    display:none !important;
-}
-.auth-modal {
-    position:fixed; inset:0; z-index:99999;
-    display:flex; align-items:center; justify-content:center;
-    padding:16px; background:rgba(5,15,28,.82);
-    overflow-y:auto;
-}
-.auth-box {
-    width:100%; max-width:430px; padding:28px;
-    border-radius:18px; background:#fff; color:#17283b;
-    position:relative; box-shadow:0 20px 70px rgba(0,0,0,.3);
-}
-.auth-box h2 {margin:0 0 8px;color:#10243a}
-.auth-description {margin-bottom:20px;color:#64748b}
-.auth-close {
-    position:absolute;top:12px;right:14px;border:0;
-    background:transparent;font-size:26px;cursor:pointer;
-}
-.auth-tabs {display:flex;gap:8px;margin-bottom:18px}
-.auth-tabs button {
-    flex:1;padding:11px;border:1px solid #dbe3ec;
-    border-radius:8px;background:#f1f5f9;cursor:pointer;
-}
-.auth-tabs button.active {background:#10243a;color:white}
-.auth-form {display:grid;gap:12px}
-.auth-form input,.auth-form select {
-    width:100%;box-sizing:border-box;padding:13px;
-    border:1px solid #cbd5e1;border-radius:8px;font-size:15px;
-}
-.auth-submit {
-    padding:13px;border:0;border-radius:8px;
-    background:#176b87;color:white;font-weight:bold;cursor:pointer;
-}
-.auth-submit:disabled {opacity:.6;cursor:wait}
-.auth-message {margin-top:14px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-.auth-message.error {color:#b91c1c}
-.auth-message.success {color:#15803d}
-.auth-account {margin-top:16px;padding:12px;border-radius:8px;background:#f1f5f9}
-.auth-account button {
-    margin-top:10px;padding:9px 15px;border:0;
-    border-radius:7px;background:#10243a;color:white;cursor:pointer;
-}
-body.auth-open {overflow:hidden}
-</style>
 </head>
-
-<body>
-
-<header class="main-header">
-    <div class="brand">
-        <a href="index.html">Farwa <span>World</span></a>
-    </div>
-    <nav class="main-nav" aria-label="Main navigation">
+<body><header class="site-header">
+    <div class="header-container">
+        <a href="index.html" class="site-logo">Farwa <span>World</span></a>    <nav class="main-nav">
         <a href="#home">Home</a>
-        <a href="#explore">Explore</a>
+        <a href="#categories">Categories</a>
         <a href="marketplace.html">Marketplace</a>
-        <a href="#business">Services</a>
-        <a href="#about">About</a>
+        <a href="#business">Businesses</a>
+        <a href="about.html">About</a>
     </nav>
+
     <div class="header-actions">
         <button id="languageButton" type="button">🌐 Language</button>
-        <button id="loginButton" type="button">Sign In</button>
-    </div>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-    <div class="hero-content">
-        <span class="hero-label">WELCOME TO FARWA WORLD</span>
-        <h1>Everything the World Needs, <span>All in One Place.</span></h1>
-        <p>Discover information, products, services, education, business opportunities and digital solutions worldwide.</p>
-        <form id="searchForm" class="search-box">
-            <input type="search" id="globalSearch" placeholder="What are you looking for?" aria-label="Search Farwa World">
-            <button type="submit">Search</button>
-        </form>
-        <p class="hero-note">One World. Every Need. One Platform.</p>
-    </div>
-</section>
-
-<section class="section" id="explore">
-    <div class="section-heading">
-        <span>DISCOVER</span>
-        <h2>Explore Farwa World</h2>
-        <p>Explore different areas of the global platform.</p>
-    </div>
-
-    <div class="category-grid">
-        <a class="category-card" href="marketplace.html"><span>🛍️</span><h3>Marketplace</h3><p>Products, shopping, buying and selling.</p></a>
-        <a class="category-card" href="#business"><span>🏢</span><h3>Business</h3><p>Companies, shops and business services.</p></a>
-        <a class="category-card" href="#education"><span>📚</span><h3>Education</h3><p>Learning, courses and educational resources.</p></a>
-        <a class="category-card" href="books.html"><span>📖</span><h3>Books & Knowledge</h3><p>Books, research and knowledge resources.</p></a>
-        <a class="category-card" href="#finance"><span>💳</span><h3>Finance</h3><p>Financial information and banking education.</p></a>
-        <a class="category-card" href="#health"><span>🏥</span><h3>Health</h3><p>Health information and healthcare resources.</p></a>
-        <a class="category-card" href="#jobs"><span>💼</span><h3>Jobs & Careers</h3><p>Employment, skills and career opportunities.</p></a>
-        <a class="category-card" href="#technology"><span>💻</span><h3>Technology</h3><p>AI, software and technology solutions.</p></a>
-        <a class="category-card" href="#digital-tools"><span>🛠️</span><h3>Digital Tools</h3><p>Useful online tools and digital utilities.</p></a>
-        <a class="category-card" href="#travel"><span>✈️</span><h3>Travel</h3><p>Travel information and tourism services.</p></a>
-        <a class="category-card" href="#entertainment"><span>🎬</span><h3>Entertainment</h3><p>Movies, music and entertainment.</p></a>
-        <a class="category-card" href="#sports"><span>⚽</span><h3>Sports</h3><p>Sports news, information and activities.</p></a>
-        <a class="category-card" href="#news"><span>🌍</span><h3>News</h3><p>World news and current information.</p></a>
-        <a class="category-card" href="#home-services"><span>🔧</span><h3>Home Services</h3><p>Repairs, maintenance and home assistance.</p></a>
-        <a class="category-card" href="#agriculture"><span>🌱</span><h3>Agriculture</h3><p>Farming, crops and agricultural resources.</p></a>
-        <a class="category-card" href="#industry"><span>🏭</span><h3>Industry</h3><p>Manufacturing and industrial information.</p></a>
-        <a class="category-card" href="#communication"><span>📡</span><h3>Communication</h3><p>Communication and digital connectivity.</p></a>
-        <a class="category-card" href="#government"><span>🏛️</span><h3>Government</h3><p>Public information and government resources.</p></a>
-        <a class="category-card" href="#food"><span>🍽️</span><h3>Food & Restaurants</h3><p>Food information and restaurant services.</p></a>
-        <a class="category-card" href="#automotive"><span>🚗</span><h3>Automotive</h3><p>Vehicles, transport and automotive services.</p></a>
-        <a class="category-card" href="#real-estate"><span>🏠</span><h3>Real Estate</h3><p>Property and real estate information.</p></a>
-        <a class="category-card" href="#environment"><span>🌳</span><h3>Environment</h3><p>Nature and environmental information.</p></a>
-        <a class="category-card" href="#personal-services"><span>🤝</span><h3>Personal Services</h3><p>Professional and personal assistance.</p></a>
-    </div>
-</section>
-
-<section class="feature-section" id="marketplace"><h2>Global Marketplace</h2><p>Discover products, shops, sellers and buying opportunities.</p><a class="category-card" href="marketplace.html">🛍️ Open Farwa World Marketplace →</a></section>
-<section class="feature-section" id="business"><h2>Business Directory</h2><p>Connect with companies, shops and business services.</p></section>
-<section class="feature-section" id="education"><h2>Education & Learning</h2><p>Explore courses, learning resources and educational opportunities.</p></section>
-<section class="feature-section" id="books"><h2>Books & Knowledge</h2><p>Discover books, research and knowledge resources.</p></section>
-<section class="feature-section" id="finance"><h2>Finance & Payments</h2><p>Explore financial information, banking education and payment services.</p></section>
-<section class="feature-section" id="health"><h2>Health Information</h2><p>Discover health education and healthcare information.</p></section>
-<section class="feature-section" id="jobs"><h2>Jobs & Careers</h2><p>Explore employment, skills and career opportunities.</p></section>
-<section class="feature-section" id="technology"><h2>AI & Technology</h2><p>Discover software, artificial intelligence and technology solutions.</p></section>
-<section class="feature-section" id="digital-tools"><h2>Digital Tools</h2><p>Explore useful online tools and digital utilities.</p></section>
-<section class="feature-section" id="travel"><h2>Travel & Tourism</h2><p>Explore destinations, tourism and travel information.</p></section>
-<section class="feature-section" id="entertainment"><h2>Entertainment</h2><p>Discover movies, music and entertainment resources.</p></section>
-<section class="feature-section" id="sports"><h2>Sports</h2><p>Explore sports information, events and activities.</p></section>
-<section class="feature-section" id="news"><h2>News & Information</h2><p>Explore global news and current affairs.</p></section>
-<section class="feature-section" id="home-services"><h2>Home Services</h2><p>Find home maintenance, repairs and everyday assistance.</p></section>
-<section class="feature-section" id="agriculture"><h2>Agriculture</h2><p>Explore farming, crops and agricultural information.</p></section>
-<section class="feature-section" id="industry"><h2>Industry</h2><p>Discover manufacturing and industrial resources.</p></section>
-<section class="feature-section" id="communication"><h2>Communication</h2><p>Explore communication and connectivity services.</p></section>
-<section class="feature-section" id="government"><h2>Government Information</h2><p>Find public information and government resources.</p></section>
-<section class="feature-section" id="food"><h2>Food & Restaurants</h2><p>Explore food information and restaurant services.</p></section>
-<section class="feature-section" id="automotive"><h2>Automotive</h2><p>Discover vehicles and automotive information.</p></section>
-<section class="feature-section" id="real-estate"><h2>Real Estate</h2><p>Explore property and real estate information.</p></section>
-<section class="feature-section" id="environment"><h2>Environment</h2><p>Discover environmental information and resources.</p></section>
-<section class="feature-section" id="personal-services"><h2>Personal Services</h2><p>Find professional and personal services.</p></section>
-
-<section class="about-section" id="about">
-    <h2>About Farwa World</h2>
-    <p>Farwa World is an ambitious global platform designed to bring information, services, commerce and digital opportunities together in one place.</p>
-</section>
-
-</main>
-
-<footer class="main-footer">
-    <h2>Farwa World</h2>
-    <p>Everything the World Needs, All in One Place.</p>
-    <p>
-        <a href="about.html">About Us</a> |
-        <a href="contact.html">Contact</a> |
-        <a href="privacy.html">Privacy Policy</a> |
-        <a href="terms.html">Terms of Service</a>
-    </p>
-    <p>© <span id="year">2026</span> Farwa World. All Rights Reserved.</p>
-</footer>
-
-<!-- AUTHENTICATION MODAL -->
-<div class="auth-modal" id="authModal" hidden>
-    <div class="auth-box" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-        <button class="auth-close" id="authClose" type="button" aria-label="Close">×</button>
-        <h2 id="authTitle">Welcome to Farwa World</h2>
-        <p class="auth-description">Create an account or sign in securely.</p>
-
-        <div class="auth-tabs">
-            <button type="button" id="showLogin" class="active">Sign In</button>
-            <button type="button" id="showRegister">Register</button>
-        </div>
-
-        <form id="loginForm" class="auth-form">
-            <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email" required>
-            <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
-            <button type="submit" class="auth-submit">Sign In</button>
-            <button type="button" id="forgotPassword">Forgot password?</button>
-        </form>
-
-        <form id="registerForm" class="auth-form" hidden>
-            <input type="text" id="registerName" placeholder="Full name" autocomplete="name" maxlength="100" required>
-            <input type="email" id="registerEmail" placeholder="Email address" autocomplete="email" required>
-            <input type="password" id="registerPassword" placeholder="Create password (minimum 8 characters)" autocomplete="new-password" minlength="8" required>
-            <label for="accountRole">Account type</label>
-            <select id="accountRole" required>
-                <option value="buyer">Buyer</option>
-            </select>
-            <p>Seller registration will become available after secure seller approval is implemented.</p>
-            <button type="submit" class="auth-submit">Create Account</button>
-        </form>
-
-        <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
-
-        <div id="authAccount" class="auth-account" hidden>
-            <strong>Signed in successfully</strong>
-            <p id="authUserEmail"></p>
-            <button type="button" id="logoutButton">Sign Out</button>
-        </div>
+        <a href="#account" class="btn">Sign In</a>
     </div>
 </div>
 
-<!-- CONFIGURATION AND LIBRARIES -->
-<script src="js/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</header><main><section class="hero-section" id="home">
+    <div class="hero-content">
+        <span class="hero-tagline">ONE WORLD · EVERY NEED</span>    <h1>Everything You Need,<br><span>All in One Place</span></h1>
 
-<!-- AUTHENTICATION FILES -->
-<script src="js/auth.js"></script>
-<script src="js/auth-modal.js"></script>
+    <p>
+        Discover products, services, businesses, education,
+        travel and opportunities around the world.
+    </p>
 
-<!-- WEBSITE MODULES -->
-<script src="js/data-loader.js"></script>
-<script src="js/search.js"></script>
-<script src="js/language.js"></script>
-<script src="js/navigation.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/modules.js"></script>
+    <form id="globalSearch" class="hero-search">
+        <input type="search" id="searchInput"
+               placeholder="Search products, services and businesses...">
+        <button type="submit">Search</button>
+    </form>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const year = document.getElementById("year");
-    if (year) year.textContent = new Date().getFullYear();
-});
-</script>
+    <div class="hero-buttons">
+        <a href="marketplace.html" class="btn">Explore Marketplace</a>
+        <a href="#categories" class="btn btn-secondary">Explore Categories</a>
+    </div>
+</div>
 
-</body>
+</section><section class="section-padding" id="categories">
+    <div class="container">
+        <h2 class="section-title">Explore All Categories</h2>
+        <p class="section-subtitle">Everything the world needs, in one place.</p>    <div class="categories-grid">
+        <a href="marketplace.html" class="category-card">🛍️<h3>Marketplace</h3></a>
+        <a href="#travel" class="category-card">✈️<h3>Travel & Groups</h3></a>
+        <a href="#services" class="category-card">🛠️<h3>Services</h3></a>
+        <a href="#education" class="category-card">🎓<h3>Education</h3></a>
+        <a href="#jobs" class="category-card">💼<h3>Jobs</h3></a>
+        <a href="#rentals" class="category-card">🏠<h3>Rentals</h3></a>
+        <a href="#delivery" class="category-card">🚚<h3>Delivery</h3></a>
+        <a href="#directory" class="category-card">🏢<h3>Business Directory</h3></a>
+        <a href="#food" class="category-card">🍽️<h3>Food</h3></a>
+        <a href="#agriculture" class="category-card">🌾<h3>Agriculture</h3></a>
+        <a href="#events" class="category-card">🎉<h3>Events</h3></a>
+        <a href="#digital-store" class="category-card">💻<h3>Digital Store</h3></a>
+        <a href="#health" class="category-card">🏥<h3>Health</h3></a>
+        <a href="#property" class="category-card">🏘️<h3>Property</h3></a>
+        <a href="#auto" class="category-card">🚗<h3>Auto</h3></a>
+        <a href="#freelance" class="category-card">🌐<h3>Freelance</h3></a>
+        <a href="#academy" class="category-card">📚<h3>Academy</h3></a>
+        <a href="#tickets" class="category-card">🎟️<h3>Tickets</h3></a>
+        <a href="#wholesale" class="category-card">📦<h3>Wholesale</h3></a>
+        <a href="#construction" class="category-card">🏗️<h3>Construction</h3></a>
+        <a href="#gifts" class="category-card">🎁<h3>Gifts</h3></a>
+        <a href="#livestock" class="category-card">🐄<h3>Livestock</h3></a>
+    </div>
+</div>
+
+</section><section class="section-padding marketplace-section" id="marketplace">
+    <div class="container">
+        <h2 class="section-title">Featured Marketplace</h2>
+        <p class="section-subtitle">Explore products from different sellers.</p>    <div class="products-grid" id="productGrid">
+        <p>Loading products...</p>
+    </div>
+
+    <div class="center-action">
+        <a href="marketplace.html" class="btn">View All Products</a>
+    </div>
+</div>
+
+</section><section class="section-padding" id="business">
+    <div class="container">
+        <h2 class="section-title">Grow Your Business</h2>
+        <div class="business-grid">
+            <div class="business-card">
+                <h3>🏪 Business Store</h3>
+                <p>Create a business profile and showcase your products.</p>
+            </div>
+            <div class="business-card">
+                <h3>📊 Business Dashboard</h3>
+                <p>Manage your customers, orders and business activity.</p>
+            </div>
+            <div class="business-card">
+                <h3>🌍 Global Opportunities</h3>
+                <p>Connect with customers and businesses worldwide.</p>
+            </div>
+        </div>
+    </div>
+</section><section class="section-padding about-section" id="about">
+    <div class="container">
+        <h2 class="section-title">About Farwa World</h2>
+        <p>
+            Farwa World is designed to bring products, services,
+            businesses and opportunities together on one platform.
+        </p>
+    </div>
+</section></main><footer class="site-footer">
+    <p>Farwa World — One World, Every Need.</p>
+    <div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+    </div>
+    <p>© 2027 Farwa World. All rights reserved.</p>
+</footer><script src="config.js"></script><script src="data-loader.js"></script><script src="search.js"></script><script src="language-manager.js"></script><script src="marketplace.js"></script><script src="script.js"></script></body>
 </html>
