@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243a">
+    <title>Add Product | Farwa World</title>
+    <link rel="stylesheet" href="style.css"><style>
+    :root {
+        --navy: #10243a;
+        --teal: #176b87;
+        --gold: #e5ad45;
+        --bg: #f4f7f9;
+        --border: #e3e9ee;
+        --muted: #718096;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: #243447;
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        background: var(--navy);
+        color: white;
+        padding: 17px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 22px;
+    }
+
+    header a {
+        color: white;
+        text-decoration: none;
+        border: 1px solid rgba(255,255,255,.4);
+        padding: 8px 13px;
+        border-radius: 8px;
+    }
+
+    main {
+        width: min(720px, 94%);
+        margin: 30px auto;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 25px;
+        box-shadow: 0 4px 18px rgba(16,36,58,.05);
+    }
+
+    h2 {
+        color: var(--navy);
+        margin: 0 0 8px;
+    }
+
+    .intro {
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0 0 23px;
+    }
+
+    .field {
+        margin-bottom: 17px;
+    }
+
+    label {
+        display: block;
+        color: var(--navy);
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 7px;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 12px 13px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font: inherit;
+        background: white;
+        color: #243447;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        outline: 2px solid rgba(23,107,135,.16);
+        border-color: var(--teal);
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .two-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .help {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+        margin-top: 6px;
+    }
+
+    .submit-button {
+        width: 100%;
+        border: 0;
+        border-radius: 9px;
+        background: var(--teal);
+        color: white;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .submit-button:disabled {
+        opacity: .6;
+        cursor: wait;
+    }
+
+    .message {
+        display: none;
+        padding: 12px 14px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .message.error {
+        display: block;
+        background: #fdebea;
+        color: #9d2922;
+    }
+
+    .message.success {
+        display: block;
+        background: #e6f6ed;
+        color: #17633b;
+    }
+
+    .state-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .state-card h3 { color: var(--navy); }
+
+    .state-card p {
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
+    .state-card a {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 11px 18px;
+        background: var(--teal);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 520px) {
+        .card { padding: 18px; }
+        .two-columns { grid-template-columns: 1fr; gap: 0; }
+    }
+</style>
+
+</head><body><header>
+    <h1>Farwa World</h1>
+    <a href="seller-dashboard.html">Seller Dashboard</a>
+</header><main><section id="loadingState" class="state-card">
+    <p>Checking seller account...</p>
+</section>
+
+<section id="loginState" class="state-card" hidden>
+    <h3>Sign in required</h3>
+    <p>Sign in to your account before adding products.</p>
+    <a href="auth.html">Sign In</a>
+</section>
+
+<section id="sellerState" class="state-card" hidden>
+    <h3>Seller Profile Required</h3>
+    <p>Create your seller profile before adding products.</p>
+    <a href="seller-register.html">Create Seller Profile</a>
+</section>
+
+<section id="formSection" class="card" hidden>
+    <h2>Add a New Product</h2>
+    <p class="intro">
+        Add accurate product information for customers.
+        Your product will be saved to the Farwa World marketplace database.
+    </p>
+
+    <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
+    <form id="productForm">
+
+        <div class="field">
+            <label for="productName">Product Name *</label>
+            <input
+                id="productName"
+                type="text"
+                maxlength="150"
+                required
+                placeholder="Enter product name">
+        </div>
+
+        <div class="field">
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                maxlength="5000"
+                placeholder="Describe the product, its features and condition"></textarea>
+            <p class="help">Maximum 5,000 characters.</p>
+        </div>
+
+        <div class="field">
+            <label for="category">Category *</label>
+            <input
+                id="category"
+                type="text"
+                maxlength="100"
+                required
+                placeholder="Enter the product category">
+        </div>
+
+        <div class="two-columns">
+            <div class="field">
+                <label for="price">Price *</label>
+                <input
+                    id="price"
+                    type="number"
+                    min="0.01"
+                    max="999999999"
+                    step="0.01"
+                    required
+                    placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label for="currency">Currency *</label>
+                <select id="currency" required>
+                    <option value="USD">USD</option>
+                    <option value="IQD">IQD</option>
+                    <option value="PKR">PKR</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="SAR">SAR</option>
+                    <option value="AED">AED</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="two-columns">
+            <div class="field">
+                <label for="stock">Available Stock *</label>
+                <input
+                    id="stock"
+                    type="number"
+                    min="0"
+                    max="1000000"
+                    step="1"
+                    required
+                    value="1">
+            </div>
+
+            <div class="field">
+                <label for="brand">Brand</label>
+                <input
+                    id="brand"
+                    type="text"
+                    maxlength="100"
+                    placeholder="Brand name">
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="country">Country</label>
+            <input
+                id="country"
+                type="text"
+                maxlength="80"
+                placeholder="Product location or country">
+        </div>
+
+        <div class="field">
+            <label for="imageUrl">Product Image URL</label>
+            <input
+                id="imageUrl"
+                type="url"
+                maxlength="2000"
+                placeholder="https://example.com/image.jpg">
+            <p class="help">
+                Provide a publicly accessible HTTPS image link.
+                Direct image upload will be implemented with secure storage.
+            </p>
+        </div>
+
+        <button id="submitButton" class="submit-button" type="submit">
+            Save Product
+        </button>
+
+    </form>
+</section>
+
+<section id="successState" class="state-card" hidden>
+    <h3>Product Saved Successfully</h3>
+    <p>Your product has been saved to the marketplace database.</p>
+    <a href="seller-products.html">View My Products</a>
+    <a href="add-product.html">Add Another Product</a>
+</section>
+
+</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+"use strict";
+
+(function () {
+    const loadingState = document.getElementById("loadingState");
+    const loginState = document.getElementById("loginState");
+    const sellerState = document.getElementById("sellerState");
+    const formSection = document.getElementById("formSection");
+    const successState = document.getElementById("successState");
+
+    const productForm = document.getElementById("productForm");
+    const formMessage = document.getElementById("formMessage");
+    const submitButton = document.getElementById("submitButton");
+
+    let currentUser = null;
+    let submitting = false;
+
+    function showOnly(element) {
+        loadingState.hidden = true;
+        loginState.hidden = true;
+        sellerState.hidden = true;
+        formSection.hidden = true;
+        successState.hidden = true;
+
+        element.hidden = false;
+    }
+
+    function showMessage(message, type) {
+        formMessage.textContent = message;
+        formMessage.className = "message " + type;
+    }
+
+    async function getClient() {
+        if (!window.FARWA_DB ||
+            typeof window.FARWA_DB.getClient !== "function") {
+            throw new Error("Supabase client is unavailable. Check supabase-client.js.");
+        }
+
+        return window.FARWA_DB.getClient();
+    }
+
+    async function getUser() {
+        if (window.FARWA_DB &&
+            typeof window.FARWA_DB.getCurrentUser === "function") {
+            return await window.FARWA_DB.getCurrentUser();
+        }
+
+        const client = await getClient();
+        const result = await client.auth.getUser();
+
+        if (result.error) throw result.error;
+
+        return result.data.user;
+    }
+
+    async function checkSeller() {
+        try {
+            const client = await getClient();
+            currentUser = await getUser();
+
+            if (!currentUser) {
+                showOnly(loginState);
+                return;
+            }
+
+            const result = await client
+                .from("fw_marketplace_sellers")
+                .select("id")
+                .eq("id", currentUser.id)
+                .maybeSingle();
+
+            if (result.error) throw result.error;
+
+            if (!result.data) {
+                showOnly(sellerState);
+                return;
+            }
+
+            showOnly(formSection);
+
+        } catch (error) {
+            console.error(error);
+            showOnly(formSection);
+            showMessage(
+                error.message || "Could not verify seller account.",
+                "error"
+            );
+            submitButton.disabled = true;
+        }
+    }
+
+    function getFieldValue(id) {
+        return document.getElementById(id).value.trim();
+    }
+
+    function validImageUrl(value) {
+        if (!value) return null;
+
+        try {
+            const url = new URL(value);
+
+            if (url.protocol !== "https:") {
+                throw new Error("Please use an HTTPS image URL.");
+            }
+
+            return url.href;
+
+        } catch (error) {
+            throw new Error(error.message || "Please enter a valid image URL.");
+        }
+    }
+
+    productForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (submitting) return;
+
+        const name = getFieldValue("productName");
+        const description = getFieldValue("description");
+        const category = getFieldValue("category");
+        const price = Number(getFieldValue("price"));
+        const currency = getFieldValue("currency");
+        const stock = Number(getFieldValue("stock"));
+        const brand = getFieldValue("brand");
+        const country = getFieldValue("country");
+
+        if (!name || !category) {
+            showMessage("Product name and category are required.", "error");
+            return;
+        }
+
+        if (!Number.isFinite(price) || price <= 0 || price > 999999999) {
+            showMessage("Enter a valid product price.", "error");
+            return;
+        }
+
+        if (!Number.isSafeInteger(stock) || stock < 0 || stock > 1000000) {
+            showMessage("Enter a valid stock quantity.", "error");
+            return;
+        }
+
+        let imageUrl;
+
+        try {
+            imageUrl = validImageUrl(getFieldValue("imageUrl"));
+        } catch (error) {
+            showMessage(error.message, "error");
+            return;
+        }
+
+        if (!currentUser) {
+            showOnly(loginState);
+            return;
+        }
+
+        submitting = true;
+        submitButton.disabled = true;
+        submitButton.textContent = "Saving Product...";
+
+        try {
+            const client = await getClient();
+
+            const payload = {
+                seller_id: currentUser.id,
+                name: name,
+                description: description || null,
+                category: category,
+                price: price,
+                currency: currency,
+                stock: stock,
+                brand: brand || null,
+                country: country || null,
+                image_url: imageUrl,
+                status: "active"
+            };
+
+            const result = await client
+                .from("fw_marketplace_products")
+                .insert(payload)
+                .select("id")
+                .single();
+
+            if (result.error) throw result.error;
+
+            showOnly(successState);
+
+        } catch (error) {
+            console.error("Product save error:", error);
+
+            let message = error.message || "Could not save product.";
+
+            if (error.code === "42501") {
+                message = "Database permission denied. Check the seller product insert policy.";
+            } else if (error.code === "23503") {
+                message = "Seller account reference is invalid.";
+            }
+
+            showMessage(message, "error");
+
+        } finally {
+            submitting = false;
+            submitButton.disabled = false;
+            submitButton.textContent = "Save Product";
+        }
+    });
+
+    checkSeller();
+})();
+</script></body>
+</html>
