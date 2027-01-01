@@ -1,617 +1,450 @@
 <!DOCTYPE html><html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10243a">
-  <title>Seller Dashboard | Farwa World</title>  <style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243a">
+    <title>Seller Dashboard | Farwa World</title>
+    <link rel="stylesheet" href="style.css"><style>
     :root {
-      --navy: #10243a;
-      --teal: #176b87;
-      --gold: #e5ad45;
-      --bg: #f3f6f9;
-      --white: #fff;
-      --text: #26384a;
-      --muted: #718096;
-      --border: #e5eaf0;
-      --green: #21875a;
-      --red: #bd4545;
+        --navy: #10243a;
+        --teal: #176b87;
+        --gold: #e5ad45;
+        --bg: #f4f7f9;
+        --border: #e3e9ee;
+        --muted: #718096;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+        margin: 0;
+        background: var(--bg);
+        color: #243447;
+        font-family: Arial, sans-serif;
     }
 
-    a { text-decoration: none; color: inherit; }
-
-    .topbar {
-      background: var(--navy);
-      color: white;
-      padding: 11px 4%;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
+    header {
+        background: var(--navy);
+        color: white;
+        padding: 17px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
     }
 
-    .brand {
-      background: white;
-      padding: 17px 4%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      box-shadow: 0 2px 12px rgba(0,0,0,.04);
+    header h1 {
+        margin: 0;
+        font-size: 22px;
     }
 
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--navy);
+    header nav {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
     }
 
-    .logo span { color: var(--gold); }
-
-    .brand-links {
-      display: flex;
-      gap: 15px;
-      align-items: center;
-      font-size: 13px;
-      font-weight: bold;
-      color: var(--teal);
+    header a {
+        color: white;
+        text-decoration: none;
+        border: 1px solid rgba(255,255,255,.35);
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 14px;
     }
 
-    .dashboard {
-      display: grid;
-      grid-template-columns: 245px 1fr;
-      min-height: 80vh;
-    }
-
-    .sidebar {
-      background: var(--navy);
-      color: white;
-      padding: 25px 16px;
-    }
-
-    .store-profile {
-      text-align: center;
-      padding: 12px 8px 25px;
-      border-bottom: 1px solid rgba(255,255,255,.15);
-    }
-
-    .store-icon {
-      width: 65px;
-      height: 65px;
-      border-radius: 18px;
-      background: var(--gold);
-      color: var(--navy);
-      display: grid;
-      place-items: center;
-      margin: auto auto 12px;
-      font-size: 30px;
-    }
-
-    .store-profile h3 {
-      margin: 5px 0;
-      font-size: 17px;
-    }
-
-    .store-profile p {
-      color: #c5d1dc;
-      font-size: 12px;
-      margin: 5px 0;
-    }
-
-    .demo-label {
-      display: inline-block;
-      color: #ffe5a9;
-      border: 1px solid rgba(229,173,69,.5);
-      border-radius: 20px;
-      padding: 5px 10px;
-      font-size: 11px;
-      margin-top: 8px;
-    }
-
-    .menu-title {
-      color: #9fb4c7;
-      font-size: 11px;
-      font-weight: bold;
-      margin: 25px 10px 10px;
-      text-transform: uppercase;
-    }
-
-    .menu a {
-      display: block;
-      color: #e6edf4;
-      padding: 12px 13px;
-      border-radius: 8px;
-      margin: 4px 0;
-      font-size: 14px;
-    }
-
-    .menu a:hover,
-    .menu a.active {
-      background: var(--teal);
-      color: white;
-    }
-
-    .main {
-      padding: 30px;
-      min-width: 0;
+    main {
+        width: min(1100px, 94%);
+        margin: 28px auto;
     }
 
     .welcome {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-bottom: 25px;
+        margin-bottom: 22px;
     }
 
-    .welcome h1 {
-      color: var(--navy);
-      margin: 0 0 8px;
-      font-size: 27px;
+    .welcome h2 {
+        color: var(--navy);
+        margin: 0 0 7px;
     }
 
     .welcome p {
-      color: var(--muted);
-      margin: 0;
-      font-size: 14px;
+        color: var(--muted);
+        margin: 0;
     }
 
-    .primary-btn {
-      background: var(--gold);
-      color: var(--navy);
-      padding: 12px 17px;
-      border: 0;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
+    .store-card,
+    .stat-card,
+    .panel,
+    .state-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        box-shadow: 0 4px 15px rgba(16,36,58,.04);
     }
 
-    .notice {
-      background: #fff8e9;
-      border: 1px solid #f3dfb5;
-      color: #806020;
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 13px;
-      line-height: 1.7;
-      margin-bottom: 22px;
+    .store-card {
+        padding: 22px;
+        margin-bottom: 20px;
+    }
+
+    .store-card h3 {
+        color: var(--navy);
+        margin: 0 0 8px;
+        font-size: 21px;
+    }
+
+    .store-card p {
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 7px 0;
+    }
+
+    .store-label {
+        display: inline-block;
+        background: #e7f3f6;
+        color: var(--teal);
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 12px;
     }
 
     .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 25px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 22px;
     }
 
     .stat-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 5px 18px rgba(16,36,58,.04);
+        padding: 20px;
     }
 
-    .stat-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
-      font-size: 13px;
-      color: var(--muted);
+    .stat-card span {
+        color: var(--muted);
+        font-size: 13px;
     }
 
-    .stat-icon { font-size: 23px; }
-
-    .stat-card h2 {
-      color: var(--navy);
-      font-size: 25px;
-      margin: 16px 0 6px;
-    }
-
-    .stat-card small {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .content-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 18px;
+    .stat-card strong {
+        display: block;
+        color: var(--navy);
+        font-size: 29px;
+        margin-top: 8px;
     }
 
     .panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 5px 18px rgba(16,36,58,.04);
-      min-width: 0;
+        padding: 21px;
+        margin-bottom: 20px;
     }
 
-    .panel h2 {
-      color: var(--navy);
-      font-size: 18px;
-      margin: 0 0 18px;
+    .panel h3 {
+        color: var(--navy);
+        margin: 0 0 16px;
     }
 
-    .empty-state {
-      padding: 28px 10px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-      background: #f8fafc;
-      border-radius: 9px;
-    }
-
-    .empty-state strong {
-      display: block;
-      color: var(--navy);
-      font-size: 15px;
-      margin-bottom: 7px;
-    }
-
-    .quick-links {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .quick-link {
-      display: block;
-      padding: 17px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fbfcfd;
-    }
-
-    .quick-link span {
-      display: block;
-      font-size: 23px;
-      margin-bottom: 9px;
-    }
-
-    .quick-link strong {
-      color: var(--navy);
-      font-size: 13px;
-    }
-
-    .quick-link p {
-      color: var(--muted);
-      font-size: 11px;
-      margin: 6px 0 0;
-      line-height: 1.5;
-    }
-
-    .status-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      font-size: 13px;
-    }
-
-    .status-row:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .pending {
-      color: #a36e17;
-      font-weight: bold;
-    }
-
-    .footer {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-      font-size: 13px;
-    }
-
-    @media(max-width: 1100px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media(max-width: 800px) {
-      .dashboard { grid-template-columns: 1fr; }
-
-      .sidebar { padding: 15px; }
-
-      .store-profile {
-        display: flex;
-        align-items: center;
-        text-align: left;
+    .actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
-        padding: 8px;
-      }
-
-      .store-icon { margin: 0; flex-shrink: 0; }
-
-      .menu-title { margin-top: 16px; }
-
-      .menu {
-        display: flex;
-        overflow-x: auto;
-        gap: 5px;
-      }
-
-      .menu a { white-space: nowrap; }
-
-      .main { padding: 20px 15px; }
-
-      .content-grid { grid-template-columns: 1fr; }
     }
 
-    @media(max-width: 480px) {
-      .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .stat-card { padding: 14px; }
-      .stat-card h2 { font-size: 21px; }
-      .quick-links { grid-template-columns: 1fr 1fr; }
-      .welcome h1 { font-size: 23px; }
-      .brand-links { gap: 8px; }
+    .action-link {
+        display: block;
+        padding: 15px;
+        background: #f5f9fb;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        color: var(--navy);
+        text-decoration: none;
+        font-weight: 700;
+        text-align: center;
     }
-  </style></head><body>  <div class="topbar">
-    <span>Farwa World Business Center</span>
-    <span>Seller Dashboard · Demo Preview</span>
-  </div>  <header class="brand">
-    <a href="index.html" class="logo">Farwa <span>World</span></a><div class="brand-links">
-  <a href="marketplace.html">Marketplace</a>
-  <a href="index.html">Home</a>
-</div>
 
-  </header>  <div class="dashboard"><aside class="sidebar">
+    .action-link:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+    }
 
-  <div class="store-profile">
-    <div class="store-icon">🏪</div>
-    <div>
-      <h3>My Business</h3>
-      <p>Business owner dashboard</p>
-      <span class="demo-label">Demo Account</span>
+    .notice {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 12px 0 0;
+    }
+
+    .state-card {
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .state-card h3 {
+        color: var(--navy);
+    }
+
+    .state-card p {
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
+    .state-card a {
+        display: inline-block;
+        background: var(--teal);
+        color: white;
+        padding: 11px 18px;
+        text-decoration: none;
+        border-radius: 8px;
+        margin-top: 8px;
+    }
+
+    .message {
+        display: none;
+        padding: 12px 14px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        background: #fff4dc;
+        color: #76520b;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .message.error {
+        background: #fdebea;
+        color: #9d2922;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 650px) {
+        .stats {
+            grid-template-columns: 1fr;
+        }
+
+        .actions {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head><body><header>
+    <h1>Farwa World</h1>
+    <nav>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header><main><section id="loadingState" class="state-card">
+    <p>Loading your seller dashboard...</p>
+</section>
+
+<section id="loginState" class="state-card" hidden>
+    <h3>Sign in required</h3>
+    <p>Please sign in to access your seller dashboard.</p>
+    <a href="auth.html">Sign In</a>
+</section>
+
+<section id="registerState" class="state-card" hidden>
+    <h3>Seller Profile Not Found</h3>
+    <p>Create your seller profile before accessing the dashboard.</p>
+    <a href="seller-register.html">Create Seller Profile</a>
+</section>
+
+<section id="errorState" class="state-card" hidden>
+    <h3>Dashboard Could Not Load</h3>
+    <p id="errorText">Please try again.</p>
+    <button id="retryButton" type="button">Try Again</button>
+</section>
+
+<section id="dashboard" hidden>
+
+    <div class="welcome">
+        <h2>Seller Dashboard</h2>
+        <p>Manage your business on Farwa World.</p>
     </div>
-  </div>
 
-  <div class="menu-title">Business Menu</div>
+    <div id="dashboardMessage" class="message"></div>
 
-  <nav class="menu">
-    <a href="#overview" class="active">📊 Overview</a>
-    <a href="#products">📦 Products</a>
-    <a href="#orders">🛒 Orders</a>
-    <a href="#customers">👥 Customers</a>
-    <a href="#earnings">💰 Earnings</a>
-    <a href="#store">🏪 My Store</a>
-    <a href="#settings">⚙️ Settings</a>
-  </nav>
+    <section class="store-card">
+        <span class="store-label">SELLER ACCOUNT</span>
+        <h3 id="storeName">Your Store</h3>
+        <p id="displayName"></p>
+        <p id="storeDescription"></p>
+        <p id="storeCountry"></p>
+        <p id="storePhone"></p>
+    </section>
 
-  <div class="menu-title">Platform</div>
-
-  <nav class="menu">
-    <a href="marketplace.html">🌍 Marketplace</a>
-    <a href="index.html">🏠 Farwa World Home</a>
-  </nav>
-
-</aside>
-
-<main class="main" id="overview">
-
-  <div class="welcome">
-    <div>
-      <h1>Business Overview</h1>
-      <p>Manage your business activities from one place.</p>
-    </div>
-
-    <button class="primary-btn" id="addProduct">
-      + Add New Product
-    </button>
-  </div>
-
-  <div class="notice">
-    <strong>Demo Dashboard:</strong>
-    The figures below are sample values for design preview only.
-    No real sales, customer records, orders or earnings are connected yet.
-  </div>
-
-  <section class="stats">
-
-    <div class="stat-card">
-      <div class="stat-top">
-        Total Products
-        <span class="stat-icon">📦</span>
-      </div>
-      <h2>0</h2>
-      <small>Products listed in this demo</small>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-top">
-        Total Orders
-        <span class="stat-icon">🛒</span>
-      </div>
-      <h2>0</h2>
-      <small>Orders awaiting integration</small>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-top">
-        Customers
-        <span class="stat-icon">👥</span>
-      </div>
-      <h2>0</h2>
-      <small>Customer accounts not connected</small>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-top">
-        Total Revenue
-        <span class="stat-icon">💰</span>
-      </div>
-      <h2>$0</h2>
-      <small>Real financial data not connected</small>
-    </div>
-
-  </section>
-
-  <div class="content-grid">
-
-    <div>
-
-      <section class="panel" id="products">
-        <h2>📦 Product Management</h2>
-        <div class="empty-state">
-          <strong>No Products Yet</strong>
-          Your products will appear here after the seller product
-          management system is connected.
+    <section class="stats">
+        <div class="stat-card">
+            <span>Total Products</span>
+            <strong id="totalProducts">0</strong>
         </div>
-      </section>
 
-      <section class="panel" id="orders">
-        <h2>🛒 Recent Orders</h2>
-        <div class="empty-state">
-          <strong>No Orders Yet</strong>
-          New customer orders will be displayed here.
+        <div class="stat-card">
+            <span>Active Products</span>
+            <strong id="activeProducts">0</strong>
         </div>
-      </section>
 
-      <section class="panel" id="customers">
-        <h2>👥 Customer Management</h2>
-        <div class="empty-state">
-          <strong>Customer Records</strong>
-          Customer information and order history will be available
-          through authorized business access.
+        <div class="stat-card">
+            <span>Inactive Products</span>
+            <strong id="inactiveProducts">0</strong>
         </div>
-      </section>
+    </section>
 
-    </div>
+    <section class="panel">
+        <h3>Business Management</h3>
 
-    <div>
+        <div class="actions">
+            <a class="action-link" href="add-product.html">
+                + Add Product
+            </a>
 
-      <section class="panel" id="earnings">
-        <h2>💰 Business Earnings</h2>
+            <a class="action-link" href="seller-products.html">
+                My Products
+            </a>
 
-        <div class="status-list">
-          <div class="status-row">
-            <span>Gross Sales</span>
-            <strong>$0.00</strong>
-          </div>
-
-          <div class="status-row">
-            <span>Platform Fees</span>
-            <strong>$0.00</strong>
-          </div>
-
-          <div class="status-row">
-            <span>Refunds</span>
-            <strong>$0.00</strong>
-          </div>
-
-          <div class="status-row">
-            <span>Net Earnings</span>
-            <strong>$0.00</strong>
-          </div>
+            <a class="action-link" href="seller-register.html">
+                Seller Profile
+            </a>
         </div>
-      </section>
 
-      <section class="panel">
-        <h2>⚡ Quick Actions</h2>
+        <p class="notice">
+            Product statistics are loaded from the marketplace database.
+            Orders, payments and revenue reports will appear after their
+            secure backend workflows are implemented.
+        </p>
+    </section>
 
-        <div class="quick-links">
-          <a class="quick-link" href="#products">
-            <span>➕</span>
-            <strong>Add Product</strong>
-            <p>Create a product listing.</p>
-          </a>
+</section>
 
-          <a class="quick-link" href="#orders">
-            <span>📋</span>
-            <strong>View Orders</strong>
-            <p>Manage customer orders.</p>
-          </a>
+</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+"use strict";
 
-          <a class="quick-link" href="#store">
-            <span>🏪</span>
-            <strong>My Store</strong>
-            <p>Manage your storefront.</p>
-          </a>
+(function () {
+    const loadingState = document.getElementById("loadingState");
+    const loginState = document.getElementById("loginState");
+    const registerState = document.getElementById("registerState");
+    const errorState = document.getElementById("errorState");
+    const dashboard = document.getElementById("dashboard");
 
-          <a class="quick-link" href="#settings">
-            <span>⚙️</span>
-            <strong>Settings</strong>
-            <p>Business preferences.</p>
-          </a>
-        </div>
-      </section>
+    const errorText = document.getElementById("errorText");
+    const dashboardMessage = document.getElementById("dashboardMessage");
 
-      <section class="panel" id="store">
-        <h2>🏪 Store Profile</h2>
+    const totalProducts = document.getElementById("totalProducts");
+    const activeProducts = document.getElementById("activeProducts");
+    const inactiveProducts = document.getElementById("inactiveProducts");
 
-        <div class="status-list">
-          <div class="status-row">
-            <span>Store Name</span>
-            <strong>My Business</strong>
-          </div>
+    let loading = false;
 
-          <div class="status-row">
-            <span>Store Status</span>
-            <strong class="pending">Not Activated</strong>
-          </div>
+    function showOnly(element) {
+        loadingState.hidden = true;
+        loginState.hidden = true;
+        registerState.hidden = true;
+        errorState.hidden = true;
+        dashboard.hidden = true;
 
-          <div class="status-row">
-            <span>Verification</span>
-            <strong class="pending">Pending Setup</strong>
-          </div>
-        </div>
-      </section>
+        element.hidden = false;
+    }
 
-      <section class="panel" id="settings">
-        <h2>⚙️ Business Settings</h2>
-        <div class="empty-state">
-          <strong>Settings Center</strong>
-          Business profile, permissions, notifications and security
-          settings will be connected in a later stage.
-        </div>
-      </section>
+    async function getClient() {
+        if (!window.FARWA_DB ||
+            typeof window.FARWA_DB.getClient !== "function") {
+            throw new Error("Supabase client is unavailable. Check supabase-client.js.");
+        }
 
-    </div>
+        return window.FARWA_DB.getClient();
+    }
 
-  </div>
+    async function getUser() {
+        if (window.FARWA_DB &&
+            typeof window.FARWA_DB.getCurrentUser === "function") {
+            return await window.FARWA_DB.getCurrentUser();
+        }
 
-</main>
+        const client = await getClient();
+        const result = await client.auth.getUser();
 
-  </div>  <footer class="footer">
-    © 2027 Farwa World. All Rights Reserved.
-  </footer>  <script>
-    document.getElementById("addProduct").addEventListener("click", () => {
-      alert(
-        "The product management form will be connected in the next development stage."
-      );
-    });
+        if (result.error) throw result.error;
 
-    document.querySelectorAll(".menu a[href^='#']").forEach(link => {
-      link.addEventListener("click", () => {
-        document.querySelectorAll(".menu a").forEach(item => {
-          item.classList.remove("active");
-        });
+        return result.data.user;
+    }
 
-        link.classList.add("active");
-      });
-    });
-  </script></body>
+    function setText(id, value, fallback) {
+        document.getElementById(id).textContent =
+            value || fallback || "";
+    }
+
+    async function loadDashboard() {
+        if (loading) return;
+
+        loading = true;
+        showOnly(loadingState);
+
+        try {
+            const client = await getClient();
+            const user = await getUser();
+
+            if (!user) {
+                showOnly(loginState);
+                return;
+            }
+
+            const sellerResult = await client
+                .from("fw_marketplace_sellers")
+                .select("id, store_name, display_name, description, country, phone")
+                .eq("id", user.id)
+                .maybeSingle();
+
+            if (sellerResult.error) throw sellerResult.error;
+
+            if (!sellerResult.data) {
+                showOnly(registerState);
+                return;
+            }
+
+            const seller = sellerResult.data;
+
+            const productsResult = await client
+                .from("fw_marketplace_products")
+                .select("id, status")
+                .eq("seller_id", user.id);
+
+            if (productsResult.error) throw productsResult.error;
+
+            const productRows = productsResult.data || [];
+
+            const activeCount = productRows.filter(
+                product => product.status === "active"
+            ).length;
+
+            const inactiveCount = productRows.length - activeCount;
+
+            setText("storeName", seller.store_name, "My Store");
+            setText("displayName", seller.display_name, "");
+            setText("storeDescription", seller.description, "No business description added.");
+            setText("storeCountry", seller.country ? "Country: " + seller.country : "");
+            setText("storePhone", seller.phone ? "Contact: " + seller.phone : "");
+
+            totalProducts.textContent = String(productRows.length);
+            activeProducts.textContent = String(activeCount);
+            inactiveProducts.textContent = String(inactiveCount);
+
+            showOnly(dashboard);
+
+        } catch (error) {
+            console.error("Seller dashboard error:", error);
+            errorText.textContent =
+                error.message || "Could not load seller information.";
+            showOnly(errorState);
+
+        } finally {
+            loading = false;
+        }
+    }
+
+    document.getElementById("retryButton")
+        .addEventListener("click", loadDashboard);
+
+    loadDashboard();
+})();
+</script></body>
 </html>
