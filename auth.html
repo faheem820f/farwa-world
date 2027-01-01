@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Account Access | Farwa World</title>
+<style>
+:root {
+    --navy:#10243a;
+    --teal:#176b87;
+    --gold:#e5ad45;
+    --bg:#f3f6f8;
+    --text:#263748;
+    --muted:#788697;
+    --line:#e3eaf0;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+    min-height:100vh;
+    background:linear-gradient(135deg,#10243a,#176b87);
+    font-family:Arial,Helvetica,sans-serif;
+    display:grid;
+    place-items:center;
+    padding:20px;
+    color:var(--text);
+}
+.card {
+    width:100%;
+    max-width:440px;
+    background:white;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 15px 50px #0002;
+}
+.logo {
+    text-align:center;
+    color:var(--navy);
+    font-size:27px;
+    font-weight:900;
+    margin-bottom:8px;
+}
+.logo span {color:var(--gold)}
+.subtitle {
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:25px;
+}
+.tabs {
+    display:flex;
+    background:#edf3f6;
+    border-radius:9px;
+    padding:4px;
+    margin-bottom:22px;
+}
+.tabs button {
+    flex:1;
+    border:0;
+    padding:11px;
+    border-radius:7px;
+    background:transparent;
+    font-weight:bold;
+    color:var(--muted);
+    cursor:pointer;
+}
+.tabs button.active {
+    background:white;
+    color:var(--teal);
+    box-shadow:0 2px 8px #0001;
+}
+.field {margin-bottom:15px}
+label {
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+input {
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:13px;
+    font-size:14px;
+    outline:none;
+}
+input:focus {
+    border-color:var(--teal);
+    box-shadow:0 0 0 3px #176b8718;
+}
+.submit {
+    width:100%;
+    border:0;
+    background:var(--gold);
+    color:var(--navy);
+    border-radius:8px;
+    padding:14px;
+    font-weight:900;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:5px;
+}
+.submit:disabled {opacity:.6;cursor:wait}
+.message {
+    display:none;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-size:13px;
+    line-height:1.6;
+}
+.message.show {display:block}
+.message.error {background:#fff0f0;color:#a52b36}
+.message.success {background:#eaf8f0;color:#176b48}
+.forgot {
+    display:block;
+    text-align:center;
+    margin-top:16px;
+    color:var(--teal);
+    font-size:13px;
+    cursor:pointer;
+    border:0;
+    background:none;
+    width:100%;
+}
+.back {
+    display:block;
+    text-align:center;
+    margin-top:22px;
+    color:var(--muted);
+    font-size:13px;
+    text-decoration:none;
+}
+.hidden {display:none}
+</style>
+</head>
+<body><main class="card">
+    <div class="logo">🌍 Farwa <span>World</span></div>
+    <p class="subtitle">One World, Every Need.</p><div class="tabs">
+    <button type="button" id="loginTab" class="active">Login</button>
+    <button type="button" id="signupTab">Create Account</button>
+</div>
+
+<div id="message" class="message" role="status" aria-live="polite"></div>
+
+<form id="authForm">
+    <div class="field hidden" id="nameField">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" autocomplete="name"
+               maxlength="100" placeholder="Enter your full name">
+    </div>
+
+    <div class="field">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" autocomplete="email"
+               maxlength="254" required placeholder="you@example.com">
+    </div>
+
+    <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password"
+               autocomplete="current-password"
+               minlength="8" required placeholder="At least 8 characters">
+    </div>
+
+    <button class="submit" id="submitButton" type="submit">
+        Login
+    </button>
+</form>
+
+<button type="button" class="forgot" id="forgotButton">
+    Forgot your password?
+</button>
+
+<a href="index.html" class="back">← Back to Farwa World</a>
+
+</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("authForm");
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+    const nameField = document.getElementById("nameField");
+    const fullName = document.getElementById("fullName");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const submitButton = document.getElementById("submitButton");
+    const forgotButton = document.getElementById("forgotButton");
+    const message = document.getElementById("message");
+
+    let mode = "login";
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = "message show " + type;
+    }
+
+    function clearMessage() {
+        message.textContent = "";
+        message.className = "message";
+    }
+
+    function setMode(newMode) {
+        mode = newMode;
+        clearMessage();
+
+        const signup = mode === "signup";
+
+        nameField.classList.toggle("hidden", !signup);
+        fullName.required = signup;
+
+        loginTab.classList.toggle("active", !signup);
+        signupTab.classList.toggle("active", signup);
+
+        submitButton.textContent = signup
+            ? "Create Account"
+            : "Login";
+
+        password.autocomplete = signup
+            ? "new-password"
+            : "current-password";
+
+        forgotButton.classList.toggle("hidden", signup);
+    }
+
+    loginTab.addEventListener("click", () => setMode("login"));
+    signupTab.addEventListener("click", () => setMode("signup"));
+
+    async function getDatabase() {
+        if (!window.FARWA_DB) {
+            throw new Error("Account service is not configured.");
+        }
+
+        return await window.FARWA_DB.getClient();
+    }
+
+    async function redirectIfLoggedIn() {
+        try {
+            const db = await getDatabase();
+            const { data, error } = await db.auth.getSession();
+
+            if (error) throw error;
+
+            if (data.session) {
+                window.location.replace("index.html");
+            }
+        } catch (error) {
+            console.error("Session check failed:", error);
+        }
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        clearMessage();
+
+        const userEmail = email.value.trim();
+        const userPassword = password.value;
+        const name = fullName.value.trim();
+
+        if (!userEmail || !userPassword) {
+            showMessage("Please enter your email and password.", "error");
+            return;
+        }
+
+        if (userPassword.length < 8) {
+            showMessage("Password must contain at least 8 characters.", "error");
+            return;
+        }
+
+        if (mode === "signup" && !name) {
+            showMessage("Please enter your full name.", "error");
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Please wait...";
+
+        try {
+            const db = await getDatabase();
+
+            if (mode === "signup") {
+                const { data, error } = await db.auth.signUp({
+                    email: userEmail,
+                    password: userPassword,
+                    options: {
+                        data: {
+                            full_name: name
+                        },
+                        emailRedirectTo: window.location.origin +
+                            window.location.pathname.replace(/[^/]*$/, "") +
+                            "index.html"
+                    }
+                });
+
+                if (error) throw error;
+
+                if (data.session) {
+                    showMessage(
+                        "Your account has been created successfully.",
+                        "success"
+                    );
+
+                    setTimeout(() => {
+                        window.location.replace("index.html");
+                    }, 1200);
+                } else {
+                    showMessage(
+                        "Registration received. Please check your email and confirm your account before logging in.",
+                        "success"
+                    );
+                }
+            } else {
+                const { data, error } = await db.auth.signInWithPassword({
+                    email: userEmail,
+                    password: userPassword
+                });
+
+                if (error) throw error;
+
+                if (!data.session) {
+                    throw new Error("Login session could not be created.");
+                }
+
+                showMessage("Login successful. Opening your account...", "success");
+
+                setTimeout(() => {
+                    window.location.replace("index.html");
+                }, 800);
+            }
+        } catch (error) {
+            console.error("Account operation failed:", error);
+
+            let text = error.message || "Account operation failed.";
+
+            if (text.toLowerCase().includes("invalid login credentials")) {
+                text = "Email or password is incorrect.";
+            } else if (text.toLowerCase().includes("user already registered")) {
+                text = "This email already has an account. Please login.";
+            } else if (text.toLowerCase().includes("email not confirmed")) {
+                text = "Please confirm your email before logging in.";
+            }
+
+            showMessage(text, "error");
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent =
+                mode === "signup" ? "Create Account" : "Login";
+        }
+    });
+
+    forgotButton.addEventListener("click", async () => {
+        clearMessage();
+
+        const userEmail = email.value.trim();
+
+        if (!userEmail) {
+            showMessage("Enter your email address first.", "error");
+            email.focus();
+            return;
+        }
+
+        forgotButton.disabled = true;
+
+        try {
+            const db = await getDatabase();
+
+            const redirectTo = window.location.origin +
+                window.location.pathname.replace(/[^/]*$/, "") +
+                "auth.html";
+
+            const { error } = await db.auth.resetPasswordForEmail(
+                userEmail,
+                { redirectTo }
+            );
+
+            if (error) throw error;
+
+            showMessage(
+                "If this email is registered, password reset instructions will be sent.",
+                "success"
+            );
+        } catch (error) {
+            showMessage(
+                error.message || "Password reset could not be requested.",
+                "error"
+            );
+        } finally {
+            forgotButton.disabled = false;
+        }
+    });
+
+    redirectIfLoggedIn();
+});
+</script></body>
+</html>
