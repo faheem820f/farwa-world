@@ -1,412 +1,417 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10243a">
-  <title>Product Details | Farwa World</title>
-  <style>
-    :root {
-      --navy: #10243a;
-      --teal: #176b87;
-      --gold: #e5ad45;
-      --light: #f4f7fa;
-      --text: #243447;
-      --muted: #718096;
-      --white: #fff;
-      --border: #e5eaf0;
-      --shadow: 0 8px 28px rgba(16,36,58,.08);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--light);
-      color: var(--text);
-    }
-
-    a { text-decoration: none; color: inherit; }
-
-    .topbar {
-      background: var(--navy);
-      color: white;
-      padding: 10px 5%;
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    header {
-      background: white;
-      padding: 17px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      box-shadow: 0 2px 12px rgba(0,0,0,.04);
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .logo span { color: var(--gold); }
-
-    .back-btn {
-      background: var(--navy);
-      color: white;
-      padding: 11px 18px;
-      border-radius: 9px;
-      font-weight: bold;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 30px auto;
-      padding: 0 18px;
-    }
-
-    .breadcrumb {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
-
-    .product-layout {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 28px;
-      background: white;
-      padding: 25px;
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .image-box {
-      background: #f5f7f9;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      min-height: 390px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .image-box img {
-      width: 100%;
-      height: 390px;
-      object-fit: contain;
-      padding: 15px;
-    }
-
-    .details { padding: 8px 5px; }
-
-    .badge {
-      display: inline-block;
-      background: #e8f5f5;
-      color: var(--teal);
-      padding: 7px 12px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    h1 {
-      color: var(--navy);
-      font-size: 29px;
-      line-height: 1.3;
-      margin: 18px 0 12px;
-    }
-
-    .category {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .price {
-      font-size: 32px;
-      color: var(--teal);
-      font-weight: 800;
-      margin: 22px 0 8px;
-    }
-
-    .demo-note {
-      font-size: 12px;
-      color: #987020;
-      background: #fff8e9;
-      padding: 10px;
-      border-radius: 8px;
-      margin: 15px 0;
-    }
-
-    .description {
-      line-height: 1.8;
-      color: #596777;
-      margin: 20px 0;
-    }
-
-    .seller-box {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 17px;
-      margin: 20px 0;
-    }
-
-    .seller-box h3 { margin: 0 0 8px; color: var(--navy); }
-
-    .seller-box p {
-      margin: 5px 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 20px;
-    }
-
-    button {
-      border: 0;
-      padding: 14px 20px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 15px;
-      font-weight: bold;
-    }
-
-    .cart-btn {
-      background: var(--gold);
-      color: var(--navy);
-      flex: 1;
-    }
-
-    .contact-btn {
-      background: var(--navy);
-      color: white;
-      flex: 1;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-top: 25px;
-    }
-
-    .info-card {
-      background: white;
-      padding: 20px;
-      text-align: center;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .info-card strong {
-      display: block;
-      color: var(--navy);
-      margin-bottom: 7px;
-    }
-
-    .info-card span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .notice {
-      background: white;
-      padding: 18px;
-      border-radius: 12px;
-      margin-top: 25px;
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 13px;
-    }
-
-    footer {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 28px 15px;
-      margin-top: 40px;
-      font-size: 13px;
-    }
-
-    @media(max-width: 750px) {
-      .product-layout { grid-template-columns: 1fr; padding: 15px; }
-      .image-box { min-height: 280px; }
-      .image-box img { height: 280px; }
-      h1 { font-size: 23px; }
-      .price { font-size: 27px; }
-      .info-grid { grid-template-columns: 1fr; }
-      header { padding: 14px 4%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Product Details | Farwa World</title>
+<style>
+:root{
+    --navy:#10243a;
+    --teal:#176b87;
+    --gold:#e5ad45;
+    --bg:#f3f6f8;
+    --text:#263748;
+    --muted:#788697;
+    --line:#e7edf1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1150px,94%);margin:auto}
+.header{background:var(--navy);color:white;padding:16px 3%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900}
+.logo span{color:var(--gold)}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
+.gold{background:var(--gold);color:var(--navy)}
+.white{background:white;color:var(--navy)}
+.teal{background:var(--teal);color:white}
+.breadcrumb{padding:18px 0;color:var(--muted);font-size:13px}
+.product-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:22px}
+.gallery{min-width:0}
+.main-image{height:410px;background:#f1f4f6;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.main-image img{width:100%;height:100%;object-fit:contain}
+.placeholder{font-size:85px}
+.thumbnails{display:flex;gap:9px;overflow-x:auto;margin-top:12px}
+.thumbnail{width:68px;height:68px;flex:0 0 68px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f1f4f6;cursor:pointer}
+.thumbnail img{width:100%;height:100%;object-fit:cover}
+.details{padding:7px 3px}
+.category{font-size:12px;color:var(--teal);font-weight:bold}
+h1{font-size:29px;color:var(--navy);line-height:1.35;margin:10px 0}
+.price{font-size:30px;color:var(--teal);font-weight:900;margin:15px 0}
+.old-price{font-size:15px;color:var(--muted);text-decoration:line-through;margin-left:8px}
+.stock{display:inline-block;padding:6px 11px;border-radius:20px;background:#eaf8f0;color:#16865b;font-size:12px;font-weight:bold;margin-bottom:15px}
+.stock.out{background:#fff0f0;color:#b63838}
+.meta{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}
+.meta-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13px}
+.meta-row span:first-child{color:var(--muted)}
+.quantity{display:flex;align-items:center;gap:12px;margin:20px 0}
+.quantity input{width:75px;padding:10px;border:1px solid var(--line);border-radius:7px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{flex:1;min-width:135px}
+.description{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:30px}
+.description h2{font-size:19px;color:var(--navy);margin-bottom:12px}
+.description p{white-space:pre-wrap;line-height:1.9;color:#536475}
+.state{background:white;border:1px dashed #ccd6df;border-radius:12px;text-align:center;padding:45px 15px;margin:25px 0;color:var(--muted)}
+.footer{background:var(--navy);color:white;text-align:center;padding:30px 15px;margin-top:35px;font-size:13px}
+.footer a{color:#f4d28c;margin:0 8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:13px 20px;border-radius:9px;display:none;z-index:10;max-width:90%}
+.toast.show{display:block}
+@media(max-width:750px){
+    .product-layout{grid-template-columns:1fr;padding:14px;gap:18px}
+    .main-image{height:300px}
+    h1{font-size:23px}
+    .price{font-size:26px}
+}
+</style>
 </head>
-
-<body>
-
-  <div class="topbar">
-    <span>Welcome to Farwa World</span>
-    <span>One World, Every Need</span>
-  </div>
-
-  <header>
-    <a class="logo" href="index.html">Farwa <span>World</span></a>
-    <a class="back-btn" href="marketplace.html">← Back to Marketplace</a>
-  </header>
-
-  <main class="container">
+<body><header class="header">
+    <a href="index.html" class="logo">🌍 Farwa <span>World</span></a>
+    <div class="header-actions">
+        <a class="btn white" href="marketplace.html">Marketplace</a>
+        <a class="btn white" href="wishlist.html">❤️ Wishlist</a>
+        <a class="btn gold" href="cart.html">🛒 Cart</a>
+    </div>
+</header><main class="container">
     <div class="breadcrumb">
-      <a href="index.html">Home</a> /
-      <a href="marketplace.html">Marketplace</a> /
-      Product Details
-    </div>
+        <a href="index.html">Home</a> ›
+        <a href="marketplace.html">Marketplace</a> ›
+        Product Details
+    </div><div id="productState" class="state">
+    Loading product from Farwa World database...
+</div>
 
+<div id="productContent" hidden>
     <section class="product-layout">
-      <div class="image-box">
-        <img id="productImage" alt="Product image">
-      </div>
-
-      <div class="details">
-        <span class="badge">Marketplace Product</span>
-
-        <h1 id="productName">Product Name</h1>
-
-        <div class="category">
-          Category: <strong id="productCategory">General</strong>
+        <div class="gallery">
+            <div class="main-image" id="mainImage"></div>
+            <div class="thumbnails" id="thumbnails"></div>
         </div>
 
-        <div class="price" id="productPrice">Price unavailable</div>
+        <div class="details">
+            <div class="category" id="productCategory"></div>
+            <h1 id="productName"></h1>
+            <div class="price" id="productPrice"></div>
+            <div id="stockStatus"></div>
 
-        <div class="demo-note">
-          Sample marketplace listing. Price and availability must be confirmed with the seller.
+            <div class="meta">
+                <div class="meta-row">
+                    <span>Product ID</span>
+                    <strong id="productId"></strong>
+                </div>
+                <div class="meta-row">
+                    <span>Brand</span>
+                    <strong id="productBrand">Not specified</strong>
+                </div>
+                <div class="meta-row">
+                    <span>Country</span>
+                    <strong id="productCountry">Not specified</strong>
+                </div>
+                <div class="meta-row">
+                    <span>Seller ID</span>
+                    <strong id="sellerId"></strong>
+                </div>
+            </div>
+
+            <div class="quantity">
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" min="1" value="1">
+            </div>
+
+            <div class="actions">
+                <button class="btn gold" id="addCart" type="button">
+                    🛒 Add to Cart
+                </button>
+                <button class="btn teal" id="addWishlist" type="button">
+                    ♡ Wishlist
+                </button>
+            </div>
         </div>
-
-        <p class="description">
-          Explore this product on Farwa World. Review the product information
-          and confirm all details with the seller before making a purchase.
-        </p>
-
-        <div class="seller-box">
-          <h3>Seller Information</h3>
-          <p>Seller: <strong id="sellerName">Farwa World Demo Seller</strong></p>
-          <p>Seller status: Demo listing</p>
-          <p>Location: To be confirmed</p>
-        </div>
-
-        <div class="actions">
-          <button class="cart-btn" id="addToCart">＋ Add to Cart</button>
-          <button class="contact-btn" id="contactSeller">Contact Seller</button>
-        </div>
-      </div>
     </section>
 
-    <section class="info-grid">
-      <div class="info-card">
-        <strong>🛡️ Buyer Awareness</strong>
-        <span>Check seller details before ordering.</span>
-      </div>
-
-      <div class="info-card">
-        <strong>📦 Order Information</strong>
-        <span>Delivery details require seller confirmation.</span>
-      </div>
-
-      <div class="info-card">
-        <strong>🤝 Seller Support</strong>
-        <span>Seller contact integration is planned.</span>
-      </div>
+    <section class="description">
+        <h2>Product Description</h2>
+        <p id="productDescription"></p>
     </section>
+</div>
 
-    <div class="notice">
-      <strong>Important:</strong> This page currently displays product information
-      using demo data. Real seller accounts, live inventory, messaging, orders,
-      delivery tracking and secure payment services will be connected in later
-      development stages. No payment is collected on this page.
-    </div>
-  </main>
+</main><footer class="footer">
+    <strong>🌍 Farwa World</strong>
+    <p>Everything the World Needs, All in One Place.</p>
+    <a href="index.html">Home</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="contact.html">Contact</a>
+</footer><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="config.js"></script><script src="supabase-client.js"></script><script>
+"use strict";
 
-  <footer>
-    <div>© 2027 Farwa World. All Rights Reserved.</div>
-    <div style="margin-top:8px;">Everything the World Needs, All in One Place.</div>
-  </footer>
+document.addEventListener("DOMContentLoaded", async () => {
+    const $ = id => document.getElementById(id);
 
-  <script>
-    const params = new URLSearchParams(window.location.search);
+    let db = null;
+    let product = null;
 
-    function getParam(...names) {
-      for (const name of names) {
-        const value = params.get(name);
-        if (value) return value;
-      }
-      return "";
+    function showToast(text) {
+        const box = $("toast");
+        box.textContent = text;
+        box.classList.add("show");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(
+            () => box.classList.remove("show"), 3500
+        );
     }
 
-    function safeImage(value) {
-      try {
-        const url = new URL(value, window.location.href);
-        if (url.protocol === "https:" || url.origin === window.location.origin) {
-          return url.href;
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        })[char]);
+    }
+
+    function showState(message) {
+        $("productState").hidden = false;
+        $("productState").textContent = message;
+        $("productContent").hidden = true;
+    }
+
+    function formatMoney(value, currency) {
+        try {
+            return new Intl.NumberFormat(undefined, {
+                style:"currency",
+                currency:currency || "USD"
+            }).format(Number(value));
+        } catch {
+            return `${currency || "USD"} ${Number(value).toFixed(2)}`;
         }
-      } catch (error) {}
-      return "https://placehold.co/700x600/f1f5f9/10243a?text=Farwa+World";
     }
 
-    const name = getParam("name", "title") || "Farwa World Product";
-    const category = getParam("category") || "General";
-    const seller = getParam("seller") || "Farwa World Demo Seller";
-    const image = getParam("image");
-    const rawPrice = getParam("price");
+    function renderImages(item) {
+        const urls = [];
 
-    document.getElementById("productName").textContent = name;
-    document.getElementById("productCategory").textContent = category;
-    document.getElementById("sellerName").textContent = seller;
-    document.getElementById("productImage").src = safeImage(image);
+        if (item.image_url) urls.push(item.image_url);
 
-    const priceElement = document.getElementById("productPrice");
-    const priceNumber = Number(rawPrice);
+        if (Array.isArray(item.images)) {
+            item.images.forEach(url => {
+                if (typeof url === "string" && url.trim()) {
+                    urls.push(url.trim());
+                }
+            });
+        }
 
-    if (rawPrice && Number.isFinite(priceNumber) && priceNumber >= 0) {
-      priceElement.textContent = "$" + priceNumber.toLocaleString("en-US");
-    } else {
-      priceElement.textContent = "Price unavailable";
-    }
+        const unique = [...new Set(urls)];
 
-    document.getElementById("addToCart").addEventListener("click", () => {
-      try {
-        const cart = JSON.parse(localStorage.getItem("farwa_world_cart") || "[]");
-        cart.push({
-          name,
-          category,
-          seller,
-          price: rawPrice || null,
-          image: safeImage(image),
-          addedAt: new Date().toISOString()
+        if (!unique.length) {
+            $("mainImage").innerHTML =
+                '<span class="placeholder">📦</span>';
+            $("thumbnails").innerHTML = "";
+            return;
+        }
+
+        function selectImage(url) {
+            const safeURL = escapeHTML(url);
+            $("mainImage").innerHTML =
+                `<img src="${safeURL}" alt="${escapeHTML(product.name)}">`;
+        }
+
+        selectImage(unique[0]);
+
+        $("thumbnails").innerHTML = unique.map((url, index) => `
+            <button type="button" class="thumbnail"
+                    data-image-index="${index}"
+                    aria-label="View product image ${index + 1}">
+                <img src="${escapeHTML(url)}" alt="" loading="lazy">
+            </button>
+        `).join("");
+
+        $("thumbnails").addEventListener("click", event => {
+            const button = event.target.closest("[data-image-index]");
+            if (!button) return;
+            selectImage(unique[Number(button.dataset.imageIndex)]);
         });
-        localStorage.setItem("farwa_world_cart", JSON.stringify(cart));
-        alert("Product added to your demo cart!");
-      } catch (error) {
-        alert("Unable to update the demo cart on this device.");
-      }
-    });
+    }
 
-    document.getElementById("contactSeller").addEventListener("click", () => {
-      alert("Seller messaging will be connected in a future Farwa World update.");
-    });
+    function renderProduct(item) {
+        product = item;
 
-    document.getElementById("productImage").addEventListener("error", function() {
-      this.src = "https://placehold.co/700x600/f1f5f9/10243a?text=Farwa+World";
-    });
-  </script>
+        $("productCategory").textContent = item.category || "Other";
+        $("productName").textContent = item.name;
+        $("productPrice").textContent =
+            formatMoney(item.price, item.currency);
+        $("productId").textContent = item.id;
+        $("productBrand").textContent = item.brand || "Not specified";
+        $("productCountry").textContent = item.country || "Not specified";
+        $("sellerId").textContent = item.seller_id;
+        $("productDescription").textContent =
+            item.description || "No description provided by the seller.";
 
-</body>
+        const stock = Number(item.stock || 0);
+
+        $("stockStatus").innerHTML = stock > 0
+            ? `<span class="stock">In Stock · ${stock} available</span>`
+            : `<span class="stock out">Currently unavailable</span>`;
+
+        $("quantity").max = Math.max(stock, 1);
+        $("quantity").value = "1";
+
+        $("addCart").disabled = stock < 1;
+        $("addWishlist").disabled = false;
+
+        renderImages(item);
+
+        $("productState").hidden = true;
+        $("productContent").hidden = false;
+
+        document.title = `${item.name} | Farwa World`;
+    }
+
+    async function loadProduct() {
+        const id = new URLSearchParams(window.location.search).get("id");
+
+        if (!id) {
+            showState("Product ID is missing. Please return to Marketplace.");
+            return;
+        }
+
+        try {
+            if (!window.FARWA_DB) {
+                throw new Error("Supabase client is not available.");
+            }
+
+            db = await window.FARWA_DB.getClient();
+
+            const { data, error } = await db
+                .from("fw_marketplace_products")
+                .select("id,seller_id,name,description,category,price,currency,old_price,stock,image_url,images,brand,country,status,created_at")
+                .eq("id", id)
+                .eq("status", "active")
+                .maybeSingle();
+
+            if (error) throw error;
+
+            if (!data) {
+                showState("This product is unavailable or no longer published.");
+                return;
+            }
+
+            renderProduct(data);
+
+        } catch (error) {
+            console.error("Product details error:", error);
+            showState(error.message || "Could not load product details.");
+        }
+    }
+
+    async function getUser() {
+        const { data, error } = await db.auth.getUser();
+
+        if (error || !data.user) {
+            showToast("Please login first.");
+            setTimeout(() => {
+                window.location.href = "auth.html";
+            }, 900);
+            return null;
+        }
+
+        return data.user;
+    }
+
+    async function addCart() {
+        try {
+            const user = await getUser();
+            if (!user) return;
+
+            const quantity = Number($("quantity").value);
+            const stock = Number(product.stock);
+
+            if (!Number.isInteger(quantity) || quantity < 1) {
+                showToast("Enter a valid quantity.");
+                return;
+            }
+
+            if (quantity > stock) {
+                showToast("Requested quantity exceeds available stock.");
+                return;
+            }
+
+            const { data: existing, error: findError } = await db
+                .from("fw_marketplace_cart")
+                .select("id,quantity")
+                .eq("user_id", user.id)
+                .eq("product_id", product.id)
+                .maybeSingle();
+
+            if (findError) throw findError;
+
+            const newQuantity = Number(existing?.quantity || 0) + quantity;
+
+            if (newQuantity > stock) {
+                showToast("Your cart quantity would exceed available stock.");
+                return;
+            }
+
+            let result;
+
+            if (existing) {
+                result = await db
+                    .from("fw_marketplace_cart")
+                    .update({ quantity:newQuantity })
+                    .eq("id", existing.id);
+            } else {
+                result = await db
+                    .from("fw_marketplace_cart")
+                    .insert({
+                        user_id:user.id,
+                        product_id:product.id,
+                        quantity
+                    });
+            }
+
+            if (result.error) throw result.error;
+
+            showToast("Product added to your account cart.");
+
+        } catch (error) {
+            console.error("Cart error:", error);
+            showToast(error.message || "Could not update cart.");
+        }
+    }
+
+    async function addWishlist() {
+        try {
+            const user = await getUser();
+            if (!user) return;
+
+            const { error } = await db
+                .from("fw_marketplace_wishlist")
+                .upsert(
+                    {
+                        user_id:user.id,
+                        product_id:product.id
+                    },
+                    {
+                        onConflict:"user_id,product_id",
+                        ignoreDuplicates:true
+                    }
+                );
+
+            if (error) throw error;
+
+            showToast("Product saved to your wishlist.");
+
+        } catch (error) {
+            console.error("Wishlist error:", error);
+            showToast(error.message || "Could not update wishlist.");
+        }
+    }
+
+    $("addCart").addEventListener("click", addCart);
+    $("addWishlist").addEventListener("click", addWishlist);
+
+    await loadProduct();
+});
+</script></body>
 </html>
