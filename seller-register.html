@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243a">
+    <title>Become a Seller | Farwa World</title>
+    <link rel="stylesheet" href="style.css"><style>
+    :root {
+        --navy: #10243a;
+        --teal: #176b87;
+        --gold: #e5ad45;
+        --bg: #f4f7f9;
+        --border: #e1e7ec;
+        --muted: #718096;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: #243447;
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        background: var(--navy);
+        color: white;
+        padding: 18px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 23px;
+    }
+
+    header a {
+        color: white;
+        text-decoration: none;
+        border: 1px solid rgba(255,255,255,.4);
+        padding: 9px 14px;
+        border-radius: 8px;
+    }
+
+    main {
+        width: min(650px, 94%);
+        margin: 32px auto;
+    }
+
+    .form-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 26px;
+        box-shadow: 0 5px 20px rgba(16,36,58,.06);
+    }
+
+    h2 {
+        color: var(--navy);
+        margin: 0 0 8px;
+    }
+
+    .intro {
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0 0 23px;
+    }
+
+    .field {
+        margin-bottom: 17px;
+    }
+
+    label {
+        display: block;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 7px;
+        font-size: 14px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 12px 13px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font: inherit;
+        color: #243447;
+        background: white;
+    }
+
+    input:focus, textarea:focus {
+        outline: 2px solid rgba(23,107,135,.18);
+        border-color: var(--teal);
+    }
+
+    textarea {
+        min-height: 115px;
+        resize: vertical;
+    }
+
+    .help {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 6px;
+        line-height: 1.5;
+    }
+
+    .submit-button {
+        width: 100%;
+        border: 0;
+        border-radius: 9px;
+        padding: 14px;
+        background: var(--teal);
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .submit-button:disabled {
+        opacity: .6;
+        cursor: wait;
+    }
+
+    .message {
+        display: none;
+        padding: 12px 14px;
+        border-radius: 8px;
+        margin-bottom: 17px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .message.error {
+        display: block;
+        background: #fdebea;
+        color: #9d2922;
+    }
+
+    .message.success {
+        display: block;
+        background: #e6f6ed;
+        color: #17633b;
+    }
+
+    .state-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .state-card h3 {
+        color: var(--navy);
+    }
+
+    .state-card p {
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
+    .state-card a {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 11px 18px;
+        background: var(--teal);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 500px) {
+        .form-card { padding: 19px; }
+    }
+</style>
+
+</head><body><header>
+    <h1>Farwa World</h1>
+    <a href="marketplace.html">Marketplace</a>
+</header><main><section id="loadingState" class="state-card">
+    <p>Checking your account...</p>
+</section>
+
+<section id="loginState" class="state-card" hidden>
+    <h3>Sign in required</h3>
+    <p>Please sign in to your Farwa World account before creating a seller profile.</p>
+    <a href="auth.html">Sign In / Create Account</a>
+</section>
+
+<section id="existingState" class="state-card" hidden>
+    <h3>Seller profile already exists</h3>
+    <p>Your account already has a seller profile.</p>
+    <a href="seller-dashboard.html">Open Seller Dashboard</a>
+</section>
+
+<section id="formSection" class="form-card" hidden>
+    <h2>Become a Seller</h2>
+    <p class="intro">
+        Create your business profile on Farwa World.
+        Use accurate information so customers can identify your store.
+    </p>
+
+    <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
+    <form id="sellerForm">
+
+        <div class="field">
+            <label for="storeName">Store / Business Name *</label>
+            <input
+                id="storeName"
+                name="storeName"
+                type="text"
+                maxlength="100"
+                required
+                autocomplete="organization"
+                placeholder="Enter your store name">
+        </div>
+
+        <div class="field">
+            <label for="displayName">Public Display Name</label>
+            <input
+                id="displayName"
+                name="displayName"
+                type="text"
+                maxlength="100"
+                autocomplete="name"
+                placeholder="Name customers will see">
+        </div>
+
+        <div class="field">
+            <label for="description">Business Description</label>
+            <textarea
+                id="description"
+                name="description"
+                maxlength="1500"
+                placeholder="Describe your business and what you offer"></textarea>
+            <p class="help">Maximum 1,500 characters.</p>
+        </div>
+
+        <div class="field">
+            <label for="country">Country</label>
+            <input
+                id="country"
+                name="country"
+                type="text"
+                maxlength="80"
+                autocomplete="country-name"
+                placeholder="Enter your country">
+        </div>
+
+        <div class="field">
+            <label for="phone">Business Contact Number</label>
+            <input
+                id="phone"
+                name="phone"
+                type="tel"
+                maxlength="30"
+                autocomplete="tel"
+                placeholder="Enter your business contact number">
+            <p class="help">
+                Enter a contact number you are authorized to use for your business.
+            </p>
+        </div>
+
+        <button id="submitButton" class="submit-button" type="submit">
+            Create Seller Profile
+        </button>
+
+    </form>
+</section>
+
+<section id="successState" class="state-card" hidden>
+    <h3>Seller Profile Created</h3>
+    <p>Your seller profile has been saved successfully.</p>
+    <a href="seller-dashboard.html">Continue to Seller Dashboard</a>
+</section>
+
+</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+"use strict";
+
+(function () {
+    const loadingState = document.getElementById("loadingState");
+    const loginState = document.getElementById("loginState");
+    const existingState = document.getElementById("existingState");
+    const formSection = document.getElementById("formSection");
+    const successState = document.getElementById("successState");
+
+    const sellerForm = document.getElementById("sellerForm");
+    const formMessage = document.getElementById("formMessage");
+    const submitButton = document.getElementById("submitButton");
+
+    let currentUser = null;
+    let submitting = false;
+
+    function showOnly(element) {
+        loadingState.hidden = true;
+        loginState.hidden = true;
+        existingState.hidden = true;
+        formSection.hidden = true;
+        successState.hidden = true;
+
+        element.hidden = false;
+    }
+
+    function showMessage(message, type) {
+        formMessage.textContent = message;
+        formMessage.className = "message " + type;
+    }
+
+    async function getClient() {
+        if (!window.FARWA_DB ||
+            typeof window.FARWA_DB.getClient !== "function") {
+            throw new Error("Supabase client is unavailable. Check supabase-client.js.");
+        }
+
+        return window.FARWA_DB.getClient();
+    }
+
+    async function getUser() {
+        if (window.FARWA_DB &&
+            typeof window.FARWA_DB.getCurrentUser === "function") {
+            return await window.FARWA_DB.getCurrentUser();
+        }
+
+        const client = await getClient();
+        const result = await client.auth.getUser();
+
+        if (result.error) throw result.error;
+
+        return result.data.user;
+    }
+
+    async function checkSeller() {
+        try {
+            const client = await getClient();
+            currentUser = await getUser();
+
+            if (!currentUser) {
+                showOnly(loginState);
+                return;
+            }
+
+            const result = await client
+                .from("fw_marketplace_sellers")
+                .select("id")
+                .eq("id", currentUser.id)
+                .maybeSingle();
+
+            if (result.error) throw result.error;
+
+            if (result.data) {
+                showOnly(existingState);
+                return;
+            }
+
+            showOnly(formSection);
+
+        } catch (error) {
+            console.error("Seller profile check:", error);
+            showOnly(formSection);
+            showMessage(
+                error.message || "Could not verify your seller profile.",
+                "error"
+            );
+            submitButton.disabled = true;
+        }
+    }
+
+    sellerForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (submitting) return;
+
+        const storeName = document.getElementById("storeName").value.trim();
+        const displayName = document.getElementById("displayName").value.trim();
+        const description = document.getElementById("description").value.trim();
+        const country = document.getElementById("country").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+
+        if (!storeName) {
+            showMessage("Please enter your store or business name.", "error");
+            return;
+        }
+
+        if (!currentUser) {
+            showOnly(loginState);
+            return;
+        }
+
+        submitting = true;
+        submitButton.disabled = true;
+        submitButton.textContent = "Creating Profile...";
+
+        try {
+            const client = await getClient();
+
+            const payload = {
+                id: currentUser.id,
+                store_name: storeName,
+                display_name: displayName || storeName,
+                description: description || null,
+                country: country || null,
+                phone: phone || null
+            };
+
+            const result = await client
+                .from("fw_marketplace_sellers")
+                .insert(payload)
+                .select("id")
+                .single();
+
+            if (result.error) throw result.error;
+
+            showOnly(successState);
+
+        } catch (error) {
+            console.error("Seller profile creation:", error);
+
+            let message = error.message || "Could not create seller profile.";
+
+            if (error.code === "23505") {
+                message = "A seller profile already exists for this account.";
+            } else if (error.code === "42501") {
+                message = "Database permission denied. Seller registration policy needs to be checked.";
+            }
+
+            showMessage(message, "error");
+
+        } finally {
+            submitting = false;
+            submitButton.disabled = false;
+            submitButton.textContent = "Create Seller Profile";
+        }
+    });
+
+    checkSeller();
+})();
+</script></body>
+</html>
