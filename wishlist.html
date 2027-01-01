@@ -1,369 +1,522 @@
 <!DOCTYPE html><html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10243a">
-  <title>My Wishlist | Farwa World</title>  <style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243a">
+    <title>My Wishlist | Farwa World</title>
+    <link rel="stylesheet" href="style.css"><style>
     :root {
-      --navy: #10243a;
-      --teal: #176b87;
-      --gold: #e5ad45;
-      --bg: #f4f7fa;
-      --text: #243447;
-      --muted: #718096;
-      --border: #e5eaf0;
-      --white: #fff;
+        --navy: #10243a;
+        --teal: #176b87;
+        --gold: #e5ad45;
+        --bg: #f4f7f9;
+        --border: #e3e9ee;
+        --muted: #718096;
+        --danger: #c0392b;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    a { text-decoration: none; color: inherit; }
-
-    .topbar {
-      background: var(--navy);
-      color: white;
-      padding: 10px 5%;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 13px;
+        margin: 0;
+        background: var(--bg);
+        color: #243447;
+        font-family: Arial, sans-serif;
     }
 
     header {
-      background: white;
-      padding: 18px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 12px rgba(0,0,0,.04);
+        background: var(--navy);
+        color: white;
+        padding: 18px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
     }
 
-    .logo {
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--navy);
+    header h1 {
+        margin: 0;
+        font-size: 23px;
     }
 
-    .logo span { color: var(--gold); }
-
-    .back {
-      background: var(--navy);
-      color: white;
-      padding: 11px 17px;
-      border-radius: 8px;
-      font-weight: bold;
+    header a {
+        color: white;
+        text-decoration: none;
+        border: 1px solid rgba(255,255,255,.4);
+        padding: 9px 14px;
+        border-radius: 8px;
     }
 
-    .container {
-      max-width: 1200px;
-      margin: 35px auto;
-      padding: 0 18px;
+    main {
+        width: min(1100px, 94%);
+        margin: 30px auto;
     }
 
-    .heading {
-      margin-bottom: 25px;
-    }
-
-    .heading h1 {
-      color: var(--navy);
-      font-size: 30px;
-      margin: 0 0 8px;
+    .heading h2 {
+        color: var(--navy);
+        margin-bottom: 7px;
     }
 
     .heading p {
-      color: var(--muted);
-      margin: 0;
+        color: var(--muted);
+        margin-top: 0;
     }
 
-    .wishlist-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
+    .status {
+        display: none;
+        padding: 12px 14px;
+        border-radius: 8px;
+        margin: 15px 0;
+        background: #fff4dc;
+        color: #76520b;
+        line-height: 1.5;
+    }
+
+    .status.error {
+        background: #fdebea;
+        color: #9d2922;
+    }
+
+    .state-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 35px 20px;
+        text-align: center;
+        box-shadow: 0 4px 16px rgba(16,36,58,.05);
+    }
+
+    .state-card h3 {
+        color: var(--navy);
+        margin-top: 0;
+    }
+
+    .state-card p {
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
+    .state-card a {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 11px 18px;
+        background: var(--teal);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
     }
 
     .product-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      overflow: hidden;
-      box-shadow: 0 6px 22px rgba(16,36,58,.05);
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 0 4px 14px rgba(16,36,58,.05);
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
     }
 
-    .product-card img {
-      width: 100%;
-      height: 190px;
-      object-fit: contain;
-      padding: 12px;
-      background: #f5f7f9;
+    .product-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        background: #edf1f4;
     }
 
-    .product-info { padding: 15px; }
-
-    .product-name {
-      font-weight: bold;
-      color: var(--navy);
-      margin-bottom: 8px;
-      overflow-wrap: anywhere;
+    .product-content {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
     }
 
-    .category {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 10px;
+    .product-content h3 {
+        margin: 0 0 9px;
+        color: var(--navy);
+        font-size: 16px;
+        overflow-wrap: anywhere;
     }
 
-    .price {
-      color: var(--teal);
-      font-weight: bold;
-      margin-bottom: 14px;
+    .product-category {
+        color: var(--muted);
+        font-size: 12px;
+        margin: 0 0 8px;
     }
 
-    .actions {
-      display: flex;
-      gap: 8px;
+    .product-price {
+        color: var(--teal);
+        font-weight: 700;
+        margin: 5px 0 12px;
     }
 
-    button {
-      border: 0;
-      padding: 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 12px;
+    .product-actions {
+        display: grid;
+        gap: 8px;
+        margin-top: auto;
     }
 
-    .view {
-      background: var(--navy);
-      color: white;
-      flex: 1;
+    .product-actions a,
+    .product-actions button {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        text-align: center;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
     }
 
-    .remove {
-      background: #fff0f0;
-      color: #b83b3b;
+    .view-button {
+        color: white;
+        background: var(--teal);
+        border: 1px solid var(--teal);
     }
 
-    .empty {
-      background: white;
-      border-radius: 14px;
-      padding: 60px 20px;
-      text-align: center;
-      box-shadow: 0 6px 22px rgba(16,36,58,.05);
+    .remove-button {
+        color: var(--danger);
+        background: white;
+        border: 1px solid #e6b9b5;
     }
 
-    .empty-icon {
-      font-size: 55px;
-      margin-bottom: 15px;
+    .loading {
+        color: var(--muted);
     }
 
-    .empty h2 { color: var(--navy); }
-
-    .empty p { color: var(--muted); }
-
-    .shop {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy);
-      padding: 13px 20px;
-      border-radius: 9px;
-      font-weight: bold;
-      margin-top: 12px;
+    @media (max-width: 900px) {
+        .product-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
     }
 
-    .note {
-      background: #fff8e9;
-      color: #85651e;
-      padding: 14px;
-      border-radius: 9px;
-      margin-top: 25px;
-      font-size: 13px;
-      line-height: 1.7;
+    @media (max-width: 620px) {
+        .product-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .product-image { height: 145px; }
+
+        .product-content { padding: 11px; }
     }
 
-    footer {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 28px 15px;
-      margin-top: 45px;
-      font-size: 13px;
+    @media (max-width: 350px) {
+        .product-grid {
+            grid-template-columns: 1fr;
+        }
     }
+</style>
 
-    @media(max-width: 950px) {
-      .wishlist-grid { grid-template-columns: repeat(3, 1fr); }
-    }
+</head><body><header>
+    <h1>Farwa World</h1>
+    <a href="marketplace.html">← Marketplace</a>
+</header><main>
+    <section class="heading">
+        <h2>My Wishlist</h2>
+        <p>Your saved products in one place.</p>
+    </section><div id="statusMessage" class="status"></div>
 
-    @media(max-width: 650px) {
-      .wishlist-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .product-card img { height: 145px; }
-      .product-info { padding: 11px; }
-      .heading h1 { font-size: 25px; }
-    }
-
-    @media(max-width: 360px) {
-      .wishlist-grid { grid-template-columns: 1fr; }
-    }
-  </style></head><body>  <div class="topbar">
-    <span>Welcome to Farwa World</span>
-    <span>One World, Every Need</span>
-  </div>  <header>
-    <a href="index.html" class="logo">Farwa <span>World</span></a>
-    <a href="marketplace.html" class="back">← Marketplace</a>
-  </header>  <main class="container"><div class="heading">
-  <h1>♡ My Wishlist</h1>
-  <p>Your saved and favorite products.</p>
+<div id="loadingState" class="state-card">
+    <p class="loading">Loading your wishlist...</p>
 </div>
 
-<div id="wishlistContent"></div>
-
-<div class="note">
-  <strong>Note:</strong> Your wishlist is currently saved on this device
-  using browser storage. Account-based synchronization will be added later.
+<div id="loginState" class="state-card" hidden>
+    <h3>Sign in to view your wishlist</h3>
+    <p>Your saved products are connected to your Farwa World account.</p>
+    <a href="auth.html">Sign In / Create Account</a>
 </div>
 
-  </main>  <footer>
-    <div>© 2027 Farwa World. All Rights Reserved.</div>
-    <div style="margin-top:8px;">Everything the World Needs, All in One Place.</div>
-  </footer>  <script>
-    const WISHLIST_KEY = "farwa_world_wishlist";
-    const PLACEHOLDER =
-      "https://placehold.co/400x300/f1f5f9/10243a?text=Farwa+World";
+<div id="emptyState" class="state-card" hidden>
+    <h3>Your wishlist is empty</h3>
+    <p>Save products from the Marketplace and they will appear here.</p>
+    <a href="marketplace.html">Explore Marketplace</a>
+</div>
 
-    const content = document.getElementById("wishlistContent");
+<div id="errorState" class="state-card" hidden>
+    <h3>Unable to load wishlist</h3>
+    <p id="errorText">Please try again.</p>
+    <button type="button" id="retryButton">Try Again</button>
+</div>
 
-    function getWishlist() {
-      try {
-        const data = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
-        return Array.isArray(data) ? data : [];
-      } catch {
-        return [];
-      }
+<section id="productGrid" class="product-grid" hidden></section>
+
+</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+"use strict";
+
+(function () {
+    const loadingState = document.getElementById("loadingState");
+    const loginState = document.getElementById("loginState");
+    const emptyState = document.getElementById("emptyState");
+    const errorState = document.getElementById("errorState");
+    const errorText = document.getElementById("errorText");
+    const productGrid = document.getElementById("productGrid");
+    const statusMessage = document.getElementById("statusMessage");
+    const retryButton = document.getElementById("retryButton");
+
+    let currentUser = null;
+    let wishlistRows = [];
+    let products = new Map();
+    let busy = false;
+
+    function showOnly(element) {
+        loadingState.hidden = true;
+        loginState.hidden = true;
+        emptyState.hidden = true;
+        errorState.hidden = true;
+        productGrid.hidden = true;
+        element.hidden = false;
     }
 
-    function saveWishlist(items) {
-      localStorage.setItem(WISHLIST_KEY, JSON.stringify(items));
+    function showStatus(message, isError) {
+        statusMessage.textContent = message;
+        statusMessage.className = "status" + (isError ? " error" : "");
+        statusMessage.style.display = "block";
     }
 
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
+    function hideStatus() {
+        statusMessage.style.display = "none";
+    }
+
+    function makeElement(tag, className, text) {
+        const element = document.createElement(tag);
+
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+
+        return element;
     }
 
     function safeImage(value) {
-      try {
-        const url = new URL(value, window.location.href);
-        if (url.protocol === "https:" ||
-            url.origin === window.location.origin) {
-          return url.href;
+        if (typeof value !== "string" || !value.trim()) return "";
+
+        try {
+            const url = new URL(value, window.location.href);
+
+            if (url.protocol !== "https:" && url.protocol !== "http:") {
+                return "";
+            }
+
+            return url.href;
+        } catch (error) {
+            return "";
         }
-      } catch {}
-      return PLACEHOLDER;
     }
 
-    function getPrice(item) {
-      const price = Number(item.price);
-      if (item.price === null || item.price === undefined ||
-          item.price === "" || !Number.isFinite(price) || price < 0) {
-        return "Price unavailable";
-      }
-      return "$" + price.toLocaleString("en-US");
+    function formatPrice(price, currency) {
+        const amount = Number(price || 0).toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        return (currency || "USD") + " " + amount;
+    }
+
+    async function getClient() {
+        if (!window.FARWA_DB ||
+            typeof window.FARWA_DB.getClient !== "function") {
+            throw new Error("Supabase client is unavailable. Check supabase-client.js.");
+        }
+
+        return window.FARWA_DB.getClient();
+    }
+
+    async function getUser() {
+        if (window.FARWA_DB &&
+            typeof window.FARWA_DB.getCurrentUser === "function") {
+            return await window.FARWA_DB.getCurrentUser();
+        }
+
+        const client = await getClient();
+        const result = await client.auth.getUser();
+
+        if (result.error) throw result.error;
+
+        return result.data.user;
+    }
+
+    async function loadWishlist() {
+        if (busy) return;
+
+        busy = true;
+        hideStatus();
+        showOnly(loadingState);
+
+        try {
+            const client = await getClient();
+            currentUser = await getUser();
+
+            if (!currentUser) {
+                showOnly(loginState);
+                return;
+            }
+
+            const wishlistResult = await client
+                .from("fw_marketplace_wishlist")
+                .select("id, product_id, created_at")
+                .eq("user_id", currentUser.id)
+                .order("created_at", { ascending: false });
+
+            if (wishlistResult.error) throw wishlistResult.error;
+
+            wishlistRows = wishlistResult.data || [];
+
+            if (wishlistRows.length === 0) {
+                products.clear();
+                renderSummary();
+                showOnly(emptyState);
+                return;
+            }
+
+            const productIds = [
+                ...new Set(wishlistRows.map(row => row.product_id))
+            ];
+
+            const productResult = await client
+                .from("fw_marketplace_products")
+                .select("id, name, price, currency, image_url, category, status")
+                .in("id", productIds);
+
+            if (productResult.error) throw productResult.error;
+
+            products = new Map(
+                (productResult.data || []).map(product => [product.id, product])
+            );
+
+            renderWishlist();
+
+        } catch (error) {
+            console.error("Wishlist loading error:", error);
+            errorText.textContent = error.message || "Please refresh and try again.";
+            showOnly(errorState);
+        } finally {
+            busy = false;
+        }
     }
 
     function renderWishlist() {
-      const items = getWishlist();
+        productGrid.innerHTML = "";
 
-      if (!items.length) {
-        content.innerHTML = `
-          <div class="empty">
-            <div class="empty-icon">♡</div>
-            <h2>Your Wishlist is Empty</h2>
-            <p>Save products you like to find them here later.</p>
-            <a href="marketplace.html" class="shop">
-              Explore Marketplace
-            </a>
-          </div>
-        `;
-        return;
-      }
+        const availableRows = wishlistRows.filter(row => products.has(row.product_id));
 
-      content.innerHTML = `
-        <div class="wishlist-grid">
-          ${items.map((item, index) => {
-            const name = escapeHTML(item.name || "Product");
-            const category = escapeHTML(item.category || "General");
-            const seller = escapeHTML(item.seller || "Demo Seller");
-            const image = escapeHTML(safeImage(item.image));
-            const price = escapeHTML(getPrice(item));
+        if (availableRows.length === 0) {
+            showOnly(emptyState);
+            return;
+        }
 
-            const query = new URLSearchParams({
-              name: item.name || "Product",
-              category: item.category || "General",
-              seller: item.seller || "Demo Seller",
-              image: safeImage(item.image),
-              price: item.price ?? ""
-            }).toString();
+        availableRows.forEach(row => {
+            const product = products.get(row.product_id);
 
-            return `
-              <article class="product-card">
-                <img
-                  src="${image}"
-                  alt="${name}"
-                  onerror="this.src='${PLACEHOLDER}'"
-                >
+            const card = makeElement("article", "product-card");
 
-                <div class="product-info">
-                  <div class="product-name">${name}</div>
-                  <div class="category">${category}</div>
-                  <div class="category">Seller: ${seller}</div>
-                  <div class="price">${price}</div>
+            const image = makeElement("img", "product-image");
+            image.alt = product.name || "Product image";
 
-                  <div class="actions">
-                    <a class="view" href="product-details.html?${query}">
-                      <button class="view" type="button">View Product</button>
-                    </a>
+            const imageUrl = safeImage(product.image_url);
 
-                    <button class="remove" type="button"
-                      data-remove="${index}">
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              </article>
-            `;
-          }).join("")}
-        </div>
-      `;
+            if (imageUrl) image.src = imageUrl;
+
+            const content = makeElement("div", "product-content");
+
+            content.appendChild(
+                makeElement("h3", "", product.name || "Unnamed product")
+            );
+
+            if (product.category) {
+                content.appendChild(
+                    makeElement("p", "product-category", product.category)
+                );
+            }
+
+            content.appendChild(
+                makeElement(
+                    "p",
+                    "product-price",
+                    formatPrice(product.price, product.currency)
+                )
+            );
+
+            if (product.status !== "active") {
+                content.appendChild(
+                    makeElement("p", "product-category", "Currently unavailable")
+                );
+            }
+
+            const actions = makeElement("div", "product-actions");
+
+            const viewLink = makeElement("a", "view-button", "View Product");
+            viewLink.href = "product-details.html?id=" +
+                encodeURIComponent(product.id);
+
+            const removeButton = makeElement("button", "remove-button", "Remove from Wishlist");
+            removeButton.type = "button";
+            removeButton.addEventListener("click", () => removeWishlistItem(row));
+
+            actions.append(viewLink, removeButton);
+            content.appendChild(actions);
+
+            card.append(image, content);
+            productGrid.appendChild(card);
+        });
+
+        showOnly(productGrid);
     }
 
-    content.addEventListener("click", event => {
-      const button = event.target.closest("[data-remove]");
-      if (!button) return;
+    function renderSummary() {
+        productGrid.innerHTML = "";
+    }
 
-      const index = Number(button.dataset.remove);
-      const items = getWishlist();
+    async function removeWishlistItem(row) {
+        if (busy) return;
 
-      if (!Number.isInteger(index) || index < 0 || index >= items.length) {
-        return;
-      }
+        busy = true;
+        hideStatus();
 
-      items.splice(index, 1);
-      saveWishlist(items);
-      renderWishlist();
-    });
+        try {
+            const client = await getClient();
 
-    renderWishlist();
-  </script></body>
-</html> 
+            const result = await client
+                .from("fw_marketplace_wishlist")
+                .delete()
+                .eq("id", row.id)
+                .eq("user_id", currentUser.id)
+                .select("id");
+
+            if (result.error) throw result.error;
+
+            if (!result.data || result.data.length === 0) {
+                throw new Error("Wishlist item could not be removed.");
+            }
+
+            wishlistRows = wishlistRows.filter(item => item.id !== row.id);
+
+            if (wishlistRows.length === 0) {
+                showOnly(emptyState);
+            } else {
+                renderWishlist();
+            }
+
+            showStatus("Product removed from your wishlist.", false);
+
+        } catch (error) {
+            console.error(error);
+            showStatus(error.message || "Could not remove this product.", true);
+        } finally {
+            busy = false;
+        }
+    }
+
+    retryButton.addEventListener("click", loadWishlist);
+
+    loadWishlist();
+})();
+</script></body>
+</html>
