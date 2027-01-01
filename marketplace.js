@@ -1,158 +1,115 @@
-/* ==========================================
-FARWA WORLD - MARKETPLACE ENGINE
-Version: 1.0.0
-========================================== */
+/* =========================================
+FARWA WORLD — MARKETPLACE ENGINE
+========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-const productContainer =
-document.querySelector("#productGrid") ||
-document.querySelector(".product-grid") ||
-document.querySelector("#productsGrid");
+const productGrid = document.getElementById("productGrid");
 
-const searchInput =
-    document.querySelector("#marketplaceSearch") ||
-    document.querySelector("#productSearch");
+if (!productGrid) return;
 
-const categoryFilter =
-    document.querySelector("#categoryFilter");
-
-const sortFilter =
-    document.querySelector("#sortFilter");
-
-if (!productContainer) {
-    console.warn("Farwa World: Product container not found.");
-    return;
-}
-
-let products = [];
+let allProducts = [];
 
 async function loadProducts() {
     try {
+        productGrid.innerHTML = "<p>Loading products...</p>";
+
         const response = await fetch("data/products.json");
 
         if (!response.ok) {
-            throw new Error("Products data could not be loaded.");
+            throw new Error("Products file could not be loaded.");
         }
 
-        const data = await response.json();
-        products = Array.isArray(data.products) ? data.products : [];
+        const products = await response.json();
 
-        renderProducts(products);
+        allProducts = Array.isArray(products)
+            ? products
+            : products.products || [];
+
+        renderProducts(allProducts);
+
     } catch (error) {
         console.error("Marketplace error:", error);
 
-        productContainer.innerHTML =
-            "<p>Products are temporarily unavailable.</p>";
+        productGrid.innerHTML =
+            "<p>Products are currently unavailable. Please try again later.</p>";
     }
 }
 
-function renderProducts(items) {
-    if (!items.length) {
-        productContainer.innerHTML =
-            "<p>No products found.</p>";
+function renderProducts(products) {
+    productGrid.innerHTML = "";
+
+    if (!products.length) {
+        productGrid.innerHTML = "<p>No products available yet.</p>";
         return;
     }
 
-    productContainer.innerHTML = items.map(product => {
-        const name = escapeHTML(product.name || "Product");
-        const category = escapeHTML(product.category || "General");
-        const description = escapeHTML(product.description || "");
-        const seller = escapeHTML(product.sellerName || "Seller");
-        const price = product.price == null
-            ? "Price not provided"
-            : `${escapeHTML(product.currency || "USD")} ${Number(product.price).toLocaleString()}`;
+    products.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product-card";
 
-        const image = product.image
-            ? escapeHTML(product.image)
-            : "";
+        const image = document.createElement("img");
+        image.src = product.image || "assets/product-placeholder.png";
+        image.alt = product.name || "Farwa World product";
+        image.loading = "lazy";
 
-        return `
-            <article class="product-card">
-                <a class="product-card-link"
-                   href="product-details.html?id=${encodeURIComponent(product.id || "")}&name=${encodeURIComponent(product.name || "")}&category=${encodeURIComponent(product.category || "")}&image=${encodeURIComponent(product.image || "")}&price=${encodeURIComponent(product.price ?? "")}&seller=${encodeURIComponent(product.sellerName || "")}">
+        image.onerror = () => {
+            image.style.display = "none";
+        };
 
-                    <div class="product-image">
-                        ${image
-                            ? `<img src="${image}" alt="${name}" loading="lazy">`
-                            : `<div class="product-placeholder">🌍</div>`
-                        }
-                    </div>
+        const title = document.createElement("h3");
+        title.textContent = product.name || "Unnamed Product";
 
-                    <div class="product-info">
-                        <h3>${name}</h3>
-                        <p>${description}</p>
-                        <span class="product-category">${category}</span>
-                        <strong>${price}</strong>
-                        <small>${seller}</small>
-                    </div>
-                </a>
-            </article>
-        `;
-    }).join("");
+        const category = document.createElement("p");
+        category.textContent = product.category || "General";
+
+        const price = document.createElement("p");
+        price.className = "product-price";
+        price.textContent = product.price
+            ? product.currency
+                ? `${product.currency} ${product.price}`
+                : `${product.price}`
+            : "Contact Seller";
+
+        const button = document.createElement("a");
+        button.className = "btn";
+        button.textContent = "View Details";
+
+        const params = new URLSearchParams({
+            name: product.name || "",
+            category: product.category || "",
+            image: product.image || "",
+            price: product.price || "",
+            seller: product.seller || ""
+        });
+
+        button.href = `product-details.html?${params.toString()}`;
+
+        card.append(image, title, category, price, button);
+        productGrid.appendChild(card);
+    });
 }
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
+const searchForm = document.getElementById("globalSearch");
+const searchInput = document.getElementById("searchInput");
 
-function filterProducts() {
-    let filtered = [...products];
+if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", event => {
+        event.preventDefault();
 
-    const searchTerm = searchInput
-        ? searchInput.value.trim().toLowerCase()
-        : "";
+        const query = searchInput.value.trim().toLowerCase();
 
-    const category = categoryFilter
-        ? categoryFilter.value
-        : "";
+        const filtered = allProducts.filter(product => {
+            const name = (product.name || "").toLowerCase();
+            const category = (product.category || "").toLowerCase();
 
-    if (searchTerm) {
-        filtered = filtered.filter(product =>
-            `${product.name || ""} ${product.category || ""} ${product.description || ""}`
-                .toLowerCase()
-                .includes(searchTerm)
-        );
-    }
+            return name.includes(query) || category.includes(query);
+        });
 
-    if (category) {
-        filtered = filtered.filter(product =>
-            product.category === category
-        );
-    }
+        renderProducts(filtered);
 
-    const sort = sortFilter ? sortFilter.value : "";
-
-    if (sort === "name-asc") {
-        filtered.sort((a, b) =>
-            (a.name || "").localeCompare(b.name || "")
-        );
-    }
-
-    if (sort === "name-desc") {
-        filtered.sort((a, b) =>
-            (b.name || "").localeCompare(a.name || "")
-        );
-    }
-
-    renderProducts(filtered);
-}
-
-if (searchInput) {
-    searchInput.addEventListener("input", filterProducts);
-}
-
-if (categoryFilter) {
-    categoryFilter.addEventListener("change", filterProducts);
-}
-
-if (sortFilter) {
-    sortFilter.addEventListener("change", filterProducts);
+        document.getElementById("marketplace")
+            ?.scrollIntoView({ behavior: "smooth" });
+    });
 }
 
 loadProducts();
