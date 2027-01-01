@@ -8,7 +8,6 @@
     --navy:#10243a;
     --teal:#176b87;
     --gold:#e5ad45;
-    --bg:#f3f6f8;
     --text:#263748;
     --muted:#788697;
     --line:#e3eaf0;
@@ -149,20 +148,6 @@ input:focus{
     font-weight:bold;
     color:#4285f4;
 }
-.divider{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    color:#9aa5b1;
-    font-size:12px;
-    margin:17px 0;
-}
-.divider:before,.divider:after{
-    content:"";
-    height:1px;
-    background:var(--line);
-    flex:1;
-}
 .message{
     display:none;
     padding:12px;
@@ -175,7 +160,7 @@ input:focus{
 .message.show{display:block}
 .message.error{background:#fff0f0;color:#a52b36}
 .message.success{background:#eaf8f0;color:#176b48}
-.forgot,.secondary-button{
+.forgot{
     display:block;
     text-align:center;
     margin-top:15px;
@@ -217,7 +202,6 @@ input:focus{
 
 <div id="message" class="message" role="status" aria-live="polite"></div>
 
-<!-- EMAIL LOGIN AND SIGNUP -->
 <section id="emailPanel">
 
     <div class="account-tabs">
@@ -229,37 +213,24 @@ input:focus{
 
         <div class="field hidden" id="nameField">
             <label for="fullName">Full Name</label>
-            <input
-                id="fullName"
-                type="text"
-                autocomplete="name"
-                maxlength="100"
-                placeholder="Enter your full name"
-            >
+            <input id="fullName" type="text"
+                   autocomplete="name" maxlength="100"
+                   placeholder="Enter your full name">
         </div>
 
         <div class="field">
             <label for="email">Email Address</label>
-            <input
-                id="email"
-                type="email"
-                autocomplete="email"
-                maxlength="254"
-                required
-                placeholder="you@example.com"
-            >
+            <input id="email" type="email"
+                   autocomplete="email" maxlength="254"
+                   required placeholder="you@example.com">
         </div>
 
         <div class="field">
             <label for="password">Password</label>
-            <input
-                id="password"
-                type="password"
-                autocomplete="current-password"
-                minlength="8"
-                required
-                placeholder="At least 8 characters"
-            >
+            <input id="password" type="password"
+                   autocomplete="current-password"
+                   minlength="8" required
+                   placeholder="At least 8 characters">
         </div>
 
         <button class="primary-button" id="emailSubmit" type="submit">
@@ -274,21 +245,14 @@ input:focus{
 
 </section>
 
-<!-- PHONE OTP -->
 <section id="phonePanel" class="hidden">
 
     <form id="phoneForm">
-
         <div class="field">
             <label for="phoneNumber">Mobile Number</label>
-            <input
-                id="phoneNumber"
-                type="tel"
-                autocomplete="tel"
-                maxlength="20"
-                placeholder="+964XXXXXXXXXX"
-                required
-            >
+            <input id="phoneNumber" type="tel"
+                   autocomplete="tel" maxlength="20"
+                   placeholder="+964XXXXXXXXXX" required>
         </div>
 
         <p class="note">
@@ -299,22 +263,16 @@ input:focus{
         <button class="primary-button" id="sendOtpButton" type="submit">
             Send Verification Code
         </button>
-
     </form>
 
     <form id="verifyForm" class="hidden">
-
         <div class="field">
             <label for="otpCode">Verification Code</label>
-            <input
-                id="otpCode"
-                type="text"
-                inputmode="numeric"
-                autocomplete="one-time-code"
-                maxlength="10"
-                placeholder="Enter the SMS code"
-                required
-            >
+            <input id="otpCode" type="text"
+                   inputmode="numeric"
+                   autocomplete="one-time-code"
+                   maxlength="10"
+                   placeholder="Enter the SMS code" required>
         </div>
 
         <button class="primary-button" id="verifyOtpButton" type="submit">
@@ -324,14 +282,11 @@ input:focus{
         <button type="button" class="forgot" id="changePhoneButton">
             Change phone number
         </button>
-
     </form>
 
 </section>
 
-<!-- GOOGLE LOGIN -->
 <section id="googlePanel" class="hidden">
-
     <p class="note" style="text-align:center">
         Continue securely using your Google account.
     </p>
@@ -340,12 +295,9 @@ input:focus{
         <span class="google-icon">G</span>
         Continue with Google
     </button>
-
 </section>
 
-<!-- PASSWORD RECOVERY -->
 <section id="recoveryPanel" class="hidden">
-
     <h3 style="margin-bottom:12px">Create a New Password</h3>
 
     <p class="note">
@@ -353,42 +305,29 @@ input:focus{
     </p>
 
     <form id="recoveryForm">
-
         <div class="field">
             <label for="newPassword">New Password</label>
-            <input
-                id="newPassword"
-                type="password"
-                minlength="8"
-                autocomplete="new-password"
-                required
-                placeholder="At least 8 characters"
-            >
+            <input id="newPassword" type="password"
+                   minlength="8" autocomplete="new-password"
+                   required placeholder="At least 8 characters">
         </div>
 
         <div class="field">
             <label for="confirmPassword">Confirm New Password</label>
-            <input
-                id="confirmPassword"
-                type="password"
-                minlength="8"
-                autocomplete="new-password"
-                required
-                placeholder="Enter password again"
-            >
+            <input id="confirmPassword" type="password"
+                   minlength="8" autocomplete="new-password"
+                   required placeholder="Enter password again">
         </div>
 
         <button class="primary-button" id="recoverySubmit" type="submit">
             Update Password
         </button>
-
     </form>
-
 </section>
 
 <a href="index.html" class="back">← Back to Farwa World</a>
 
-</main><script src="config.js"></script><script src="supabase-client.js"></script><script>
+</main><!-- IMPORTANT: config.js is inside the js folder --><script src="js/config.js"></script><!-- Supabase client is in the repository root --><script src="supabase-client.js"></script><script>
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -449,10 +388,12 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!button.dataset.originalText) {
                 button.dataset.originalText = button.textContent.trim();
             }
+
             button.disabled = true;
             button.textContent = loadingText || "Please wait...";
         } else {
             button.disabled = false;
+
             if (button.dataset.originalText) {
                 button.textContent = button.dataset.originalText;
                 delete button.dataset.originalText;
@@ -498,13 +439,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
-        const db = await window.FARWA_DB.getClient();
-
-        if (!db || !db.auth) {
-            throw new Error("Supabase authentication is unavailable.");
-        }
-
-        return db;
+        return await window.FARWA_DB.getClient();
     }
 
     function switchMethod(method) {
@@ -554,13 +489,8 @@ document.addEventListener("DOMContentLoaded", () => {
         forgotButton.classList.toggle("hidden", signup);
     }
 
-    loginTab.addEventListener("click", () => {
-        setAccountMode("login");
-    });
-
-    signupTab.addEventListener("click", () => {
-        setAccountMode("signup");
-    });
+    loginTab.addEventListener("click", () => setAccountMode("login"));
+    signupTab.addEventListener("click", () => setAccountMode("signup"));
 
     function showRecoveryPanel() {
         recoveryMode = true;
@@ -574,23 +504,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function checkExistingSession() {
-        try {
-            const db = await getDatabase();
+        const db = await getDatabase();
+        const { data, error } = await db.auth.getSession();
 
-            const { data, error } = await db.auth.getSession();
+        if (error) throw error;
 
-            if (error) throw error;
-
-            if (data.session && !recoveryMode) {
-                redirectAfterLogin();
-            }
-
-        } catch (error) {
-            console.error("Session check failed:", error);
+        if (data.session && !recoveryMode) {
+            redirectAfterLogin();
         }
     }
 
-    // EMAIL LOGIN AND SIGNUP
+    // EMAIL SIGNUP AND LOGIN
     emailForm.addEventListener("submit", async event => {
         event.preventDefault();
         clearMessage();
@@ -599,18 +523,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const userPassword = password.value;
         const name = fullName.value.trim();
 
-        if (!userEmail || !userPassword) {
-            showMessage("Please enter your email and password.");
+        if (mode === "signup" && !name) {
+            showMessage("Please enter your full name.");
             return;
         }
 
         if (userPassword.length < 8) {
             showMessage("Password must contain at least 8 characters.");
-            return;
-        }
-
-        if (mode === "signup" && !name) {
-            showMessage("Please enter your full name.");
             return;
         }
 
@@ -620,14 +539,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const db = await getDatabase();
 
             if (mode === "signup") {
-
                 const { data, error } = await db.auth.signUp({
                     email: userEmail,
                     password: userPassword,
                     options: {
-                        data: {
-                            full_name: name
-                        },
+                        data: { full_name: name },
                         emailRedirectTo:
                             window.location.origin +
                             window.location.pathname.replace(/[^/]*$/, "") +
@@ -644,7 +560,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     );
 
                     setTimeout(redirectAfterLogin, 1000);
-
                 } else {
                     showMessage(
                         "Registration received. Please confirm your email, then log in.",
@@ -653,7 +568,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
             } else {
-
                 const { data, error } =
                     await db.auth.signInWithPassword({
                         email: userEmail,
@@ -697,7 +611,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // GOOGLE AUTHENTICATION
+    // GOOGLE LOGIN
     googleButton.addEventListener("click", async () => {
         clearMessage();
         setLoading(googleButton, true, "Connecting to Google...");
@@ -712,20 +626,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const { error } = await db.auth.signInWithOAuth({
                 provider: "google",
-                options: {
-                    redirectTo: redirectTo
-                }
+                options: { redirectTo }
             });
 
             if (error) throw error;
 
         } catch (error) {
             console.error("Google login failed:", error);
-
-            showMessage(
-                error.message || "Google sign-in could not be started."
-            );
-
+            showMessage(error.message || "Google sign-in could not be started.");
             setLoading(googleButton, false);
         }
     });
@@ -750,7 +658,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const db = await getDatabase();
 
             const { error } = await db.auth.signInWithOtp({
-                phone: phone
+                phone
             });
 
             if (error) throw error;
@@ -767,10 +675,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
             console.error("OTP request failed:", error);
-
-            showMessage(
-                error.message || "Could not send verification code."
-            );
+            showMessage(error.message || "Could not send verification code.");
 
         } finally {
             setLoading(sendOtpButton, false);
@@ -796,7 +701,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const { data, error } = await db.auth.verifyOtp({
                 phone: pendingPhone,
-                token: token,
+                token,
                 type: "sms"
             });
 
@@ -817,171 +722,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
             console.error("OTP verification failed:", error);
-
-            showMessage(
-                error.message || "Verification failed. Check your code."
-            );
+            showMessage(error.message || "Verification failed. Check your code.");
 
         } finally {
-            setLoading(verifyOtpButton, false);
-        }
-    });
-
-    // CHANGE PHONE NUMBER
-    changePhoneButton.addEventListener("click", () => {
-        pendingPhone = "";
-        otpCode.value = "";
-
-        verifyForm.classList.add("hidden");
-        phoneForm.classList.remove("hidden");
-
-        clearMessage();
-    });
-
-    // PASSWORD RESET EMAIL
-    forgotButton.addEventListener("click", async () => {
-        clearMessage();
-
-        const userEmail = email.value.trim();
-
-        if (!userEmail) {
-            showMessage("Enter your email address first.");
-            email.focus();
-            return;
-        }
-
-        setLoading(forgotButton, true, "Sending reset email...");
-
-        try {
-            const db = await getDatabase();
-
-            const redirectTo =
-                window.location.origin +
-                window.location.pathname.replace(/[^/]*$/, "") +
-                "auth.html";
-
-            const { error } = await db.auth.resetPasswordForEmail(
-                userEmail,
-                {
-                    redirectTo: redirectTo
-                }
-            );
-
-            if (error) throw error;
-
-            showMessage(
-                "Password reset instructions have been sent to your email.",
-                "success"
-            );
-
-        } catch (error) {
-            console.error("Password reset failed:", error);
-
-            showMessage(
-                error.message || "Could not send password reset email."
-            );
-
-        } finally {
-            setLoading(forgotButton, false);
-        }
-    });
-
-    // UPDATE PASSWORD AFTER RESET LINK
-    recoveryForm.addEventListener("submit", async event => {
-        event.preventDefault();
-        clearMessage();
-
-        const newPassword = $("newPassword").value;
-        const confirmPassword = $("confirmPassword").value;
-
-        if (newPassword.length < 8) {
-            showMessage("Password must contain at least 8 characters.");
-            return;
-        }
-
-        if (newPassword !== confirmPassword) {
-            showMessage("The passwords do not match.");
-            return;
-        }
-
-        setLoading(recoverySubmit, true, "Updating password...");
-
-        try {
-            const db = await getDatabase();
-
-            const { error } = await db.auth.updateUser({
-                password: newPassword
-            });
-
-            if (error) throw error;
-
-            showMessage(
-                "Your password has been updated successfully. Opening marketplace...",
-                "success"
-            );
-
-            setTimeout(redirectAfterLogin, 1200);
-
-        } catch (error) {
-            console.error("Password update failed:", error);
-
-            showMessage(
-                error.message || "Could not update your password."
-            );
-
-        } finally {
-            setLoading(recoverySubmit, false);
-        }
-    });
-
-    // AUTH STATE AND PASSWORD RECOVERY CALLBACKS
-    async function initializeAuthentication() {
-        try {
-            const db = await getDatabase();
-
-            const { data: { subscription } } =
-                db.auth.onAuthStateChange((event, session) => {
-
-                    if (event === "PASSWORD_RECOVERY") {
-                        showRecoveryPanel();
-
-                        showMessage(
-                            "Enter and confirm your new password.",
-                            "success"
-                        );
-
-                    } else if (
-                        event === "SIGNED_IN" &&
-                        session &&
-                        !recoveryMode
-                    ) {
-                        redirectAfterLogin();
-                    }
-                });
-
-            window.addEventListener("beforeunload", () => {
-                subscription.unsubscribe();
-            });
-
-            const params = new URLSearchParams(window.location.search);
-
-            if (params.has("recovery")) {
-                showRecoveryPanel();
-            }
-
-            await checkExistingSession();
-
-        } catch (error) {
-            console.error("Authentication initialization failed:", error);
-
-            showMessage(
-                error.message || "Could not initialize account services."
-            );
-        }
-    }
-
-    initializeAuthentication();
-
-});
-</script></body>
-</html>
+            setLoading(verifyOtpButton, 
