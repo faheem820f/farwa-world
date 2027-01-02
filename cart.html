@@ -1,770 +1,772 @@
 <!DOCTYPE html><html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10243a">
-<meta name="description" content="Review your Farwa World shopping cart and prepare your order securely.">
-<title>My Cart | Farwa World</title>
-<link rel="stylesheet" href="style.css"><style>
-:root{
-    --fw-navy:#10243a;
-    --fw-teal:#176b87;
-    --fw-gold:#e5ad45;
-    --fw-bg:#f3f7f8;
-    --fw-text:#243447;
-    --fw-muted:#718096;
-    --fw-border:#e3e9ee;
-    --fw-danger:#c0392b;
-    --fw-success:#18794e;
-    --fw-radius:18px;
-    --fw-shadow:0 12px 35px rgba(16,36,58,.07);
-}
-*{box-sizing:border-box}
-body{
-    margin:0;
-    background:var(--fw-bg);
-    color:var(--fw-text);
-    font-family:Arial,Helvetica,sans-serif;
-}
-button,a{font:inherit}
-button{cursor:pointer}
-button:disabled{cursor:not-allowed;opacity:.45}
-
-.cart-header{
-    background:linear-gradient(115deg,#10243a,#174b63);
-    color:white;
-    padding:18px 5%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    flex-wrap:wrap;
-}
-.brand{
-    display:flex;
-    align-items:center;
-    gap:11px;
-    font-size:21px;
-    font-weight:800;
-    letter-spacing:.2px;
-}
-.brand-mark{
-    width:39px;
-    height:39px;
-    border-radius:13px;
-    display:grid;
-    place-items:center;
-    background:var(--fw-gold);
-    color:var(--fw-navy);
-    font-size:21px;
-}
-.cart-header a{
-    color:white;
-    text-decoration:none;
-    border:1px solid #ffffff55;
-    padding:10px 15px;
-    border-radius:10px;
-    transition:.2s;
-}
-.cart-header a:hover{background:#ffffff18}
-
-.cart-container{
-    width:min(1120px,94%);
-    margin:35px auto 65px;
-}
-.cart-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    gap:15px;
-    flex-wrap:wrap;
-    margin-bottom:23px;
-}
-.cart-heading h1{
-    margin:0 0 8px;
-    color:var(--fw-navy);
-    font-size:clamp(25px,4vw,34px);
-}
-.cart-heading p{
-    margin:0;
-    color:var(--fw-muted);
-    line-height:1.6;
-}
-.secure-label{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    padding:9px 13px;
-    border-radius:30px;
-    color:var(--fw-success);
-    background:#e9f7ef;
-    font-size:12px;
-    font-weight:700;
-}
-
-.status-message{
-    display:none;
-    padding:13px 15px;
-    margin-bottom:18px;
-    border-radius:11px;
-    background:#fff4dc;
-    color:#76520b;
-    line-height:1.6;
-    overflow-wrap:anywhere;
-}
-.status-message.error{background:#fdebea;color:#9d2922}
-.status-message.success{background:#e8f7ed;color:#176b43}
-
-.cart-layout{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) 340px;
-    gap:23px;
-    align-items:start;
-}
-.cart-items,.summary-card,.message-card{
-    background:white;
-    border:1px solid var(--fw-border);
-    border-radius:var(--fw-radius);
-    box-shadow:var(--fw-shadow);
-}
-.cart-items{padding:21px}
-.items-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    padding-bottom:17px;
-    border-bottom:1px solid var(--fw-border);
-}
-.items-heading h2{
-    margin:0;
-    color:var(--fw-navy);
-    font-size:19px;
-}
-.item-count-label{
-    color:var(--fw-muted);
-    font-size:13px;
-}
-.cart-item{
-    display:grid;
-    grid-template-columns:112px minmax(0,1fr) auto;
-    gap:17px;
-    padding:20px 0;
-    border-bottom:1px solid var(--fw-border);
-}
-.cart-item:last-child{border-bottom:0;padding-bottom:0}
-.product-image{
-    width:112px;
-    height:112px;
-    object-fit:cover;
-    border-radius:13px;
-    background:#edf2f5;
-}
-.product-info{min-width:0}
-.product-info h3{
-    margin:2px 0 8px;
-    color:var(--fw-navy);
-    font-size:17px;
-    line-height:1.4;
-    overflow-wrap:anywhere;
-}
-.product-meta{
-    margin:5px 0;
-    color:var(--fw-muted);
-    font-size:12px;
-}
-.product-price{
-    margin:9px 0;
-    color:var(--fw-teal);
-    font-weight:800;
-    font-size:16px;
-}
-.stock-good{color:var(--fw-success)}
-.stock-bad{color:var(--fw-danger)}
-.quantity-controls{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-top:12px;
-}
-.quantity-controls button{
-    width:33px;
-    height:33px;
-    border:1px solid var(--fw-border);
-    background:white;
-    border-radius:9px;
-    font-size:19px;
-    color:var(--fw-navy);
-}
-.quantity-controls button:hover:not(:disabled){
-    border-color:var(--fw-teal);
-    color:var(--fw-teal);
-}
-.quantity-value{
-    min-width:20px;
-    text-align:center;
-    font-weight:800;
-}
-.item-actions{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-end;
-    justify-content:space-between;
-    gap:12px;
-}
-.line-total{
-    color:var(--fw-navy);
-    font-weight:800;
-    white-space:nowrap;
-}
-.remove-button{
-    border:0;
-    background:#fff0ef;
-    color:var(--fw-danger);
-    font-size:12px;
-    font-weight:700;
-    padding:8px 11px;
-    border-radius:8px;
-}
-.remove-button:hover{background:#ffe2df}
-
-.summary-card{
-    padding:23px;
-    position:sticky;
-    top:18px;
-}
-.summary-card h2{
-    margin:0 0 19px;
-    color:var(--fw-navy);
-    font-size:20px;
-}
-.summary-row{
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    margin:15px 0;
-    color:var(--fw-muted);
-    font-size:14px;
-}
-.summary-row strong{
-    color:var(--fw-navy);
-    text-align:right;
-}
-.summary-total{
-    border-top:1px solid var(--fw-border);
-    padding-top:18px;
-    margin-top:19px;
-    color:var(--fw-navy);
-    font-size:17px;
-    font-weight:800;
-}
-.summary-total strong{
-    color:var(--fw-teal);
-    font-size:20px;
-}
-.checkout-button,.continue-button{
-    display:block;
-    width:100%;
-    text-align:center;
-    padding:14px 13px;
-    border-radius:11px;
-    text-decoration:none;
-    font-weight:800;
-    margin-top:14px;
-    transition:.2s;
-}
-.checkout-button{
-    border:0;
-    background:linear-gradient(110deg,#176b87,#2186a0);
-    color:white;
-    box-shadow:0 7px 17px #176b8728;
-}
-.checkout-button:hover:not(.disabled){
-    transform:translateY(-2px);
-    box-shadow:0 10px 22px #176b8738;
-}
-.checkout-button.disabled{
-    opacity:.45;
-    pointer-events:none;
-}
-.continue-button{
-    border:1px solid var(--fw-teal);
-    color:var(--fw-teal);
-    background:white;
-}
-.continue-button:hover{background:#eff8fa}
-.currency-note{
-    margin:16px 0 0;
-    font-size:11px;
-    line-height:1.7;
-    color:var(--fw-muted);
-}
-.payment-note{
-    margin-top:17px;
-    padding:13px;
-    border-radius:11px;
-    background:#f5f8fa;
-    font-size:12px;
-    line-height:1.6;
-    color:var(--fw-muted);
-}
-.payment-note strong{color:var(--fw-navy)}
-
-.message-card{
-    padding:45px 20px;
-    text-align:center;
-}
-.message-icon{
-    width:65px;
-    height:65px;
-    margin:0 auto 16px;
-    display:grid;
-    place-items:center;
-    border-radius:22px;
-    background:#eaf4f7;
-    color:var(--fw-teal);
-    font-size:30px;
-}
-.message-card h2{
-    color:var(--fw-navy);
-    margin:0 0 10px;
-}
-.message-card p{
-    color:var(--fw-muted);
-    line-height:1.7;
-    max-width:470px;
-    margin:0 auto;
-}
-.message-card a{
-    display:inline-block;
-    margin-top:19px;
-    background:var(--fw-teal);
-    color:white;
-    text-decoration:none;
-    padding:12px 20px;
-    border-radius:10px;
-    font-weight:700;
-}
-.loading{
-    padding:35px 15px;
-    text-align:center;
-    color:var(--fw-muted);
-}
-.spinner{
-    width:32px;
-    height:32px;
-    border:3px solid #dce8ed;
-    border-top-color:var(--fw-teal);
-    border-radius:50%;
-    animation:spin .8s linear infinite;
-    margin:0 auto 14px;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-[hidden]{display:none!important}
-
-@media(max-width:800px){
-    .cart-layout{grid-template-columns:1fr}
-    .summary-card{position:static}
-}
-@media(max-width:520px){
-    .cart-container{margin-top:23px}
-    .cart-items{padding:14px}
-    .cart-item{
-        grid-template-columns:82px minmax(0,1fr);
-        gap:12px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>Shopping Cart | Farwa World</title>
+  <meta name="description" content="Review your shopping cart at Farwa World.">  <link rel="icon" href="favicon.svg" type="image/svg+xml">  <style>
+    :root {
+      --navy: #10243a;
+      --teal: #176b87;
+      --gold: #e5ad45;
+      --bg: #f4f7fa;
+      --white: #ffffff;
+      --text: #243447;
+      --muted: #738092;
+      --border: #e5eaf0;
+      --danger: #d94b4b;
+      --success: #21865b;
+      --radius: 17px;
+      font-family: Arial, Helvetica, sans-serif;
     }
-    .product-image{width:82px;height:82px}
-    .item-actions{
-        grid-column:2;
-        flex-direction:row;
-        align-items:center;
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
     }
-    .line-total{font-size:14px}
-    .cart-header{padding:14px 4%}
-    .brand{font-size:18px}
-    .summary-card{padding:18px}
-}
-@media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-        animation-duration:.01ms!important;
-        transition-duration:.01ms!important;
+
+    a { color: inherit; text-decoration: none; }
+
+    button, input { font: inherit; }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
     }
-}
-</style></head><body><header class="cart-header">
-    <div class="brand">
-        <span class="brand-mark">✦</span>
-        <span>Farwa World</span>
-    </div>
-    <a href="marketplace.html">← Continue Shopping</a>
-</header><main class="cart-container"><div class="cart-heading">
-    <div>
-        <h1>My Shopping Cart</h1>
-        <p>Review your products before proceeding to checkout.</p>
-    </div>
-    <span class="secure-label">✓ Secure Shopping</span>
-</div>
 
-<div id="statusMessage" class="status-message" role="alert" aria-live="polite"></div>
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      color: white;
+    }
 
-<section id="loadingMessage" class="message-card">
-    <div class="spinner"></div>
-    <p>Loading your shopping cart...</p>
-</section>
+    .brand span { color: var(--gold); }
 
-<section id="loginMessage" class="message-card" hidden>
-    <div class="message-icon">♙</div>
-    <h2>Sign in to continue</h2>
-    <p>Your shopping cart is connected to your Farwa World account. Sign in to view and manage your saved products.</p>
-    <a id="loginLink" href="auth.html">Sign In / Create Account</a>
-</section>
+    .top-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+    }
 
-<section id="emptyMessage" class="message-card" hidden>
-    <div class="message-icon">🛒</div>
-    <h2>Your cart is waiting!</h2>
-    <p>You haven't added any products yet. Explore the marketplace and find something you love.</p>
+    .page {
+      width: min(1150px, 94%);
+      margin: 35px auto;
+    }
+
+    .heading {
+      margin-bottom: 25px;
+    }
+
+    .heading h1 {
+      margin: 0 0 8px;
+      font-size: clamp(25px, 4vw, 34px);
+      color: var(--navy);
+    }
+
+    .heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 5px 22px #10243a08;
+    }
+
+    .cart-panel { padding: 20px; }
+
+    .panel-title {
+      font-size: 19px;
+      color: var(--navy);
+      margin: 0 0 18px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr) auto;
+      gap: 17px;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item:last-child { border-bottom: 0; }
+
+    .item-image {
+      width: 100px;
+      height: 100px;
+      border-radius: 12px;
+      background: #f1f4f7;
+      object-fit: contain;
+    }
+
+    .item-name {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .item-meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .item-price {
+      font-weight: 800;
+      color: var(--teal);
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .quantity-control button {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: #f4f7fa;
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .quantity-control span {
+      min-width: 35px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: 0;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 7px;
+    }
+
+    .line-total {
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .summary {
+      padding: 22px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .summary h2 {
+      margin: 0 0 20px;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 15px 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .summary-row strong { color: var(--text); }
+
+    .summary-total {
+      border-top: 1px solid var(--border);
+      padding-top: 17px;
+      margin-top: 18px;
+      font-size: 17px;
+      color: var(--navy);
+    }
+
+    .checkout-btn, .continue-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      border: 0;
+      border-radius: 11px;
+      padding: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 13px;
+    }
+
+    .checkout-btn {
+      color: var(--navy);
+      background: var(--gold);
+    }
+
+    .checkout-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .continue-btn {
+      color: var(--teal);
+      background: #eaf4f7;
+    }
+
+    .secure-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 17px;
+      line-height: 1.6;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    .empty-icon { font-size: 55px; }
+
+    .empty h2 {
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .empty p { color: var(--muted); }
+
+    .empty a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .status {
+      padding: 14px;
+      border-radius: 10px;
+      background: #eaf4f7;
+      color: var(--teal);
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .status.error {
+      background: #fff0f0;
+      color: var(--danger);
+    }
+
+    .loading {
+      padding: 35px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media(max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      .summary { position: static; }
+    }
+
+    @media(max-width: 500px) {
+      .topbar { padding: 14px 4%; }
+      .brand { font-size: 19px; }
+      .top-links { gap: 10px; font-size: 12px; }
+      .page { margin: 23px auto; }
+      .cart-panel { padding: 14px; }
+      .cart-item {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 12px;
+      }
+      .item-image { width: 76px; height: 85px; }
+      .line-total {
+        grid-column: 2;
+        text-align: left;
+      }
+    }
+  </style></head><body><header class="topbar">
+  <a class="brand" href="index.html">Farwa <span>World</span></a>  <nav class="top-links">
+    <a href="marketplace.html">Marketplace</a>
+    <a href="index.html">Home</a>
+  </nav>
+</header><main class="page">  <div class="heading">
+    <h1>Shopping Cart</h1>
+    <p>Review your products before proceeding to checkout.</p>
+  </div>  <div id="cartStatus" class="status" hidden></div>  <section id="cartLoading" class="panel loading">
+    Loading your shopping cart...
+  </section>  <section id="emptyCart" class="panel empty" hidden>
+    <div class="empty-icon">🛒</div>
+    <h2>Your cart is empty</h2>
+    <p>Explore the marketplace and discover something useful.</p>
     <a href="marketplace.html">Explore Marketplace</a>
+  </section>  <div id="cartLayout" class="layout" hidden><section class="panel cart-panel">
+  <h2 class="panel-title">
+    Your Items (<span id="cartItemCount">0</span>)
+  </h2>
+
+  <div id="cartItems"></div>
 </section>
 
-<section id="cartLayout" class="cart-layout" hidden>
+<aside class="panel summary">
+  <h2>Order Summary</h2>
 
-    <div class="cart-items">
-        <div class="items-heading">
-            <h2>Cart Items</h2>
-            <span id="itemCountLabel" class="item-count-label">0 items</span>
-        </div>
-        <div id="cartItems"></div>
-    </div>
+  <div class="summary-row">
+    <span>Subtotal</span>
+    <strong id="subtotal">—</strong>
+  </div>
 
-    <aside class="summary-card">
-        <h2>Order Summary</h2>
+  <div class="summary-row">
+    <span>Estimated Delivery</span>
+    <strong id="shipping">—</strong>
+  </div>
 
-        <div class="summary-row">
-            <span>Products</span>
-            <strong id="itemCount">0</strong>
-        </div>
+  <div class="summary-row summary-total">
+    <span>Total</span>
+    <strong id="grandTotal">—</strong>
+  </div>
 
-        <div class="summary-row">
-            <span>Subtotal</span>
-            <strong id="subtotal">—</strong>
-        </div>
+  <button id="checkoutBtn" class="checkout-btn" type="button">
+    Proceed to Checkout
+  </button>
 
-        <div class="summary-row">
-            <span>Delivery estimate</span>
-            <strong id="deliveryTotal">—</strong>
-        </div>
+  <a class="continue-btn" href="marketplace.html">
+    Continue Shopping
+  </a>
 
-        <div class="summary-row summary-total">
-            <span>Total</span>
-            <strong id="grandTotal">—</strong>
-        </div>
+  <div class="secure-note">
+    🔒 Your account and cart are protected by Farwa World.
+    <br>
+    Payment is processed only through approved payment providers.
+  </div>
+</aside>
 
-        <a href="checkout.html"
-           id="checkoutButton"
-           class="checkout-button">
-            Proceed to Secure Checkout →
-        </a>
+  </div></main><footer>
+  © <span id="currentYear"></span> Farwa World.
+  Everything the World Needs, All in One Place.
+</footer><script src="js/config.js"></script><script src="supabase-client.js"></script><script>
+(() => {
+  "use strict";
 
-        <a class="continue-button" href="marketplace.html">
-            Continue Shopping
-        </a>
+  const CART_TABLE = "fw_marketplace_cart";
+  const PRODUCT_TABLE = "fw_marketplace_products";
 
-        <div class="payment-note">
-            <strong>Payment protection</strong><br>
-            Payment options are shown at checkout according to the available and approved payment providers in your country. No payment is collected on this page.
-        </div>
+  const $ = selector => document.querySelector(selector);
 
-        <p class="currency-note">
-            Prices, stock, delivery charges and final totals are estimates until they are revalidated during checkout. Products with different currencies must be checked out separately.
-        </p>
-    </aside>
+  let db = null;
+  let cartRows = [];
+  let busy = false;
 
-</section>
+  $("#currentYear").textContent = new Date().getFullYear();
 
-</main><script src="js/config.js"></script><script src="supabase-client.js"></script><script>
-"use strict";
+  function money(amount, currency) {
+    try {
+      return new Intl.NumberFormat(undefined, {
+        style: "currency",
+        currency: currency || "USD",
+        maximumFractionDigits: 2
+      }).format(Number(amount || 0));
+    } catch {
+      return `${currency || "USD"} ${Number(amount || 0).toFixed(2)}`;
+    }
+  }
 
-(function(){
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
 
-    const $ = id => document.getElementById(id);
+  function showStatus(message, isError = false) {
+    const box = $("#cartStatus");
+    box.hidden = false;
+    box.textContent = message;
+    box.classList.toggle("error", isError);
+  }
 
-    const loadingMessage = $("loadingMessage");
-    const loginMessage = $("loginMessage");
-    const emptyMessage = $("emptyMessage");
-    const cartLayout = $("cartLayout");
-    const cartItems = $("cartItems");
-    const statusMessage = $("statusMessage");
+  function hideStatus() {
+    $("#cartStatus").hidden = true;
+  }
 
-    const itemCount = $("itemCount");
-    const itemCountLabel = $("itemCountLabel");
-    const subtotalElement = $("subtotal");
-    const deliveryTotalElement = $("deliveryTotal");
-    const grandTotalElement = $("grandTotal");
-    const checkoutButton = $("checkoutButton");
-
-    let db = null;
-    let currentUser = null;
-    let cartRows = [];
-    let productMap = new Map();
-    let busy = false;
-
-    function showStatus(message,type="warning"){
-        statusMessage.textContent = message;
-        statusMessage.className =
-            "status-message" + (type==="error" ? " error" : type==="success" ? " success" : "");
-        statusMessage.style.display = "block";
+  function getClient() {
+    if (!window.FARWA_DB ||
+        typeof window.FARWA_DB.getClient !== "function") {
+      throw new Error("Supabase client دستیاب نہیں۔");
     }
 
-    function hideStatus(){
-        statusMessage.style.display = "none";
-        statusMessage.textContent = "";
+    return window.FARWA_DB.getClient();
+  }
+
+  async function loadCart() {
+    if (busy) return;
+
+    busy = true;
+    $("#cartLoading").hidden = false;
+    $("#cartLayout").hidden = true;
+    $("#emptyCart").hidden = true;
+    hideStatus();
+
+    try {
+      db = await getClient();
+
+      const { data: authData, error: authError } =
+        await db.auth.getUser();
+
+      if (authError) throw authError;
+
+      const user = authData?.user;
+
+      if (!user) {
+        showStatus("اپنا کارٹ دیکھنے کے لیے پہلے لاگ اِن کریں۔", true);
+        $("#cartLoading").innerHTML = `
+          <p>آپ لاگ اِن نہیں ہیں۔</p>
+          <a href="auth.html?redirect=cart.html">Sign In</a>
+        `;
+        return;
+      }
+
+      const { data: rows, error: cartError } = await db
+        .from(CART_TABLE)
+        .select("id,product_id,quantity,user_id,created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+      if (cartError) throw cartError;
+
+      if (!rows || rows.length === 0) {
+        cartRows = [];
+        renderEmpty();
+        return;
+      }
+
+      const productIds = [...new Set(rows.map(row => row.product_id))];
+
+      const { data: products, error: productError } = await db
+        .from(PRODUCT_TABLE)
+        .select("id,name,price,currency,image_url,stock,status,delivery_fee")
+        .in("id", productIds);
+
+      if (productError) throw productError;
+
+      const productMap = new Map(
+        (products || []).map(product => [product.id, product])
+      );
+
+      cartRows = rows.map(row => ({
+        ...row,
+        product: productMap.get(row.product_id) || null
+      }));
+
+      renderCart();
+
+    } catch (error) {
+      console.error("Cart loading error:", error);
+      showStatus(error.message || "کارٹ لوڈ نہیں ہو سکا۔", true);
+      $("#cartLoading").textContent = "Cart load failed. Please refresh the page.";
+    } finally {
+      busy = false;
+      $("#cartLoading").hidden = true;
+    }
+  }
+
+  function renderEmpty() {
+    $("#cartLoading").hidden = true;
+    $("#cartLayout").hidden = true;
+    $("#emptyCart").hidden = false;
+    $("#cartItemCount").textContent = "0";
+  }
+
+  function renderCart() {
+    const available = cartRows.filter(row =>
+      row.product && row.product.status === "active"
+    );
+
+    if (cartRows.length === 0) {
+      renderEmpty();
+      return;
     }
 
-    function showOnly(element){
-        loadingMessage.hidden = true;
-        loginMessage.hidden = true;
-        emptyMessage.hidden = true;
-        cartLayout.hidden = true;
-        element.hidden = false;
+    $("#emptyCart").hidden = true;
+    $("#cartLayout").hidden = false;
+
+    $("#cartItemCount").textContent = String(
+      cartRows.reduce((sum, row) => sum + Number(row.quantity || 0), 0)
+    );
+
+    $("#cartItems").innerHTML = cartRows.map(row => {
+      const product = row.product;
+
+      if (!product || product.status !== "active") {
+        return `
+          <article class="cart-item">
+            <div>
+              <strong>Product unavailable</strong>
+              <p class="item-meta">
+                This product is no longer available.
+              </p>
+            </div>
+            <button class="remove-btn"
+              type="button"
+              data-remove="${escapeHTML(row.id)}">
+              Remove
+            </button>
+          </article>
+        `;
+      }
+
+      const quantity = Number(row.quantity || 1);
+      const stock = Number(product.stock || 0);
+      const unitPrice = Number(product.price || 0);
+
+      return `
+        <article class="cart-item">
+          <img class="item-image"
+            src="${escapeHTML(product.image_url || "")}"
+            alt="${escapeHTML(product.name)}"
+            loading="lazy">
+
+          <div>
+            <div class="item-name">${escapeHTML(product.name)}</div>
+
+            <div class="item-meta">
+              ${escapeHTML(money(unitPrice, product.currency))}
+              per item
+              ${stock < quantity ? " • Quantity exceeds current stock" : ""}
+            </div>
+
+            <div class="item-actions">
+              <div class="quantity-control">
+                <button type="button"
+                  data-quantity="-1"
+                  data-id="${escapeHTML(row.id)}"
+                  aria-label="Decrease quantity">−</button>
+
+                <span>${quantity}</span>
+
+                <button type="button"
+                  data-quantity="1"
+                  data-id="${escapeHTML(row.id)}"
+                  aria-label="Increase quantity"
+                  ${quantity >= stock ? "disabled" : ""}>+</button>
+              </div>
+
+              <button class="remove-btn"
+                type="button"
+                data-remove="${escapeHTML(row.id)}">
+                Remove
+              </button>
+            </div>
+          </div>
+
+          <div class="line-total">
+            ${escapeHTML(money(unitPrice * quantity, product.currency))}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    updateSummary(available);
+  }
+
+  function updateSummary(available) {
+    const currencies = [
+      ...new Set(available.map(row => row.product.currency || "USD"))
+    ];
+
+    if (currencies.length > 1) {
+      $("#subtotal").textContent = "Multiple currencies";
+      $("#shipping").textContent = "Calculated at checkout";
+      $("#grandTotal").textContent = "Calculated at checkout";
+      $("#checkoutBtn").disabled = true;
+
+      showStatus(
+        "آپ کے کارٹ میں مختلف کرنسیاں ہیں۔ Checkout سے پہلے انہیں الگ کریں۔",
+        true
+      );
+      return;
     }
 
-    function formatPrice(value,currency){
-        const number = Number(value || 0);
-        const code = String(currency || "IQD").toUpperCase();
+    const currency = currencies[0] || "USD";
 
-        try{
-            return new Intl.NumberFormat("en-US",{
-                style:"currency",
-                currency:code,
-                maximumFractionDigits:code==="IQD" ? 0 : 2
-            }).format(number);
-        }catch(error){
-            return number.toLocaleString("en-US")+" "+code;
-        }
+    const subtotal = available.reduce((sum, row) =>
+      sum + Number(row.product.price || 0) * Number(row.quantity || 0), 0
+    );
+
+    const delivery = available.reduce((sum, row) =>
+      sum + Number(row.product.delivery_fee || 0), 0
+    );
+
+    $("#subtotal").textContent = money(subtotal, currency);
+    $("#shipping").textContent = money(delivery, currency);
+    $("#grandTotal").textContent = money(subtotal + delivery, currency);
+
+    const unavailable = cartRows.some(row =>
+      !row.product || row.product.status !== "active"
+    );
+
+    const invalidStock = available.some(row =>
+      Number(row.quantity) > Number(row.product.stock || 0) ||
+      Number(row.product.stock || 0) <= 0
+    );
+
+    $("#checkoutBtn").disabled =
+      available.length === 0 || unavailable || invalidStock;
+
+    if (unavailable || invalidStock) {
+      showStatus(
+        "Checkout سے پہلے غیر دستیاب پروڈکٹ ہٹائیں یا مقدار درست کریں۔",
+        true
+      );
+    }
+  }
+
+  async function changeQuantity(id, change) {
+    if (busy) return;
+
+    const row = cartRows.find(item => String(item.id) === String(id));
+    if (!row) return;
+
+    if (!row.product || row.product.status !== "active") {
+      showStatus("یہ پروڈکٹ دستیاب نہیں۔", true);
+      return;
     }
 
-    function createElement(tag,className,text){
-        const element = document.createElement(tag);
-        if(className) element.className = className;
-        if(text !== undefined) element.textContent = text;
-        return element;
+    const next = Number(row.quantity) + Number(change);
+    const stock = Number(row.product.stock || 0);
+
+    if (next <= 0) {
+      await removeItem(id);
+      return;
     }
 
-    function safeImage(url){
-        if(typeof url !== "string" || !url.trim()) return "";
-
-        try{
-            const parsed = new URL(url,window.location.href);
-            return ["http:","https:"].includes(parsed.protocol)
-                ? parsed.href
-                : "";
-        }catch(error){
-            return "";
-        }
+    if (next > stock) {
+      showStatus("اس سے زیادہ مقدار دستیاب نہیں۔", true);
+      return;
     }
 
-    async function getClient(){
-        if(!window.FARWA_DB ||
-           typeof window.FARWA_DB.getClient !== "function"){
-            throw new Error("Database client is unavailable. Check your Supabase configuration.");
-        }
+    busy = true;
 
-        return await window.FARWA_DB.getClient();
+    try {
+      const { data: authData } = await db.auth.getUser();
+      const user = authData?.user;
+
+      if (!user) throw new Error("Please sign in again.");
+
+      const { error } = await db
+        .from(CART_TABLE)
+        .update({
+          quantity: next,
+          updated_at: new Date().toISOString()
+        })
+        .eq("id", id)
+        .eq("user_id", user.id);
+
+      if (error) throw error;
+
+      row.quantity = next;
+      renderCart();
+
+    } catch (error) {
+      showStatus(error.message || "Quantity update failed.", true);
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function removeItem(id) {
+    if (busy) return;
+
+    busy = true;
+
+    try {
+      const { data: authData } = await db.auth.getUser();
+      const user = authData?.user;
+
+      if (!user) throw new Error("Please sign in again.");
+
+      const { error } = await db
+        .from(CART_TABLE)
+        .delete()
+        .eq("id", id)
+        .eq("user_id", user.id);
+
+      if (error) throw error;
+
+      cartRows = cartRows.filter(row => String(row.id) !== String(id));
+
+      showStatus("پروڈکٹ کارٹ سے ہٹا دی گئی۔");
+      renderCart();
+
+    } catch (error) {
+      showStatus(error.message || "Product could not be removed.", true);
+    } finally {
+      busy = false;
+    }
+  }
+
+  $("#cartItems").addEventListener("click", event => {
+    const quantityButton = event.target.closest("[data-quantity]");
+    const removeButton = event.target.closest("[data-remove]");
+
+    if (quantityButton) {
+      changeQuantity(
+        quantityButton.dataset.id,
+        Number(quantityButton.dataset.quantity)
+      );
     }
 
-    async function loadCart(){
-
-        if(busy) return;
-
-        busy = true;
-        hideStatus();
-        showOnly(loadingMessage);
-
-        try{
-            db = await getClient();
-
-            const sessionResult = await db.auth.getSession();
-            if(sessionResult.error) throw sessionResult.error;
-
-            currentUser = sessionResult.data?.session?.user || null;
-
-            if(!currentUser){
-                $("loginLink").href =
-                    "auth.html?return="+encodeURIComponent("cart.html");
-
-                showOnly(loginMessage);
-                return;
-            }
-
-            const cartResult = await db
-                .from("fw_marketplace_cart")
-                .select("id,product_id,quantity,created_at")
-                .eq("user_id",currentUser.id)
-                .order("created_at",{ascending:false});
-
-            if(cartResult.error) throw cartResult.error;
-
-            cartRows = cartResult.data || [];
-
-            if(cartRows.length===0){
-                productMap.clear();
-                showOnly(emptyMessage);
-                updateSummary();
-                return;
-            }
-
-            const productIds = [
-                ...new Set(cartRows.map(row=>String(row.product_id)))
-            ];
-
-            const productsResult = await db
-                .from("fw_marketplace_products")
-                .select("id,name,description,price,currency,stock,image_url,category,status,delivery_fee")
-                .in("id",productIds);
-
-            if(productsResult.error) throw productsResult.error;
-
-            productMap = new Map(
-                (productsResult.data || []).map(
-                    product=>[String(product.id),product]
-                )
-            );
-
-            renderCart();
-            showOnly(cartLayout);
-
-        }catch(error){
-            console.error("Farwa World Cart:",error);
-
-            showOnly(loadingMessage);
-            loadingMessage.innerHTML = "";
-
-            const message = createElement(
-                "p",
-                "loading",
-                "Could not load your cart. Please try again."
-            );
-
-            const retry = createElement("button","","Try Again");
-            retry.type = "button";
-            retry.addEventListener("click",loadCart);
-
-            loadingMessage.append(message,retry);
-
-            showStatus(
-                error.message || "Unable to load cart data.",
-                "error"
-            );
-
-        }finally{
-            busy = false;
-        }
+    if (removeButton) {
+      removeItem(removeButton.dataset.remove);
     }
+  });
 
-    function renderCart(){
+  $("#checkoutBtn").addEventListener("click", () => {
+    if ($("#checkoutBtn").disabled) return;
+    window.location.href = "checkout.html";
+  });
 
-        cartItems.innerHTML = "";
+  document.addEventListener("farwa:cart-updated", loadCart);
 
-        if(cartRows.length===0){
-            showOnly(emptyMessage);
-            updateSummary();
-            return;
-        }
+  loadCart();
 
-        cartRows.forEach(row=>{
-
-            const product = productMap.get(String(row.product_id));
-            const quantity = Math.max(1,Number(row.quantity || 1));
-
-            const item = createElement("article","cart-item");
-
-            const image = createElement("img","product-image");
-            image.alt = product?.name || "Product image";
-
-            const imageUrl = safeImage(product?.image_url);
-
-            if(imageUrl){
-                image.src = imageUrl;
-            }else{
-                image.alt = "Product image unavailable";
-            }
-
-            image.onerror = function(){
-                this.onerror = null;
-                this.removeAttribute("src");
-            };
-
-            const info = createElement("div","product-info");
-
-            info.appendChild(
-                createElement(
-                    "h3",
-                    "",
-                    product?.name || "Unavailable Product"
-                )
-            );
-
-            if(product){
-
-                if(product.category){
-                    info.appendChild(
-                        createElement(
-                            "p",
-                            "product-meta",
-                            "Category: "+product.category
-                        )
-                    );
-                }
-
-                info.appendChild(
-                    createElement(
-                        "p",
-                        "product-price",
-                        formatPrice(product.price,product.currency)
-                    )
-                );
-
-                const stock = Number(product.stock || 0);
-                const available =
-                    product.status==="active" &&
-                    stock>=quantity &&
-                    Number(product.price)>0;
-
-                info.appendChild(
-                    createElement(
-                        "p",
-                        "product-meta "+(available ? "stock-good":"stock-bad"),
-                        available
-                            ? "✓ Available stock: "+stock
-                            : "⚠ Unavailable or insufficient stock"
-                    )
-                );
-
-            }else{
-                info.appendChild(
-                    createElement(
-                        "p",
-                        "product-meta stock-bad",
-                        "This product is no longer available."
-                    )
-                );
-            }
-
-            const quantityControls =
-                createElement("div","quantity-controls");
-
-            const decrease = createElement("button","","−");
-            decrease.type = "button";
-            decrease.setAttribute("aria-label","Decrease quantity");
-            decrease.disabled = quantity<=1 || !product;
-
-            decrease.addEventListener("click",()=>{
-                updateQuantity(row,quantity-1);
-            });
-
-            const quantityText =
-                createElement("span","quantity-value",String(quantity));
-
-            const increase = createElement("button","","+");
-            increase.type = "button";
-            increase.setAttribute("aria-label","Increase quantity")
+})();
+</script></body>
+</html>
