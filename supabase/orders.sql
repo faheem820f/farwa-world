@@ -1,29 +1,29 @@
--- ============================================================
--- FARWA WORLD
--- SECURE MARKETPLACE ORDER SYSTEM
--- File: supabase/orders.sql
--- ============================================================
--- Requirements:
---   fw_marketplace_products
---   fw_marketplace_cart
+/* =========================================================
+FARWA WORLD — MARKETPLACE ORDERS SYSTEM
+File: supabase/orders.sql
+Version: 2.0.0
 
--- Product columns used:
---   id, name, price, currency, stock, status, delivery_fee
+REQUIREMENT:
+Run supabase/cart.sql first.
 
--- Cart columns used:
---   id, user_id, product_id, quantity
+Connected Checkout RPC:
+fw_create_marketplace_order(
+p_customer_name,
+p_customer_phone,
+p_customer_email,
+p_country,
+p_city,
+p_postal_code,
+p_delivery_address,
+p_delivery_notes
+)
+========================================================= */
 
--- IMPORTANT:
--- Run this script in Supabase SQL Editor.
--- Do not expose service_role keys in frontend code.
--- ============================================================
+-- =========================================================
+-- 1. ORDERS TABLE
+-- =========================================================
 
--- 1. EXTENSIONS
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-
--- 2. ORDERS TABLE
 CREATE TABLE IF NOT EXISTS public.fw_marketplace_orders (
-
 id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
 order_number TEXT NOT NULL UNIQUE,
@@ -42,63 +42,79 @@ postal_code TEXT,
 delivery_address TEXT NOT NULL,
 delivery_notes TEXT,
 
-currency TEXT NOT NULL,
+currency TEXT NOT NULL DEFAULT 'USD',
 
 subtotal NUMERIC(14,2) NOT NULL DEFAULT 0,
 delivery_total NUMERIC(14,2) NOT NULL DEFAULT 0,
 grand_total NUMERIC(14,2) NOT NULL DEFAULT 0,
 
-order_status TEXT NOT NULL DEFAULT 'pending_payment'
-    CHECK (
-        order_status IN (
-            'pending_payment',
-            'confirmed',
-            'processing',
-            'shipped',
-            'delivered',
-            'cancelled',
-            'expired'
-        )
-    ),
+order_status TEXT NOT NULL DEFAULT 'pending_payment',
 
-payment_status TEXT NOT NULL DEFAULT 'pending'
-    CHECK (
-        payment_status IN (
-            'pending',
-            'processing',
-            'paid',
-            'failed',
-            'refunded',
-            'partially_refunded'
-        )
-    ),
+payment_status TEXT NOT NULL DEFAULT 'pending',
 
 payment_method TEXT,
 payment_provider TEXT,
 payment_reference TEXT,
 
-inventory_reserved BOOLEAN NOT NULL DEFAULT TRUE,
-reservation_expires_at TIMESTAMPTZ NOT NULL,
-
-customer_notes TEXT,
+inventory_reserved BOOLEAN NOT NULL DEFAULT FALSE,
+reservation_expires_at TIMESTAMPTZ,
 
 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
-CONSTRAINT fw_order_positive_subtotal
+CONSTRAINT fw_orders_subtotal_nonnegative
     CHECK (subtotal >= 0),
 
-CONSTRAINT fw_order_positive_delivery
+CONSTRAINT fw_orders_delivery_nonnegative
     CHECK (delivery_total >= 0),
 
-CONSTRAINT fw_order_positive_total
-    CHECK (grand_total >= 0)
+CONSTRAINT fw_orders_total_nonnegative
+    CHECK (grand_total >= 0),
+
+CONSTRAINT fw_orders_status_check
+    CHECK (
+        order_status IN (
+            'pending_payment',
+            'processing',
+            'confirmed',
+            'shipped',
+            'delivered',
+            'cancelled',
+            'expired',
+            'refunded'
+        )
+    ),
+
+CONSTRAINT fw_orders_payment_status_check
+    CHECK (
+        payment_status IN (
+            'pending',
+            'paid',
+            'failed',
+            'expired',
+            'refunded',
+            'partially_refunded',
+            'chargeback'
+        )
+    )
 
 );
 
--- 3. ORDER ITEMS TABLE
-CREATE TABLE IF NOT EXISTS public.fw_marketplace_order_items (
+CREATE INDEX IF NOT EXISTS idx_fw_orders_user
+ON public.fw_marketplace_orders(user_id, created_at DESC);
 
+CREATE INDEX IF NOT EXISTS idx_fw_orders_status
+ON public.fw_marketplace_orders(order_status, payment_status);
+
+CREATE INDEX IF NOT EXISTS idx_fw_orders_reservation
+ON public.fw_marketplace_orders(reservation_expires_at)
+WHERE inventory_reserved = TRUE;
+
+-- =========================================================
+-- 2. ORDER ITEMS TABLE
+-- =========================================================
+
+CREATE TABLE IF NOT EXISTS public.fw_marketplace_order_items (
 id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
 order_id UUID NOT NULL
@@ -109,34 +125,31 @@ product_id UUID,
 
 product_name TEXT NOT NULL,
 
-quantity INTEGER NOT NULL
-    CHECK (quantity > 0),
+quantity INTEGER NOT NULL,
 
-unit_price NUMERIC(14,2) NOT NULL
-    CHECK (unit_price >= 0),
+unit_price NUMERIC(14,2) NOT NULL,
 
-delivery_fee NUMERIC(14,2) NOT NULL DEFAULT 0
-    CHECK (delivery_fee >= 0),
+delivery_fee NUMERIC(14,2) NOT NULL DEFAULT 0,
 
 currency TEXT NOT NULL,
 
-line_total NUMERIC(14,2) NOT NULL
-    CHECK (line_total >= 0),
+line_total NUMERIC(14,2) NOT NULL,
 
-created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+CONSTRAINT fw_order_items_quantity_positive
+    CHECK (quantity > 0),
+
+CONSTRAINT fw_order_items_price_nonnegative
+    CHECK (unit_price >= 0),
+
+CONSTRAINT fw_order_items_delivery_nonnegative
+    CHECK (delivery_fee >= 0),
+
+CONSTRAINT fw_order_items_total_nonnegative
+    CHECK (line_total >= 0)
 
 );
-
--- 4. INDEXES
-CREATE INDEX IF NOT EXISTS idx_fw_orders_user
-ON public.fw_marketplace_orders(user_id, created_at DESC);
-
-CREATE INDEX IF NOT EXISTS idx_fw_orders_status
-ON public.fw_marketplace_orders(order_status, payment_status);
-
-CREATE INDEX IF NOT EXISTS idx_fw_orders_expiry
-ON public.fw_marketplace_orders(reservation_expires_at)
-WHERE inventory_reserved = TRUE;
 
 CREATE INDEX IF NOT EXISTS idx_fw_order_items_order
 ON public.fw_marketplace_order_items(order_id);
@@ -144,28 +157,60 @@ ON public.fw_marketplace_order_items(order_id);
 CREATE INDEX IF NOT EXISTS idx_fw_order_items_product
 ON public.fw_marketplace_order_items(product_id);
 
--- 5. ROW LEVEL SECURITY
+-- =========================================================
+-- 3. UPDATED AT TRIGGER
+-- =========================================================
+
+CREATE OR REPLACE FUNCTION public.fw_orders_set_updated_at()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+NEW.updated_at = NOW();
+RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_fw_orders_updated_at
+ON public.fw_marketplace_orders;
+
+CREATE TRIGGER trg_fw_orders_updated_at
+BEFORE UPDATE ON public.fw_marketplace_orders
+FOR EACH ROW
+EXECUTE FUNCTION public.fw_orders_set_updated_at();
+
+-- =========================================================
+-- 4. ENABLE ROW LEVEL SECURITY
+-- =========================================================
+
 ALTER TABLE public.fw_marketplace_orders
 ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE public.fw_marketplace_order_items
 ENABLE ROW LEVEL SECURITY;
 
--- Users can read only their own orders.
-DROP POLICY IF EXISTS "fw_orders_read_own"
+-- =========================================================
+-- 5. REMOVE OLD POLICIES
+-- =========================================================
+
+DROP POLICY IF EXISTS fw_orders_select_own
 ON public.fw_marketplace_orders;
 
-CREATE POLICY "fw_orders_read_own"
+DROP POLICY IF EXISTS fw_order_items_select_own
+ON public.fw_marketplace_order_items;
+
+-- =========================================================
+-- 6. CUSTOMERS CAN READ THEIR OWN ORDERS
+-- =========================================================
+
+CREATE POLICY fw_orders_select_own
 ON public.fw_marketplace_orders
 FOR SELECT
 TO authenticated
 USING (user_id = (SELECT auth.uid()));
 
--- Users can read items belonging to their own orders.
-DROP POLICY IF EXISTS "fw_order_items_read_own"
-ON public.fw_marketplace_order_items;
-
-CREATE POLICY "fw_order_items_read_own"
+CREATE POLICY fw_order_items_select_own
 ON public.fw_marketplace_order_items
 FOR SELECT
 TO authenticated
@@ -173,16 +218,15 @@ USING (
 EXISTS (
 SELECT 1
 FROM public.fw_marketplace_orders o
-WHERE o.id = order_id
+WHERE o.id = fw_marketplace_order_items.order_id
 AND o.user_id = (SELECT auth.uid())
 )
 );
 
--- No direct client INSERT, UPDATE or DELETE policies
--- are created for either table.
--- Order creation must use the secure database function.
+-- =========================================================
+-- 7. TABLE PERMISSIONS
+-- =========================================================
 
--- 6. PRIVILEGES
 REVOKE ALL ON public.fw_marketplace_orders
 FROM anon, authenticated;
 
@@ -195,84 +239,90 @@ TO authenticated;
 GRANT SELECT ON public.fw_marketplace_order_items
 TO authenticated;
 
--- 7. EXPIRE UNPAID ORDERS AND RELEASE RESERVED STOCK
+-- =========================================================
+-- 8. EXPIRE UNPAID ORDERS AND RESTORE RESERVED STOCK
+-- =========================================================
+
 CREATE OR REPLACE FUNCTION public.fw_expire_marketplace_orders()
 RETURNS INTEGER
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = ''
+SET search_path = public, pg_temp
 AS $$
 DECLARE
-expired_order RECORD;
-expired_count INTEGER := 0;
+v_order RECORD;
+v_item RECORD;
+v_expired_count INTEGER := 0;
 BEGIN
 
-FOR expired_order IN
-    SELECT o.id
-    FROM public.fw_marketplace_orders o
-    WHERE o.order_status = 'pending_payment'
-      AND o.payment_status = 'pending'
-      AND o.inventory_reserved = TRUE
-      AND o.reservation_expires_at <= NOW()
+FOR v_order IN
+    SELECT id
+    FROM public.fw_marketplace_orders
+    WHERE order_status = 'pending_payment'
+      AND payment_status = 'pending'
+      AND inventory_reserved = TRUE
+      AND reservation_expires_at <= NOW()
+    ORDER BY reservation_expires_at
     FOR UPDATE SKIP LOCKED
 LOOP
 
-    -- Restore stock from the original order items.
-    UPDATE public.fw_marketplace_products p
-    SET
-        stock = p.stock + item_totals.reserved_quantity,
-        updated_at = NOW()
-    FROM (
-        SELECT
-            product_id,
-            SUM(quantity)::INTEGER AS reserved_quantity
+    FOR v_item IN
+        SELECT product_id, quantity
         FROM public.fw_marketplace_order_items
-        WHERE order_id = expired_order.id
+        WHERE order_id = v_order.id
           AND product_id IS NOT NULL
-        GROUP BY product_id
-    ) AS item_totals
-    WHERE p.id = item_totals.product_id;
+    LOOP
+
+        UPDATE public.fw_marketplace_products
+        SET
+            stock = stock + v_item.quantity,
+            updated_at = NOW()
+        WHERE id = v_item.product_id;
+
+    END LOOP;
 
     UPDATE public.fw_marketplace_orders
     SET
         order_status = 'expired',
+        payment_status = 'expired',
         inventory_reserved = FALSE,
         updated_at = NOW()
-    WHERE id = expired_order.id
+    WHERE id = v_order.id
       AND order_status = 'pending_payment'
       AND payment_status = 'pending'
       AND inventory_reserved = TRUE;
 
-    expired_count := expired_count + 1;
+    IF FOUND THEN
+        v_expired_count := v_expired_count + 1;
+    END IF;
 
 END LOOP;
 
-RETURN expired_count;
+RETURN v_expired_count;
 
 END;
 $$;
 
--- 8. CREATE SECURE MARKETPLACE ORDER
-CREATE OR REPLACE FUNCTION public.fw_create_marketplace_order(
+-- =========================================================
+-- 9. CREATE MARKETPLACE ORDER
+-- =========================================================
 
+CREATE OR REPLACE FUNCTION public.fw_create_marketplace_order(
 p_customer_name TEXT,
 p_customer_phone TEXT,
 p_customer_email TEXT,
-
 p_country TEXT,
 p_city TEXT,
 p_postal_code TEXT,
 p_delivery_address TEXT,
 p_delivery_notes TEXT
-
 )
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = ''
+SET search_path = public, auth, pg_temp
 AS $$
 DECLARE
-
 v_user_id UUID;
 
 v_cart RECORD;
@@ -282,18 +332,21 @@ v_order_id UUID;
 v_order_number TEXT;
 
 v_currency TEXT;
+v_current_currency TEXT;
 
 v_subtotal NUMERIC(14,2) := 0;
 v_delivery NUMERIC(14,2) := 0;
-v_total NUMERIC(14,2) := 0;
+v_line_total NUMERIC(14,2);
 
 v_item_count INTEGER := 0;
-
-v_updated_stock INTEGER;
+v_reservation_minutes INTEGER := 30;
 
 BEGIN
 
--- Authentication is mandatory.
+-- ---------------------------------------------
+-- A. AUTHENTICATION
+-- ---------------------------------------------
+
 v_user_id := auth.uid();
 
 IF v_user_id IS NULL THEN
@@ -301,107 +354,59 @@ IF v_user_id IS NULL THEN
 END IF;
 
 
--- Validate customer information.
-IF p_customer_name IS NULL
-   OR LENGTH(TRIM(p_customer_name)) < 2
-   OR LENGTH(TRIM(p_customer_name)) > 100 THEN
-    RAISE EXCEPTION 'Please provide a valid customer name.';
+-- ---------------------------------------------
+-- B. CUSTOMER INFORMATION VALIDATION
+-- ---------------------------------------------
+
+IF NULLIF(TRIM(p_customer_name), '') IS NULL THEN
+    RAISE EXCEPTION 'Customer name is required.';
 END IF;
 
-IF p_customer_phone IS NULL
-   OR LENGTH(TRIM(p_customer_phone)) < 5
-   OR LENGTH(TRIM(p_customer_phone)) > 25 THEN
-    RAISE EXCEPTION 'Please provide a valid phone number.';
+IF NULLIF(TRIM(p_customer_phone), '') IS NULL THEN
+    RAISE EXCEPTION 'Customer phone is required.';
 END IF;
 
-IF p_customer_email IS NOT NULL
-   AND LENGTH(TRIM(p_customer_email)) > 150 THEN
-    RAISE EXCEPTION 'Email address is too long.';
+IF NULLIF(TRIM(p_country), '') IS NULL THEN
+    RAISE EXCEPTION 'Country is required.';
 END IF;
 
-IF p_country IS NULL
-   OR LENGTH(TRIM(p_country)) < 2
-   OR LENGTH(TRIM(p_country)) > 100 THEN
-    RAISE EXCEPTION 'Please provide a valid country.';
+IF NULLIF(TRIM(p_city), '') IS NULL THEN
+    RAISE EXCEPTION 'City is required.';
 END IF;
 
-IF p_city IS NULL
-   OR LENGTH(TRIM(p_city)) < 2
-   OR LENGTH(TRIM(p_city)) > 100 THEN
-    RAISE EXCEPTION 'Please provide a valid city.';
-END IF;
-
-IF p_postal_code IS NOT NULL
-   AND LENGTH(TRIM(p_postal_code)) > 20 THEN
-    RAISE EXCEPTION 'Postal code is too long.';
-END IF;
-
-IF p_delivery_address IS NULL
-   OR LENGTH(TRIM(p_delivery_address)) < 5
-   OR LENGTH(TRIM(p_delivery_address)) > 500 THEN
-    RAISE EXCEPTION 'Please provide a valid delivery address.';
-END IF;
-
-IF p_delivery_notes IS NOT NULL
-   AND LENGTH(TRIM(p_delivery_notes)) > 500 THEN
-    RAISE EXCEPTION 'Delivery instructions are too long.';
+IF NULLIF(TRIM(p_delivery_address), '') IS NULL THEN
+    RAISE EXCEPTION 'Delivery address is required.';
 END IF;
 
 
--- Release stock held by expired unpaid orders.
+-- ---------------------------------------------
+-- C. EXPIRE OLD UNPAID ORDERS
+-- ---------------------------------------------
+
 PERFORM public.fw_expire_marketplace_orders();
 
 
--- Lock the customer's cart rows.
-PERFORM c.id
-FROM public.fw_marketplace_cart c
-WHERE c.user_id = v_user_id
+-- ---------------------------------------------
+-- D. LOCK USER CART
+-- ---------------------------------------------
+
+PERFORM 1
+FROM public.fw_marketplace_cart
+WHERE user_id = v_user_id
 FOR UPDATE;
 
-
--- The cart must contain products.
-IF NOT EXISTS (
-    SELECT 1
-    FROM public.fw_marketplace_cart c
-    WHERE c.user_id = v_user_id
-) THEN
+IF NOT FOUND THEN
     RAISE EXCEPTION 'Your shopping cart is empty.';
 END IF;
 
 
--- Verify every cart row has an existing product.
-IF EXISTS (
-    SELECT 1
-    FROM public.fw_marketplace_cart c
-    LEFT JOIN public.fw_marketplace_products p
-        ON p.id = c.product_id
-    WHERE c.user_id = v_user_id
-      AND p.id IS NULL
-) THEN
-    RAISE EXCEPTION 'Your cart contains a product that no longer exists.';
-END IF;
+-- ---------------------------------------------
+-- E. LOCK PRODUCTS AND VALIDATE CART
+-- Product rows are locked in consistent order.
+-- ---------------------------------------------
 
-
--- Check quantities before creating the order.
-IF EXISTS (
-    SELECT 1
-    FROM public.fw_marketplace_cart c
-    WHERE c.user_id = v_user_id
-      AND (
-          c.quantity IS NULL
-          OR c.quantity < 1
-          OR c.quantity > 100
-      )
-) THEN
-    RAISE EXCEPTION 'One or more product quantities are invalid.';
-END IF;
-
-
--- Lock product rows in a stable order.
--- This prevents concurrent orders from reserving the same stock.
 FOR v_cart IN
     SELECT
-        c.id AS cart_id,
         c.product_id,
         c.quantity
     FROM public.fw_marketplace_cart c
@@ -423,127 +428,126 @@ LOOP
     FOR UPDATE;
 
     IF NOT FOUND THEN
-        RAISE EXCEPTION 'A product in your cart is unavailable.';
+        RAISE EXCEPTION 'A product in your cart no longer exists.';
     END IF;
 
     IF v_product.status <> 'active' THEN
-        RAISE EXCEPTION 'A product is not currently available.';
+        RAISE EXCEPTION 'A product in your cart is not available.';
     END IF;
 
-    IF v_product.price IS NULL
-       OR v_product.price <= 0 THEN
-        RAISE EXCEPTION 'A product has an invalid price.';
+    IF v_cart.quantity IS NULL OR v_cart.quantity < 1 THEN
+        RAISE EXCEPTION 'Invalid product quantity.';
     END IF;
 
     IF v_product.stock IS NULL
        OR v_product.stock < v_cart.quantity THEN
-        RAISE EXCEPTION 'Insufficient stock for product: %', v_product.name;
+        RAISE EXCEPTION 'Insufficient stock for product: %',
+            v_product.name;
     END IF;
 
-    IF v_product.currency IS NULL
-       OR LENGTH(TRIM(v_product.currency)) <> 3 THEN
-        RAISE EXCEPTION 'A product has an invalid currency.';
+    IF v_product.price IS NULL OR v_product.price < 0 THEN
+        RAISE EXCEPTION 'Invalid product price.';
     END IF;
 
     IF v_product.delivery_fee IS NULL
        OR v_product.delivery_fee < 0 THEN
-        RAISE EXCEPTION 'A product has an invalid delivery fee.';
+        RAISE EXCEPTION 'Invalid delivery fee.';
     END IF;
 
+    v_current_currency := COALESCE(v_product.currency, 'USD');
+
     IF v_currency IS NULL THEN
-        v_currency := UPPER(v_product.currency);
-    ELSIF v_currency <> UPPER(v_product.currency) THEN
-        RAISE EXCEPTION 'Products with different currencies must be checked out separately.';
+        v_currency := v_current_currency;
+    ELSIF v_currency <> v_current_currency THEN
+        RAISE EXCEPTION
+            'Products with different currencies cannot be ordered together.';
     END IF;
 
     v_subtotal := v_subtotal
         + (v_product.price * v_cart.quantity);
 
-    v_delivery := v_delivery
-        + v_product.delivery_fee;
+    -- Delivery fee is charged once per cart line.
+    v_delivery := v_delivery + v_product.delivery_fee;
 
     v_item_count := v_item_count + 1;
 
 END LOOP;
 
 
--- Calculate totals using database product prices.
-v_total := v_subtotal + v_delivery;
+IF v_item_count = 0 THEN
+    RAISE EXCEPTION 'Your shopping cart is empty.';
+END IF;
 
 
--- Create a unique order reference.
+-- ---------------------------------------------
+-- F. GENERATE ORDER IDENTIFIER
+-- ---------------------------------------------
+
 v_order_id := gen_random_uuid();
 
 v_order_number :=
     'FW-' ||
-    TO_CHAR(NOW() AT TIME ZONE 'UTC','YYYYMMDD') ||
+    TO_CHAR(NOW(), 'YYYYMMDDHH24MISS') ||
     '-' ||
-    UPPER(SUBSTRING(REPLACE(v_order_id::TEXT,'-',''),1,10));
+    UPPER(SUBSTRING(REPLACE(v_order_id::TEXT, '-', ''), 1, 6));
 
 
--- Create an unpaid order.
+-- ---------------------------------------------
+-- G. CREATE ORDER
+-- Payment is pending. No payment is claimed here.
+-- ---------------------------------------------
+
 INSERT INTO public.fw_marketplace_orders (
-
     id,
     order_number,
     user_id,
-
     customer_name,
     customer_phone,
     customer_email,
-
     country,
     city,
     postal_code,
     delivery_address,
     delivery_notes,
-
     currency,
     subtotal,
     delivery_total,
     grand_total,
-
     order_status,
     payment_status,
-
     inventory_reserved,
     reservation_expires_at
-
 )
 VALUES (
-
     v_order_id,
     v_order_number,
     v_user_id,
-
     TRIM(p_customer_name),
     TRIM(p_customer_phone),
-    NULLIF(TRIM(COALESCE(p_customer_email,'')),''),
-
+    NULLIF(TRIM(p_customer_email), ''),
     TRIM(p_country),
     TRIM(p_city),
-    NULLIF(TRIM(COALESCE(p_postal_code,'')),''),
+    NULLIF(TRIM(p_postal_code), ''),
     TRIM(p_delivery_address),
-    NULLIF(TRIM(COALESCE(p_delivery_notes,'')),''),
-
-    v_currency,
+    NULLIF(TRIM(p_delivery_notes), ''),
+    COALESCE(v_currency, 'USD'),
     v_subtotal,
     v_delivery,
-    v_total,
-
+    v_subtotal + v_delivery,
     'pending_payment',
     'pending',
-
     TRUE,
-    NOW() + INTERVAL '30 minutes'
-
+    NOW() + MAKE_INTERVAL(mins => v_reservation_minutes)
 );
 
 
--- Create order-item snapshots and reserve inventory.
+-- ---------------------------------------------
+-- H. CREATE ORDER ITEM SNAPSHOTS
+-- AND RESERVE INVENTORY
+-- ---------------------------------------------
+
 FOR v_cart IN
     SELECT
-        c.id AS cart_id,
         c.product_id,
         c.quantity
     FROM public.fw_marketplace_cart c
@@ -564,24 +568,17 @@ LOOP
     WHERE p.id = v_cart.product_id
     FOR UPDATE;
 
-    -- Conditional stock deduction.
-    UPDATE public.fw_marketplace_products
-    SET
-        stock = stock - v_cart.quantity,
-        updated_at = NOW()
-    WHERE id = v_cart.product_id
-      AND status = 'active'
-      AND stock >= v_cart.quantity;
-
-    GET DIAGNOSTICS v_updated_stock = ROW_COUNT;
-
-    IF v_updated_stock <> 1 THEN
-        RAISE EXCEPTION 'Stock changed while processing your order. Please try again.';
+    IF NOT FOUND
+       OR v_product.status <> 'active'
+       OR v_product.stock < v_cart.quantity THEN
+        RAISE EXCEPTION
+            'Product availability changed. Please try again.';
     END IF;
 
+    v_line_total := (v_product.price * v_cart.quantity)
+        + v_product.delivery_fee;
 
     INSERT INTO public.fw_marketplace_order_items (
-
         order_id,
         product_id,
         product_name,
@@ -590,68 +587,75 @@ LOOP
         delivery_fee,
         currency,
         line_total
-
     )
     VALUES (
-
         v_order_id,
         v_product.id,
         v_product.name,
         v_cart.quantity,
         v_product.price,
         v_product.delivery_fee,
-        UPPER(v_product.currency),
-        v_product.price * v_cart.quantity
-
+        COALESCE(v_product.currency, 'USD'),
+        v_line_total
     );
+
+    UPDATE public.fw_marketplace_products
+    SET
+        stock = stock - v_cart.quantity,
+        updated_at = NOW()
+    WHERE id = v_product.id
+      AND stock >= v_cart.quantity;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION
+            'Stock reservation failed. Please try again.';
+    END IF;
 
 END LOOP;
 
 
--- Clear only this customer's cart.
+-- ---------------------------------------------
+-- I. EMPTY CUSTOMER CART
+-- ---------------------------------------------
+
 DELETE FROM public.fw_marketplace_cart
 WHERE user_id = v_user_id;
 
 
--- Return a safe order summary.
-RETURN JSONB_BUILD_OBJECT(
+-- ---------------------------------------------
+-- J. RETURN ORDER INFORMATION
+-- ---------------------------------------------
 
+RETURN JSONB_BUILD_OBJECT(
     'success', TRUE,
     'order_id', v_order_id,
     'order_number', v_order_number,
-
-    'order_status', 'pending_payment',
-    'payment_status', 'pending',
-
-    'currency', v_currency,
+    'currency', COALESCE(v_currency, 'USD'),
     'subtotal', v_subtotal,
     'delivery_total', v_delivery,
-    'grand_total', v_total,
-
-    'items', v_item_count,
-
-    'reservation_expires_at',
-    NOW() + INTERVAL '30 minutes',
-
-    'message',
-    'Order created. Payment has not been received or confirmed.'
-
+    'grand_total', v_subtotal + v_delivery,
+    'order_status', 'pending_payment',
+    'payment_status', 'pending',
+    'inventory_reserved', TRUE,
+    'reservation_minutes', v_reservation_minutes
 );
 
 END;
 $$;
 
--- 9. FUNCTION ACCESS CONTROL
+-- =========================================================
+-- 10. SECURE FUNCTION PERMISSIONS
+-- =========================================================
 
 REVOKE ALL ON FUNCTION
 public.fw_create_marketplace_order(
-TEXT,TEXT,TEXT,TEXT,TEXT,TEXT,TEXT,TEXT
+TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT
 )
 FROM PUBLIC, anon;
 
 GRANT EXECUTE ON FUNCTION
 public.fw_create_marketplace_order(
-TEXT,TEXT,TEXT,TEXT,TEXT,TEXT,TEXT,TEXT
+TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT
 )
 TO authenticated;
 
@@ -659,44 +663,15 @@ REVOKE ALL ON FUNCTION
 public.fw_expire_marketplace_orders()
 FROM PUBLIC, anon, authenticated;
 
--- 10. UPDATED_AT TRIGGER
-CREATE OR REPLACE FUNCTION public.fw_set_order_updated_at()
-RETURNS TRIGGER
-LANGUAGE plpgsql
-SET search_path = ''
-AS $$
-BEGIN
-NEW.updated_at = NOW();
-RETURN NEW;
-END;
-$$;
+GRANT EXECUTE ON FUNCTION
+public.fw_expire_marketplace_orders()
+TO service_role;
 
-DROP TRIGGER IF EXISTS fw_orders_updated_at
-ON public.fw_marketplace_orders;
+-- =========================================================
+-- 11. COMPLETION CHECK
+-- =========================================================
 
-CREATE TRIGGER fw_orders_updated_at
-BEFORE UPDATE ON public.fw_marketplace_orders
-FOR EACH ROW
-EXECUTE FUNCTION public.fw_set_order_updated_at();
-
--- ============================================================
--- SETUP COMPLETE
-
--- Orders are created as:
---   order_status  = pending_payment
---   payment_status = pending
-
--- Stock is reserved for 30 minutes.
-
--- Expired reservations can be released by running:
-
--- SELECT public.fw_expire_marketplace_orders();
-
--- A scheduled server-side job should call this function
--- periodically after pg_cron or another trusted scheduler
--- has been configured.
-
--- NEVER mark an order as paid from frontend JavaScript.
--- Payment confirmation must come from a verified provider
--- webhook handled by a trusted backend.
--- ============================================================
+SELECT
+'Farwa World Orders System' AS system_name,
+'Installed' AS setup_status,
+NOW() AS installed_at;
