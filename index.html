@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Farwa World — Everything the World Needs, All in One Place.">
+<title>Farwa World — One World, Every Need</title>
+
+<style>
+:root {
+    --primary:#10243a;
+    --secondary:#176b87;
+    --accent:#e5ad45;
+    --background:#f5f7fa;
+    --white:#ffffff;
+    --text:#182536;
+    --muted:#718096;
+    --border:#e5eaf0;
+    --radius:16px;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    font-family:Arial, sans-serif;
+    background:var(--background);
+    color:var(--text);
+    line-height:1.6;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+button,input {
+    font:inherit;
+}
+
+.container {
+    width:min(1160px,92%);
+    margin:auto;
+}
+
+.topbar {
+    background:var(--primary);
+    color:white;
+    padding:9px 0;
+    font-size:13px;
+    text-align:center;
+}
+
+header {
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid var(--border);
+}
+
+.nav {
+    min-height:76px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:23px;
+    font-weight:800;
+    color:var(--primary);
+}
+
+.logo-icon {
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--secondary),var(--primary));
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:23px;
+}
+
+.logo span span {
+    color:var(--accent);
+}
+
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:22px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.nav-links a:hover {
+    color:var(--secondary);
+}
+
+.nav-actions {
+    display:flex;
+    gap:9px;
+}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    border-radius:10px;
+    padding:11px 17px;
+    cursor:pointer;
+    font-weight:700;
+    transition:.2s;
+}
+
+.btn-primary {
+    background:var(--primary);
+    color:white;
+}
+
+.btn-primary:hover {
+    background:var(--secondary);
+}
+
+.btn-gold {
+    background:var(--accent);
+    color:var(--primary);
+}
+
+.btn-outline {
+    border:1px solid var(--border);
+    background:white;
+    color:var(--primary);
+}
+
+.menu-toggle {
+    display:none;
+    background:white;
+    border:1px solid var(--border);
+    padding:9px 12px;
+    border-radius:9px;
+    font-size:20px;
+}
+
+.hero {
+    background:
+      radial-gradient(circle at 85% 20%,#28718a 0,transparent 30%),
+      linear-gradient(125deg,#10243a,#174d65);
+    color:white;
+    padding:78px 0 85px;
+    text-align:center;
+}
+
+.hero-label {
+    display:inline-block;
+    background:#ffffff18;
+    border:1px solid #ffffff35;
+    border-radius:30px;
+    padding:7px 15px;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.hero h1 {
+    font-size:clamp(34px,6vw,58px);
+    line-height:1.12;
+    max-width:800px;
+    margin:0 auto 18px;
+}
+
+.hero h1 span {
+    color:var(--accent);
+}
+
+.hero p {
+    color:#d6e2eb;
+    max-width:650px;
+    margin:0 auto 28px;
+    font-size:17px;
+}
+
+.search-box {
+    background:white;
+    max-width:720px;
+    margin:auto;
+    padding:8px;
+    border-radius:14px;
+    display:flex;
+    gap:8px;
+    box-shadow:0 15px 40px #0003;
+}
+
+.search-box input {
+    flex:1;
+    min-width:0;
+    border:0;
+    outline:0;
+    padding:12px;
+    color:var(--text);
+}
+
+.hero-note {
+    font-size:12px !important;
+    margin-top:15px !important;
+}
+
+.section {
+    padding:65px 0;
+}
+
+.section-heading {
+    text-align:center;
+    margin-bottom:32px;
+}
+
+.section-heading h2 {
+    color:var(--primary);
+    font-size:clamp(25px,4vw,35px);
+    margin-bottom:8px;
+}
+
+.section-heading p {
+    color:var(--muted);
+}
+
+.category-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.category-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 15px;
+    text-align:center;
+    transition:.2s;
+}
+
+.category-card:hover {
+    transform:translateY(-4px);
+    border-color:var(--accent);
+    box-shadow:0 10px 25px #10243a12;
+}
+
+.category-icon {
+    width:55px;
+    height:55px;
+    display:grid;
+    place-items:center;
+    background:#edf5f8;
+    border-radius:16px;
+    font-size:27px;
+    margin:0 auto 12px;
+}
+
+.category-card h3 {
+    font-size:15px;
+    color:var(--primary);
+}
+
+.category-card p {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
+}
+
+.soft-section {
+    background:#edf2f6;
+}
+
+.feature-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.feature-card {
+    background:white;
+    padding:25px;
+    border-radius:var(--radius);
+    border:1px solid var(--border);
+}
+
+.feature-card .icon {
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.feature-card h3 {
+    color:var(--primary);
+    margin-bottom:7px;
+}
+
+.feature-card p {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.section-bar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.section-bar h2 {
+    color:var(--primary);
+    font-size:27px;
+}
+
+.product-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+}
+
+.product-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+}
+
+.product-image {
+    height:145px;
+    background:#edf2f6;
+    display:grid;
+    place-items:center;
+    font-size:52px;
+}
+
+.product-info {
+    padding:15px;
+}
+
+.product-info h3 {
+    color:var(--primary);
+    font-size:15px;
+}
+
+.product-info p {
+    font-size:12px;
+    color:var(--muted);
+    margin:5px 0;
+}
+
+.product-price {
+    color:#176b55;
+    font-weight:800;
+    margin-top:8px;
+}
+
+.badge {
+    display:inline-block;
+    background:#fff4d9;
+    color:#8b641c;
+    padding:4px 8px;
+    border-radius:6px;
+    font-size:11px;
+}
+
+.business-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+
+.business-card {
+    background:white;
+    padding:22px;
+    border-radius:var(--radius);
+    border:1px solid var(--border);
+}
+
+.business-card h3 {
+    color:var(--primary);
+    margin:8px 0;
+}
+
+.business-card p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+.business-icon {
+    font-size:34px;
+}
+
+.cta {
+    background:linear-gradient(120deg,var(--primary),var(--secondary));
+    color:white;
+    border-radius:22px;
+    padding:42px 25px;
+    text-align:center;
+}
+
+.cta h2 {
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.cta p {
+    color:#dce8ee;
+    margin-bottom:20px;
+}
+
+footer {
+    background:#0b1928;
+    color:white;
+    padding:45px 0 20px;
+}
+
+.footer-grid {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:30px;
+    margin-bottom:35px;
+}
+
+footer h3 {
+    color:var(--accent);
+    margin-bottom:12px;
+}
+
+footer p,footer a {
+    color:#c0ccd7;
+    font-size:13px;
+}
+
+.footer-links {
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.footer-links a:hover {
+    color:var(--accent);
+}
+
+.copyright {
+    border-top:1px solid #ffffff20;
+    padding-top:18px;
+    text-align:center;
+    color:#aab8c5;
+    font-size:12px;
+}
+
+.empty-message {
+    display:none;
+    padding:20px;
+    text-align:center;
+    color:var(--muted);
+    grid-column:1/-1;
+}
+
+@media(max-width:850px) {
+    .nav-links {
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        right:0;
+        background:white;
+        padding:20px;
+        flex-direction:column;
+        align-items:stretch;
+        border-bottom:1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display:flex;
+    }
+
+    .menu-toggle {
+        display:block;
+    }
+
+    .category-grid {
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .product-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .feature-grid,.business-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:560px) {
+    .nav {
+        min-height:68px;
+    }
+
+    .logo {
+        font-size:19px;
+    }
+
+    .logo-icon {
+        width:37px;
+        height:37px;
+    }
+
+    .nav-actions .btn {
+        padding:9px 10px;
+        font-size:12px;
+    }
+
+    .hero {
+        padding:58px 0;
+    }
+
+    .hero p {
+        font-size:15px;
+    }
+
+    .search-box {
+        flex-direction:column;
+    }
+
+    .search-box .btn {
+        width:100%;
+    }
+
+    .category-grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .category-card {
+        padding:17px 8px;
+    }
+
+    .feature-grid,.business-grid {
+        grid-template-columns:1fr;
+    }
+
+    .section {
+        padding:48px 0;
+    }
+
+    .section-bar h2 {
+        font-size:21px;
+    }
+
+    .footer-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    Welcome to Farwa World — One World, Every Need
+</div>
+
+<header>
+    <div class="container nav">
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">🌍</span>
+            <span>Farwa <span>World</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#marketplace">Marketplace</a>
+            <a href="#businesses">Businesses</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="auth.html" class="btn btn-outline">Sign In</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="container">
+
+        <div class="hero-label">🌐 One World • Every Need</div>
+
+        <h1>
+            Everything the World Needs,
+            <span>All in One Place.</span>
+        </h1>
+
+        <p>
+            Discover products, services, businesses, education,
+            travel and opportunities — all through Farwa World.
+        </p>
+
+        <form class="search-box" id="globalSearch">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search products, services, categories..."
+                aria-label="Search Farwa World"
+            >
+            <button class="btn btn-gold" type="submit">Search</button>
+        </form>
+
+        <p class="hero-note">
+            Explore opportunities and discover what you need.
+        </p>
+
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Explore Our World</h2>
+            <p>Everything you need, organized in one place.</p>
+        </div>
+
+        <div class="category-grid" id="categoryGrid">
+
+            <a class="category-card searchable" href="#marketplace" data-search="marketplace shopping products">
+                <div class="category-icon">🛍️</div>
+                <h3>Marketplace</h3>
+                <p>Shop and discover products</p>
+            </a>
+
+            <a class="category-card searchable" href="#services" data-search="travel groups tours trips">
+                <div class="category-icon">✈️</div>
+                <h3>Travel & Groups</h3>
+                <p>Explore places and journeys</p>
+            </a>
+
+            <a class="category-card searchable" href="#services" data-search="services professionals">
+                <div class="category-icon">🛠️</div>
+                <h3>Services</h3>
+                <p>Find helpful services</p>
+            </a>
+
+            <a class="category-card searchable" href="#services" data-search="education learning courses">
+                <div class="category-icon">🎓</div>
+                <h3>Education</h3>
+                <p>Learn and grow</p>
+            </a>
+
+            <a class="category-card searchable" href="#services" data-search="jobs careers employment">
+                <div class="category-icon">💼</div>
+                <h3>Jobs</h3>
+                <p>Discover career opportunities</p>
+            </a>
+
+            <a class="category-card searchable" href="#services" data-search="rentals property equipment">
+                <div class="category-icon">🏠</div>
+                <h3>Rentals</h3>
+                <p>Find things to rent</p>
+            </a>
+
+            <a class="category-card searchable" href="#services" data-search="delivery courier shipping">
+                <div class="category-icon">🚚</div>
+                <h3>Delivery</h3>
+                <p>Delivery and logistics</p>
+            </a>
+
+            <a class="category-card searchable" href="#businesses" data-search="business directory shops companies">
+                <div class="category-icon">🏢</div>
+                <h3>Business Directory</h3>
+                <p>Discover local businesses</p>
+            </a>
+
+            <a class="category-card searchable" href="#services" data-search="food restaurants meals">
+                <div class="category-icon">🍽️</div>
+                <h3>Food</h3>
+                <p>Food and restaurants</p>
+            </a>
+
+            <a class="category-card searchable" href="#services" data-search="agriculture farming livestock">
+                <div class="category-icon">🌾</div>
+                <h3>Agriculture</h3>
+                <p>Farming and agriculture</p>
+            </a>
+
+            <a class="category-card searchable" href="#services" data-search="events meetings celebrations">
+                <div class="category-icon">🎉</div>
+                <h3>Events</h3>
+                <p>Discover upcoming events</p>
+            </a>
+
+            <a class="category-card searchable" href="#services" data-search="digital store downloads ebooks">
+                <div class="category-icon">💻</div>
+                <h3>Digital Store</h3>
+                <p>Digital products and resources</p>
+            </a>
+
+        </div>
+
+        <p class="empty-message" id="categoryEmpty">
+            No matching categories found.
+        </p>
+
+    </div>
+</section>
+
+<section class="section soft-section" id="services">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Discover More Opportunities</h2>
+            <p>Useful services and opportunities across different fields.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card searchable" data-search="education online learning courses">
+                <div class="icon">📚</div>
+                <h3>Learning & Education</h3>
+                <p>Discover learning resources, educational opportunities and courses.</p>
+            </article>
+
+            <article class="feature-card searchable" data-search="jobs work careers">
+                <div class="icon">💼</div>
+                <h3>Work & Careers</h3>
+                <p>Explore employment opportunities and professional services.</p>
+            </article>
+
+            <article class="feature-card searchable" data-search="travel groups tourism">
+                <div class="icon">🌍</div>
+                <h3>Travel & Community</h3>
+                <p>Discover destinations, groups and travel opportunities.</p>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="marketplace">
+    <div class="container">
+
+        <div class="section-bar">
+            <h2>🛍️ Marketplace</h2>
+            <span class="badge">Preview Products</span>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+
+            <article class="product-card searchable" data-search="mobile smartphone electronics">
+                <div class="product-image">📱</div>
+                <div class="product-info">
+                    <h3>Smartphones</h3>
+                    <p>Explore mobile phones and accessories.</p>
+                    <div class="product-price">Explore Products</div>
+                </div>
+            </article>
+
+            <article class="product-card searchable" data-search="laptop computer technology">
+                <div class="product-image">💻</div>
+                <div class="product-info">
+                    <h3>Laptops & Computers</h3>
+                    <p>Discover computers and technology.</p>
+                    <div class="product-price">Explore Products</div>
+                </div>
+            </article>
+
+            <article class="product-card searchable" data-search="fashion clothes accessories">
+                <div class="product-image">👕</div>
+                <div class="product-info">
+                    <h3>Fashion</h3>
+                    <p>Discover clothing and accessories.</p>
+                    <div class="product-price">Explore Products</div>
+                </div>
+            </article>
+
+            <article class="product-card searchable" data-search="home furniture household">
+                <div class="product-image">🛋️</div>
+                <div class="product-info">
+                    <h3>Home & Living</h3>
+                    <p>Explore home and household products.</p>
+                    <div class="product-price">Explore Products</div>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="empty-message" id="productEmpty">
+            No matching products found.
+        </p>
+
+    </div>
+</section>
+
+<section class="section soft-section" id="businesses">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Business Directory</h2>
+            <p>Discover shops, companies and local businesses.</p>
+        </div>
+
+        <div class="business-grid">
+
+            <article class="business-card searchable" data-search="retail shops stores">
+                <div class="business-icon">🏪</div>
+                <h3>Retail & Shops</h3>
+                <p>Discover stores and shopping businesses.</p>
+            </article>
+
+            <article class="business-card searchable" data-search="professional companies business">
+                <div class="business-icon">🏢</div>
+                <h3>Companies</h3>
+                <p>Explore companies and professional organizations.</p>
+            </article>
+
+            <article class="business-card searchable" data-search="local small businesses">
+                <div class="business-icon">🤝</div>
+                <h3>Small Businesses</h3>
+                <p>Find local businesses and service providers.</p>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="cta">
+            <h2>Welcome to Farwa World</h2>
+            <p>
+                One platform connecting people, products,
+                services and opportunities.
+            </p>
+            <a href="#categories" class="btn btn-gold">Explore Farwa World</a>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>🌍 Farwa World</h3>
+                <p>
+                    Everything the World Needs, All in One Place.
+                    Discover a world of products, services and opportunities.
+                </p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <div class="footer-links">
+                    <a href="#categories">Categories</a>
+                    <a href="#marketplace">Marketplace</a>
+                    <a href="#businesses">Businesses</a>
+                    <a href="#services">Services</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Information</h3>
+                <div class="footer-links">
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms &
