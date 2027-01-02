@@ -1,296 +1,431 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html><html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10243a">
-
-<title>Account Access | Farwa World</title>
-
-<style>
-:root {
-    --navy:#10243a;
-    --teal:#176b87;
-    --gold:#e5ad45;
-    --text:#263748;
-    --muted:#788697;
-    --line:#e3eaf0;
-}
-
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-body {
-    min-height:100vh;
-    background:linear-gradient(135deg,#10243a,#176b87);
-    font-family:Arial,Helvetica,sans-serif;
-    display:grid;
-    place-items:center;
-    padding:20px;
-    color:var(--text);
-}
-
-.card {
-    width:100%;
-    max-width:460px;
-    background:white;
-    border-radius:20px;
-    padding:30px;
-    box-shadow:0 18px 55px #0003;
-}
-
-.logo {
-    text-align:center;
-    color:var(--navy);
-    font-size:29px;
-    font-weight:900;
-    margin-bottom:8px;
-}
-
-.logo span {
-    color:var(--gold);
-}
-
-.subtitle {
-    text-align:center;
-    color:var(--muted);
-    font-size:13px;
-    margin-bottom:25px;
-}
-
-.method-tabs {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:7px;
-    background:#edf3f6;
-    padding:5px;
-    border-radius:10px;
-    margin-bottom:20px;
-}
-
-.method-tabs button,
-.account-tabs button {
-    border:0;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.method-tabs button {
-    padding:11px 5px;
-    border-radius:7px;
-    background:transparent;
-    color:var(--muted);
-    font-size:12px;
-}
-
-.method-tabs button.active {
-    background:white;
-    color:var(--teal);
-    box-shadow:0 2px 8px #0001;
-}
-
-.account-tabs {
-    display:flex;
-    background:#f4f6f8;
-    border-radius:9px;
-    padding:4px;
-    margin-bottom:20px;
-}
-
-.account-tabs button {
-    flex:1;
-    padding:11px;
-    border-radius:7px;
-    background:transparent;
-    color:var(--muted);
-}
-
-.account-tabs button.active {
-    background:white;
-    color:var(--teal);
-    box-shadow:0 2px 8px #0001;
-}
-
-.field {
-    margin-bottom:15px;
-}
-
-label {
-    display:block;
-    font-size:13px;
-    font-weight:bold;
-    margin-bottom:7px;
-}
-
-input {
-    width:100%;
-    border:1px solid var(--line);
-    border-radius:9px;
-    padding:14px;
-    font-size:14px;
-    outline:none;
-    background:white;
-}
-
-input:focus {
-    border-color:var(--teal);
-    box-shadow:0 0 0 3px #176b8718;
-}
-
-.primary-button {
-    width:100%;
-    border:0;
-    background:var(--gold);
-    color:var(--navy);
-    border-radius:9px;
-    padding:14px;
-    font-weight:900;
-    font-size:15px;
-    cursor:pointer;
-    margin-top:5px;
-}
-
-.primary-button:disabled,
-.google-button:disabled {
-    opacity:.6;
-    cursor:wait;
-}
-
-.google-button {
-    width:100%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:11px;
-    padding:13px;
-    border:1px solid var(--line);
-    background:white;
-    color:var(--text);
-    border-radius:9px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-bottom:15px;
-}
-
-.google-button:hover {
-    background:#f8fafc;
-}
-
-.google-icon {
-    font-size:19px;
-    font-weight:bold;
-    color:#4285f4;
-}
-
-.message {
-    display:none;
-    padding:12px;
-    border-radius:8px;
-    margin-bottom:15px;
-    font-size:13px;
-    line-height:1.6;
-    overflow-wrap:anywhere;
-}
-
-.message.show {
-    display:block;
-}
-
-.message.error {
-    background:#fff0f0;
-    color:#a52b36;
-}
-
-.message.success {
-    background:#eaf8f0;
-    color:#176b48;
-}
-
-.forgot {
-    display:block;
-    text-align:center;
-    margin-top:15px;
-    color:var(--teal);
-    font-size:13px;
-    cursor:pointer;
-    border:0;
-    background:none;
-    width:100%;
-}
-
-.back {
-    display:block;
-    text-align:center;
-    margin-top:22px;
-    color:var(--muted);
-    font-size:13px;
-    text-decoration:none;
-}
-
-.hidden {
-    display:none!important;
-}
-
-.note {
-    color:var(--muted);
-    font-size:12px;
-    line-height:1.6;
-    margin:10px 0 15px;
-}
-
-@media(max-width:420px) {
-    .card {
-        padding:23px 18px;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243a">
+    <meta name="description" content="Sign in or create your Farwa World account.">
+    <title>Account Access | Farwa World</title><style>
+    :root {
+        --navy: #10243a;
+        --teal: #176b87;
+        --gold: #e5ad45;
+        --text: #263748;
+        --muted: #788697;
+        --line: #e3eaf0;
+        --success: #176b48;
+        --danger: #a52b36;
+        --surface: #f5f8fa;
+        --shadow: 0 22px 65px rgba(0,0,0,.22);
     }
 
-    .logo {
-        font-size:25px;
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
     }
-}
+
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 22px;
+        display: grid;
+        place-items: center;
+        background:
+            radial-gradient(circle at 15% 15%, #176b8760, transparent 35%),
+            radial-gradient(circle at 85% 85%, #e5ad4525, transparent 35%),
+            linear-gradient(135deg, #10243a, #176b87);
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+    }
+
+    button, input {
+        font: inherit;
+    }
+
+    button {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 465px;
+        background: #fff;
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .brand {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    .brand-logo {
+        font-size: 30px;
+        font-weight: 900;
+        color: var(--navy);
+        letter-spacing: -.8px;
+    }
+
+    .brand-logo span {
+        color: var(--gold);
+    }
+
+    .brand-subtitle {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    .brand-badge {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 6px 12px;
+        border-radius: 30px;
+        background: #f4f7f9;
+        color: var(--teal);
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .method-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding: 5px;
+        background: #edf3f6;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+
+    .method-tabs button,
+    .account-tabs button {
+        border: 0;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .method-tabs button {
+        padding: 12px 5px;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .method-tabs button.active {
+        background: #fff;
+        color: var(--teal);
+        box-shadow: 0 2px 8px #0001;
+    }
+
+    .account-tabs {
+        display: flex;
+        padding: 4px;
+        background: var(--surface);
+        border-radius: 10px;
+        margin-bottom: 21px;
+    }
+
+    .account-tabs button {
+        flex: 1;
+        padding: 12px 8px;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .account-tabs button.active {
+        background: white;
+        color: var(--teal);
+        box-shadow: 0 2px 8px #0001;
+    }
+
+    .section-heading {
+        color: var(--navy);
+        font-size: 19px;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .section-description {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .field {
+        margin-bottom: 16px;
+    }
+
+    .field label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: bold;
+        color: var(--text);
+    }
+
+    .input-wrap {
+        position: relative;
+    }
+
+    .input-wrap input {
+        width: 100%;
+        min-height: 48px;
+        padding: 13px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--text);
+        font-size: 14px;
+        outline: none;
+        transition: .2s;
+    }
+
+    .input-wrap input:focus {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px #176b8718;
+    }
+
+    .password-input {
+        padding-right: 72px !important;
+    }
+
+    .toggle-password {
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        transform: translateY(-50%);
+        border: 0;
+        background: transparent;
+        color: var(--teal);
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .primary-button {
+        width: 100%;
+        min-height: 49px;
+        border: 0;
+        border-radius: 10px;
+        margin-top: 5px;
+        background: var(--gold);
+        color: var(--navy);
+        font-weight: 900;
+        font-size: 14px;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .primary-button:hover {
+        filter: brightness(.96);
+        transform: translateY(-1px);
+    }
+
+    .primary-button:disabled,
+    .google-button:disabled {
+        opacity: .6;
+        cursor: wait;
+        transform: none;
+    }
+
+    .google-button {
+        width: 100%;
+        min-height: 49px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--text);
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .google-button:hover {
+        background: var(--surface);
+    }
+
+    .google-icon {
+        font-size: 20px;
+        font-weight: 900;
+        color: #4285f4;
+    }
+
+    .forgot-button,
+    .secondary-button {
+        display: block;
+        width: 100%;
+        margin-top: 16px;
+        border: 0;
+        background: transparent;
+        color: var(--teal);
+        text-align: center;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .secondary-button {
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+    }
+
+    .message {
+        display: none;
+        padding: 12px 13px;
+        margin-bottom: 17px;
+        border-radius: 9px;
+        font-size: 13px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .message.show {
+        display: block;
+    }
+
+    .message.error {
+        background: #fff0f0;
+        color: var(--danger);
+    }
+
+    .message.success {
+        background: #eaf8f0;
+        color: var(--success);
+    }
+
+    .message.info {
+        background: #edf6fb;
+        color: var(--teal);
+    }
+
+    .note {
+        margin: 10px 0 17px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 18px 0;
+        color: #a0aab4;
+        font-size: 11px;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: var(--line);
+    }
+
+    .back-link {
+        display: block;
+        margin-top: 23px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        color: var(--teal);
+    }
+
+    .security-note {
+        text-align: center;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 20px;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .loading-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 5px;
+        border-radius: 50%;
+        background: currentColor;
+        animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+        from { opacity: .3; }
+        to { opacity: 1; }
+    }
+
+    @media (max-width: 440px) {
+        body {
+            padding: 12px;
+        }
+
+        .auth-card {
+            padding: 24px 19px;
+            border-radius: 17px;
+        }
+
+        .brand-logo {
+            font-size: 26px;
+        }
+
+        .method-tabs button {
+            font-size: 11px;
+        }
+    }
 </style>
-</head>
 
-<body>
+</head><body><main class="auth-card"><header class="brand">
+    <div class="brand-logo">🌍 Farwa <span>World</span></div>
+    <p class="brand-subtitle">One World, Every Need.</p>
+    <span class="brand-badge">YOUR ACCOUNT • YOUR WORLD</span>
+</header>
 
-<main class="card">
+<nav class="method-tabs" id="methodTabs" aria-label="Login methods">
+    <button type="button" class="active" data-method="email">Email</button>
+    <button type="button" data-method="phone">Phone OTP</button>
+    <button type="button" data-method="google">Google</button>
+</nav>
 
-    <div class="logo">
-        🌍 Farwa <span>World</span>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+
+<!-- EMAIL AUTHENTICATION -->
+
+<section id="emailPanel">
+
+    <div class="account-tabs">
+        <button type="button" id="loginTab" class="active">Login</button>
+        <button type="button" id="signupTab">Create Account</button>
     </div>
 
-    <p class="subtitle">One World, Every Need.</p>
+    <h2 class="section-heading" id="emailHeading">Welcome Back</h2>
+    <p class="section-description" id="emailDescription">
+        Sign in to continue to Farwa World.
+    </p>
 
-    <div class="method-tabs" id="methodTabs">
-        <button type="button" class="active" data-method="email">Email</button>
-        <button type="button" data-method="phone">Phone OTP</button>
-        <button type="button" data-method="google">Google</button>
-    </div>
+    <form id="emailForm">
 
-    <div id="message" class="message" role="status" aria-live="polite"></div>
-
-
-    <!-- EMAIL LOGIN AND SIGNUP -->
-
-    <section id="emailPanel">
-
-        <div class="account-tabs">
-            <button type="button" id="loginTab" class="active">
-                Login
-            </button>
-
-            <button type="button" id="signupTab">
-                Create Account
-            </button>
-        </div>
-
-        <form id="emailForm">
-
-            <div class="field hidden" id="nameField">
-                <label for="fullName">Full Name</label>
-
+        <div class="field hidden" id="nameField">
+            <label for="fullName">Full Name</label>
+            <div class="input-wrap">
                 <input
                     id="fullName"
                     type="text"
@@ -299,10 +434,11 @@ input:focus {
                     placeholder="Enter your full name"
                 >
             </div>
+        </div>
 
-            <div class="field">
-                <label for="email">Email Address</label>
-
+        <div class="field">
+            <label for="email">Email Address</label>
+            <div class="input-wrap">
                 <input
                     id="email"
                     type="email"
@@ -312,46 +448,54 @@ input:focus {
                     placeholder="you@example.com"
                 >
             </div>
+        </div>
 
-            <div class="field">
-                <label for="password">Password</label>
-
+        <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
                 <input
                     id="password"
+                    class="password-input"
                     type="password"
                     autocomplete="current-password"
                     minlength="8"
                     required
                     placeholder="At least 8 characters"
                 >
+                <button
+                    class="toggle-password"
+                    type="button"
+                    data-target="password"
+                >Show</button>
             </div>
+        </div>
 
-            <button
-                class="primary-button"
-                id="emailSubmit"
-                type="submit"
-            >
-                Login
-            </button>
-
-        </form>
-
-        <button type="button" class="forgot" id="forgotButton">
-            Forgot your password?
+        <button class="primary-button" id="emailSubmit" type="submit">
+            Login
         </button>
 
-    </section>
+    </form>
 
+    <button type="button" class="forgot-button" id="forgotButton">
+        Forgot your password?
+    </button>
 
-    <!-- PHONE OTP -->
+</section>
 
-    <section id="phonePanel" class="hidden">
+<!-- PHONE OTP -->
 
-        <form id="phoneForm">
+<section id="phonePanel" class="hidden">
 
-            <div class="field">
-                <label for="phoneNumber">Mobile Number</label>
+    <h2 class="section-heading">Phone Verification</h2>
+    <p class="section-description">
+        Verify your mobile number to access your account.
+    </p>
 
+    <form id="phoneForm">
+
+        <div class="field">
+            <label for="phoneNumber">Mobile Number</label>
+            <div class="input-wrap">
                 <input
                     id="phoneNumber"
                     type="tel"
@@ -361,148 +505,176 @@ input:focus {
                     required
                 >
             </div>
+        </div>
 
-            <p class="note">
-                Enter your complete phone number with country code.
-                Example: +964XXXXXXXXXX
-            </p>
+        <p class="note">
+            Enter your full international phone number, including country code.
+        </p>
 
-            <button
-                class="primary-button"
-                id="sendOtpButton"
-                type="submit"
-            >
-                Send Verification Code
-            </button>
+        <button class="primary-button" id="sendOtpButton" type="submit">
+            Send Verification Code
+        </button>
 
-        </form>
+    </form>
 
-        <form id="verifyForm" class="hidden">
+    <form id="verifyForm" class="hidden">
 
-            <div class="field">
-                <label for="otpCode">Verification Code</label>
-
+        <div class="field">
+            <label for="otpCode">SMS Verification Code</label>
+            <div class="input-wrap">
                 <input
                     id="otpCode"
                     type="text"
                     inputmode="numeric"
                     autocomplete="one-time-code"
                     maxlength="10"
-                    placeholder="Enter the SMS code"
                     required
+                    placeholder="Enter verification code"
                 >
             </div>
+        </div>
 
-            <button
-                class="primary-button"
-                id="verifyOtpButton"
-                type="submit"
-            >
-                Verify &amp; Login
-            </button>
-
-            <button
-                type="button"
-                class="forgot"
-                id="changePhoneButton"
-            >
-                Change phone number
-            </button>
-
-        </form>
-
-    </section>
-
-
-    <!-- GOOGLE LOGIN -->
-
-    <section id="googlePanel" class="hidden">
-
-        <p class="note" style="text-align:center">
-            Continue securely using your Google account.
-        </p>
-
-        <button
-            type="button"
-            class="google-button"
-            id="googleButton"
-        >
-            <span class="google-icon">G</span>
-            Continue with Google
+        <button class="primary-button" id="verifyOtpButton" type="submit">
+            Verify &amp; Login
         </button>
 
-    </section>
+        <button type="button" class="secondary-button" id="changePhoneButton">
+            Change Phone Number
+        </button>
 
+    </form>
 
-    <!-- PASSWORD RECOVERY -->
+</section>
 
-    <section id="recoveryPanel" class="hidden">
+<!-- GOOGLE AUTHENTICATION -->
 
-        <h3 style="margin-bottom:12px">
-            Create a New Password
-        </h3>
+<section id="googlePanel" class="hidden">
 
-        <p class="note">
-            Enter a new password for your Farwa World account.
-        </p>
+    <h2 class="section-heading">Continue with Google</h2>
 
-        <form id="recoveryForm">
+    <p class="section-description">
+        Use your Google account to securely access Farwa World.
+    </p>
 
-            <div class="field">
-                <label for="newPassword">New Password</label>
+    <button type="button" class="google-button" id="googleButton">
+        <span class="google-icon">G</span>
+        Continue with Google
+    </button>
 
+    <p class="note">
+        Google authentication must be enabled in the Supabase project.
+    </p>
+
+</section>
+
+<!-- PASSWORD RECOVERY -->
+
+<section id="recoveryPanel" class="hidden">
+
+    <h2 class="section-heading">Reset Your Password</h2>
+
+    <p class="section-description">
+        Enter your registered email to receive a password recovery link.
+    </p>
+
+    <form id="forgotForm">
+
+        <div class="field">
+            <label for="recoveryEmail">Email Address</label>
+            <div class="input-wrap">
+                <input
+                    id="recoveryEmail"
+                    type="email"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                    placeholder="you@example.com"
+                >
+            </div>
+        </div>
+
+        <button class="primary-button" id="forgotSubmit" type="submit">
+            Send Recovery Email
+        </button>
+
+    </form>
+
+    <button type="button" class="secondary-button" id="backToLogin">
+        Back to Login
+    </button>
+
+</section>
+
+<!-- NEW PASSWORD -->
+
+<section id="newPasswordPanel" class="hidden">
+
+    <h2 class="section-heading">Create New Password</h2>
+
+    <p class="section-description">
+        Choose a new password for your Farwa World account.
+    </p>
+
+    <form id="newPasswordForm">
+
+        <div class="field">
+            <label for="newPassword">New Password</label>
+            <div class="input-wrap">
                 <input
                     id="newPassword"
+                    class="password-input"
                     type="password"
                     minlength="8"
                     autocomplete="new-password"
                     required
                     placeholder="At least 8 characters"
                 >
+                <button
+                    class="toggle-password"
+                    type="button"
+                    data-target="newPassword"
+                >Show</button>
             </div>
+        </div>
 
-            <div class="field">
-                <label for="confirmPassword">
-                    Confirm New Password
-                </label>
-
+        <div class="field">
+            <label for="confirmPassword">Confirm New Password</label>
+            <div class="input-wrap">
                 <input
                     id="confirmPassword"
+                    class="password-input"
                     type="password"
                     minlength="8"
                     autocomplete="new-password"
                     required
                     placeholder="Enter password again"
                 >
+                <button
+                    class="toggle-password"
+                    type="button"
+                    data-target="confirmPassword"
+                >Show</button>
             </div>
+        </div>
 
-            <button
-                class="primary-button"
-                id="recoverySubmit"
-                type="submit"
-            >
-                Update Password
-            </button>
+        <button class="primary-button" id="newPasswordSubmit" type="submit">
+            Update Password
+        </button>
 
-        </form>
+    </form>
 
-    </section>
+</section>
 
+<a href="index.html" class="back-link">
+    ← Back to Farwa World
+</a>
 
-    <a href="index.html" class="back">
-        ← Back to Farwa World
-    </a>
+<p class="security-note">
+    Your account security matters.<br>
+    Farwa World — One World, Every Need.
+</p>
 
-</main>
-
-
-<!-- SUPABASE CONNECTION -->
-
-<script src="js/config.js"></script>
-<script src="supabase-client.js"></script>
-
-
-<script>
+</main><!-- APPLICATION CONNECTIONS --><script src="js/config.js"></script><script src="supabase-client.js"></script><script src="js/auth.js"></script><script>
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -511,60 +683,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const message = $("message");
 
-    const methodButtons =
-        document.querySelectorAll("[data-method]");
+    const panels = {
+        email: $("emailPanel"),
+        phone: $("phonePanel"),
+        google: $("googlePanel"),
+        recovery: $("recoveryPanel"),
+        newPassword: $("newPasswordPanel")
+    };
 
-    const emailPanel = $("emailPanel");
-    const phonePanel = $("phonePanel");
-    const googlePanel = $("googlePanel");
-    const recoveryPanel = $("recoveryPanel");
+    const methodTabs = $("methodTabs");
 
-    const emailForm = $("emailForm");
-    const phoneForm = $("phoneForm");
-    const verifyForm = $("verifyForm");
-    const recoveryForm = $("recoveryForm");
-
-    const loginTab = $("loginTab");
-    const signupTab = $("signupTab");
-
-    const nameField = $("nameField");
-    const fullName = $("fullName");
-
-    const email = $("email");
-    const password = $("password");
-
-    const emailSubmit = $("emailSubmit");
-    const sendOtpButton = $("sendOtpButton");
-    const verifyOtpButton = $("verifyOtpButton");
-    const googleButton = $("googleButton");
-    const recoverySubmit = $("recoverySubmit");
-
-    const phoneNumber = $("phoneNumber");
-    const otpCode = $("otpCode");
-
-    const forgotButton = $("forgotButton");
-    const changePhoneButton = $("changePhoneButton");
-
-    let mode = "login";
+    let accountMode = "login";
     let pendingPhone = "";
+    let recoveryMode = false;
+
+    const buttons = {
+        email: $("emailSubmit"),
+        sendOtp: $("sendOtpButton"),
+        verifyOtp: $("verifyOtpButton"),
+        google: $("googleButton"),
+        forgot: $("forgotSubmit"),
+        newPassword: $("newPasswordSubmit")
+    };
 
 
-    // MESSAGE
+    // MESSAGE HANDLING
 
     function showMessage(text, type = "error") {
+
         message.textContent = text;
         message.className = "message show " + type;
+
     }
 
     function clearMessage() {
+
         message.textContent = "";
         message.className = "message";
+
     }
 
 
-    // LOADING BUTTON
+    // LOADING HANDLING
 
-    function setLoading(button, loading, loadingText) {
+    function setLoading(button, loading, text) {
 
         if (loading) {
 
@@ -574,21 +736,27 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             button.disabled = true;
-            button.textContent = loadingText || "Please wait...";
+            button.innerHTML =
+                '<span class="loading-dot"></span>' +
+                (text || "Please wait...");
 
         } else {
 
             button.disabled = false;
 
             if (button.dataset.originalText) {
-                button.textContent = button.dataset.originalText;
+                button.textContent =
+                    button.dataset.originalText;
+
                 delete button.dataset.originalText;
             }
+
         }
+
     }
 
 
-    // SAFE REDIRECT
+    // SAFE INTERNAL REDIRECT
 
     function getSafeReturnPath() {
 
@@ -623,7 +791,9 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
 
             return "marketplace.html";
+
         }
+
     }
 
 
@@ -634,50 +804,31 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // DATABASE
+    // PANEL MANAGEMENT
 
-    async function getDatabase() {
-
-        if (
-            !window.FARWA_DB ||
-            typeof window.FARWA_DB.getClient !== "function"
-        ) {
-
-            throw new Error(
-                "Account service is unavailable. Please check Supabase configuration."
-            );
-        }
-
-        return await window.FARWA_DB.getClient();
-    }
-
-
-    // SWITCH LOGIN METHOD
-
-    function switchMethod(method) {
+    function showPanel(name) {
 
         clearMessage();
 
-        emailPanel.classList.toggle(
+        Object.values(panels).forEach(panel => {
+            panel.classList.add("hidden");
+        });
+
+        panels[name].classList.remove("hidden");
+
+        methodTabs.classList.toggle(
             "hidden",
-            method !== "email"
+            name === "recovery" || name === "newPassword"
         );
 
-        phonePanel.classList.toggle(
-            "hidden",
-            method !== "phone"
-        );
+    }
 
-        googlePanel.classList.toggle(
-            "hidden",
-            method !== "google"
-        );
 
-        recoveryPanel.classList.add("hidden");
+    function switchMethod(method) {
 
-        $("methodTabs").classList.remove("hidden");
+        showPanel(method);
 
-        methodButtons.forEach(button => {
+        document.querySelectorAll("[data-method]").forEach(button => {
 
             button.classList.toggle(
                 "active",
@@ -685,274 +836,25 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
         });
+
     }
 
 
-    methodButtons.forEach(button => {
+    document.querySelectorAll("[data-method]").forEach(button => {
 
         button.addEventListener("click", () => {
-
             switchMethod(button.dataset.method);
-
         });
 
     });
 
 
-    // LOGIN OR SIGNUP MODE
+    // PASSWORD VISIBILITY
 
-    function setAccountMode(newMode) {
+    document.querySelectorAll("[data-target]").forEach(button => {
 
-        mode = newMode;
+        button.addEventListener("click", () => {
 
-        clearMessage();
+            const input = $(button.dataset.target);
 
-        const signup = mode === "signup";
-
-        nameField.classList.toggle(
-            "hidden",
-            !signup
-        );
-
-        fullName.required = signup;
-
-        loginTab.classList.toggle(
-            "active",
-            !signup
-        );
-
-        signupTab.classList.toggle(
-            "active",
-            signup
-        );
-
-        emailSubmit.textContent = signup
-            ? "Create Account"
-            : "Login";
-
-        password.autocomplete = signup
-            ? "new-password"
-            : "current-password";
-
-        forgotButton.classList.toggle(
-            "hidden",
-            signup
-        );
-    }
-
-
-    loginTab.addEventListener("click", () => {
-        setAccountMode("login");
-    });
-
-    signupTab.addEventListener("click", () => {
-        setAccountMode("signup");
-    });
-
-
-    // CHECK EXISTING SESSION
-
-    async function checkExistingSession() {
-
-        const db = await getDatabase();
-
-        const { data, error } =
-            await db.auth.getSession();
-
-        if (error) throw error;
-
-        if (data.session) {
-            redirectAfterLogin();
-        }
-    }
-
-
-    // EMAIL LOGIN AND SIGNUP
-
-    emailForm.addEventListener("submit", async event => {
-
-        event.preventDefault();
-
-        clearMessage();
-
-        const userEmail = email.value.trim();
-        const userPassword = password.value;
-        const name = fullName.value.trim();
-
-        if (mode === "signup" && !name) {
-
-            showMessage("Please enter your full name.");
-
-            return;
-        }
-
-        if (userPassword.length < 8) {
-
-            showMessage(
-                "Password must contain at least 8 characters."
-            );
-
-            return;
-        }
-
-        setLoading(
-            emailSubmit,
-            true,
-            "Please wait..."
-        );
-
-        try {
-
-            const db = await getDatabase();
-
-            if (mode === "signup") {
-
-                const { data, error } =
-                    await db.auth.signUp({
-
-                        email: userEmail,
-
-                        password: userPassword,
-
-                        options: {
-                            data: {
-                                full_name: name
-                            },
-
-                            emailRedirectTo:
-                                window.location.origin +
-                                window.location.pathname
-                        }
-
-                    });
-
-                if (error) throw error;
-
-                if (data.session) {
-
-                    showMessage(
-                        "Your account has been created successfully.",
-                        "success"
-                    );
-
-                    setTimeout(
-                        redirectAfterLogin,
-                        1000
-                    );
-
-                } else {
-
-                    showMessage(
-                        "Registration received. Please confirm your email, then log in.",
-                        "success"
-                    );
-                }
-
-            } else {
-
-                const { data, error } =
-                    await db.auth.signInWithPassword({
-
-                        email: userEmail,
-
-                        password: userPassword
-
-                    });
-
-                if (error) throw error;
-
-                if (!data.session) {
-
-                    throw new Error(
-                        "Login session could not be created."
-                    );
-                }
-
-                showMessage(
-                    "Login successful. Opening marketplace...",
-                    "success"
-                );
-
-                setTimeout(
-                    redirectAfterLogin,
-                    700
-                );
-            }
-
-        } catch (error) {
-
-            console.error(
-                "Email authentication failed:",
-                error
-            );
-
-            let errorText =
-                error.message || "Account operation failed.";
-
-            const lower = errorText.toLowerCase();
-
-            if (
-                lower.includes("invalid login credentials")
-            ) {
-
-                errorText =
-                    "Email or password is incorrect.";
-
-            } else if (
-                lower.includes("user already registered")
-            ) {
-
-                errorText =
-                    "This email already has an account. Please login.";
-
-            } else if (
-                lower.includes("email not confirmed")
-            ) {
-
-                errorText =
-                    "Please confirm your email before logging in.";
-            }
-
-            showMessage(errorText);
-
-        } finally {
-
-            setLoading(emailSubmit, false);
-
-            emailSubmit.textContent =
-                mode === "signup"
-                    ? "Create Account"
-                    : "Login";
-        }
-
-    });
-
-
-    // GOOGLE LOGIN
-
-    googleButton.addEventListener("click", async () => {
-
-        clearMessage();
-
-        setLoading(
-            googleButton,
-            true,
-            "Connecting to Google..."
-        );
-
-        try {
-
-            const db = await getDatabase();
-
-            const redirectTo =
-                window.location.origin +
-                window.location.pathname;
-
-            const { error } =
-                await db.auth.signInWithOAuth({
-
-                    provider: "google",
-
-                    options: {
-                        redirectTo
-       
+           
