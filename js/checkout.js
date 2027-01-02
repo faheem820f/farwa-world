@@ -1,441 +1,495 @@
 /* =========================================================
-FARWA WORLD — SECURE CHECKOUT ENGINE
+FARWA WORLD — SECURE MARKETPLACE CHECKOUT
 File: js/checkout.js
-Version: 1.0.0
+Version: 2.0.0
+
+Database RPC:
+fw_create_marketplace_order(
+p_customer_name,
+p_customer_phone,
+p_customer_email,
+p_country,
+p_city,
+p_postal_code,
+p_delivery_address,
+p_delivery_notes
+)
 ========================================================= */
 
 (() => {
 "use strict";
 
-const CONFIG = {
-    cartTable: "fw_marketplace_cart",
-    productsTable: "fw_marketplace_products",
-    orderFunction: "fw_create_marketplace_order",
-    currencyFallback: "USD"
-};
+const CART_TABLE = "fw_marketplace_cart";
+const PRODUCT_TABLE = "fw_marketplace_products";
 
-const state = {
-    client: null,
-    user: null,
-    cart: [],
-    submitting: false
-};
+const $ = selector => document.querySelector(selector);
 
-const $ = (selector) => document.querySelector(selector);
-
-const money = (amount, currency = CONFIG.currencyFallback) => {
-    const value = Number(amount || 0);
-
-    try {
-        return new Intl.NumberFormat(undefined, {
-            style: "currency",
-            currency: currency
-        }).format(value);
-    } catch {
-        return `${currency} ${value.toFixed(2)}`;
-    }
-};
-
-const escapeHTML = (value) => {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
-};
-
-function notify(message, type = "info") {
-    if (typeof window.toast === "function") {
-        window.toast(message, type);
-        return;
-    }
-
-    const box = document.createElement("div");
-
-    box.textContent = message;
-    box.setAttribute("role", "status");
-
-    Object.assign(box.style, {
-        position: "fixed",
-        bottom: "22px",
-        left: "50%",
-        transform: "translateX(-50%)",
-        zIndex: "99999",
-        padding: "13px 20px",
-        borderRadius: "12px",
-        background: type === "error" ? "#991b1b" : "#10243a",
-        color: "#fff",
-        fontSize: "14px",
-        maxWidth: "90%",
-        textAlign: "center",
-        boxShadow: "0 8px 25px rgba(0,0,0,.2)"
-    });
-
-    document.body.appendChild(box);
-
-    setTimeout(() => box.remove(), 3500);
-}
+let db = null;
+let cartItems = [];
+let submitting = false;
 
 function getClient() {
-    if (!window.FARWA_DB ||
-        typeof window.FARWA_DB.getClient !== "function") {
-        throw new Error("Supabase client is not available.");
-    }
-
-    return window.FARWA_DB.getClient();
+if (!window.FARWA_DB ||
+typeof window.FARWA_DB.getClient !== "function") {
+throw new Error("Supabase client دستیاب نہیں۔");
 }
 
-async function initialize() {
-    try {
-        state.client = getClient();
+return window.FARWA_DB.getClient();
 
-        const { data, error } =
-            await state.client.auth.getUser();
-
-        if (error || !data?.user) {
-            notify("Please sign in before checkout.", "error");
-
-            setTimeout(() => {
-                window.location.href = "auth.html?redirect=checkout.html";
-            }, 1200);
-
-            return;
-        }
-
-        state.user = data.user;
-
-        await loadCart();
-        renderCart();
-
-        bindEvents();
-
-    } catch (error) {
-        console.error("Checkout initialization:", error);
-        notify(error.message || "Checkout could not load.", "error");
-    }
 }
 
-async function loadCart() {
-    const { data, error } = await state.client
-        .from(CONFIG.cartTable)
-        .select("id, user_id, product_id, quantity")
-        .eq("user_id", state.user.id);
+function escapeHTML(value) {
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&": "&",
+"<": "<",
+">": ">",
+'"': """,
+"'": "'"
+})[char]);
+}
 
-    if (error) {
-        throw new Error("Unable to load your shopping cart.");
-    }
+function money(value, currency = "USD") {
+try {
+return new Intl.NumberFormat(undefined, {
+style: "currency",
+currency: currency || "USD",
+maximumFractionDigits: 2
+}).format(Number(value || 0));
+} catch {
+return "${currency} ${Number(value || 0).toFixed(2)}";
+}
+}
 
-    if (!data || data.length === 0) {
-        state.cart = [];
-        renderCart();
+function setText(selector, value) {
+const element = $(selector);
+if (element) element.textContent = value ?? "";
+}
 
-        notify("Your shopping cart is empty.", "error");
-        return;
-    }
+function showMessage(message, type = "error") {
+let box = $("#checkoutMessage");
 
-    const productIds = data.map(item => item.product_id);
+if (!box) {
+  box = document.createElement("div");
+  box.id = "checkoutMessage";
+  box.setAttribute("role", "alert");
 
-    const { data: products, error: productError } =
-        await state.client
-            .from(CONFIG.productsTable)
-            .select("id, name, price, currency, stock, status, image_url, delivery_fee")
-            .in("id", productIds);
+  const form = $("#checkoutForm");
+  if (form) form.prepend(box);
+  else document.body.prepend(box);
+}
 
-    if (productError) {
-        throw new Error("Unable to load product information.");
-    }
+box.textContent = message;
+box.style.cssText = `
+  display:block;
+  padding:13px 15px;
+  margin:12px 0;
+  border-radius:10px;
+  font-size:14px;
+  background:${type === "success" ? "#e8f7ef" : "#fff0f0"};
+  color:${type === "success" ? "#21865b" : "#c43d3d"};
+`;
 
-    state.cart = data.map(item => {
-        const product = products.find(
-            p => p.id === item.product_id
-        );
+box.scrollIntoView({ behavior: "smooth", block: "center" });
 
-        return {
-            ...item,
-            product: product || null
-        };
+}
+
+function hideMessage() {
+const box = $("#checkoutMessage");
+if (box) box.style.display = "none";
+}
+
+function fieldValue(id) {
+return $("#${id}")?.value?.trim() || "";
+}
+
+function calculateTotals() {
+const products = cartItems.filter(row =>
+row.product && row.product.status === "active"
+);
+
+const subtotal = products.reduce((sum, row) =>
+  sum + Number(row.product.price || 0) * Number(row.quantity || 0), 0
+);
+
+const delivery = products.reduce((sum, row) =>
+  sum + Number(row.product.delivery_fee || 0), 0
+);
+
+const currencies = [
+  ...new Set(products.map(row => row.product.currency || "USD"))
+];
+
+return {
+  products,
+  subtotal,
+  delivery,
+  total: subtotal + delivery,
+  currency: currencies[0] || "USD",
+  mixedCurrencies: currencies.length > 1
+};
+
+}
+
+async function loadCheckout() {
+const loading = $("#cartItems");
+
+if (loading) loading.textContent = "Loading your order...";
+
+try {
+  db = await getClient();
+
+  const { data: authData, error: authError } =
+    await db.auth.getUser();
+
+  if (authError) throw authError;
+
+  const user = authData?.user;
+
+  if (!user) {
+    showMessage("Checkout کے لیے پہلے اپنے اکاؤنٹ میں لاگ اِن کریں۔");
+    setTimeout(() => {
+      window.location.href =
+        "auth.html?redirect=" + encodeURIComponent("checkout.html");
+    }, 1200);
+    return;
+  }
+
+  if ($("#email") && !$("#email").value) {
+    $("#email").value = user.email || "";
+  }
+
+  const { data: rows, error: cartError } = await db
+    .from(CART_TABLE)
+    .select("id,product_id,quantity,user_id")
+    .eq("user_id", user.id);
+
+  if (cartError) throw cartError;
+
+  if (!rows || rows.length === 0) {
+    cartItems = [];
+    renderEmptyCart();
+    return;
+  }
+
+  const productIds = [...new Set(rows.map(row => row.product_id))];
+
+  const { data: products, error: productError } = await db
+    .from(PRODUCT_TABLE)
+    .select("id,name,price,currency,image_url,stock,status,delivery_fee")
+    .in("id", productIds);
+
+  if (productError) throw productError;
+
+  const productMap = new Map(
+    (products || []).map(product => [product.id, product])
+  );
+
+  cartItems = rows.map(row => ({
+    ...row,
+    product: productMap.get(row.product_id) || null
+  }));
+
+  renderOrderSummary();
+
+} catch (error) {
+  console.error("Checkout load error:", error);
+  showMessage(error.message || "Checkout لوڈ نہیں ہو سکا۔");
+  if (loading) loading.textContent = "Order information unavailable.";
+}
+
+}
+
+function renderEmptyCart() {
+const container = $("#cartItems");
+
+if (container) {
+  container.innerHTML = `
+    <div class="checkout-empty">
+      <h3>Your cart is empty</h3>
+      <p>Checkout کے لیے پہلے Marketplace سے پروڈکٹس منتخب کریں۔</p>
+      <a href="marketplace.html">Explore Marketplace</a>
+    </div>
+  `;
+}
+
+const button = $("#confirmBtn");
+if (button) button.disabled = true;
+
+const form = $("#checkoutForm");
+if (form) {
+  form.querySelectorAll("input, select, textarea, button")
+    .forEach(element => {
+      if (element.id !== "confirmBtn") element.disabled = true;
     });
 }
 
-function getTotals() {
-    let subtotal = 0;
-    let delivery = 0;
-    let currency = null;
-
-    state.cart.forEach(item => {
-        if (!item.product) return;
-
-        const product = item.product;
-
-        subtotal += Number(product.price) * Number(item.quantity);
-        delivery += Number(product.delivery_fee || 0);
-
-        currency = currency || product.currency;
-    });
-
-    return {
-        subtotal,
-        delivery,
-        total: subtotal + delivery,
-        currency: currency || CONFIG.currencyFallback
-    };
 }
 
-function renderCart() {
-    const container = $("#cartItems");
+function renderOrderSummary() {
+const container = $("#cartItems");
+if (!container) return;
 
-    if (!container) return;
+const totals = calculateTotals();
 
-    if (!state.cart.length) {
-        container.innerHTML =
-            '<p class="checkout-empty">Your cart is empty.</p>';
-        updateSummary();
-        return;
-    }
+container.innerHTML = cartItems.map(row => {
+  const product = row.product;
 
-    container.innerHTML = state.cart.map(item => {
-        const product = item.product;
+  if (!product || product.status !== "active") {
+    return `
+      <div class="checkout-item">
+        <strong>Unavailable product</strong>
+        <p>This product is no longer available.</p>
+      </div>
+    `;
+  }
 
-        if (!product) {
-            return `
-                <div class="checkout-item">
-                    Product unavailable
-                </div>
-            `;
-        }
+  const quantity = Number(row.quantity || 1);
 
-        return `
-            <div class="checkout-item">
-                <div class="checkout-item-info">
-                    <strong>${escapeHTML(product.name)}</strong>
-                    <span>Quantity: ${Number(item.quantity)}</span>
-                </div>
+  return `
+    <div class="checkout-item">
+      <div class="checkout-item-info">
+        <strong>${escapeHTML(product.name)}</strong>
+        <span>Quantity: ${quantity}</span>
+      </div>
+      <strong>
+        ${escapeHTML(money(
+          Number(product.price) * quantity,
+          product.currency
+        ))}
+      </strong>
+    </div>
+  `;
+}).join("");
 
-                <strong>
-                    ${money(
-                        Number(product.price) * Number(item.quantity),
-                        product.currency
-                    )}
-                </strong>
-            </div>
-        `;
-    }).join("");
+setText("#subtotal", money(totals.subtotal, totals.currency));
+setText("#shipping", money(totals.delivery, totals.currency));
+setText("#grandTotal", money(totals.total, totals.currency));
 
-    updateSummary();
+const invalidProduct = cartItems.some(row =>
+  !row.product ||
+  row.product.status !== "active" ||
+  Number(row.product.stock || 0) < Number(row.quantity || 0)
+);
+
+const button = $("#confirmBtn");
+
+if (button) {
+  button.disabled =
+    cartItems.length === 0 ||
+    invalidProduct ||
+    totals.mixedCurrencies;
 }
 
-function updateSummary() {
-    const totals = getTotals();
-
-    const subtotal = $("#subtotal");
-    const shipping = $("#shipping");
-    const grandTotal = $("#grandTotal");
-
-    if (subtotal) {
-        subtotal.textContent = money(
-            totals.subtotal,
-            totals.currency
-        );
-    }
-
-    if (shipping) {
-        shipping.textContent = money(
-            totals.delivery,
-            totals.currency
-        );
-    }
-
-    if (grandTotal) {
-        grandTotal.textContent = money(
-            totals.total,
-            totals.currency
-        );
-    }
+if (totals.mixedCurrencies) {
+  showMessage("مختلف کرنسی والی اشیاء ایک آرڈر میں شامل نہیں ہو سکتیں۔");
+} else if (invalidProduct) {
+  showMessage("کسی پروڈکٹ کا اسٹاک یا دستیابی تبدیل ہو چکی ہے۔ کارٹ دوبارہ چیک کریں۔");
 }
 
-function getFieldValue(id) {
-    return document.getElementById(id)?.value?.trim() || "";
 }
 
 function validateForm() {
-    const firstName = getFieldValue("firstName");
-    const lastName = getFieldValue("lastName");
+const firstName = fieldValue("firstName");
+const lastName = fieldValue("lastName");
+const phone = fieldValue("phone");
+const country = fieldValue("country");
+const city = fieldValue("city");
+const address = fieldValue("address");
+const email = fieldValue("email");
+const terms = $("#terms");
 
-    const fullName = `${firstName} ${lastName}`.trim();
-
-    const phone = getFieldValue("phone");
-    const country = getFieldValue("country");
-    const city = getFieldValue("city");
-    const address = getFieldValue("address");
-
-    const terms = $("#terms");
-
-    if (fullName.length < 2) {
-        throw new Error("Please enter your full name.");
-    }
-
-    if (phone.length < 5 || phone.length > 25) {
-        throw new Error("Please enter a valid phone number.");
-    }
-
-    if (!country || !city || address.length < 5) {
-        throw new Error("Please complete your delivery address.");
-    }
-
-    if (!terms || !terms.checked) {
-        throw new Error("Please accept the terms and conditions.");
-    }
-
-    return {
-        fullName,
-        phone,
-        country,
-        city,
-        address,
-        email: getFieldValue("email") || state.user.email || "",
-        postal: getFieldValue("postal"),
-        instructions: getFieldValue("instructions")
-    };
+if (!firstName || !lastName) {
+  throw new Error("براہِ کرم اپنا پورا نام درج کریں۔");
 }
 
-async function createOrder(event) {
-    event.preventDefault();
-
-    if (state.submitting) return;
-
-    try {
-        if (!state.user) {
-            throw new Error("Please sign in first.");
-        }
-
-        if (!state.cart.length) {
-            throw new Error("Your shopping cart is empty.");
-        }
-
-        const customer = validateForm();
-
-        state.submitting = true;
-        setSubmitState(true);
-
-        const { data, error } = await state.client.rpc(
-            CONFIG.orderFunction,
-            {
-                p_customer_name: customer.fullName,
-                p_customer_phone: customer.phone,
-                p_customer_email: customer.email,
-
-                p_country: customer.country,
-                p_city: customer.city,
-                p_postal_code: customer.postal || null,
-                p_delivery_address: customer.address,
-                p_delivery_notes: customer.instructions || null
-            }
-        );
-
-        if (error) {
-            throw new Error(
-                error.message || "Order creation failed."
-            );
-        }
-
-        if (!data || data.success !== true) {
-            throw new Error("The order could not be confirmed.");
-        }
-
-        showSuccess(data);
-
-    } catch (error) {
-        console.error("Checkout error:", error);
-
-        notify(
-            error.message || "Something went wrong.",
-            "error"
-        );
-
-    } finally {
-        state.submitting = false;
-        setSubmitState(false);
-    }
+if (!phone || phone.replace(/\D/g, "").length < 7) {
+  throw new Error("درست فون نمبر درج کریں۔");
 }
 
-function setSubmitState(disabled) {
-    const button = $("#confirmBtn");
-
-    if (!button) return;
-
-    button.disabled = disabled;
-
-    if (disabled) {
-        button.dataset.originalText =
-            button.textContent;
-
-        button.textContent = "Creating secure order...";
-    } else {
-        button.textContent =
-            button.dataset.originalText || "Place Order";
-    }
+if (!country) {
+  throw new Error("ملک منتخب کریں۔");
 }
 
-function showSuccess(order) {
-    const success = $("#success");
+if (!city) {
+  throw new Error("شہر درج کریں۔");
+}
 
-    if (success) {
-        success.style.display = "block";
+if (!address || address.length < 5) {
+  throw new Error("مکمل ڈیلیوری ایڈریس درج کریں۔");
+}
+
+if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  throw new Error("درست ای میل ایڈریس درج کریں۔");
+}
+
+if (terms && !terms.checked) {
+  throw new Error("آگے بڑھنے کے لیے شرائط قبول کریں۔");
+}
+
+const totals = calculateTotals();
+
+if (!cartItems.length || !totals.products.length) {
+  throw new Error("آپ کا کارٹ خالی ہے یا پروڈکٹس دستیاب نہیں۔");
+}
+
+if (totals.mixedCurrencies) {
+  throw new Error("ایک آرڈر میں مختلف کرنسیاں شامل نہیں ہو سکتیں۔");
+}
+
+const invalidStock = totals.products.some(row =>
+  Number(row.quantity) > Number(row.product.stock || 0)
+);
+
+if (invalidStock) {
+  throw new Error("کسی پروڈکٹ کی مطلوبہ مقدار دستیاب نہیں۔");
+}
+
+return {
+  customerName: `${firstName} ${lastName}`.trim(),
+  phone,
+  email,
+  country,
+  city,
+  postal: fieldValue("postal"),
+  address,
+  notes: fieldValue("instructions")
+};
+
+}
+
+function getOrderReference(result) {
+if (!result) return "Created";
+
+if (typeof result === "string") return result;
+
+return (
+  result.order_number ||
+  result.order_id ||
+  result.id ||
+  result.order?.order_number ||
+  result.order?.id ||
+  "Created"
+);
+
+}
+
+function showSuccess(result) {
+const orderReference = getOrderReference(result);
+
+const form = $("#checkoutForm");
+const success = $("#success");
+
+if (form) form.hidden = true;
+if (success) success.hidden = false;
+
+setText("#orderId", orderReference);
+setText(
+  "#successDetails",
+  "آپ کا آرڈر کامیابی سے موصول ہو گیا ہے۔ آرڈر کی تصدیق اور ادائیگی کی تفصیلات دستیاب ہونے پر آپ کو آگاہ کیا جائے گا۔"
+);
+
+window.scrollTo({ top: 0, behavior: "smooth" });
+
+}
+
+async function submitOrder(event) {
+event.preventDefault();
+
+if (submitting) return;
+
+hideMessage();
+
+const button = $("#confirmBtn");
+
+try {
+  const customer = validateForm();
+
+  submitting = true;
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Placing Order...";
+  }
+
+  const { data: authData, error: authError } =
+    await db.auth.getUser();
+
+  if (authError) throw authError;
+
+  if (!authData?.user) {
+    throw new Error("آپ کا سیشن ختم ہو چکا ہے۔ دوبارہ لاگ اِن کریں۔");
+  }
+
+  /*
+   * The database function validates the cart, product prices,
+   * stock, currency and order totals on the server.
+   * Never trust frontend totals as the final order amount.
+   */
+
+  const { data: result, error: orderError } = await db.rpc(
+    "fw_create_marketplace_order",
+    {
+      p_customer_name: customer.customerName,
+      p_customer_phone: customer.phone,
+      p_customer_email: customer.email || null,
+      p_country: customer.country,
+      p_city: customer.city,
+      p_postal_code: customer.postal || null,
+      p_delivery_address: customer.address,
+      p_delivery_notes: customer.notes || null
     }
+  );
 
-    const orderId = $("#orderId");
+  if (orderError) throw orderError;
 
-    if (orderId) {
-        orderId.textContent = order.order_number;
-    }
+  if (!result) {
+    throw new Error("آرڈر کی تصدیق نہیں ہو سکی۔");
+  }
 
-    const details = $("#successDetails");
+  showSuccess(result);
 
-    if (details) {
-        details.textContent =
-            `Total: ${money(order.grand_total, order.currency)} | Payment: Pending`;
-    }
+} catch (error) {
+  console.error("Order submission error:", error);
 
-    const form = $("#checkoutForm");
+  showMessage(
+    error.message || "آرڈر مکمل نہیں ہو سکا۔ دوبارہ کوشش کریں۔"
+  );
 
-    if (form) {
-        form.style.display = "none";
-    }
+  if (button) {
+    button.disabled = false;
+    button.textContent = "Confirm Order";
+  }
 
-    const container = $("#cartItems");
+} finally {
+  submitting = false;
+}
 
-    if (container) {
-        container.innerHTML = "";
-    }
-
-    notify("Your order has been created successfully.", "success");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
 }
 
 function bindEvents() {
-    const form = $("#checkoutForm");
+const form = $("#checkoutForm");
 
-    if (!form) {
-        console.error("Checkout form #checkoutForm was not found.");
-        return;
-    }
-
-    form.addEventListener("submit", createOrder);
+if (form) {
+  form.addEventListener("submit", submitOrder);
 }
 
-document.addEventListener("DOMContentLoaded", initialize);
+const button = $("#confirmBtn");
 
-window.FARWA_CHECKOUT = {
-    reload: async () => {
-        await loadCart();
-        renderCart();
-    }
-};
+if (button && !form) {
+  button.addEventListener("click", submitOrder);
+}
+
+}
+
+async function start() {
+bindEvents();
+await loadCheckout();
+}
+
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", start);
+} else {
+start();
+}
 
 })();
