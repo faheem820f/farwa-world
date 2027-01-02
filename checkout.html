@@ -3,364 +3,840 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243a">
-<meta name="description" content="Secure checkout at Farwa World.">
+<meta name="description" content="Secure and smart checkout experience at Farwa World.">
 <title>Secure Checkout | Farwa World</title>
-<link rel="stylesheet" href="style.css">
-<style>
-:root{
- --navy:#10243a;--teal:#176b87;--gold:#e5ad45;
- --bg:#f3f7f8;--text:#243447;--muted:#718096;
- --border:#e3e9ee;--danger:#c0392b;--success:#18794e;
+<link rel="stylesheet" href="style.css"><style>
+:root {
+    --navy: #10243a;
+    --teal: #176b87;
+    --gold: #e5ad45;
+    --bg: #f3f7f8;
+    --white: #fff;
+    --text: #243447;
+    --muted: #718096;
+    --border: #e3e9ee;
+    --success: #18794e;
+    --danger: #c0392b;
+    --shadow: 0 12px 35px rgba(16,36,58,.07);
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.header{background:linear-gradient(115deg,#10243a,#174b63);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:21px;font-weight:800}
-.brand span{color:var(--gold)}
-.header a{color:white;text-decoration:none;border:1px solid #ffffff55;padding:9px 13px;border-radius:9px}
-.container{width:min(1120px,94%);margin:32px auto 60px}
-.heading{margin-bottom:23px}
-.heading h1{color:var(--navy);font-size:32px;margin:0 0 8px}
-.heading p{color:var(--muted);margin:0;line-height:1.6}
-.security{display:inline-block;background:#e8f7ed;color:var(--success);padding:9px 13px;border-radius:30px;font-size:12px;font-weight:700;margin-top:14px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:23px;align-items:start}
-.panel,.summary{background:white;border:1px solid var(--border);border-radius:17px;padding:23px;box-shadow:0 10px 30px #10243a0b}
-.panel{margin-bottom:18px}
-.panel h2,.summary h2{margin:0 0 19px;color:var(--navy);font-size:19px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
-.field label{font-size:13px;font-weight:700;color:var(--navy)}
-.field input,.field select,.field textarea{
- width:100%;padding:12px;border:1px solid var(--border);
- border-radius:9px;background:white;color:var(--text);outline:none;
+
+* {
+    box-sizing: border-box;
 }
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #176b8718}
-.field textarea{min-height:85px;resize:vertical}
-.field small{color:var(--muted);font-size:11px;line-height:1.5}
-.payment-option{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--border);border-radius:11px;margin:10px 0;background:#fff}
-.payment-option input{margin-top:3px;accent-color:var(--teal)}
-.payment-option strong{display:block;color:var(--navy);font-size:14px}
-.payment-option small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
-.payment-option.unavailable{background:#f7f8fa;opacity:.75}
-.payment-status{font-size:11px;color:#946b16;font-weight:700}
-.notice{background:#fff7e7;border:1px solid #f2dfb4;padding:13px;border-radius:10px;color:#76520b;font-size:12px;line-height:1.6;margin-top:14px}
-.notice strong{display:block;margin-bottom:4px}
-.summary{position:sticky;top:18px}
-.summary-row{display:flex;justify-content:space-between;gap:12px;margin:14px 0;font-size:13px;color:var(--muted)}
-.summary-row strong{color:var(--navy);text-align:right}
-.total{border-top:1px solid var(--border);padding-top:17px;margin-top:18px;font-size:17px;font-weight:800;color:var(--navy)}
-.total strong{font-size:20px;color:var(--teal)}
-.order-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:12px;line-height:1.5}
-.order-item strong{color:var(--navy);text-align:right}
-.submit-button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--teal);color:white;font-weight:800;margin-top:17px}
-.submit-button:disabled{opacity:.45;cursor:not-allowed}
-.back-button{display:block;text-align:center;margin-top:13px;color:var(--teal);text-decoration:none;font-size:13px}
-.terms{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--muted);line-height:1.6;margin-top:17px}
-.terms input{margin-top:3px}
-.message{padding:13px 15px;border-radius:10px;margin-bottom:17px;display:none;line-height:1.5;font-size:13px}
-.message.error{display:block;background:#fdebea;color:#9d2922}
-.message.success{display:block;background:#e8f7ed;color:#176b43}
-.message.warning{display:block;background:#fff4dc;color:#76520b}
-.empty{background:white;border-radius:17px;padding:40px 20px;text-align:center}
-.empty h2{color:var(--navy)}
-.empty p{color:var(--muted);line-height:1.6}
-.empty a{display:inline-block;background:var(--teal);color:white;text-decoration:none;padding:11px 18px;border-radius:9px;margin-top:10px}
-[hidden]{display:none!important}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.summary{position:static}}
-@media(max-width:520px){.container{margin-top:22px}.panel,.summary{padding:16px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.heading h1{font-size:27px}}
-</style>
-</head>
-<body><header class="header">
- <div class="brand">✦ Farwa <span>World</span></div>
- <a href="cart.html">← Back to Cart</a>
-</header><main class="container">
- <div class="heading">
-  <h1>Secure Checkout</h1>
-  <p>Provide your delivery details and review your order.</p>
-  <div class="security">✓ Protected Checkout Experience</div>
- </div> <div id="pageMessage" class="message" role="alert" aria-live="polite"></div> <div id="loadingState" class="panel">Loading your order...</div> <section id="loginState" class="empty" hidden>
-  <h2>Sign in required</h2>
-  <p>Please sign in to continue with your order.</p>
-  <a href="auth.html?return=checkout.html">Sign In</a>
- </section> <section id="emptyState" class="empty" hidden>
-  <h2>Your cart is empty</h2>
-  <p>Add products to your cart before checkout.</p>
-  <a href="marketplace.html">Explore Marketplace</a>
- </section> <section id="checkoutLayout" class="layout" hidden>
-  <div>
-   <section class="panel">
-    <h2>① Delivery Information</h2>
-    <form id="checkoutForm">
-     <div class="form-grid">
-      <div class="field">
-       <label for="fullName">Full Name *</label>
-       <input id="fullName" name="fullName" maxlength="100" autocomplete="name" required>
-      </div>
-      <div class="field">
-       <label for="phone">Phone Number *</label>
-       <input id="phone" name="phone" type="tel" maxlength="25" autocomplete="tel" required>
-      </div>
-      <div class="field">
-       <label for="email">Email Address</label>
-       <input id="email" name="email" type="email" maxlength="150" autocomplete="email">
-      </div>
-      <div class="field">
-       <label for="country">Country *</label>
-       <select id="country" name="country" required>
-        <option value="">Select country</option>
-        <option value="Pakistan">Pakistan</option>
-        <option value="Iraq">Iraq</option>
-        <option value="United Arab Emirates">United Arab Emirates</option>
-        <option value="Saudi Arabia">Saudi Arabia</option>
-        <option value="India">India</option>
-        <option value="United Kingdom">United Kingdom</option>
-        <option value="United States">United States</option>
-        <option value="Other">Other</option>
-       </select>
-      </div>
-      <div class="field">
-       <label for="city">City *</label>
-       <input id="city" name="city" maxlength="100" autocomplete="address-level2" required>
-      </div>
-      <div class="field">
-       <label for="postalCode">Postal Code</label>
-       <input id="postalCode" name="postalCode" maxlength="20" autocomplete="postal-code">
-      </div>
-      <div class="field full">
-       <label for="address">Street Address *</label>
-       <textarea id="address" name="address" maxlength="500" autocomplete="street-address" required></textarea>
-      </div>
-      <div class="field full">
-       <label for="deliveryNotes">Delivery Instructions (Optional)</label>
-       <textarea id="deliveryNotes" name="deliveryNotes" maxlength="500" placeholder="Landmark, preferred delivery instructions..."></textarea>
-      </div>
-     </div>
-    </form>
-   </section>   <section class="panel">
-    <h2>② Payment Method</h2>
-    <p style="font-size:12px;color:#718096;line-height:1.6">
-     Available payment methods depend on your country and approved payment-provider integrations.
-    </p><label class="payment-option unavailable">
- <input type="radio" name="paymentMethod" value="jazzcash" disabled>
- <span><strong>JazzCash</strong><small>Pakistan mobile wallet — provider integration pending.</small><span class="payment-status">Not yet activated</span></span>
-</label>
 
-<label class="payment-option unavailable">
- <input type="radio" name="paymentMethod" value="easypaisa" disabled>
- <span><strong>Easypaisa</strong><small>Pakistan mobile wallet — provider integration pending.</small><span class="payment-status">Not yet activated</span></span>
-</label>
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
 
-<label class="payment-option unavailable">
- <input type="radio" name="paymentMethod" value="bank_transfer" disabled>
- <span><strong>Bank Transfer</strong><small>Local bank transfer options will appear after verification and setup.</small><span class="payment-status">Not yet activated</span></span>
-</label>
+button, input, select, textarea {
+    font: inherit;
+}
 
-<label class="payment-option unavailable">
- <input type="radio" name="paymentMethod" value="card" disabled>
- <span><strong>Debit / Credit Card</strong><small>Secure provider-hosted card payment integration required.</small><span class="payment-status">Not yet activated</span></span>
-</label>
+button {
+    cursor: pointer;
+}
 
-<label class="payment-option unavailable">
- <input type="radio" name="paymentMethod" value="international" disabled>
- <span><strong>International Payments</strong><small>Availability depends on country, provider and currency.</small><span class="payment-status">Not yet activated</span></span>
-</label>
+.header {
+    background: linear-gradient(115deg,#10243a,#174b63);
+    color: white;
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
 
-<div class="notice">
- <strong>Payment safety</strong>
- Payment processing is not active yet. Never enter card numbers, PINs, OTPs or banking passwords into this website. Payment methods will only become selectable after real provider approval, secure server integration and payment verification.
+.brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #ffffff55;
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.header a:hover {
+    background: #ffffff16;
+}
+
+.container {
+    width: min(1150px,94%);
+    margin: 34px auto 65px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    color: var(--navy);
+    font-size: 32px;
+    margin: 0 0 9px;
+}
+
+.heading p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.7;
+}
+
+.security {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #e8f7ed;
+    color: var(--success);
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 355px;
+    gap: 23px;
+    align-items: start;
+}
+
+.panel,
+.summary,
+.empty {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+}
+
+.panel {
+    margin-bottom: 19px;
+}
+
+.panel h2,
+.summary h2 {
+    color: var(--navy);
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    background: #eaf3f6;
+    color: var(--teal);
+    border-radius: 9px;
+    font-size: 13px;
+    margin-right: 7px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1/-1;
+}
+
+.field label {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+    outline: none;
+    transition: .2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px #176b8718;
+}
+
+.field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.field small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.payment-intro {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: -5px 0 17px;
+}
+
+.payment-option {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 11px 0;
+    background: #fafcfd;
+}
+
+.payment-option input {
+    margin-top: 4px;
+}
+
+.payment-option strong {
+    display: block;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.payment-option small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+    line-height: 1.5;
+    font-size: 11px;
+}
+
+.payment-status {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 10px;
+    color: #946b16;
+    font-weight: 800;
+    background: #fff3d8;
+    padding: 5px 8px;
+    border-radius: 20px;
+}
+
+.payment-option.unavailable {
+    opacity: .8;
+}
+
+.notice {
+    background: #fff7e7;
+    border: 1px solid #f2dfb4;
+    padding: 14px;
+    border-radius: 11px;
+    color: #76520b;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 16px;
+}
+
+.notice strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.terms input {
+    margin-top: 4px;
+    accent-color: var(--teal);
+}
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(110deg,var(--teal),#10556c);
+    color: white;
+    font-weight: 800;
+    margin-top: 19px;
+    transition: .2s;
+}
+
+.submit-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #176b8730;
+}
+
+.submit-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.summary {
+    position: sticky;
+    top: 18px;
+}
+
+.summary h2 {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.order-item strong {
+    color: var(--navy);
+    text-align: right;
+}
+
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.checkout-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.checkout-item-info strong {
+    color: var(--navy);
+}
+
+.checkout-item-info span {
+    color: var(--muted);
+}
+
+.checkout-item > strong {
+    color: var(--navy);
+    text-align: right;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 15px 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.summary-row strong {
+    color: var(--navy);
+    text-align: right;
+}
+
+.total {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.total strong {
+    font-size: 20px;
+    color: var(--teal);
+}
+
+.back-button {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.message {
+    padding: 13px 15px;
+    border-radius: 10px;
+    margin-bottom: 17px;
+    display: none;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+.message.error {
+    display: block;
+    background: #fdebea;
+    color: #9d2922;
+}
+
+.message.success {
+    display: block;
+    background: #e8f7ed;
+    color: #176b43;
+}
+
+.empty {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.empty h2 {
+    color: var(--navy);
+}
+
+.empty p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.empty a {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    margin-top: 10px;
+}
+
+.success-card {
+    background: white;
+    border: 1px solid #ccebd8;
+    border-radius: 17px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.success-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e8f7ed;
+    color: var(--success);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+}
+
+.success-card h2 {
+    color: var(--navy);
+}
+
+.success-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.success-card strong {
+    color: var(--teal);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:820px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary {
+        position: static;
+        grid-row: 1;
+    }
+}
+
+@media(max-width:520px) {
+    .container {
+        margin-top: 22px;
+    }
+
+    .panel,
+    .summary {
+        padding: 17px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .heading h1 {
+        font-size: 27px;
+    }
+
+    .header {
+        padding: 15px 4%;
+    }
+}
+</style></head><body><header class="header">
+    <div class="brand">✦ Farwa <span>World</span></div>
+    <a href="cart.html">← Back to Cart</a>
+</header><main class="container"><div class="heading">
+    <h1>Secure Checkout</h1>
+    <p>Review your products and provide accurate delivery information.</p>
+
+    <div class="security">
+        ✓ Secure Account · Protected Order Process
+    </div>
 </div>
 
-   </section>   <section class="panel">
-    <h2>③ Order Confirmation</h2>
-    <label class="terms">
-     <input type="checkbox" id="acceptTerms">
-     <span>I confirm that my delivery details are correct and agree to the applicable Terms and Privacy Policy.</span>
-    </label>
-    <button id="placeOrderButton" class="submit-button" type="submit" form="checkoutForm" disabled>
-     Payment & Order Setup Not Active
-    </button>
-    <p style="font-size:11px;color:#718096;line-height:1.6">
-     Order placement is currently disabled until the secure order-creation backend and payment workflow are configured.
+<div id="pageMessage" class="message" role="alert" aria-live="polite"></div>
+
+<div id="loadingState" class="panel">
+    Loading your secure checkout...
+</div>
+
+<section id="loginState" class="empty" hidden>
+    <h2>Sign In Required</h2>
+    <p>Please sign in to continue with your order.</p>
+    <a href="auth.html?redirect=checkout.html">Sign In</a>
+</section>
+
+<section id="emptyState" class="empty" hidden>
+    <h2>Your Cart Is Empty</h2>
+    <p>Add products to your cart before proceeding to checkout.</p>
+    <a href="marketplace.html">Explore Marketplace</a>
+</section>
+
+<section id="checkoutLayout" class="layout" hidden>
+
+    <div>
+
+        <!-- DELIVERY INFORMATION -->
+        <section class="panel">
+
+            <h2>
+                <span class="section-number">01</span>
+                Delivery Information
+            </h2>
+
+            <form id="checkoutForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="firstName">First Name *</label>
+                        <input
+                            id="firstName"
+                            type="text"
+                            maxlength="50"
+                            autocomplete="given-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="lastName">Last Name *</label>
+                        <input
+                            id="lastName"
+                            type="text"
+                            maxlength="50"
+                            autocomplete="family-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Phone Number *</label>
+                        <input
+                            id="phone"
+                            type="tel"
+                            maxlength="25"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input
+                            id="email"
+                            type="email"
+                            maxlength="150"
+                            autocomplete="email"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="country">Country *</label>
+                        <select id="country" required>
+                            <option value="">Select Country</option>
+                            <option value="Pakistan">Pakistan</option>
+                            <option value="Iraq">Iraq</option>
+                            <option value="United Arab Emirates">United Arab Emirates</option>
+                            <option value="Saudi Arabia">Saudi Arabia</option>
+                            <option value="India">India</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                            <option value="United States">United States</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="city">City *</label>
+                        <input
+                            id="city"
+                            type="text"
+                            maxlength="100"
+                            autocomplete="address-level2"
+                            required
+                        >
+                    </div>
+
+                    <div class="field full">
+                        <label for="postal">Postal Code</label>
+                        <input
+                            id="postal"
+                            type="text"
+                            maxlength="20"
+                            autocomplete="postal-code"
+                        >
+                    </div>
+
+                    <div class="field full">
+                        <label for="address">Complete Street Address *</label>
+                        <textarea
+                            id="address"
+                            maxlength="500"
+                            autocomplete="street-address"
+                            required
+                        ></textarea>
+                        <small>
+                            Enter your complete delivery address.
+                        </small>
+                    </div>
+
+                    <div class="field full">
+                        <label for="instructions">
+                            Delivery Instructions (Optional)
+                        </label>
+                        <textarea
+                            id="instructions"
+                            maxlength="500"
+                            placeholder="Nearby landmark or delivery instructions..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- PAYMENT METHODS -->
+        <section class="panel">
+
+            <h2>
+                <span class="section-number">02</span>
+                Payment Method
+            </h2>
+
+            <p class="payment-intro">
+                Payment options will become available according to your country
+                and verified payment-provider integrations.
+            </p>
+
+            <label class="payment-option unavailable">
+                <input type="radio" disabled>
+                <span>
+                    <strong>JazzCash</strong>
+                    <small>Pakistan mobile wallet.</small>
+                    <span class="payment-status">Integration Pending</span>
+                </span>
+            </label>
+
+            <label class="payment-option unavailable">
+                <input type="radio" disabled>
+                <span>
+                    <strong>Easypaisa</strong>
+                    <small>Pakistan mobile wallet.</small>
+                    <span class="payment-status">Integration Pending</span>
+                </span>
+            </label>
+
+            <label class="payment-option unavailable">
+                <input type="radio" disabled>
+                <span>
+                    <strong>Bank Transfer</strong>
+                    <small>Verified local banking options.</small>
+                    <span class="payment-status">Integration Pending</span>
+                </span>
+            </label>
+
+            <label class="payment-option unavailable">
+                <input type="radio" disabled>
+                <span>
+                    <strong>Debit / Credit Card</strong>
+                    <small>Secure payment-provider hosted checkout.</small>
+                    <span class="payment-status">Integration Pending</span>
+                </span>
+            </label>
+
+            <label class="payment-option unavailable">
+                <input type="radio" disabled>
+                <span>
+                    <strong>International Payments</strong>
+                    <small>Supported international currencies and providers.</small>
+                    <span class="payment-status">Integration Pending</span>
+                </span>
+            </label>
+
+            <div class="notice">
+                <strong>Payment Security</strong>
+                Payment processing is not activated yet. Never enter card
+                numbers, PINs, OTPs or banking passwords directly into
+                Farwa World. Real payment processing will use approved
+                providers and verified server-side payment notifications.
+            </div>
+
+        </section>
+
+
+        <!-- ORDER CONFIRMATION -->
+        <section class="panel">
+
+            <h2>
+                <span class="section-number">03</span>
+                Order Confirmation
+            </h2>
+
+            <label class="terms">
+                <input type="checkbox" id="terms" required>
+                <span>
+                    I confirm that my delivery information is correct and
+                    agree to the applicable Terms and Privacy Policy.
+                </span>
+            </label>
+
+            <button
+                id="confirmBtn"
+                class="submit-button"
+                type="submit"
+                form="checkoutForm"
+            >
+                Place Secure Order
+            </button>
+
+            <p style="font-size:11px;color:#718096;line-height:1.7">
+                Your order will initially be recorded as pending payment.
+                It will not be marked as paid until a payment provider
+                verifies the transaction.
+            </p>
+
+        </section>
+
+    </div>
+
+
+    <!-- ORDER SUMMARY -->
+    <aside class="summary">
+
+        <h2>Your Order Summary</h2>
+
+        <div id="cartItems">
+            Loading products...
+        </div>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="subtotal">—</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Delivery Estimate</span>
+            <strong id="shipping">—</strong>
+        </div>
+
+        <div class="summary-row total">
+            <span>Total</span>
+            <strong id="grandTotal">—</strong>
+        </div>
+
+        <a class="back-button" href="cart.html">
+            ← Edit Shopping Cart
+        </a>
+
+    </aside>
+
+</section>
+
+
+<!-- ORDER SUCCESS -->
+<section id="success" class="success-card" hidden>
+
+    <div class="success-icon">✓</div>
+
+    <h2>Order Created Successfully</h2>
+
+    <p>
+        Your order has been recorded.
+        Payment is still pending verification.
     </p>
-   </section>
-  </div>  <aside class="summary">
-   <h2>Your Order</h2>
-   <div id="orderItems"></div>
-   <div class="summary-row"><span>Items</span><strong id="summaryCount">0</strong></div>
-   <div class="summary-row"><span>Subtotal</span><strong id="summarySubtotal">—</strong></div>
-   <div class="summary-row"><span>Delivery estimate</span><strong id="summaryDelivery">—</strong></div>
-   <div class="summary-row total"><span>Total</span><strong id="summaryTotal">—</strong></div>
-   <a class="back-button" href="cart.html">← Edit Shopping Cart</a>
-  </aside>
- </section>
-</main><script src="js/config.js"></script><script src="supabase-client.js"></script><script>
-"use strict";
 
-(function(){
- const $=id=>document.getElementById(id);
- const loading=$("loadingState");
- const login=$("loginState");
- const empty=$("emptyState");
- const layout=$("checkoutLayout");
- const message=$("pageMessage");
+    <p>
+        Order Number:
+        <strong id="orderId"></strong>
+    </p>
 
- let db=null;
- let user=null;
- let rows=[];
- let products=[];
+    <p id="successDetails"></p>
 
- function showOnly(element){
-  [loading,login,empty,layout].forEach(el=>el.hidden=true);
-  element.hidden=false;
- }
+    <a
+        href="marketplace.html"
+        style="display:inline-block;background:#176b87;color:white;padding:12px 20px;border-radius:9px;text-decoration:none;margin-top:12px"
+    >
+        Continue Shopping
+    </a>
 
- function notify(text,type="warning"){
-  message.textContent=text;
-  message.className="message "+type;
- }
+</section>
 
- function money(value,currency){
-  const code=String(currency||"IQD").toUpperCase();
-  try{
-   return new Intl.NumberFormat("en-US",{
-    style:"currency",currency:code,
-    maximumFractionDigits:code==="IQD"?0:2
-   }).format(Number(value||0));
-  }catch(e){
-   return Number(value||0).toLocaleString("en-US")+" "+code;
-  }
- }
-
- function node(tag,text){
-  const el=document.createElement(tag);
-  el.textContent=text;
-  return el;
- }
-
- async function init(){
-  try{
-   if(!window.FARWA_DB||typeof window.FARWA_DB.getClient!=="function"){
-    throw new Error("Database configuration is unavailable.");
-   }
-
-   db=await window.FARWA_DB.getClient();
-
-   const session=await db.auth.getSession();
-   if(session.error)throw session.error;
-
-   user=session.data?.session?.user||null;
-
-   if(!user){
-    showOnly(login);
-    return;
-   }
-
-   $("email").value=user.email||"";
-
-   const result=await db.from("fw_marketplace_cart")
-    .select("id,product_id,quantity")
-    .eq("user_id",user.id);
-
-   if(result.error)throw result.error;
-
-   rows=result.data||[];
-
-   if(!rows.length){
-    showOnly(empty);
-    return;
-   }
-
-   const ids=[...new Set(rows.map(r=>String(r.product_id)))];
-
-   const productResult=await db.from("fw_marketplace_products")
-    .select("id,name,price,currency,stock,status,delivery_fee")
-    .in("id",ids);
-
-   if(productResult.error)throw productResult.error;
-
-   products=productResult.data||[];
-
-   renderSummary();
-   showOnly(layout);
-
-  }catch(error){
-   console.error("Checkout initialization:",error);
-   showOnly(loading);
-   loading.textContent="Unable to load checkout. "+(error.message||"Please try again.");
-  }
- }
-
- function renderSummary(){
-  const list=$("orderItems");
-  list.innerHTML="";
-
-  let count=0,subtotal=0,delivery=0;
-  const currencies=new Set();
-
-  rows.forEach(row=>{
-   const product=products.find(p=>String(p.id)===String(row.product_id));
-   if(!product)return;
-
-   const qty=Number(row.quantity||1);
-   count+=qty;
-   subtotal+=Number(product.price||0)*qty;
-   delivery+=Number(product.delivery_fee||0);
-   currencies.add(String(product.currency||"IQD").toUpperCase());
-
-   const item=document.createElement("div");
-   item.className="order-item";
-   item.append(
-    node("span",(product.name||"Product")+" × "+qty),
-    node("strong",money(Number(product.price||0)*qty,product.currency))
-   );
-   list.appendChild(item);
-  });
-
-  $("summaryCount").textContent=String(count);
-
-  if(currencies.size!==1){
-   $("summarySubtotal").textContent="Multiple currencies";
-   $("summaryDelivery").textContent="Multiple currencies";
-   $("summaryTotal").textContent="Separate checkout required";
-   notify("Your cart contains different currencies. Please separate these products in your cart.","warning");
-   return;
-  }
-
-  const currency=[...currencies][0];
-
-  $("summarySubtotal").textContent=money(subtotal,currency);
-  $("summaryDelivery").textContent=money(delivery,currency);
-  $("summaryTotal").textContent=money(subtotal+delivery,currency);
-
-  const invalid=rows.some(row=>{
-   const p=products.find(x=>String(x.id)===String(row.product_id));
-   return !p||p.status!=="active"||
-    Number(p.stock||0)<Number(row.quantity||1)||
-    Number(p.price||0)<=0;
-  });
-
-  if(invalid){
-   notify("Some products are unavailable or have insufficient stock. Return to your cart to review them.","error");
-  }
- }
-
- $("checkoutForm").addEventListener("submit",function(event){
-  event.preventDefault();
-
-  if(!this.reportValidity())return;
-
-  if(!$("acceptTerms").checked){
-   notify("Please confirm the order information and terms first.","warning");
-   return;
-  }
-
-  notify("Order placement is not active yet. The secure order backend and approved payment integration must be configured before accepting orders.","warning");
- });
-
- init();
-})();
-</script></body>
+</main><!-- PROJECT CONFIGURATION --><script src="js/config.js"></script><!-- SUPABASE CLIENT --><script src="supabase-client.js"></script><!-- CHECKOUT ENGINE --><script src="js/checkout.js"></script></body>
 </html>
