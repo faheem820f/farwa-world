@@ -2,60 +2,77 @@
 
 /* =========================================
    FARWA WORLD
-   SUPABASE AUTHENTICATION SYSTEM
-   Registration, Login, Logout
+   CENTRAL SUPABASE AUTHENTICATION SYSTEM
 ========================================= */
 
 (function () {
 
-    const CONFIG = window.FARWA_CONFIG;
+    const FARWA_AUTH = {
 
-    if (!CONFIG || !CONFIG.supabase) {
-        console.error("Farwa World: Supabase configuration missing.");
-        return;
-    }
+        client: null,
 
-    if (!window.supabase || !window.supabase.createClient) {
-        console.error("Farwa World: Supabase SDK not loaded.");
-        return;
-    }
+        // INITIALIZE
+        async init() {
 
-    const supabaseClient = window.supabase.createClient(
-        CONFIG.supabase.url,
-        CONFIG.supabase.publishableKey
-    );
+            if (
+                !window.FARWA_DB ||
+                typeof window.FARWA_DB.getClient !== "function"
+            ) {
+                throw new Error(
+                    "Farwa World database connection is unavailable."
+                );
+            }
 
-    window.FARWA_AUTH = {
+            this.client = window.FARWA_DB.getClient();
 
-        client: supabaseClient,
+            if (!this.client) {
+                throw new Error(
+                    "Could not initialize authentication."
+                );
+            }
 
-        /* REGISTER NEW USER */
+            return this.client;
+        },
 
-        async register(userData) {
+
+        // GET CLIENT
+        async getClient() {
+
+            if (!this.client) {
+                await this.init();
+            }
+
+            return this.client;
+        },
+
+
+        // REGISTER NEW USER
+        async register(userData = {}) {
 
             try {
 
                 const {
                     email,
                     password,
-                    fullName,
-                    role
+                    fullName
                 } = userData;
 
                 if (!email || !password || !fullName) {
-                    throw new Error("Please complete all required fields.");
+                    throw new Error(
+                        "Please complete all required fields."
+                    );
                 }
 
                 if (password.length < 8) {
-                    throw new Error("Password must be at least 8 characters.");
+                    throw new Error(
+                        "Password must be at least 8 characters."
+                    );
                 }
 
-                if (!["buyer", "seller"].includes(role)) {
-                    throw new Error("Please select a valid account type.");
-                }
+                const client = await this.getClient();
 
                 const { data, error } =
-                    await supabaseClient.auth.signUp({
+                    await client.auth.signUp({
 
                         email: email.trim(),
 
@@ -63,9 +80,14 @@
 
                         options: {
                             data: {
-                                full_name: fullName.trim(),
-                                requested_role: role
-                            }
+                                full_name: fullName.trim()
+                            },
+
+                            emailRedirectTo:
+                                window.location.origin +
+                                window.location.pathname
+                                    .replace(/[^/]*$/, "") +
+                                "auth.html"
                         }
 
                     });
@@ -74,13 +96,22 @@
 
                 return {
                     success: true,
+
                     message: data.session
                         ? "Account created successfully."
                         : "Please check your email to confirm your account.",
-                    user: data.user
+
+                    user: data.user,
+
+                    session: data.session
                 };
 
             } catch (error) {
+
+                console.error(
+                    "Farwa World registration error:",
+                    error
+                );
 
                 return {
                     success: false,
@@ -91,16 +122,25 @@
 
         },
 
-        /* LOGIN USER */
 
+        // LOGIN USER
         async login(email, password) {
 
             try {
 
+                if (!email || !password) {
+                    throw new Error(
+                        "Please enter your email and password."
+                    );
+                }
+
+                const client = await this.getClient();
+
                 const { data, error } =
-                    await supabaseClient.auth.signInWithPassword({
+                    await client.auth.signInWithPassword({
 
                         email: email.trim(),
+
                         password: password
 
                     });
@@ -116,6 +156,11 @@
 
             } catch (error) {
 
+                console.error(
+                    "Farwa World login error:",
+                    error
+                );
+
                 return {
                     success: false,
                     message: error.message
@@ -125,14 +170,154 @@
 
         },
 
-        /* LOGOUT USER */
 
+        // GOOGLE LOGIN
+        async loginWithGoogle() {
+
+            try {
+
+                const client = await this.getClient();
+
+                const { data, error } =
+                    await client.auth.signInWithOAuth({
+
+                        provider: "google",
+
+                        options: {
+                            redirectTo:
+                                window.location.origin +
+                                window.location.pathname
+                        }
+
+                    });
+
+                if (error) throw error;
+
+                return {
+                    success: true,
+                    data: data
+                };
+
+            } catch (error) {
+
+                console.error(
+                    "Google authentication error:",
+                    error
+                );
+
+                return {
+                    success: false,
+                    message: error.message
+                };
+
+            }
+
+        },
+
+
+        // SEND PHONE OTP
+        async sendPhoneOTP(phone) {
+
+            try {
+
+                if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+                    throw new Error(
+                        "Enter a valid international phone number."
+                    );
+                }
+
+                const client = await this.getClient();
+
+                const { error } =
+                    await client.auth.signInWithOtp({
+
+                        phone: phone
+
+                    });
+
+                if (error) throw error;
+
+                return {
+                    success: true,
+                    message: "Verification code sent."
+                };
+
+            } catch (error) {
+
+                console.error(
+                    "Phone OTP error:",
+                    error
+                );
+
+                return {
+                    success: false,
+                    message: error.message
+                };
+
+            }
+
+        },
+
+
+        // VERIFY PHONE OTP
+        async verifyPhoneOTP(phone, token) {
+
+            try {
+
+                if (!phone || !token) {
+                    throw new Error(
+                        "Phone number and verification code are required."
+                    );
+                }
+
+                const client = await this.getClient();
+
+                const { data, error } =
+                    await client.auth.verifyOtp({
+
+                        phone: phone,
+
+                        token: token,
+
+                        type: "sms"
+
+                    });
+
+                if (error) throw error;
+
+                return {
+                    success: true,
+                    message: "Phone verified successfully.",
+                    user: data.user,
+                    session: data.session
+                };
+
+            } catch (error) {
+
+                console.error(
+                    "Phone verification error:",
+                    error
+                );
+
+                return {
+                    success: false,
+                    message: error.message
+                };
+
+            }
+
+        },
+
+
+        // LOGOUT USER
         async logout() {
 
             try {
 
+                const client = await this.getClient();
+
                 const { error } =
-                    await supabaseClient.auth.signOut();
+                    await client.auth.signOut();
 
                 if (error) throw error;
 
@@ -143,6 +328,11 @@
 
             } catch (error) {
 
+                console.error(
+                    "Farwa World logout error:",
+                    error
+                );
+
                 return {
                     success: false,
                     message: error.message
@@ -152,14 +342,16 @@
 
         },
 
-        /* GET CURRENT USER */
 
+        // GET CURRENT USER
         async getUser() {
 
             try {
 
+                const client = await this.getClient();
+
                 const { data, error } =
-                    await supabaseClient.auth.getUser();
+                    await client.auth.getUser();
 
                 if (error) throw error;
 
@@ -180,44 +372,69 @@
 
         },
 
-        /* GET CURRENT SESSION */
 
+        // GET CURRENT SESSION
         async getSession() {
 
-            const { data, error } =
-                await supabaseClient.auth.getSession();
+            try {
 
-            if (error) {
+                const client = await this.getClient();
+
+                const { data, error } =
+                    await client.auth.getSession();
+
+                if (error) throw error;
+
+                return {
+                    success: true,
+                    session: data.session
+                };
+
+            } catch (error) {
+
                 return {
                     success: false,
                     session: null,
                     message: error.message
                 };
-            }
 
-            return {
-                success: true,
-                session: data.session
-            };
+            }
 
         },
 
-        /* PASSWORD RESET */
 
+        // PASSWORD RESET
         async resetPassword(email) {
 
             try {
 
+                if (!email) {
+                    throw new Error(
+                        "Please enter your email address."
+                    );
+                }
+
+                const client = await this.getClient();
+
+                const redirectTo =
+                    window.location.origin +
+                    window.location.pathname
+                        .replace(/[^/]*$/, "") +
+                    "auth.html";
+
                 const { error } =
-                    await supabaseClient.auth.resetPasswordForEmail(
-                        email.trim()
+                    await client.auth.resetPasswordForEmail(
+                        email.trim(),
+                        {
+                            redirectTo: redirectTo
+                        }
                     );
 
                 if (error) throw error;
 
                 return {
                     success: true,
-                    message: "Password reset email sent."
+                    message: "Password recovery email requested."
                 };
 
             } catch (error) {
@@ -229,12 +446,91 @@
 
             }
 
+        },
+
+
+        // UPDATE PASSWORD
+        async updatePassword(newPassword) {
+
+            try {
+
+                if (!newPassword || newPassword.length < 8) {
+                    throw new Error(
+                        "Password must be at least 8 characters."
+                    );
+                }
+
+                const client = await this.getClient();
+
+                const { error } =
+                    await client.auth.updateUser({
+
+                        password: newPassword
+
+                    });
+
+                if (error) throw error;
+
+                return {
+                    success: true,
+                    message: "Password updated successfully."
+                };
+
+            } catch (error) {
+
+                return {
+                    success: false,
+                    message: error.message
+                };
+
+            }
+
+        },
+
+
+        // AUTH STATE LISTENER
+        async onAuthStateChange(callback) {
+
+            try {
+
+                const client = await this.getClient();
+
+                return client.auth.onAuthStateChange(
+                    callback
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Authentication listener error:",
+                    error
+                );
+
+                return null;
+
+            }
+
         }
 
     };
 
-    console.log(
-        "Farwa World Authentication System initialized."
-    );
+
+    // GLOBAL ACCESS
+    window.FARWA_AUTH = FARWA_AUTH;
+
+
+    // INITIALIZE
+    FARWA_AUTH.init()
+        .then(() => {
+            console.log(
+                "Farwa World Authentication System initialized."
+            );
+        })
+        .catch(error => {
+            console.error(
+                "Farwa World Authentication initialization failed:",
+                error
+            );
+        });
 
 })();
